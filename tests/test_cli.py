@@ -28,7 +28,9 @@ class ExpertStudioCLITest(unittest.TestCase):
             # 2. Real install in isolated HOME
             r = self.run_cli("install", "-d", "product-design", "--home", str(home))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertTrue((home / ".agents" / "skills" / "refactoring-ui").is_symlink())
+            rui_link = home / ".agents" / "skills" / "refactoring-ui"
+            self.assertTrue(rui_link.is_symlink())
+            self.assertIn(".local/share/expert-studio/skills/refactoring-ui/1.5.0", str(rui_link.resolve()))
             self.assertTrue((home / ".claude" / "skills" / "ux-heuristics").is_symlink())
 
             # 3. Idempotency

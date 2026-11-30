@@ -33,6 +33,10 @@ def _state_dir(home: Path) -> Path:
     return home / ".config" / "expert-studio"
 
 
+def _store_dir(home: Path, sid: str, version: str) -> Path:
+    return home / ".local" / "share" / "expert-studio" / "skills" / sid / version
+
+
 def _tree_sha256(root: Path) -> str:
     entries: list[str] = []
     for p in sorted(root.rglob("*")):
@@ -142,9 +146,10 @@ def cmd_list() -> int:
     return 0
 
 
-def cmd_verify() -> int:
+def cmd_verify(home: Path) -> int:
     print("=== Verificación de integridad completa (tree_sha256) ===")
     reg = _load_registry()
+    state = _load_installed(home)
     failures = 0
     for sid, row in reg.items():
         expected = row.get("sha256_tree", "pending")
@@ -157,10 +162,17 @@ def cmd_verify() -> int:
             continue
         actual = _tree_sha256(src)
         if actual == expected:
-            print(f"  [OK]       {sid} (tree={actual[:12]}...)")
+            print(f"  [OK]       repo/skills/{sid} (tree={actual[:12]}...)")
         else:
-            print(f"  [MISMATCH] {sid}: esperado {expected[:12]}..., actual {actual[:12]}...")
+            print(f"  [MISMATCH] repo/skills/{sid}: esperado {expected[:12]}..., actual {actual[:12]}...")
             failures += 1
+        if sid in state.get("skills", {}):
+            store = _store_dir(home, sid, state["skills"][sid]["version"])
+            if store.is_dir() and _tree_sha256(store) == expected:
+                print(f"  [OK]       store/{sid}@{state['skills'][sid]['version']}")
+            else:
+                print(f"  [MISMATCH] store/{sid}@{state['skills'][sid]['version']}")
+                failures += 1
     return 1 if failures else 0
 
 
@@ -180,18 +192,25 @@ def cmd_status(home: Path) -> int:
             st = "DRIFT"
         else:
             st = "MISSING"
-        print(f"  [{st:7s}] {lp}")
+        print(f"  [{st:7s}] {lp} -> {expected_src}")
     return 0
 
 
-def cmd_install(home: Path, dept: str | None, skills: list[str] | None, providers: list[str], dry_run: bool) -> int:
+def cmd_install(
+    home: Path,
+    dept: str | None,
+    skills: list[str] | None,
+    providers: list[str],
+    dry_run: bool,
+    skip_conflicts: bool,
+) -> int:
     reg = _load_registry()
     targets = _resolve_targets(dept, skills)
     state = _load_installed(home)
     paths = _skill_paths(home)
     dest_groups = ["canonical"] + [p for p in providers if p in paths and p != "canonical"]
 
-    planned: list[tuple[str, Path, Path]] = []
+    planned: list[tuple[str, str, Path, Path, Path]] = []
     conflicts: list[str] = []
     for sid in targets:
         row = reg.get(sid)
@@ -209,44 +228,53 @@ def cmd_install(home: Path, dept: str | None, skills: list[str] | None, provider
         if expected_tree != "pending" and _tree_sha256(src) != expected_tree:
             conflicts.append(f"Fallo de integridad tree_sha256 en skills/{sid}")
             continue
+        ver = row["version"]
+        store = _store_dir(home, sid, ver)
         for grp in dest_groups:
             dst = paths[grp] / sid
-            if dst.is_symlink() and str(dst.resolve()) == str(src.resolve()):
+            if dst.is_symlink() and str(dst.resolve()) == str(store.resolve()):
                 continue
             if dst.exists() or dst.is_symlink():
                 if str(dst) not in state["managed_links"]:
-                    conflicts.append(f"Conflicto con instalación ajena existente: {dst}")
+                    existing_hash = _tree_sha256(dst) if dst.is_dir() else "n/a"
+                    match_note = "hash=IDENTICO" if existing_hash == expected_tree else f"hash={existing_hash[:12]}..."
+                    conflicts.append(f"Conflicto con instalación ajena: {dst} ({match_note})")
                     continue
-            planned.append((sid, src, dst))
+            planned.append((sid, ver, src, store, dst))
 
     if conflicts:
         print("Conflictos / bloqueos detectados:")
         for c in conflicts:
-            print(f"  [BLOQUEO] {c}")
-        return 1
+            print(f"  [CONFLICTO] {c}")
+        if not skip_conflicts:
+            return 1
 
     if dry_run:
         print(f"[DRY-RUN] HOME={home}")
         if not planned:
             print("  Sin cambios necesarios (idempotente).")
-        for sid, src, dst in planned:
-            print(f"  SYMLINK {dst} -> {src}")
+        for sid, ver, _src, store, dst in planned:
+            print(f"  STORE   {store} (v{ver})")
+            print(f"  SYMLINK {dst} -> {store}")
         return 0
 
     _save_backup(home, state)
-    for sid, src, dst in planned:
+    materialized: set[Path] = set()
+    for sid, ver, src, store, dst in planned:
+        if store not in materialized:
+            if not store.exists():
+                store.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src, store)
+            materialized.add(store)
         dst.parent.mkdir(parents=True, exist_ok=True)
         if dst.is_symlink():
             dst.unlink()
-        dst.symlink_to(src)
-        state["managed_links"][str(dst)] = str(src)
-        state["skills"][sid] = {
-            "version": reg[sid]["version"],
-            "sha256_tree": _tree_sha256(src),
-        }
-        print(f"  [INSTALADO] {dst} -> {src}")
+        dst.symlink_to(store)
+        state["managed_links"][str(dst)] = str(store)
+        state["skills"][sid] = {"version": ver, "sha256_tree": _tree_sha256(store)}
+        print(f"  [INSTALADO] {dst} -> {store}")
     if not planned:
-        print("  Sin cambios (ya instalado, idempotente).")
+        print("  Sin cambios (idempotente).")
     _save_installed(home, state)
     return 0
 
@@ -254,9 +282,10 @@ def cmd_install(home: Path, dept: str | None, skills: list[str] | None, provider
 def cmd_uninstall(home: Path, dept: str | None, skills: list[str] | None, dry_run: bool) -> int:
     targets = set(_resolve_targets(dept, skills))
     state = _load_installed(home)
+    store_root = home / ".local" / "share" / "expert-studio" / "skills"
     to_remove = [
         Path(lp) for lp, src in state["managed_links"].items()
-        if Path(lp).name in targets and Path(src).parent == ROOT / "skills"
+        if Path(lp).name in targets and store_root in Path(src).parents
     ]
     if dry_run:
         print(f"[DRY-RUN UNINSTALL] HOME={home}")
@@ -305,18 +334,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="expert-studio")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    for name in ("doctor", "status", "rollback"):
+    for name in ("doctor", "status", "rollback", "verify"):
         p = sub.add_parser(name)
         p.add_argument("--home", type=Path, default=Path(os.environ.get("HOME", str(Path.home()))))
 
     sub.add_parser("list")
-    sub.add_parser("verify")
 
     p_inst = sub.add_parser("install")
     p_inst.add_argument("--department", "-d")
     p_inst.add_argument("--skill", "-s", action="append")
     p_inst.add_argument("--providers", nargs="*", default=["claude", "codex"])
     p_inst.add_argument("--dry-run", action="store_true")
+    p_inst.add_argument("--skip-conflicts", action="store_true")
     p_inst.add_argument("--home", type=Path, default=Path(os.environ.get("HOME", str(Path.home()))))
 
     p_un = sub.add_parser("uninstall")
@@ -331,11 +360,11 @@ def main() -> int:
     if args.command == "list":
         return cmd_list()
     if args.command == "verify":
-        return cmd_verify()
+        return cmd_verify(args.home)
     if args.command == "status":
         return cmd_status(args.home)
     if args.command == "install":
-        return cmd_install(args.home, args.department, args.skill, args.providers, args.dry_run)
+        return cmd_install(args.home, args.department, args.skill, args.providers, args.dry_run, args.skip_conflicts)
     if args.command == "uninstall":
         return cmd_uninstall(args.home, args.department, args.skill, args.dry_run)
     if args.command == "rollback":
