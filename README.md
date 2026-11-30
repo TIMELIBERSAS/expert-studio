@@ -1,22 +1,20 @@
 # Expert Studio
 
-Infraestructura privada de conocimiento y especialistas agénticos de TimeLiber S.A.S., reutilizable entre proyectos.
+Infraestructura privada, portable e instalable por usuario de especialistas agénticos para TimeLiber S.A.S. y futuros proyectos.
 
-**Estado:** inicialización; no hay especialistas, skills ni automatizaciones instaladas todavía.
+**Estado actual:** operativo en fase MVP (ES-0005). Incluye CLI por usuario sin `sudo`, almacén versionado (`~/.local/share/expert-studio/skills/<id>/<version>/`), verificación completa `tree_sha256`, manifiestos por departamento, perfiles de especialistas, runbook Herdr y laboratorio visual aislado.
 
-## Propósito
+## Capacidades implementadas
 
-Convertir conocimiento especializado en resultados verificables, mediante investigación, skills portables, especialistas bajo demanda, experimentación y revisión independiente.
-
-## Primer dominio
-
-Design & Creative Engineering: diseño de producto empresarial y experiencias web comerciales. Los demás dominios se incorporarán solo cuando exista una necesidad validada.
+- **CLI ([bin/expert-studio](file:///home/desarrollo/software/expert-studio/bin/expert-studio)):** `doctor`, `list`, `verify`, `status`, `install` (`--dry-run`, `--skip-conflicts`, `--home`), `uninstall` y `rollback` con pruebas unitarias en [tests/test_cli.py](file:///home/desarrollo/software/expert-studio/tests/test_cli.py).
+- **Departamentos ([departments/](file:///home/desarrollo/software/expert-studio/departments/)):** `product-design`, `creative-engineering`, `web-experience` y `quality-research`.
+- **Especialistas ([specialists/](file:///home/desarrollo/software/expert-studio/specialists/)):** contratos reutilizables con divulgación progresiva.
+- **Conocimiento ([registry/skills.tsv](file:///home/desarrollo/software/expert-studio/registry/skills.tsv), [skills/](file:///home/desarrollo/software/expert-studio/skills/)):** `refactoring-ui` (`1.5.0`, MIT) y `ux-heuristics` (`1.4.0`, MIT) auditadas y verificadas por `tree_sha256`; catálogo candidato auditado progresivamente.
+- **Coordinación Herdr ([workflows/herdr-activation.md](file:///home/desarrollo/software/expert-studio/workflows/herdr-activation.md)):** activación bajo demanda en la sesión `ExpertStudio` sobre repositorios consumidores autorizados.
+- **Laboratorio ([lab/](file:///home/desarrollo/software/expert-studio/lab/)):** prototipos visuales aislados evaluables en navegador con revisión independiente.
 
 ## Límites
 
-- Herdr es el entorno de ejecución; no se construye un orquestador paralelo sin evidencia de necesidad.
+- Herdr es el entorno de ejecución; no se construye un segundo orquestador.
 - Los repositorios consumidores conservan su contexto, reglas, marca y lógica de negocio.
-- Ninguna skill externa se instala antes de auditar origen, licencia, seguridad y compatibilidad.
-- Tras este commit de inicialización, los cambios se desarrollan en ramas y pasan por revisión.
-
-La arquitectura y el plan fundacional se desarrollan en la primera propuesta de trabajo.
+- Ninguna skill externa se instala sin auditoría de origen, licencia, contenido e integridad.
