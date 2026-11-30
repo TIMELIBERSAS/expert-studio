@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="data:," />
 <title>Lab A — Panel Administrativo Operativo</title>
 <style>
-  :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --text: #0F172A; --muted: #475569; --accent: #0F766E; --accent-fg: #FFFFFF; --ok-bg: #ECFDF5; --ok-fg: #065F46; --off-bg: #F1F5F9; --off-fg: #334155; }
+  :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --text: #0F172A; --muted: #475569; --accent: #0F766E; --accent-fg: #FFFFFF; --ok-bg: #ECFDF5; --ok-fg: #065F46; --off-bg: #F1F5F9; --off-fg: #334155; --err: #B91C1C; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
   .shell { max-width: 1200px; margin: 0 auto; padding: 20px; }
@@ -14,10 +15,10 @@
   .meta { color: var(--muted); font-size: 13px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
   .search-wrap { position: relative; flex: 1 1 260px; }
-  .search-wrap input { width: 100%; height: 38px; padding: 0 42px 0 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 14px; color: var(--text); }
+  .search-wrap input { width: 100%; min-height: 44px; padding: 0 42px 0 12px; border: 1px solid #94A3B8; border-radius: 6px; font-size: 14px; color: var(--text); }
   .kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; background: var(--bg); }
-  select, button { height: 38px; padding: 0 12px; border-radius: 6px; border: 1px solid #CBD5E1; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid #94A3B8; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
   th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 14px; border-bottom: 1px solid var(--border); background: #F8FAFC; }
@@ -27,32 +28,35 @@
   .prod { display: flex; align-items: center; gap: 10px; }
   .thumb { width: 40px; height: 40px; border-radius: 6px; background: #E2E8F0; color: #334155; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
   .sub { color: var(--muted); font-size: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #F1F5F9; color: #334155; border: 1px solid var(--border); }
-  .toggle { min-width: 112px; height: 36px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 12px; }
-  .toggle[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok-fg); border-color: #A7F3D0; }
-  .toggle[aria-pressed="false"] { background: var(--off-bg); color: var(--off-fg); border-color: #CBD5E1; }
-  .btn-edit { height: 36px; padding: 0 12px; border-color: var(--border); }
+  .tag-more { min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 12px; border: 1px solid #94A3B8; background: #FFFFFF; }
+  .toggle { min-width: 112px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 12px; }
+  .toggle[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok-fg); border-color: #6EE7B7; }
+  .toggle[aria-pressed="false"] { background: var(--off-bg); color: var(--off-fg); border-color: #94A3B8; }
   .toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #FFF; padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .15s; }
   .toast.show { opacity: 1; }
-  .drawer { position: fixed; top: 0; right: 0; width: min(380px, 100%); height: 100%; background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px rgba(15,23,42,.12); padding: 20px; display: none; flex-direction: column; gap: 12px; }
-  .drawer.open { display: flex; }
+  .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.35); display: none; justify-content: flex-end; }
+  .backdrop.open { display: flex; }
+  .drawer { width: min(380px, 100%); height: 100%; background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px rgba(15,23,42,.16); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
   .drawer label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
-  .drawer input { height: 38px; padding: 0 10px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 14px; }
+  .drawer input { min-height: 44px; padding: 0 10px; border: 1px solid #94A3B8; border-radius: 6px; font-size: 14px; }
+  .err { color: var(--err); font-size: 12px; min-height: 18px; }
   .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="topbar">
+<main class="shell">
+  <header class="topbar">
     <div>
       <h1>Catálogo Operativo — Carta</h1>
       <div class="meta" id="count" aria-live="polite">6 de 6 productos visibles</div>
     </div>
-  </div>
-  <div class="controls">
+  </header>
+  <section class="controls" aria-label="Búsqueda y filtros">
     <div class="search-wrap">
       <input id="q" type="search" placeholder="Buscar por plato o SKU..." aria-label="Buscar producto" />
-      <span class="kbd">/</span>
+      <span class="kbd" aria-hidden="true">/</span>
     </div>
     <select id="cat" aria-label="Filtrar por categoría">
       <option value="">Todas las categorías</option>
@@ -65,7 +69,7 @@
       <option value="1">Disponible</option>
       <option value="0">Agotado</option>
     </select>
-  </div>
+  </section>
   <div class="table-wrap">
     <table>
       <thead>
@@ -74,48 +78,83 @@
       <tbody id="rows"></tbody>
     </table>
   </div>
+</main>
+<div class="backdrop" id="backdrop">
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <h2 id="drawer-title" style="margin:0;font-size:16px">Editar producto</h2>
+    <label>Nombre <input id="ed-name" required /></label>
+    <label>Precio (COP) <input id="ed-price" type="number" min="1" step="100" required /></label>
+    <div class="err" id="ed-err" role="alert"></div>
+    <div style="display:flex;gap:8px;margin-top:auto">
+      <button class="btn-primary" id="save-btn" type="button">Guardar cambios</button>
+      <button id="cancel-btn" type="button">Cancelar</button>
+    </div>
+  </aside>
 </div>
-<aside class="drawer" id="drawer" aria-label="Editar producto">
-  <h2 style="margin:0;font-size:16px">Editar producto</h2>
-  <label>Nombre <input id="ed-name" /></label>
-  <label>Precio (COP) <input id="ed-price" type="number" /></label>
-  <div style="display:flex;gap:8px;margin-top:auto">
-    <button class="btn-primary" id="save-btn">Guardar cambios</button>
-    <button id="cancel-btn">Cancelar</button>
-  </div>
-</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const data = [
-  { id: 1, sku: "GAS-101", name: "Lomo Saltado Clásico", cat: "Fondos", tags: ["Gluten", "Soja", "+4"], price: 42000, ok: true },
-  { id: 2, sku: "GAS-102", name: "Ceviche Mixto", cat: "Entradas", tags: ["Pescado", "Moluscos", "+4"], price: 38000, ok: false },
-  { id: 3, sku: "GAS-103", name: "Risotto de Hongos", cat: "Fondos", tags: ["Lácteos", "Sulfitos", "+3"], price: 36000, ok: true },
-  { id: 4, sku: "GAS-104", name: "Causa Limeña de Pollo", cat: "Entradas", tags: ["Huevo"], price: 24000, ok: true },
-  { id: 5, sku: "GAS-105", name: "Limonada Hierbabuena", cat: "Bebidas", tags: ["Sin alérgenos"], price: 12000, ok: true },
-  { id: 6, sku: "GAS-106", name: "Chicha Morada 500ml", cat: "Bebidas", tags: ["Sin alérgenos"], price: 11000, ok: false }
+  { id: 1, sku: "GAS-101", name: "Lomo Saltado Clásico", cat: "Fondos", tags: ["Gluten", "Soja", "Sulfitos", "Sésamo", "Huevo", "Lácteos"], price: 42000, ok: true, expanded: false },
+  { id: 2, sku: "GAS-102", name: "Ceviche Mixto", cat: "Entradas", tags: ["Pescado", "Moluscos", "Crustáceos", "Apio", "Sulfitos", "Mostaza"], price: 38000, ok: false, expanded: false },
+  { id: 3, sku: "GAS-103", name: "Risotto de Hongos", cat: "Fondos", tags: ["Lácteos", "Sulfitos", "Apio", "Gluten", "Frutos secos"], price: 36000, ok: true, expanded: false },
+  { id: 4, sku: "GAS-104", name: "Causa Limeña de Pollo", cat: "Entradas", tags: ["Huevo"], price: 24000, ok: true, expanded: false },
+  { id: 5, sku: "GAS-105", name: "Limonada Hierbabuena", cat: "Bebidas", tags: ["Sin alérgenos"], price: 12000, ok: true, expanded: false },
+  { id: 6, sku: "GAS-106", name: "Chicha Morada 500ml", cat: "Bebidas", tags: ["Sin alérgenos"], price: 11000, ok: false, expanded: false }
 ];
-let editingId = null;
-const rows = document.getElementById("rows"), q = document.getElementById("q"), cat = document.getElementById("cat"), avail = document.getElementById("avail"), count = document.getElementById("count"), toast = document.getElementById("toast"), drawer = document.getElementById("drawer");
+let editingId = null, lastTrigger = null;
+const rows = document.getElementById("rows"), q = document.getElementById("q"), cat = document.getElementById("cat"), avail = document.getElementById("avail"), count = document.getElementById("count"), toast = document.getElementById("toast"), backdrop = document.getElementById("backdrop"), drawer = document.getElementById("drawer"), edName = document.getElementById("ed-name"), edPrice = document.getElementById("ed-price"), edErr = document.getElementById("ed-err");
 function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1800); }
+function renderTags(p){
+  const shown = p.expanded ? p.tags : p.tags.slice(0, 2);
+  const extra = p.tags.length - 2;
+  let html = shown.map(t => `<span class="tag">${t}</span>`).join("");
+  if (extra > 0) html += `<button type="button" class="tag-more" aria-expanded="${p.expanded}" onclick="toggleTags(${p.id}, this)">${p.expanded ? "Ocultar" : "+" + extra}</button>`;
+  return html;
+}
 function render(){
   const term = q.value.trim().toLowerCase();
   const filtered = data.filter(p => (!term || p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term)) && (!cat.value || p.cat === cat.value) && (avail.value === "" || String(Number(p.ok)) === avail.value));
   count.textContent = `${filtered.length} de ${data.length} productos visibles`;
-  rows.innerHTML = filtered.map(p => `<tr>
-    <td><div class="prod"><div class="thumb">${p.sku.slice(-3)}</div><div><strong>${p.name}</strong><div class="sub">${p.sku}</div></div></div></td>
+  rows.innerHTML = filtered.map(p => `<tr data-id="${p.id}">
+    <td><div class="prod"><div class="thumb" aria-hidden="true">${p.sku.slice(-3)}</div><div><strong class="p-name">${p.name}</strong><div class="sub">${p.sku}</div></div></div></td>
     <td>${p.cat}</td>
-    <td>${p.tags.slice(0,3).map(t => `<span class="tag">${t}</span>`).join(" ")}</td>
-    <td><strong>$${p.price.toLocaleString("es-CO")}</strong></td>
-    <td><button class="toggle" aria-pressed="${p.ok}" onclick="toggleOk(${p.id})">${p.ok ? "Disponible" : "Agotado"}</button></td>
-    <td><button class="btn-edit" onclick="openEdit(${p.id})">Editar</button></td>
+    <td><div class="tags" id="tags-${p.id}">${renderTags(p)}</div></td>
+    <td><strong class="p-price">$${p.price.toLocaleString("es-CO")}</strong></td>
+    <td><button type="button" class="toggle" aria-pressed="${p.ok}" onclick="toggleOk(${p.id}, this)">${p.ok ? "Disponible" : "Agotado"}</button></td>
+    <td><button type="button" class="btn-edit" onclick="openEdit(${p.id}, this)">Editar</button></td>
   </tr>`).join("");
 }
-window.toggleOk = id => { const p = data.find(x => x.id === id); p.ok = !p.ok; render(); showToast(`${p.name}: ${p.ok ? "Disponible" : "Agotado"}`); };
-window.openEdit = id => { const p = data.find(x => x.id === id); editingId = id; document.getElementById("ed-name").value = p.name; document.getElementById("ed-price").value = p.price; drawer.classList.add("open"); };
-document.getElementById("save-btn").onclick = () => { const p = data.find(x => x.id === editingId); p.name = document.getElementById("ed-name").value; p.price = Number(document.getElementById("ed-price").value); drawer.classList.remove("open"); render(); showToast("Cambios guardados"); };
-document.getElementById("cancel-btn").onclick = () => drawer.classList.remove("open");
+window.toggleOk = (id, btn) => {
+  const p = data.find(x => x.id === id); p.ok = !p.ok;
+  btn.setAttribute("aria-pressed", String(p.ok)); btn.textContent = p.ok ? "Disponible" : "Agotado";
+  showToast(`${p.name}: ${p.ok ? "Disponible" : "Agotado"}`);
+};
+window.toggleTags = (id, btn) => {
+  const p = data.find(x => x.id === id); p.expanded = !p.expanded;
+  const box = document.getElementById(`tags-${id}`); box.innerHTML = renderTags(p);
+  box.querySelector(".tag-more")?.focus();
+};
+window.openEdit = (id, btn) => {
+  const p = data.find(x => x.id === id); editingId = id; lastTrigger = btn;
+  edName.value = p.name; edPrice.value = p.price; edErr.textContent = "";
+  backdrop.classList.add("open"); edName.focus();
+};
+function closeDrawer(){ backdrop.classList.remove("open"); lastTrigger?.focus(); }
+document.getElementById("save-btn").onclick = () => {
+  const name = edName.value.trim(), price = Number(edPrice.value);
+  if (!name || !Number.isFinite(price) || price <= 0) { edErr.textContent = "Ingresa nombre válido y precio mayor a 0."; return; }
+  const p = data.find(x => x.id === editingId); p.name = name; p.price = price;
+  const tr = rows.querySelector(`tr[data-id="${p.id}"]`);
+  if (tr) { tr.querySelector(".p-name").textContent = p.name; tr.querySelector(".p-price").textContent = `$${p.price.toLocaleString("es-CO")}`; }
+  closeDrawer(); showToast("Cambios guardados");
+};
+document.getElementById("cancel-btn").onclick = closeDrawer;
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
 [q, cat, avail].forEach(el => el.addEventListener("input", render));
-document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && backdrop.classList.contains("open")) { e.preventDefault(); closeDrawer(); return; }
+  if (e.key === "/" && !backdrop.classList.contains("open") && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+});
 render();
 </script>
 </body>
