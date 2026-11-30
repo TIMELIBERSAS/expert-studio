@@ -1,14 +1,14 @@
-id	origin	status	commit	license_verified
-refactoring-ui	https://github.com/wondelai/skills	candidate	pending	pending
-ux-heuristics	https://github.com/wondelai/skills	candidate	pending	pending
-design-everyday-things	https://github.com/wondelai/skills	candidate	pending	pending
-web-typography	https://github.com/wondelai/skills	candidate	pending	pending
-microinteractions	https://github.com/wondelai/skills	candidate	pending	pending
-lean-ux	https://github.com/wondelai/skills	candidate	pending	pending
-top-design	https://github.com/wondelai/skills	candidate	pending	pending
-steve-jobs-design-review	https://github.com/wondelai/skills	candidate	pending	pending
-algorithmic-art	https://github.com/anthropics/skills	candidate	pending	pending
-gsap	https://github.com/greensock/gsap-skills	candidate	pending	pending
-threejs	https://github.com/cesartevisual/threejs-skills	candidate	pending	pending
-impeccable	https://github.com/pbakaus/impeccable	candidate	pending	pending
-vercel-guidelines	https://github.com/vercel-labs/agent-skills	candidate	pending	pending
+id	origin	status	version	commit	license	sha256_skill_md	audit_status	providers	eval_status
+refactoring-ui	https://github.com/wondelai/skills	installed	1.5.0	pending	MIT	1d0b8f0b2b2e61fc9ed8351716f5ff2b898e0fb1dad60a04500673205a07807b	audited_no_scripts	agy,claude,gemini,codex,opencode	pending
+ux-heuristics	https://github.com/wondelai/skills	available	1.4.0	pending	MIT	658ca0a6c242596e5125e17ada675bcf54e06c93d34f3c77c6a5d9f9a37c3115	audited_no_scripts	agy,claude,gemini,codex,opencode	pending
+design-everyday-things	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+web-typography	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+microinteractions	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+lean-ux	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+top-design	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+steve-jobs-design-review	https://github.com/wondelai/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+algorithmic-art	https://github.com/anthropics/skills	candidate	pending	pending	pending	pending	pending	pending	pending
+gsap	https://github.com/greensock/gsap-skills	candidate	pending	pending	pending	pending	pending	pending	pending
+threejs	https://github.com/cesartevisual/threejs-skills	candidate	pending	pending	pending	pending	pending	pending	pending
+impeccable	https://github.com/pbakaus/impeccable	candidate	pending	pending	pending	pending	pending	pending	pending
+vercel-guidelines	https://github.com/vercel-labs/agent-skills	candidate	pending	pending	pending	pending	pending	pending	pending

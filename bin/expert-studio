@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Expert Studio CLI (read-only MVP: doctor, list, verify)."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HOME = Path.home()
+
+PROVIDERS = ("agy", "claude", "codex", "gemini", "opencode", "cursor")
+SKILL_PATHS = {
+    "canonical": HOME / ".agents" / "skills",
+    "claude": HOME / ".claude" / "skills",
+    "codex": HOME / ".codex" / "skills",
+    "gemini": HOME / ".gemini" / "skills",
+    "opencode": HOME / ".config" / "opencode" / "skills",
+    "cursor": HOME / ".cursor" / "skills",
+}
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _run_short(cmd: list[str]) -> str | None:
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+        out = (res.stdout or res.stderr).strip().splitlines()
+        return out[0] if out else None
+    except Exception:
+        return None
+
+
+def cmd_doctor() -> int:
+    print("=== Expert Studio Doctor (solo lectura) ===")
+    herdr = shutil.which("herdr")
+    print(f"herdr: { _run_short(['herdr', '--version']) if herdr else 'NO INSTALADO' }")
+
+    print("\nProveedores CLI:")
+    for name in PROVIDERS:
+        path = shutil.which(name)
+        ver = _run_short([name, "--version"]) if path else None
+        status = f"OK ({ver or path})" if path else "no encontrado"
+        print(f"  - {name}: {status}")
+
+    print("\nRutas globales de Agent Skills:")
+    discovered: dict[str, set[str]] = {}
+    for label, p in SKILL_PATHS.items():
+        if p.is_symlink():
+            print(f"  - {label}: {p} -> {p.resolve()} (symlink)")
+        elif p.exists():
+            items = {d.name for d in p.iterdir() if d.is_dir() and not d.name.startswith(".")}
+            discovered[label] = items
+            print(f"  - {label}: {p} ({len(items)} skills)")
+        else:
+            print(f"  - {label}: {p} (ausente)")
+
+    if "canonical" in discovered and "claude" in discovered:
+        overlap = sorted(discovered["canonical"] & discovered["claude"])
+        if overlap:
+            print(f"\n[AVISO] Duplicación canonical vs claude ({len(overlap)}): {', '.join(overlap[:8])}"
+                  + (" ..." if len(overlap) > 8 else ""))
+    return 0
+
+
+def cmd_list() -> int:
+    print("=== Departamentos ===")
+    for dept_file in sorted((ROOT / "departments").glob("*.json")):
+        data = json.loads(dept_file.read_text(encoding="utf-8"))
+        init_roles = ", ".join(s["id"] for s in data["specialists"]["initial"])
+        print(f"  - {data['id']} [{data['status']}]: {init_roles}")
+
+    print("\n=== Registro de Skills ===")
+    with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            print(f"  - {row['id']:26s} status={row['status']:10s} audit={row['audit_status']:18s} ver={row['version']}")
+    return 0
+
+
+def cmd_verify() -> int:
+    print("=== Verificación de integridad (skills auditadas) ===")
+    search_roots = [
+        HOME / ".agents" / "skills",
+        HOME / "software" / "timeliber-workspace" / ".agents" / "skills",
+    ]
+    failures = 0
+    with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            expected = row["sha256_skill_md"]
+            if expected == "pending":
+                continue
+            found = next((r / row["id"] / "SKILL.md" for r in search_roots if (r / row["id"] / "SKILL.md").is_file()), None)
+            if not found:
+                print(f"  [MISSING] {row['id']}: SKILL.md no encontrado")
+                failures += 1
+                continue
+            actual = _sha256(found)
+            if actual == expected:
+                print(f"  [OK]      {row['id']} ({found})")
+            else:
+                print(f"  [MISMATCH] {row['id']}: esperado {expected[:12]}..., actual {actual[:12]}...")
+                failures += 1
+    return 1 if failures else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="expert-studio", description="Expert Studio CLI (solo lectura)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("doctor", help="Diagnostica Herdr, proveedores y rutas de skills")
+    sub.add_parser("list", help="Lista departamentos y registro de skills")
+    sub.add_parser("verify", help="Verifica hashes SHA-256 de skills auditadas")
+    args = parser.parse_args()
+    return {"doctor": cmd_doctor, "list": cmd_list, "verify": cmd_verify}[args.command]()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

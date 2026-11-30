@@ -1,0 +1,55 @@
+{
+  "id": "product-design",
+  "name": "Product Design",
+  "version": "0.1.0",
+  "status": "mvp",
+  "description": "Departamento inicial para claridad, jerarquía visual, usabilidad, accesibilidad y revisión independiente de producto.",
+  "specialists": {
+    "initial": [
+      {
+        "id": "design-director",
+        "name": "Design Director",
+        "role": "Delimitación de alcance, síntesis estratégica y decisiones pendientes",
+        "write_access": false,
+        "skills": []
+      },
+      {
+        "id": "ui-ux-specialist",
+        "name": "UI/UX Specialist",
+        "role": "Diagnóstico visual/usabilidad, dos alternativas y trade-offs",
+        "write_access": false,
+        "skills": ["refactoring-ui", "ux-heuristics"]
+      },
+      {
+        "id": "design-reviewer",
+        "name": "Design Reviewer",
+        "role": "Crítica independiente, accesibilidad WCAG 2.2 AA y detección de regresiones",
+        "write_access": false,
+        "skills": ["ux-heuristics"]
+      }
+    ],
+    "planned": [
+      "typography",
+      "cognitive-psychology",
+      "interaction-design",
+      "accessibility",
+      "design-engineering",
+      "3d-shaders",
+      "generative-art",
+      "motion-design"
+    ]
+  },
+  "dependencies": {
+    "required_tools": ["herdr"],
+    "supported_providers": ["agy", "claude", "codex", "gemini", "opencode", "cursor"]
+  },
+  "evaluation_criteria": [
+    "claridad",
+    "jerarquia",
+    "densidad",
+    "coherencia",
+    "accesibilidad",
+    "interaccion",
+    "adecuacion_a_tarea"
+  ]
+}

@@ -1,18 +1,26 @@
-# Expert Studio — Informe fundacional ES-0001
-Fecha: 2026-11-30 | Estado: propuesta para revisión
+# Expert Studio — Informe fundacional ES-0001 (revisión ES-0002)
+Fecha: 2026-11-30 | Estado: arquitectura portable y por usuario
 
 ## 1. Propósito y alcance
-Crear una infraestructura privada, portable y verificable de especialistas agénticos para TimeLiber y futuros proyectos. El conocimiento se separa del contexto de cada producto. El primer dominio es Design & Creative Engineering; después se evaluarán ingeniería, seguridad, estrategia, investigación y marketing. No es una plataforma SaaS ni un nuevo orquestador.
+Crear una infraestructura privada, instalable, actualizable, portable y verificable de especialistas agénticos para TimeLiber y futuros proyectos, reutilizable en múltiples computadores y servidores. El conocimiento se separa del contexto de cada producto y, en la medida viable, del proveedor de IA. El primer departamento es **Product Design** (con **Creative Engineering**, **Web Experience** y **Design Quality** como expansión inmediata del mismo dominio); después se evaluarán arquitectura, ingeniería, ciberseguridad, marketing, ventas, estrategia, investigación y ciencia cognitiva. No es una plataforma SaaS ni un segundo orquestador.
 
 ## 2. AS-IS y decisiones
-El repositorio Expert Studio nació vacío. TimeLiber Workspace ya dispone de reglas, skills en .agents/skills, marca canónica, tokens, componentes compartidos, worktrees y revisión independiente. No duplicar esos mecanismos. Herdr es candidato a entorno de ejecución; su versión local y capacidades deben comprobarse antes de automatizar. El catálogo externo es una fuente candidata, no conocimiento validado ni autorización de instalación.
+Expert Studio nace como repositorio independiente (`TIMELIBERSAS/expert-studio`), separado de los repositorios consumidores. La inspección local (ES-0002) verificó:
+- **Herdr 0.9.3** instalado y activo, con integraciones vigentes para `claude`, `codex`, `cursor`, `qwen` y `antigravity-cli`, e integración desactualizada (`v12 < v13`) para `opencode`.
+- **Proveedores CLI locales:** `agy` (`1.5.20`), `claude` (`2.1.332`), `codex` (`0.162.0-alpha.2`), `gemini` (`0.64.0`), `opencode` (`1.19.5`) y `cursor` (`3.4.20`).
+- **Skills existentes:** `refactoring-ui` (`v1.5.0`, MIT) ya instalada en `~/.agents/skills/` y duplicada en `~/.claude/skills/`; `ux-heuristics` (`v1.4.0`, MIT) presente en `timeliber-workspace/.agents/skills/`.
+- **TimeLiber Workspace** ya dispone de reglas (`.agents/rules/diseno.md`), marca canónica (`packages/timeliber-marca`), tokens, componentes (`packages/panel-diseno`), worktrees y revisión independiente. No duplicar esos mecanismos.
+- **Decisión clave (ES-0002):** Expert Studio no se limita a copiarse dentro de cada repositorio consumidor; se instala **a nivel de usuario (`~/.agents/skills/` y adaptadores por proveedor)**, con selección por departamentos y ejecución vía Herdr sobre cualquier proyecto autorizado.
 
 ## 3. Arquitectura
-- Expert Studio: perfiles, skills auditadas, flujos, evaluaciones y configuración reproducible.
-- Repositorio consumidor: contexto, AGENTS.md, marca, arquitectura, datos y código.
-- Herdr: sesiones y coordinación; cada especialista trabaja con contexto del proyecto asignado.
-- Fundador: prioridades, dirección visual, permisos y cambios de alcance.
-- Revisión independiente: evidencia y veredicto antes de integrar.
+Capas desacopladas:
+- **Conocimiento especializado:** skills auditadas (`SKILL.md`, `references/`, `scripts/`), carga progresiva y registro de integridad.
+- **Perfiles y departamentos:** especialistas con rol, permisos, herramientas y criterios; agrupados en manifiestos instalables por departamento (`departments/*.json`).
+- **Colaboración y evaluación:** flujos de trabajo, contratos de transferencia y evaluaciones comparativas reproducibles.
+- **Instalación, distribución y ciclo de vida:** diagnóstico (`doctor`), listado (`list`), instalación selectiva por usuario, verificación de hashes, actualización y desinstalación limpia de archivos administrados.
+- **Adaptadores de proveedor y ejecución (Herdr):** proyección hacia rutas de descubrimiento de cada CLI y coordinación en sesiones/workspaces/worktrees/panes sin crear un orquestador paralelo.
+- **Repositorio consumidor:** contexto, `AGENTS.md`, marca, arquitectura, reglas de negocio, datos y código.
+
 La precedencia es seguridad y autorización > reglas del proyecto > contrato de tarea > perfil > skill externa. Un conflicto se declara; no se resuelve silenciosamente.
 
 ## 4. Especialistas y activación
@@ -48,8 +56,8 @@ Candidatas a inspección, no instaladas:
 Fundamentos: https://www.nngroup.com/articles/ten-usability-heuristics/ ; https://atomicdesign.bradfrost.com/chapter-2/ ; https://refactoringui.com/ ; https://www.w3.org/TR/WCAG22/ ; https://www.w3.org/WAI/ARIA/apg/ .
 Libros: Norman, The Design of Everyday Things; Johnson, Designing with the Mind in Mind; Yablonski, Laws of UX; Saffer, Microinteractions; Gothelf y Seiden, Lean UX; Wathan y Schoger, Refactoring UI. Evidencia científica: Tractinsky et al. (2000), DOI 10.1016/S0953-5438(00)00031-X; Tuch et al. (2012), DOI 10.1016/j.chb.2012.03.024. No confundir estética percibida con usabilidad medida. Las heurísticas son ayudas contextuales, no leyes universales.
 
-## 7. Cadena de suministro y portabilidad
-Inventariar antes de añadir. Revisar SKILL.md, referencias, scripts, licencia, derechos de contenido, dependencias, permisos, instrucciones hostiles, duplicación y compatibilidad. Registrar URL, commit inmutable, hash del contenido incorporado, licencia y revisión. Cuarentena si falta evidencia. No ejecutar scripts no revisados, no instalar globalmente, no copiar libros completos. Cargar por necesidad; mantener SKILL.md breve y referencias separadas. Evaluar enlace/sincronización por proyecto frente a instalación local versionada; no asumir que todos los runners descubren rutas externas. No almacenar secretos ni datos de clientes. Probar descubrimiento en cada proveedor real antes de adoptar.
+## 7. Cadena de suministro, instalación y portabilidad
+Inventariar antes de añadir. Revisar SKILL.md, referencias, scripts, licencia, derechos de contenido, dependencias, permisos, instrucciones hostiles, duplicación y compatibilidad. Registrar procedencia, versión/commit, hash de integridad SHA-256, licencia, estado (`available`, `installed`, `audited`, `approved`), proveedores compatibles y evaluación. Cuarentena si falta evidencia. No ejecutar scripts no revisados, no usar `sudo` sin autorización explícita, no copiar libros completos ni secretos. Cargar por necesidad; mantener SKILL.md breve y referencias separadas. La instalación estándar es **por usuario** (`~/.agents/skills/` y adaptadores verificados por proveedor), selectiva por departamento, idempotente, con diagnóstico (`doctor`), simulación (`--dry-run`) y desinstalación limpia sin sobrescribir configuraciones ajenas. Probar descubrimiento en cada proveedor real antes de aprobar.
 
 ## 8. Flujo de trabajo
 1. Director recibe objetivo y delimita proyecto, tarea, permisos, entregables y presupuesto.
