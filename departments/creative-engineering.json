@@ -1,0 +1,45 @@
+{
+  "id": "creative-engineering",
+  "name": "Creative Engineering",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Departamento para arte generativo, creative coding, animación, 3D, shaders, motion design y visualización interactiva.",
+  "specialists": {
+    "initial": [
+      {
+        "id": "creative-developer",
+        "name": "Creative Developer",
+        "role": "Prototipos interactivos en Canvas/SVG/WebGL con fallback estático y presupuesto de rendimiento",
+        "write_access": false,
+        "skills": ["top-design", "gsap-core", "gsap-performance"]
+      },
+      {
+        "id": "generative-art-expert",
+        "name": "Generative Art Expert",
+        "role": "Sistemas algorítmicos y visuales generativos con propósito comunicativo",
+        "write_access": false,
+        "skills": ["algorithmic-art"]
+      },
+      {
+        "id": "3d-shader-expert",
+        "name": "3D & Shader Expert",
+        "role": "Escenas Three.js, shaders, iluminación, interacción y accesibilidad 3D",
+        "write_access": false,
+        "skills": ["threejs-scene", "threejs-shaders", "threejs-interaction", "threejs-performance", "threejs-accessibility"]
+      },
+      {
+        "id": "motion-designer",
+        "name": "Motion Designer",
+        "role": "Coreografía de movimiento, líneas de tiempo, scroll narrativo y prefers-reduced-motion",
+        "write_access": false,
+        "skills": ["gsap-core", "gsap-timeline", "gsap-scrolltrigger", "microinteractions"]
+      }
+    ],
+    "planned": []
+  },
+  "dependencies": {
+    "required_tools": ["herdr"],
+    "supported_providers": ["agy", "claude", "codex", "gemini", "opencode", "cursor"]
+  },
+  "evaluation_criteria": ["originalidad", "proposito", "rendimiento", "accesibilidad", "fallback_estatico"]
+}

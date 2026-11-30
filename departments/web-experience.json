@@ -1,0 +1,45 @@
+{
+  "id": "web-experience",
+  "name": "Web Experience",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Departamento para dirección artística, narrativa comercial, páginas de aterrizaje y conversión.",
+  "specialists": {
+    "initial": [
+      {
+        "id": "art-director",
+        "name": "Art Director",
+        "role": "Dirección visual, composición editorial, jerarquía tipográfica y lenguaje de marca",
+        "write_access": false,
+        "skills": ["top-design", "web-typography"]
+      },
+      {
+        "id": "landing-page-expert",
+        "name": "Landing Page Expert",
+        "role": "Arquitectura de páginas comerciales, claridad de propuesta, responsive y guías web",
+        "write_access": false,
+        "skills": ["web-design-guidelines", "web-typography", "top-design"]
+      },
+      {
+        "id": "conversion-specialist",
+        "name": "Conversion Specialist",
+        "role": "Auditoría de fricción, hipótesis de conversión y experimentos A/B",
+        "write_access": false,
+        "skills": ["cro-methodology"]
+      },
+      {
+        "id": "brand-storyteller",
+        "name": "Brand Storyteller",
+        "role": "Narrativa de marca centrada en el cliente y mensajes memorables",
+        "write_access": false,
+        "skills": ["storybrand-messaging", "made-to-stick"]
+      }
+    ],
+    "planned": []
+  },
+  "dependencies": {
+    "required_tools": ["herdr"],
+    "supported_providers": ["agy", "claude", "codex", "gemini", "opencode", "cursor"]
+  },
+  "evaluation_criteria": ["originalidad", "claridad", "responsive", "rendimiento", "comunicacion_valor"]
+}
