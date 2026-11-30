@@ -7,10 +7,10 @@ microinteractions	https://github.com/wondelai/skills	candidate	pending	c37678106
 lean-ux	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	repo_audited_mit	pending	pending
 top-design	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	repo_audited_mit	pending	pending
 steve-jobs-design-review	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	repo_audited_mit	pending	pending
-cro-methodology	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	repo_audited_mit	pending	pending
-storybrand	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	repo_audited_mit	pending	pending
-algorithmic-art	https://github.com/anthropics/skills	candidate	pending	e4bb5d960d87	LICENSE.txt_verify	pending	pending_content	pending	pending
-gsap	https://github.com/greensock/gsap-skills	candidate	pending	aed9cfd32777	MIT	pending	repo_audited_mit	pending	pending
-threejs	https://github.com/cesartevisual/threejs-skills	candidate	pending	84f9bcb4bea1	MIT	pending	repo_audited_mit	pending	pending
+cro-methodology	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	audited_no_scripts_tree_only	pending	pending
+storybrand	https://github.com/wondelai/skills	candidate	pending	c37678106e63ef1c5472d848fb3d8b8c5b33fafe	MIT	pending	not_found_404_check_slug	pending	pending
+algorithmic-art	https://github.com/anthropics/skills	candidate	pending	e4bb5d960d87	LICENSE.txt_verify	pending	has_templates_no_scripts	pending	pending
+gsap	https://github.com/greensock/gsap-skills	candidate	pending	aed9cfd32777	MIT	pending	collection_8_skills	pending	pending
+threejs	https://github.com/cesartevisual/threejs-skills	candidate	pending	84f9bcb4bea1	MIT	pending	collection_24_skills	pending	pending
 impeccable	https://github.com/pbakaus/impeccable	candidate	pending	89dd7ea1627f	Apache-2.0	pending	repo_audited_apache2	pending	pending
-web-design-guidelines	https://github.com/vercel-labs/agent-skills	candidate	pending	5a37a6329fba	verify_repo	pending	pending_content	pending	pending
+web-design-guidelines	https://github.com/vercel-labs/agent-skills	candidate	pending	5a37a6329fba	verify_repo	pending	has_skill_md_and_refs	pending	pending
