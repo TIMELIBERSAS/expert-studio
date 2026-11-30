@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expert Studio CLI (read-only MVP: doctor, list, verify)."""
+"""Expert Studio CLI: doctor, list, verify, status, install, uninstall, rollback."""
 
 from __future__ import annotations
 
@@ -7,57 +7,113 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = Path.home()
-
 PROVIDERS = ("agy", "claude", "codex", "gemini", "opencode", "cursor")
-SKILL_PATHS = {
-    "canonical": HOME / ".agents" / "skills",
-    "claude": HOME / ".claude" / "skills",
-    "codex": HOME / ".codex" / "skills",
-    "gemini": HOME / ".gemini" / "skills",
-    "opencode": HOME / ".config" / "opencode" / "skills",
-    "cursor": HOME / ".cursor" / "skills",
-}
 
 
-def _sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def _skill_paths(home: Path) -> dict[str, Path]:
+    return {
+        "canonical": home / ".agents" / "skills",
+        "claude": home / ".claude" / "skills",
+        "codex": home / ".codex" / "skills",
+        "gemini": home / ".gemini" / "skills",
+        "opencode": home / ".config" / "opencode" / "skills",
+        "cursor": home / ".cursor" / "skills",
+    }
+
+
+def _state_dir(home: Path) -> Path:
+    return home / ".config" / "expert-studio"
+
+
+def _tree_sha256(root: Path) -> str:
+    entries: list[str] = []
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            rel = p.relative_to(root).as_posix()
+            h = hashlib.sha256(p.read_bytes()).hexdigest()
+            entries.append(f"{h}  {rel}")
+    return hashlib.sha256("\n".join(entries).encode("utf-8")).hexdigest()
+
+
+def _load_registry() -> dict[str, dict[str, str]]:
+    with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
+        return {row["id"]: row for row in csv.DictReader(f, delimiter="\t")}
+
+
+def _load_department(dept_id: str) -> dict:
+    path = ROOT / "departments" / f"{dept_id}.json"
+    if not path.is_file():
+        raise SystemExit(f"Departamento no encontrado: {dept_id}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _resolve_targets(dept_id: str | None, skill_ids: list[str] | None) -> list[str]:
+    targets: list[str] = []
+    if dept_id:
+        dept = _load_department(dept_id)
+        for spec in dept["specialists"]["initial"]:
+            for sid in spec.get("skills", []):
+                if sid not in targets:
+                    targets.append(sid)
+    for sid in skill_ids or []:
+        if sid not in targets:
+            targets.append(sid)
+    if not targets:
+        raise SystemExit("Especifica --department <id> o --skill <id>.")
+    return targets
 
 
 def _run_short(cmd: list[str]) -> str | None:
     try:
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
-        out = (res.stdout or res.stderr).strip().splitlines()
-        return out[0] if out else None
+        lines = (res.stdout or res.stderr).strip().splitlines()
+        return lines[0] if lines else None
     except Exception:
         return None
 
 
-def cmd_doctor() -> int:
-    print("=== Expert Studio Doctor (solo lectura) ===")
-    herdr = shutil.which("herdr")
-    print(f"herdr: { _run_short(['herdr', '--version']) if herdr else 'NO INSTALADO' }")
+def _load_installed(home: Path) -> dict:
+    path = _state_dir(home) / "installed.json"
+    if not path.is_file():
+        return {"version": 1, "managed_links": {}, "skills": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
 
+
+def _save_installed(home: Path, data: dict) -> None:
+    sdir = _state_dir(home)
+    sdir.mkdir(parents=True, exist_ok=True)
+    (sdir / "installed.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def _save_backup(home: Path, state: dict) -> Path:
+    bdir = _state_dir(home) / "backups"
+    bdir.mkdir(parents=True, exist_ok=True)
+    snap = {"timestamp": datetime.now(timezone.utc).isoformat(), "state": state}
+    latest = bdir / "latest.json"
+    latest.write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+    return latest
+
+
+def cmd_doctor(home: Path) -> int:
+    print(f"=== Expert Studio Doctor (HOME={home}) ===")
+    herdr = shutil.which("herdr")
+    print(f"herdr: {_run_short(['herdr', '--version']) if herdr else 'NO INSTALADO'}")
     print("\nProveedores CLI:")
     for name in PROVIDERS:
-        path = shutil.which(name)
-        ver = _run_short([name, "--version"]) if path else None
-        status = f"OK ({ver or path})" if path else "no encontrado"
-        print(f"  - {name}: {status}")
-
+        p = shutil.which(name)
+        ver = _run_short([name, "--version"]) if p else None
+        print(f"  - {name}: {f'OK ({ver or p})' if p else 'no encontrado'}")
     print("\nRutas globales de Agent Skills:")
     discovered: dict[str, set[str]] = {}
-    for label, p in SKILL_PATHS.items():
+    for label, p in _skill_paths(home).items():
         if p.is_symlink():
             print(f"  - {label}: {p} -> {p.resolve()} (symlink)")
         elif p.exists():
@@ -66,7 +122,6 @@ def cmd_doctor() -> int:
             print(f"  - {label}: {p} ({len(items)} skills)")
         else:
             print(f"  - {label}: {p} (ausente)")
-
     if "canonical" in discovered and "claude" in discovered:
         overlap = sorted(discovered["canonical"] & discovered["claude"])
         if overlap:
@@ -79,50 +134,213 @@ def cmd_list() -> int:
     print("=== Departamentos ===")
     for dept_file in sorted((ROOT / "departments").glob("*.json")):
         data = json.loads(dept_file.read_text(encoding="utf-8"))
-        init_roles = ", ".join(s["id"] for s in data["specialists"]["initial"])
-        print(f"  - {data['id']} [{data['status']}]: {init_roles}")
-
+        roles = ", ".join(s["id"] for s in data["specialists"]["initial"])
+        print(f"  - {data['id']} [{data['status']}]: {roles}")
     print("\n=== Registro de Skills ===")
-    with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
-            print(f"  - {row['id']:26s} status={row['status']:10s} audit={row['audit_status']:18s} ver={row['version']}")
+    for row in _load_registry().values():
+        print(f"  - {row['id']:26s} status={row['status']:10s} audit={row['audit_status']:18s} ver={row['version']}")
     return 0
 
 
 def cmd_verify() -> int:
-    print("=== Verificación de integridad (skills auditadas) ===")
-    search_roots = [
-        HOME / ".agents" / "skills",
-        HOME / "software" / "timeliber-workspace" / ".agents" / "skills",
-    ]
+    print("=== Verificación de integridad completa (tree_sha256) ===")
+    reg = _load_registry()
     failures = 0
-    with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
-            expected = row["sha256_skill_md"]
-            if expected == "pending":
-                continue
-            found = next((r / row["id"] / "SKILL.md" for r in search_roots if (r / row["id"] / "SKILL.md").is_file()), None)
-            if not found:
-                print(f"  [MISSING] {row['id']}: SKILL.md no encontrado")
-                failures += 1
-                continue
-            actual = _sha256(found)
-            if actual == expected:
-                print(f"  [OK]      {row['id']} ({found})")
-            else:
-                print(f"  [MISMATCH] {row['id']}: esperado {expected[:12]}..., actual {actual[:12]}...")
-                failures += 1
+    for sid, row in reg.items():
+        expected = row.get("sha256_tree", "pending")
+        if expected == "pending":
+            continue
+        src = ROOT / "skills" / sid
+        if not src.is_dir():
+            print(f"  [MISSING]  {sid}: no existe en skills/{sid}")
+            failures += 1
+            continue
+        actual = _tree_sha256(src)
+        if actual == expected:
+            print(f"  [OK]       {sid} (tree={actual[:12]}...)")
+        else:
+            print(f"  [MISMATCH] {sid}: esperado {expected[:12]}..., actual {actual[:12]}...")
+            failures += 1
     return 1 if failures else 0
 
 
+def cmd_status(home: Path) -> int:
+    state = _load_installed(home)
+    print(f"=== Estado administrado (HOME={home}) ===")
+    if not state["skills"]:
+        print("  (sin skills administradas por Expert Studio)")
+        return 0
+    for sid, meta in sorted(state["skills"].items()):
+        print(f"  - {sid} v{meta['version']} (tree={meta['sha256_tree'][:12]}...)")
+    for link_str, expected_src in sorted(state["managed_links"].items()):
+        lp = Path(link_str)
+        if lp.is_symlink() and str(lp.resolve()) == str(Path(expected_src).resolve()):
+            st = "OK"
+        elif lp.exists() or lp.is_symlink():
+            st = "DRIFT"
+        else:
+            st = "MISSING"
+        print(f"  [{st:7s}] {lp}")
+    return 0
+
+
+def cmd_install(home: Path, dept: str | None, skills: list[str] | None, providers: list[str], dry_run: bool) -> int:
+    reg = _load_registry()
+    targets = _resolve_targets(dept, skills)
+    state = _load_installed(home)
+    paths = _skill_paths(home)
+    dest_groups = ["canonical"] + [p for p in providers if p in paths and p != "canonical"]
+
+    planned: list[tuple[str, Path, Path]] = []
+    conflicts: list[str] = []
+    for sid in targets:
+        row = reg.get(sid)
+        if not row:
+            conflicts.append(f"Skill desconocida en registro: {sid}")
+            continue
+        if not row.get("audit_status", "").startswith("audited"):
+            conflicts.append(f"Skill no auditada ({row.get('audit_status')}): {sid}")
+            continue
+        src = ROOT / "skills" / sid
+        if not src.is_dir():
+            conflicts.append(f"Fuente local ausente: skills/{sid}")
+            continue
+        expected_tree = row.get("sha256_tree", "pending")
+        if expected_tree != "pending" and _tree_sha256(src) != expected_tree:
+            conflicts.append(f"Fallo de integridad tree_sha256 en skills/{sid}")
+            continue
+        for grp in dest_groups:
+            dst = paths[grp] / sid
+            if dst.is_symlink() and str(dst.resolve()) == str(src.resolve()):
+                continue
+            if dst.exists() or dst.is_symlink():
+                if str(dst) not in state["managed_links"]:
+                    conflicts.append(f"Conflicto con instalación ajena existente: {dst}")
+                    continue
+            planned.append((sid, src, dst))
+
+    if conflicts:
+        print("Conflictos / bloqueos detectados:")
+        for c in conflicts:
+            print(f"  [BLOQUEO] {c}")
+        return 1
+
+    if dry_run:
+        print(f"[DRY-RUN] HOME={home}")
+        if not planned:
+            print("  Sin cambios necesarios (idempotente).")
+        for sid, src, dst in planned:
+            print(f"  SYMLINK {dst} -> {src}")
+        return 0
+
+    _save_backup(home, state)
+    for sid, src, dst in planned:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.is_symlink():
+            dst.unlink()
+        dst.symlink_to(src)
+        state["managed_links"][str(dst)] = str(src)
+        state["skills"][sid] = {
+            "version": reg[sid]["version"],
+            "sha256_tree": _tree_sha256(src),
+        }
+        print(f"  [INSTALADO] {dst} -> {src}")
+    if not planned:
+        print("  Sin cambios (ya instalado, idempotente).")
+    _save_installed(home, state)
+    return 0
+
+
+def cmd_uninstall(home: Path, dept: str | None, skills: list[str] | None, dry_run: bool) -> int:
+    targets = set(_resolve_targets(dept, skills))
+    state = _load_installed(home)
+    to_remove = [
+        Path(lp) for lp, src in state["managed_links"].items()
+        if Path(lp).name in targets and Path(src).parent == ROOT / "skills"
+    ]
+    if dry_run:
+        print(f"[DRY-RUN UNINSTALL] HOME={home}")
+        for lp in to_remove:
+            print(f"  REMOVE {lp}")
+        if not to_remove:
+            print("  Nada administrado que desinstalar.")
+        return 0
+    _save_backup(home, state)
+    for lp in to_remove:
+        if lp.is_symlink():
+            lp.unlink()
+            print(f"  [REMOVIDO] {lp}")
+        state["managed_links"].pop(str(lp), None)
+    for sid in targets:
+        state["skills"].pop(sid, None)
+    _save_installed(home, state)
+    return 0
+
+
+def cmd_rollback(home: Path) -> int:
+    latest = _state_dir(home) / "backups" / "latest.json"
+    if not latest.is_file():
+        print("No hay respaldo previo para revertir.")
+        return 1
+    snap = json.loads(latest.read_text(encoding="utf-8"))
+    prev_state = snap["state"]
+    curr_state = _load_installed(home)
+    for lp_str in list(curr_state["managed_links"].keys()):
+        if lp_str not in prev_state["managed_links"]:
+            lp = Path(lp_str)
+            if lp.is_symlink():
+                lp.unlink()
+                print(f"  [ROLLBACK REMOVE] {lp}")
+    for lp_str, src_str in prev_state["managed_links"].items():
+        lp, src = Path(lp_str), Path(src_str)
+        if not lp.exists() and not lp.is_symlink():
+            lp.parent.mkdir(parents=True, exist_ok=True)
+            lp.symlink_to(src)
+            print(f"  [ROLLBACK RESTORE] {lp} -> {src}")
+    _save_installed(home, prev_state)
+    return 0
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="expert-studio", description="Expert Studio CLI (solo lectura)")
+    parser = argparse.ArgumentParser(prog="expert-studio")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("doctor", help="Diagnostica Herdr, proveedores y rutas de skills")
-    sub.add_parser("list", help="Lista departamentos y registro de skills")
-    sub.add_parser("verify", help="Verifica hashes SHA-256 de skills auditadas")
+
+    for name in ("doctor", "status", "rollback"):
+        p = sub.add_parser(name)
+        p.add_argument("--home", type=Path, default=Path(os.environ.get("HOME", str(Path.home()))))
+
+    sub.add_parser("list")
+    sub.add_parser("verify")
+
+    p_inst = sub.add_parser("install")
+    p_inst.add_argument("--department", "-d")
+    p_inst.add_argument("--skill", "-s", action="append")
+    p_inst.add_argument("--providers", nargs="*", default=["claude", "codex"])
+    p_inst.add_argument("--dry-run", action="store_true")
+    p_inst.add_argument("--home", type=Path, default=Path(os.environ.get("HOME", str(Path.home()))))
+
+    p_un = sub.add_parser("uninstall")
+    p_un.add_argument("--department", "-d")
+    p_un.add_argument("--skill", "-s", action="append")
+    p_un.add_argument("--dry-run", action="store_true")
+    p_un.add_argument("--home", type=Path, default=Path(os.environ.get("HOME", str(Path.home()))))
+
     args = parser.parse_args()
-    return {"doctor": cmd_doctor, "list": cmd_list, "verify": cmd_verify}[args.command]()
+    if args.command == "doctor":
+        return cmd_doctor(args.home)
+    if args.command == "list":
+        return cmd_list()
+    if args.command == "verify":
+        return cmd_verify()
+    if args.command == "status":
+        return cmd_status(args.home)
+    if args.command == "install":
+        return cmd_install(args.home, args.department, args.skill, args.providers, args.dry_run)
+    if args.command == "uninstall":
+        return cmd_uninstall(args.home, args.department, args.skill, args.dry_run)
+    if args.command == "rollback":
+        return cmd_rollback(args.home)
+    return 1
 
 
 if __name__ == "__main__":
