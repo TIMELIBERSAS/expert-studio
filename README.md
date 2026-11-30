@@ -6,12 +6,12 @@ Infraestructura privada, portable e instalable por usuario de especialistas agé
 
 ## Capacidades implementadas
 
-- **CLI ([bin/expert-studio](bin/expert-studio)):** `doctor`, `list`, `verify`, `status`, `install` (`--dry-run`, `--skip-conflicts`, `--home`), `uninstall` y `rollback` con pruebas unitarias en [tests/test_cli.py](tests/test_cli.py).
+- **CLI ([bin/expert-studio](bin/expert-studio)):** `doctor`, `list`, `verify`, `status`, `install` (`--dry-run`, `--skip-conflicts`, `--home`), `uninstall` y `rollback` con pruebas unitarias en [tests/test_cli.py](tests/test_cli.py) y [tests/test_departments.py](tests/test_departments.py).
 - **Departamentos ([departments/](departments/)):** `product-design`, `creative-engineering`, `web-experience` y `quality-research`.
 - **Especialistas ([specialists/](specialists/)):** contratos reutilizables con divulgación progresiva.
 - **Conocimiento ([registry/skills.tsv](registry/skills.tsv), [skills/](skills/)):** skills auditadas y verificadas por `tree_sha256`.
 - **Coordinación Herdr ([workflows/herdr-activation.md](workflows/herdr-activation.md)):** activación bajo demanda en la sesión `ExpertStudio` sobre repositorios consumidores autorizados.
-- **Laboratorio ([lab/](lab/)):** prototipos visuales aislados evaluables en navegador con revisión independiente.
+- **Laboratorio ([lab/](lab/)):** prototipos visuales aislados evaluables en navegador según [docs/CRITERIOS-EXCELENCIA-VISUAL.md](docs/CRITERIOS-EXCELENCIA-VISUAL.md) con revisión independiente.
 
 ## Límites
 

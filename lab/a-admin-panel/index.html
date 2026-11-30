@@ -6,43 +6,64 @@
 <link rel="icon" href="data:," />
 <title>Lab A — Panel Administrativo Operativo</title>
 <style>
-  :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --text: #0F172A; --muted: #475569; --accent: #0F766E; --accent-fg: #FFFFFF; --ok-bg: #ECFDF5; --ok-fg: #065F46; --off-bg: #F1F5F9; --off-fg: #334155; --err: #B91C1C; }
+  :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --line: #E2E8F0; --text: #0F172A; --muted: #475569; --accent: #0F766E; --accent-fg: #FFFFFF; --ok-bg: #ECFDF5; --ok-fg: #065F46; --off-bg: #F1F5F9; --off-fg: #334155; --err: #B91C1C; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
   .shell { max-width: 1200px; margin: 0 auto; padding: 20px; }
   .topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
-  .meta { color: var(--muted); font-size: 13px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
   .search-wrap { position: relative; flex: 1 1 260px; }
-  .search-wrap input { width: 100%; min-height: 44px; padding: 0 42px 0 12px; border: 1px solid #94A3B8; border-radius: 6px; font-size: 14px; color: var(--text); }
-  .kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; background: var(--bg); }
-  select, button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid #94A3B8; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
+  .search-wrap input { width: 100%; min-height: 44px; padding: 0 64px 0 12px; border: 1px solid #64748B; border-radius: 6px; font-size: 15px; color: var(--text); background: var(--surface); }
+  .kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; background: var(--bg); }
+  select, button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid #64748B; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; }
+  .shortcut-opt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .shortcut-opt input { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
-  th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 14px; border-bottom: 1px solid var(--border); background: #F8FAFC; }
-  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { font-size: 14px; font-weight: 600; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); background: #F8FAFC; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 15px; }
   tr:last-child td { border-bottom: 0; }
   tr:hover td { background: #F8FAFC; }
   .prod { display: flex; align-items: center; gap: 10px; }
-  .thumb { width: 40px; height: 40px; border-radius: 6px; background: #E2E8F0; color: #334155; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
-  .sub { color: var(--muted); font-size: 12px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #F1F5F9; color: #334155; border: 1px solid var(--border); }
-  .tag-more { min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 12px; border: 1px solid #94A3B8; background: #FFFFFF; }
-  .toggle { min-width: 112px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 12px; }
-  .toggle[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok-fg); border-color: #6EE7B7; }
-  .toggle[aria-pressed="false"] { background: var(--off-bg); color: var(--off-fg); border-color: #94A3B8; }
-  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #FFF; padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .thumb { width: 40px; height: 40px; border-radius: 6px; background: #E2E8F0; color: #334155; display: grid; place-items: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 999px; font-size: 14px; background: #F1F5F9; color: #1E293B; border: 1px solid var(--line); }
+  .tag-more { min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 14px; border: 1px solid #64748B; background: #FFFFFF; }
+  .state-cell { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .state-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid transparent; }
+  .state-badge.is-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #6EE7B7; }
+  .state-badge.is-off { background: var(--off-bg); color: var(--off-fg); border-color: #94A3B8; }
+  .toggle { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #64748B; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+  .toggle-dot { width: 12px; height: 12px; border-radius: 50%; background: #64748B; display: inline-block; }
+  .toggle[aria-checked="true"] { border-color: var(--accent); background: #F0FDFA; color: var(--ok-fg); }
+  .toggle[aria-checked="true"] .toggle-dot { background: var(--accent); }
+  .m-label { display: none; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .empty { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 15px; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #FFF; padding: 12px 16px; border-radius: 8px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 20; }
   .toast.show { opacity: 1; }
-  .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.35); display: none; justify-content: flex-end; }
+  .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.4); display: none; justify-content: flex-end; z-index: 30; }
   .backdrop.open { display: flex; }
-  .drawer { width: min(380px, 100%); height: 100%; background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px rgba(15,23,42,.16); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .drawer label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
-  .drawer input { min-height: 44px; padding: 0 10px; border: 1px solid #94A3B8; border-radius: 6px; font-size: 14px; }
-  .err { color: var(--err); font-size: 12px; min-height: 18px; }
+  .drawer { width: min(400px, 100%); height: 100%; background: var(--surface); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(15,23,42,.16); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .drawer label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .drawer input { min-height: 44px; padding: 0 12px; border: 1px solid #64748B; border-radius: 6px; font-size: 15px; }
+  .err { color: var(--err); font-size: 14px; min-height: 20px; }
   .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  @media (max-width: 720px) {
+    .shell { padding: 14px; }
+    .table-wrap { background: transparent; border: 0; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; padding: 6px 0; }
+    td { border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; }
+    td:first-child { display: block; }
+    td:last-child { border-bottom: 0; }
+    .m-label { display: inline-block; flex-shrink: 0; }
+    .tags { justify-content: flex-end; }
+  }
 </style>
 </head>
 <body>
@@ -50,13 +71,13 @@
   <header class="topbar">
     <div>
       <h1>Catálogo Operativo — Carta</h1>
-      <div class="meta" id="count" aria-live="polite">6 de 6 productos visibles</div>
+      <div class="meta" id="count" tabindex="-1" aria-live="polite">6 de 6 productos visibles</div>
     </div>
   </header>
   <section class="controls" aria-label="Búsqueda y filtros">
     <div class="search-wrap">
       <input id="q" type="search" placeholder="Buscar por plato o SKU..." aria-label="Buscar producto" />
-      <span class="kbd" aria-hidden="true">/</span>
+      <span class="kbd" id="kbd-hint" aria-hidden="true">Ctrl+K</span>
     </div>
     <select id="cat" aria-label="Filtrar por categoría">
       <option value="">Todas las categorías</option>
@@ -69,6 +90,10 @@
       <option value="1">Disponible</option>
       <option value="0">Agotado</option>
     </select>
+    <label class="shortcut-opt">
+      <input type="checkbox" id="slash-opt" />
+      <span>Atajo "/"</span>
+    </label>
   </section>
   <div class="table-wrap">
     <table>
@@ -81,7 +106,7 @@
 </main>
 <div class="backdrop" id="backdrop">
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <h2 id="drawer-title" style="margin:0;font-size:16px">Editar producto</h2>
+    <h2 id="drawer-title" style="margin:0;font-size:18px">Editar producto</h2>
     <label>Nombre <input id="ed-name" required /></label>
     <label>Precio (COP) <input id="ed-price" type="number" min="1" step="100" required /></label>
     <div class="err" id="ed-err" role="alert"></div>
@@ -102,34 +127,58 @@ const data = [
   { id: 6, sku: "GAS-106", name: "Chicha Morada 500ml", cat: "Bebidas", tags: ["Sin alérgenos"], price: 11000, ok: false, expanded: false }
 ];
 let editingId = null, lastTrigger = null;
-const rows = document.getElementById("rows"), q = document.getElementById("q"), cat = document.getElementById("cat"), avail = document.getElementById("avail"), count = document.getElementById("count"), toast = document.getElementById("toast"), backdrop = document.getElementById("backdrop"), drawer = document.getElementById("drawer"), edName = document.getElementById("ed-name"), edPrice = document.getElementById("ed-price"), edErr = document.getElementById("ed-err");
+const mainEl = document.querySelector("main"), rows = document.getElementById("rows"), q = document.getElementById("q"), cat = document.getElementById("cat"), avail = document.getElementById("avail"), slashOpt = document.getElementById("slash-opt"), kbdHint = document.getElementById("kbd-hint"), count = document.getElementById("count"), toast = document.getElementById("toast"), backdrop = document.getElementById("backdrop"), drawer = document.getElementById("drawer"), edName = document.getElementById("ed-name"), edPrice = document.getElementById("ed-price"), edErr = document.getElementById("ed-err");
+function esc(s){ return String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[ch])); }
 function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1800); }
+function passesFilter(p){
+  const term = q.value.trim().toLowerCase();
+  return (!term || p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term)) &&
+    (!cat.value || p.cat === cat.value) &&
+    (avail.value === "" || String(Number(p.ok)) === avail.value);
+}
 function renderTags(p){
   const shown = p.expanded ? p.tags : p.tags.slice(0, 2);
   const extra = p.tags.length - 2;
-  let html = shown.map(t => `<span class="tag">${t}</span>`).join("");
-  if (extra > 0) html += `<button type="button" class="tag-more" aria-expanded="${p.expanded}" onclick="toggleTags(${p.id}, this)">${p.expanded ? "Ocultar" : "+" + extra}</button>`;
+  let html = shown.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  if (extra > 0) {
+    const lbl = p.expanded ? "Ocultar" : "+" + extra;
+    const al = p.expanded ? `Ocultar alérgenos extra de ${p.name}` : `+${extra} alérgenos de ${p.name}`;
+    html += `<button type="button" class="tag-more" aria-expanded="${p.expanded}" aria-label="${esc(al)}" onclick="toggleTags(${p.id})">${lbl}</button>`;
+  }
   return html;
 }
 function render(){
-  const term = q.value.trim().toLowerCase();
-  const filtered = data.filter(p => (!term || p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term)) && (!cat.value || p.cat === cat.value) && (avail.value === "" || String(Number(p.ok)) === avail.value));
+  const filtered = data.filter(passesFilter);
   count.textContent = `${filtered.length} de ${data.length} productos visibles`;
+  if (!filtered.length) {
+    rows.innerHTML = `<tr><td colspan="6" class="empty">Ningún producto coincide con los filtros activos.</td></tr>`;
+    return;
+  }
   rows.innerHTML = filtered.map(p => `<tr data-id="${p.id}">
-    <td><div class="prod"><div class="thumb" aria-hidden="true">${p.sku.slice(-3)}</div><div><strong class="p-name">${p.name}</strong><div class="sub">${p.sku}</div></div></div></td>
-    <td>${p.cat}</td>
-    <td><div class="tags" id="tags-${p.id}">${renderTags(p)}</div></td>
-    <td><strong class="p-price">$${p.price.toLocaleString("es-CO")}</strong></td>
-    <td><button type="button" class="toggle" aria-pressed="${p.ok}" onclick="toggleOk(${p.id}, this)">${p.ok ? "Disponible" : "Agotado"}</button></td>
-    <td><button type="button" class="btn-edit" onclick="openEdit(${p.id}, this)">Editar</button></td>
+    <td><div class="prod"><div class="thumb" aria-hidden="true">${esc(p.sku.slice(-3))}</div><div><strong class="p-name">${esc(p.name)}</strong><div class="sub">${esc(p.sku)}</div></div></div></td>
+    <td><span class="m-label">Categoría</span><span>${esc(p.cat)}</span></td>
+    <td><span class="m-label">Alérgenos</span><div class="tags" id="tags-${p.id}">${renderTags(p)}</div></td>
+    <td><span class="m-label">Precio</span><strong class="p-price">$${p.price.toLocaleString("es-CO")}</strong></td>
+    <td><span class="m-label">Estado</span><div class="state-cell"><span class="state-badge ${p.ok ? "is-ok" : "is-off"}">${p.ok ? "Disponible" : "Agotado"}</span><button type="button" role="switch" class="toggle" aria-checked="${p.ok}" aria-label="${esc("En carta: " + p.name)}" onclick="toggleOk(${p.id}, this)"><span class="toggle-dot" aria-hidden="true"></span>En carta</button></div></td>
+    <td><span class="m-label">Acción</span><button type="button" class="btn-edit" aria-label="${esc("Editar " + p.name)}" onclick="openEdit(${p.id}, this)">Editar</button></td>
   </tr>`).join("");
 }
 window.toggleOk = (id, btn) => {
   const p = data.find(x => x.id === id); p.ok = !p.ok;
-  btn.setAttribute("aria-pressed", String(p.ok)); btn.textContent = p.ok ? "Disponible" : "Agotado";
+  if (passesFilter(p)) {
+    btn.setAttribute("aria-checked", String(p.ok));
+    const badge = btn.parentElement.querySelector(".state-badge");
+    badge.textContent = p.ok ? "Disponible" : "Agotado";
+    badge.className = `state-badge ${p.ok ? "is-ok" : "is-off"}`;
+  } else {
+    const tr = btn.closest("tr");
+    const nextId = Number((tr.nextElementSibling || tr.previousElementSibling)?.dataset.id || 0);
+    render();
+    (rows.querySelector(`tr[data-id="${nextId}"] .toggle`) || avail).focus();
+  }
   showToast(`${p.name}: ${p.ok ? "Disponible" : "Agotado"}`);
 };
-window.toggleTags = (id, btn) => {
+window.toggleTags = (id) => {
   const p = data.find(x => x.id === id); p.expanded = !p.expanded;
   const box = document.getElementById(`tags-${id}`); box.innerHTML = renderTags(p);
   box.querySelector(".tag-more")?.focus();
@@ -137,23 +186,52 @@ window.toggleTags = (id, btn) => {
 window.openEdit = (id, btn) => {
   const p = data.find(x => x.id === id); editingId = id; lastTrigger = btn;
   edName.value = p.name; edPrice.value = p.price; edErr.textContent = "";
-  backdrop.classList.add("open"); edName.focus();
+  mainEl.inert = true; backdrop.classList.add("open"); edName.focus();
 };
-function closeDrawer(){ backdrop.classList.remove("open"); lastTrigger?.focus(); }
+function closeDrawer(focusFallback){
+  backdrop.classList.remove("open"); mainEl.inert = false;
+  if (focusFallback) focusFallback.focus();
+  else if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+  else count.focus();
+}
 document.getElementById("save-btn").onclick = () => {
   const name = edName.value.trim(), price = Number(edPrice.value);
   if (!name || !Number.isFinite(price) || price <= 0) { edErr.textContent = "Ingresa nombre válido y precio mayor a 0."; return; }
   const p = data.find(x => x.id === editingId); p.name = name; p.price = price;
-  const tr = rows.querySelector(`tr[data-id="${p.id}"]`);
-  if (tr) { tr.querySelector(".p-name").textContent = p.name; tr.querySelector(".p-price").textContent = `$${p.price.toLocaleString("es-CO")}`; }
-  closeDrawer(); showToast("Cambios guardados");
+  if (passesFilter(p)) {
+    const tr = rows.querySelector(`tr[data-id="${p.id}"]`);
+    if (tr) {
+      tr.querySelector(".p-name").textContent = p.name;
+      tr.querySelector(".p-price").textContent = `$${p.price.toLocaleString("es-CO")}`;
+      tr.querySelector(".toggle")?.setAttribute("aria-label", `En carta: ${p.name}`);
+      tr.querySelector(".btn-edit")?.setAttribute("aria-label", `Editar ${p.name}`);
+      const tagsBox = tr.querySelector(`#tags-${p.id}`);
+      if (tagsBox) tagsBox.innerHTML = renderTags(p);
+    }
+    closeDrawer();
+  } else {
+    render();
+    closeDrawer(count);
+  }
+  showToast("Cambios guardados");
 };
-document.getElementById("cancel-btn").onclick = closeDrawer;
+document.getElementById("cancel-btn").onclick = () => closeDrawer();
 backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
 [q, cat, avail].forEach(el => el.addEventListener("input", render));
+slashOpt.addEventListener("change", () => { kbdHint.textContent = slashOpt.checked ? "Ctrl+K o /" : "Ctrl+K"; });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && backdrop.classList.contains("open")) { e.preventDefault(); closeDrawer(); return; }
-  if (e.key === "/" && !backdrop.classList.contains("open") && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (backdrop.classList.contains("open")) {
+    if (e.key === "Escape") { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === "Tab") {
+      const focusables = [...drawer.querySelectorAll("input, button")];
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); return; }
+  if (slashOpt.checked && e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) { e.preventDefault(); q.focus(); }
 });
 render();
 </script>
