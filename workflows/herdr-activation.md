@@ -1,34 +1,51 @@
 # Activación y coordinación en Herdr (por departamentos)
 
-Sesión recomendada: `ExpertStudio` (`herdr --session ExpertStudio`). Activar especialistas **bajo demanda** por departamento (`departments/<dept>.json`), sin sesiones permanentes ociosas.
+Sesión recomendada: `ExpertStudio` (`herdr --session ExpertStudio`).
 
-> **Seguridad de permisos:** Una instrucción textual de "solo lectura" **no** sustituye los permisos efectivos del agente. En proveedores sin sandbox nativo de solo lectura, usar worktrees aislados o flags efectivos de permiso (`claude --permission-mode plan`, `codex -s read-only`).
-> **Nota sobre `agy -p` (ES-0004):** En modo no interactivo (`-p`), `--mode plan` genera un `implementation_plan.md` y solicita aprobación antes de responder. Para diagnósticos/revisiones no interactivas usar `agy -p` sin `--mode plan` (con ruta explícita de archivos/capturas), o usar sesión interactiva en pane Herdr.
+**Instalación nueva:** `herdr --session ExpertStudio` crea la sesión si no existe o se adjunta a ella si ya existe; para volver más tarde, `herdr session attach ExpertStudio`. Ningún paso de este flujo depende de una sesión previa: los especialistas se lanzan desde `departments/<dept>.json` como se indica abajo. Activar especialistas **bajo demanda** por departamento (`departments/<dept>.json`), sin mantener sesiones ociosas.
 
-## 1. Preparar espacio de trabajo aislado (worktree del proyecto consumidor)
+> **Seguridad de permisos:** Una instrucción textual de "solo lectura" **no** sustituye los permisos efectivos del agente.
+> - **Revisores y diagnóstico (`write_access: false`):** usar `codex -s read-only` o `agy` sin permiso de escritura sobre el producto.
+> - **Implementadores autorizados (`Design Engineer`, `Creative Developer`):** usar worktree aislado (`herdr worktree create`) y `--sandbox workspace-write` (Codex) limitado únicamente a `lab/` o al worktree autorizado.
+> - **Nota operativa de proveedores (verificada en ES-0006):**
+>   - `claude --permission-mode plan` queda en estado `blocked` (`launch_pending`) esperando confirmación manual al iniciar en panes sin supervisión; evitarlo en automatización no interactiva.
+>   - `agy -p`: en modo no interactivo, omitir `--mode plan` (que solicita aprobación de `implementation_plan.md`); usar sesión interactiva en Herdr o `agy -p` directo.
+>   - `gemini` CLI: actualmente falla por `IneligibleTierError` en cuentas individuales.
+>   - `codex`: operativo tanto en solo lectura (`-s read-only`) como en escritura acotada (`-s workspace-write`).
+
+## 1. Organizar el espacio de trabajo en `ExpertStudio`
+
 ```bash
-herdr worktree create --cwd <repo_consumidor> --branch <rama_tarea> --label <tarea>
-# O dividir pane en el directorio autorizado:
-herdr pane split --current --direction right --cwd <repo_consumidor> --no-focus
+# Crear worktree aislado para tareas de implementación en un repositorio consumidor
+herdr --session ExpertStudio worktree create --cwd <repo_consumidor> --branch <rama_tarea> --label <tarea>
+
+# Abrir tab/pane temporal para un departamento o especialista
+herdr --session ExpertStudio tab create --label <departamento> --cwd <repo_o_worktree> --no-focus
+herdr --session ExpertStudio pane split --current --direction right --cwd <repo_o_worktree> --no-focus
 ```
 
-## 2. Iniciar especialistas bajo demanda (por departamento)
+## 2. Iniciar especialistas bajo demanda
+
 ```bash
-# Product Design / Quality & Research
-herdr agent start design-director --kind claude --pane <pane_dir> -- --permission-mode plan
-herdr agent start ui-ux --kind agy --pane <pane_uiux>
-herdr agent start design-reviewer --kind claude --pane <pane_rev> -- --permission-mode plan
+# Product Design / Quality & Research (solo lectura efectiva)
+herdr --session ExpertStudio agent start design-director --kind codex --pane <pane_id> -- -s read-only
+herdr --session ExpertStudio agent start ui-designer --kind codex --pane <pane_id> -- -s read-only
+herdr --session ExpertStudio agent start design-reviewer --kind codex --pane <pane_id> -- -s read-only
+
+# Creative Engineering / Web Experience (diagnóstico en solo lectura)
+herdr --session ExpertStudio agent start generative-art-expert --kind codex --pane <pane_id> -- -s read-only
+herdr --session ExpertStudio agent start motion-designer --kind codex --pane <pane_id> -- -s read-only
+herdr --session ExpertStudio agent start landing-page-expert --kind codex --pane <pane_id> -- -s read-only
+
+# Design Engineer / Creative Developer (escritura solo en lab/ o worktree autorizado)
+herdr --session ExpertStudio agent start design-engineer --kind codex --pane <pane_worktree> -- -s workspace-write
 ```
 
-## 3. Asignar tareas, consultar estado y recuperar resultados
-```bash
-herdr agent prompt design-director "Lee <expert-studio>/specialists/design-director.md y <repo>/AGENTS.md. Delimita <ID>." --wait
-herdr agent list
-herdr agent wait ui-ux --until done --timeout 120000
-herdr agent read ui-ux --lines 120
-```
+## 3. Asignar tareas, esperar, leer resultado y cerrar pane temporal
 
-## 4. Transferencia y revisión independiente
 ```bash
-herdr agent prompt design-reviewer "Lee <expert-studio>/specialists/design-reviewer.md y <repo>/AGENTS.md. Evalúa <ID> adjuntando rutas reales de capturas y criterios medibles." --wait
+herdr --session ExpertStudio agent prompt <nombre> "Lee AGENTS.md, specialists/<nombre>.md y tu skill en ~/.agents/skills/. Ejecuta <tarea>." --wait
+herdr --session ExpertStudio agent list
+herdr --session ExpertStudio agent read <nombre> --lines 120
+herdr --session ExpertStudio pane close <pane_id>
 ```

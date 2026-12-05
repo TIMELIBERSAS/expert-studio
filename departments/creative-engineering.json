@@ -9,8 +9,9 @@
       {
         "id": "creative-developer",
         "name": "Creative Developer",
-        "role": "Prototipos interactivos en Canvas/SVG/WebGL con fallback estático y presupuesto de rendimiento",
-        "write_access": false,
+        "role": "Prototipos interactivos en Canvas/SVG/WebGL con fallback estático y presupuesto de rendimiento (escritura solo en lab/ o worktrees autorizados)",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
         "skills": ["top-design", "gsap-core", "gsap-performance"]
       },
       {

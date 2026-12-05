@@ -1,9 +1,9 @@
 {
   "id": "product-design",
   "name": "Product Design",
-  "version": "0.1.0",
-  "status": "mvp",
-  "description": "Departamento inicial para claridad, jerarquía visual, usabilidad, accesibilidad y revisión independiente de producto.",
+  "version": "0.2.0",
+  "status": "operational",
+  "description": "Departamento para claridad, jerarquía visual, tipografía, interacción, ingeniería de diseño y revisión independiente de producto.",
   "specialists": {
     "initial": [
       {
@@ -11,7 +11,7 @@
         "name": "Design Director",
         "role": "Delimitación de alcance, síntesis estratégica y decisiones pendientes",
         "write_access": false,
-        "skills": []
+        "skills": ["lean-ux"]
       },
       {
         "id": "ui-ux-specialist",
@@ -21,6 +21,42 @@
         "skills": ["refactoring-ui", "ux-heuristics"]
       },
       {
+        "id": "ui-designer",
+        "name": "UI Designer",
+        "role": "Jerarquía visual, densidad, color y sistemas de componentes",
+        "write_access": false,
+        "skills": ["refactoring-ui", "web-typography"]
+      },
+      {
+        "id": "design-engineer",
+        "name": "Design Engineer",
+        "role": "Implementación de componentes accesibles, tokens y pruebas (escritura solo en lab/ o worktrees autorizados)",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": ["refactoring-ui", "web-design-guidelines"]
+      },
+      {
+        "id": "typography-specialist",
+        "name": "Typography Specialist",
+        "role": "Pares tipográficos, escalas, interlineado y legibilidad",
+        "write_access": false,
+        "skills": ["web-typography", "refactoring-ui"]
+      },
+      {
+        "id": "interaction-designer",
+        "name": "Interaction Designer",
+        "role": "Estados, feedback, atajos de teclado y manejo de errores",
+        "write_access": false,
+        "skills": ["microinteractions", "ux-heuristics"]
+      },
+      {
+        "id": "ux-researcher",
+        "name": "UX Researcher",
+        "role": "Flujos de tarea, modelos mentales y fricción operativa",
+        "write_access": false,
+        "skills": ["ux-heuristics", "design-everyday-things", "lean-ux"]
+      },
+      {
         "id": "design-reviewer",
         "name": "Design Reviewer",
         "role": "Crítica independiente, accesibilidad WCAG 2.2 AA y detección de regresiones",
@@ -28,16 +64,7 @@
         "skills": ["ux-heuristics"]
       }
     ],
-    "planned": [
-      "typography",
-      "cognitive-psychology",
-      "interaction-design",
-      "accessibility",
-      "design-engineering",
-      "3d-shaders",
-      "generative-art",
-      "motion-design"
-    ]
+    "planned": []
   },
   "dependencies": {
     "required_tools": ["herdr"],
