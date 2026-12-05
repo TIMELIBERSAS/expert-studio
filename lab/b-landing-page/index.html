@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lab B — Expert Studio Landing</title>
+<style>
+  :root { --bg: #FAF9F6; --ink: #111827; --muted: #4B5563; --line: #E5E7EB; --accent: #0F766E; --surface: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .sans { font-family: system-ui, -apple-system, sans-serif; }
+  nav { max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+  .brand { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-cta { text-decoration: none; color: #FFF; background: var(--ink); padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+  .hero { max-width: 1120px; margin: 0 auto; padding: 72px 24px 56px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 20px; font-weight: 400; letter-spacing: -0.02em; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 56ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-primary { background: var(--accent); color: #FFF; padding: 14px 22px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn-ghost { border: 1px solid #CBD5E1; color: var(--ink); padding: 14px 22px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; background: var(--surface); }
+  .card-proof { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .metric { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .metric:last-child { border-bottom: 0; }
+  .pillars { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--line); }
+  .pillar h2 { font-size: 20px; margin: 0 0 8px; font-weight: 400; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 820px) { .hero, .pillars { grid-template-columns: 1fr; padding-top: 40px; } }
+</style>
+</head>
+<body>
+<nav class="sans">
+  <div class="brand">Expert Studio</div>
+  <a class="nav-cta" href="#arquitectura">Ver arquitectura</a>
+</nav>
+<section class="hero">
+  <div>
+    <div class="eyebrow sans">Infraestructura de Talento Agéntico</div>
+    <h1>Especialistas verificables, listos para operar en cualquier repositorio.</h1>
+    <p class="lead sans">Una sola fuente de conocimiento auditada por hashes SHA-256, instalada a nivel de usuario y coordinada en Herdr sin duplicar reglas ni comprometer la marca de cada producto.</p>
+    <div class="actions sans">
+      <a class="btn-primary" href="#arquitectura">Explorar departamentos</a>
+      <a class="btn-ghost" href="#evidencia">Revisar evidencia</a>
+    </div>
+  </div>
+  <aside class="card-proof sans" id="evidencia">
+    <div style="font-weight:700;margin-bottom:10px">Estado verificable</div>
+    <div class="metric"><span>Integridad de skills</span><strong>tree_sha256</strong></div>
+    <div class="metric"><span>Departamentos activos</span><strong>4 definidos</strong></div>
+    <div class="metric"><span>Proveedores CLI</span><strong>6 compatibles</strong></div>
+    <div class="metric"><span>Orquestación</span><strong>Herdr nativo</strong></div>
+  </aside>
+</section>
+<section class="pillars" id="arquitectura">
+  <article class="pillar"><h2>1. Conocimiento portátil</h2><p class="sans">Almacén versionado por usuario bajo ~/.local/share/expert-studio sin depender de ramas mutables.</p></article>
+  <article class="pillar"><h2>2. Contratos estrictos</h2><p class="sans">Cada perfil separa diagnóstico de escritura y respeta las reglas locales del repositorio consumidor.</p></article>
+  <article class="pillar"><h2>3. Revisión independiente</h2><p class="sans">Ninguna mejora se aprueba sin capturas reales, criterios medibles y verificación WCAG 2.2 AA.</p></article>
+</section>
+</body>
+</html>

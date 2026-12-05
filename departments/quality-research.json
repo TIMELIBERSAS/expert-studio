@@ -1,0 +1,52 @@
+{
+  "id": "quality-research",
+  "name": "Quality & Research",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Departamento de revisión independiente, accesibilidad, ciencia cognitiva, rendimiento e investigación.",
+  "specialists": {
+    "initial": [
+      {
+        "id": "design-reviewer",
+        "name": "Design Reviewer",
+        "role": "Crítica independiente, evidencia visual y gates de calidad",
+        "write_access": false,
+        "skills": ["ux-heuristics", "steve-jobs-design-review"]
+      },
+      {
+        "id": "accessibility-expert",
+        "name": "Accessibility Expert",
+        "role": "Auditoría WCAG 2.2 AA, teclado, lectores de pantalla y contraste",
+        "write_access": false,
+        "skills": ["ux-heuristics", "web-design-guidelines"]
+      },
+      {
+        "id": "cognitive-science-expert",
+        "name": "Cognitive Science Expert",
+        "role": "Carga cognitiva, modelos mentales, escaneo y reducción de fricción",
+        "write_access": false,
+        "skills": ["design-everyday-things", "ux-heuristics"]
+      },
+      {
+        "id": "performance-expert",
+        "name": "Performance Expert",
+        "role": "Core Web Vitals, presupuesto de activos, animación y fluidez",
+        "write_access": false,
+        "skills": ["gsap-performance", "threejs-performance"]
+      },
+      {
+        "id": "research-specialist",
+        "name": "Research Specialist",
+        "role": "Síntesis de evidencia, validación de hipótesis y pruebas con usuarios",
+        "write_access": false,
+        "skills": ["lean-ux", "ux-heuristics"]
+      }
+    ],
+    "planned": []
+  },
+  "dependencies": {
+    "required_tools": ["herdr"],
+    "supported_providers": ["agy", "claude", "codex", "gemini", "opencode", "cursor"]
+  },
+  "evaluation_criteria": ["evidencia", "wcag_22_aa", "objetividad", "regresiones_cero"]
+}
