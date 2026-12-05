@@ -1,6 +1,8 @@
 # Activación y coordinación en Herdr (por departamentos)
 
-Sesión recomendada: `ExpertStudio` (`herdr --session ExpertStudio`). Activar especialistas **bajo demanda** por departamento (`departments/<dept>.json`), sin mantener sesiones ociosas.
+Sesión recomendada: `ExpertStudio` (`herdr --session ExpertStudio`).
+
+**Instalación nueva:** `herdr --session ExpertStudio` crea la sesión si no existe o se adjunta a ella si ya existe; para volver más tarde, `herdr session attach ExpertStudio`. Ningún paso de este flujo depende de una sesión previa: los especialistas se lanzan desde `departments/<dept>.json` como se indica abajo. Activar especialistas **bajo demanda** por departamento (`departments/<dept>.json`), sin mantener sesiones ociosas.
 
 > **Seguridad de permisos:** Una instrucción textual de "solo lectura" **no** sustituye los permisos efectivos del agente.
 > - **Revisores y diagnóstico (`write_access: false`):** usar `codex -s read-only` o `agy` sin permiso de escritura sobre el producto.
