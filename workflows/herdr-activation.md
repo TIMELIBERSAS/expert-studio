@@ -6,7 +6,7 @@ Sesión recomendada: `ExpertStudio` (`herdr --session ExpertStudio`).
 
 > **Seguridad de permisos:** Una instrucción textual de "solo lectura" **no** sustituye los permisos efectivos del agente.
 > - **Revisores y diagnóstico (`write_access: false`):** usar `codex -s read-only` o `agy` sin permiso de escritura sobre el producto.
-> - **Implementadores autorizados (`Design Engineer`, `Creative Developer`):** usar worktree aislado (`herdr worktree create`) y `--sandbox workspace-write` (Codex) limitado únicamente a `lab/` o al worktree autorizado.
+> - **Implementadores autorizados (`Design Engineer`, `Creative Developer`):** usar un worktree aislado creado para la tarea (`herdr worktree create`) y `--sandbox workspace-write` (Codex). **El límite efectivo es el worktree**: ese modo no restringe la escritura a `lab/` ni a ninguna subcarpeta. La restricción a `lab/` o a una lista de archivos es una regla del encargo que el revisor verifica en el diff; si se necesita un límite duro, se monta solo esa carpeta en un contenedor o con `bwrap`.
 > - **Nota operativa de proveedores (verificada en ES-0006):**
 >   - `claude --permission-mode plan` queda en estado `blocked` (`launch_pending`) esperando confirmación manual al iniciar en panes sin supervisión; evitarlo en automatización no interactiva.
 >   - `agy -p`: en modo no interactivo, omitir `--mode plan` (que solicita aprobación de `implementation_plan.md`); usar sesión interactiva en Herdr o `agy -p` directo.
@@ -37,7 +37,7 @@ herdr --session ExpertStudio agent start generative-art-expert --kind codex --pa
 herdr --session ExpertStudio agent start motion-designer --kind codex --pane <pane_id> -- -s read-only
 herdr --session ExpertStudio agent start landing-page-expert --kind codex --pane <pane_id> -- -s read-only
 
-# Design Engineer / Creative Developer (escritura solo en lab/ o worktree autorizado)
+# Implementadores con escritura (siempre en un worktree propio de la tarea; ver nota de permisos)
 herdr --session ExpertStudio agent start design-engineer --kind codex --pane <pane_worktree> -- -s workspace-write
 ```
 

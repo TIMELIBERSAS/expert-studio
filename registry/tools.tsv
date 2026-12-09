@@ -1,0 +1,8 @@
+id	origin	status	version	license	audit_status	scope	notes
+blender	https://www.blender.org	installed_by_user	5.1.2	GPL	preexisting_not_managed	segundo plano, aislado, sin red	instalado fuera de Expert Studio el 2026-12-03
+gltf-transform	https://gltf-transform.dev	candidate	pending_pin	MIT	pending	solo contenedor del laboratorio	autorizacion condicionada del fundador 2026-12-09
+gltf-validator	https://github.com/KhronosGroup/glTF-Validator	candidate	pending_pin	pending_verification	pending	solo contenedor del laboratorio	autorizacion condicionada del fundador 2026-12-09
+blender-mcp-lab	https://projects.blender.org/lab/blender_mcp	not_authorized	-	pending_verification	not_started	-	ejecuta codigo sin protecciones; no instalar
+mcp-for-blender	https://github.com/ahujasid/blender-mcp	not_authorized	-	GPL-3.0	not_started	-	socket sin autenticacion; no instalar
+lil-gui	https://github.com/georgealways/lil-gui	candidate	pending_pin	pending_verification	pending	lab	panel de ajuste artistico
+three	https://threejs.org	candidate	pending_pin	MIT	pending	lab	fijar version y servir local
