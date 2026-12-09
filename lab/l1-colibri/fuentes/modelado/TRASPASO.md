@@ -78,3 +78,7 @@ mkdir -p lab/l1-colibri/renders/malla && cp ~/.cache/expert-studio/jaulas/l1-mod
 - Geometría, scripts, renders y mapa de normales: propios, generados aquí con Blender 5.1.2 (GPL; se usa como herramienta) y su exportador glTF y Draco integrados.
 - Referencia: isotipo oficial de `timeliber-marca` (`logoisotipo.svg`, `colibri-negro.png`), solo lectura. No se copia al repositorio ni se modifica; el contorno se lee en tiempo de ejecución desde `/work/ref/`. Los 13 puntos de anclaje de `colibri_malla.py` son coordenadas leídas de ese SVG.
 - Ningún recurso de terceros, ninguna descarga, ninguna dependencia nueva.
+
+## Validación posterior (orquestador, 2026-12-09)
+
+El especialista no pasó el validador porque las herramientas glTF aún no estaban aprobadas. Tras fusionarse ES-0012, el orquestador pasó `tools/gltf/validar.mjs` (validador de Khronos 2.0.0-dev.3.10) en la jaula a los 20 GLB de `out/glb/`: **0 errores en los 20**. Una advertencia en las dos variantes con mapa de normales; ninguna en las demás. Los triángulos que cuenta el validador coinciden con la tabla de `presupuestos.md` en los seis niveles de A y B. En las variantes con instancias el validador cuenta la malla una sola vez (13 640 triángulos, 5 primitivas), no lo dibujado, así que no sirve para confirmar ni desmentir las 20 llamadas de dibujo de esa fila.
