@@ -1,7 +1,8 @@
 id	origin	status	version	license	audit_status	scope	notes
-blender	https://www.blender.org	installed_by_user	5.1.2	GPL	preexisting_not_managed	segundo plano, aislado, sin red	instalado fuera de Expert Studio el 2026-12-03
-gltf-transform	https://gltf-transform.dev	candidate	pending_pin	MIT	pending	solo contenedor del laboratorio	autorizacion condicionada del fundador 2026-12-09
-gltf-validator	https://github.com/KhronosGroup/glTF-Validator	candidate	pending_pin	pending_verification	pending	solo contenedor del laboratorio	autorizacion condicionada del fundador 2026-12-09
+blender	https://www.blender.org	installed_by_user	5.1.2	GPL	sandbox_verified_2026-12-09	segundo plano, aislado, sin red	solo mediante tools/sandbox/jaula.sh; GPU no expuesta
+bubblewrap	paquete del sistema	installed_by_system	sistema	LGPL-2.0-or-later (sin verificar)	preexisting_not_managed	base de la jaula	requisito de tools/sandbox/jaula.sh
+gltf-transform	https://gltf-transform.dev	audited_pinned	4.5.1	MIT	audited_2026-12-09	solo contenedor del laboratorio	200 paquetes fijados por lockfile; sin scripts de instalacion; 4 vulnerabilidades moderadas aceptadas con mitigacion; ver docs/AISLAMIENTO-Y-HERRAMIENTAS.md
+gltf-validator	https://github.com/KhronosGroup/glTF-Validator	audited_pinned	2.0.0-dev.3.10	Apache-2.0	audited_2026-12-09	solo contenedor del laboratorio	sin dependencias; version dev (no hay estable); ver docs/AISLAMIENTO-Y-HERRAMIENTAS.md
 blender-mcp-lab	https://projects.blender.org/lab/blender_mcp	not_authorized	-	pending_verification	not_started	-	ejecuta codigo sin protecciones; no instalar
 mcp-for-blender	https://github.com/ahujasid/blender-mcp	not_authorized	-	GPL-3.0	not_started	-	socket sin autenticacion; no instalar
 lil-gui	https://github.com/georgealways/lil-gui	candidate	pending_pin	pending_verification	pending	lab	panel de ajuste artistico
