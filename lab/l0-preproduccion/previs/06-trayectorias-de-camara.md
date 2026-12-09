@@ -2,7 +2,7 @@
 
 Laboratorio 0, preparación conceptual (ES-0011). Descripción geométrica, propuesta de exportación y método de verificación. Marcas de procedencia como en el documento 01 (**[F n]** leído en fuente, **[M]** de memoria sin verificar, **[P]** propuesta propia).
 
-**Nada aquí es definitivo.** Desde la ronda 2 la fórmula vive en `trayectoria.py`, que es la fuente única: la usan `blockout.py` para construir las cámaras y `verificar.py` para comprobarlas. Si este documento y ese archivo difieren, manda el archivo. Los scripts están escritos pero **todavía no se han ejecutado en Blender**; lo que aquí se da como medido lo es solo con datos sintéticos, y se dice en cada caso.
+**Nada aquí es definitivo.** Desde la ronda 2 la fórmula vive en `trayectoria.py`, que es la fuente única: la usan `blockout.py` para construir las cámaras y `verificar.py` para comprobarlas. Si este documento y ese archivo difieren, manda el archivo. Los scripts se ejecutaron una vez en Blender el 2026-12-09 y lo exportado pasó el verificador (`EJECUCION.md`); salvo eso, lo que aquí se da como medido lo es solo con datos sintéticos, y se dice en cada caso.
 
 ---
 

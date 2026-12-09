@@ -23,4 +23,6 @@ Primeros 16 caracteres del SHA-256 de lo generado (los binarios no se versionan;
 32719aab95b01027  animatica-9x16.mp4
 ```
 
+Los fotogramas por plano se pasaron al revisor independiente como imágenes; `camaras.json` y `camaras.glb`, por ruta de solo lectura.
+
 No comprobado: que una segunda ejecución produzca los mismos bytes; la lectura de los planos por una persona ajena al equipo; el GLB cargado en Three.js.

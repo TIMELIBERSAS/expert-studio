@@ -5,7 +5,7 @@ Conforme a `docs/CONTRATO-PAQUETE-ARTISTICO.md`, sección «Propiedad y traspaso
 
 **Nada es definitivo.** Tema sintético («un sistema que libera tiempo a negocios pequeños»), geometría de cajas grises, sin isotipo ni signos de tiempo. No es la maqueta corporativa.
 
-**Estado: scripts escritos, sin ejecutar en Blender.** El especialista no ejecuta Blender; lo hace el orquestador dentro de la jaula. Este documento se completa con el resultado cuando lo devuelva.
+**Estado: scripts ejecutados una vez en la jaula el 2026-12-09, todos con código 0** (registro en [`EJECUCION.md`](EJECUCION.md)). El especialista no ejecuta Blender; lo hizo el orquestador. Los binarios generados no se versionan: se entregan al fundador en un zip y quedan en la carpeta de la jaula.
 
 ## 1. Qué entrega
 
@@ -87,9 +87,9 @@ Resultado en esta entrega: 8 pruebas, todas pasan.
 | El verificador acepta datos correctos y rechaza posición desplazada, claves simplificadas y archivo ausente | Comprobado con datos sintéticos |
 | El centro del protagonista cae en cuadro en los doce encuadres | Comprobado por proyección con la fórmula |
 | Error de interpolación entre muestras: 0,19 mm; 0,12 px en horizontal y 0,34 px en vertical | Medido sobre un GLB **sintético**, no sobre el exportado por Blender |
-| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Sin comprobar.** No se han ejecutado |
-| El GLB exportado por Blender pasa el verificador | **Sin comprobar** |
-| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar** |
+| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** una vez (código 0; Workbench sin pantalla) |
+| El GLB exportado por Blender pasa el verificador | **Comprobado**: 43 bien, 0 fallos; validador de Khronos sin errores |
+| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar**: renderizada, falta que la lea alguien ajeno al equipo |
 
 ## 4. Límites conocidos
 
@@ -128,7 +128,7 @@ Ronda 1: Codex (GPT-6), veredicto «cambios». Los seis hallazgos se atienden en
 
 | Hallazgo | Qué se hizo |
 |---|---|
-| P1 · Entrega incompleta | Scripts de blockout, exportación, animática y verificación. Pendiente de ejecución |
+| P1 · Entrega incompleta | Scripts de blockout, exportación, animática y verificación, ejecutados (`EJECUCION.md`) |
 | P2 · Falta el traspaso contractual | Todo movido a `previs/`; este archivo |
 | P2 · Cálculo móvil incorrecto | Corregido en `07` §1 (factor 256/81); revisadas las conclusiones en `04`, `05` y `07` |
 | P2 · P04 vertical no demuestra la intención | Paneo en tres tiempos: `07` §5, `06` §4, dibujado en `05`. Lectura pendiente de la animática vertical |

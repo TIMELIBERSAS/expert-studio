@@ -15,14 +15,14 @@ Laboratorio 0 (ES-0011), ronda 2.
 | 1. Guion de intención por tramo | Propuesto | `04-tabla-de-planos.md` §1 |
 | 2. Storyboard en fotogramas | Dibujado; centros comprobados por proyección | `05-storyboard.html` |
 | 3. Tabla de planos | Propuesta | `04-tabla-de-planos.md` |
-| 4. Blockout: `.blend` y su script | Script escrito, **sin ejecutar** | `blockout.py` |
-| 5. Trayectorias de cámara exportables | Fórmula y script de exportación escritos, **sin ejecutar** | `trayectoria.py`, `exportar.py`, `06-trayectorias-de-camara.md` |
-| 6. Animática horizontal y vertical | Script escrito, **sin ejecutar** | `animatica.py` |
+| 4. Blockout: `.blend` y su script | **Generado** el 2026-12-09 (ver `EJECUCION.md`) | `blockout.py` |
+| 5. Trayectorias de cámara exportables | **Exportadas y verificadas** (43 comprobaciones; ver `EJECUCION.md`) | `trayectoria.py`, `exportar.py`, `06-trayectorias-de-camara.md` |
+| 6. Animática horizontal y vertical | **Renderizadas**; falta la lectura por una persona ajena | `animatica.py` |
 | 7. Nota de ritmo y continuidad; lista de recursos | Propuestas | `04-tabla-de-planos.md` §3, §5 y §6 |
 
 Quién ejecuta: los scripts de Blender los corre el orquestador dentro de la jaula verificada en ES-0009; el especialista no ejecuta Blender. Comandos y orden en `TRASPASO.md`.
 
-Qué está comprobado de verdad a día de hoy: solo lo que no necesita Blender. `trayectoria.py` y `verificar.py` pasan ocho pruebas con datos sintéticos (`prueba_previs.py`). Ningún script de Blender se ha ejecutado todavía; pueden fallar en la primera vuelta.
+Qué está comprobado a día de hoy: `trayectoria.py` y `verificar.py` pasan ocho pruebas con datos sintéticos (`prueba_previs.py`), y los tres scripts de Blender se ejecutaron en la jaula el 2026-12-09 con código 0; lo exportado pasa el verificador (`EJECUCION.md`). Sigue sin comprobar la lectura visual por alguien ajeno y la repetibilidad byte a byte.
 
 Criterios de aceptación del laboratorio y su estado:
 
