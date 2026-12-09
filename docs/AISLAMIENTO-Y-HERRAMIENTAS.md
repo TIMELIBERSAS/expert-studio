@@ -8,9 +8,9 @@ Fecha: 2026-12-09. Máquina de prueba: Linux x86-64, bubblewrap del sistema, Ble
 
 ### Qué carpeta acepta
 
-Solo una carpeta **dentro** de una raíz desechable: `~/.cache/expert-studio/jaulas/` o un temporal privado del usuario bajo `/tmp` (modo 700). Se rechaza todo lo demás: el home, `~/.ssh`, `~/.config`, `/run/user/<uid>`, el repositorio, la propia raíz, enlaces simbólicos y rutas con algún componente ajeno o escribible por otros.
+Solo una carpeta **dentro** de `~/.cache/expert-studio/jaulas/`. Se rechaza todo lo demás: el home, `~/.ssh`, `~/.config`, `/run/user/<uid>`, `/tmp` y sus temporales, el repositorio y la propia raíz.
 
-La carpeta se abre una vez (`O_NOFOLLOW`), se valida sobre el descriptor abierto y se monta con `--bind-fd`: lo que se valida es lo que se monta. Blender se monta igual (`--ro-bind-fd`) y solo desde `~/.local/opt/blender*`; la variable `BLENDER_DIR` ya no existe.
+La ruta se abre componente a componente desde `/`, sin seguir enlaces (`openat` con `O_NOFOLLOW`), y cada comprobación se hace sobre el descriptor abierto, no sobre el nombre: dueño root o el usuario; no escribible por grupo ni otros hasta cruzar un directorio del usuario en modo 700 (a partir de ahí nadie más puede entrar); y todo lo que cuelga de la raíz autorizada, del usuario. El último descriptor es el que se monta (`--bind-fd`): lo validado es lo montado. Blender se valida y monta igual (`--ro-bind-fd`), solo desde `~/.local/opt/blender*`; la variable `BLENDER_DIR` ya no existe.
 
 ### Qué queda dentro
 
@@ -21,7 +21,7 @@ La carpeta se abre una vez (`O_NOFOLLOW`), se valida sobre el descriptor abierto
 | Home del anfitrión | No existe; `/home` solo contiene `jaula` (tmpfs) | Un archivo testigo creado en el home real no es visible; un enlace de `/work` al home no resuelve (`ENOENT`) |
 | Variables | `--clearenv` y cuatro variables fijas | Una variable canario del anfitrión no llega; las únicas extra son las que Blender se define apuntando a `/opt/blender/` |
 | Procesos | Espacio de PID propio | PID 1 es `bwrap` |
-| Terminal | `--new-session`, entrada desde `/dev/null` | Abrir `/dev/tty` da `ENXIO`; no hay descriptores heredados |
+| Canales y descriptores | `--new-session`; entrada desde `/dev/null`; salida y error por tuberías propias que `jaula.py` retransmite; los descriptores del invocador se cierran | Lanzada con un socket como entrada y salida y un descriptor extra abierto sobre el home: dentro, 0 es `/dev/null`, 1 y 2 son tuberías y no hay más descriptores ajenos; abrir `/dev/tty` da `ENXIO` |
 | Sistema | `/usr`, `/etc/alternatives`, `/etc/fonts`, `/etc/ld.so.cache` y `/opt/blender` de solo lectura | Escribir da `EROFS` |
 | Recursos | Tiempo máximo (`--tiempo`, 1800 s por defecto), sin volcados, ningún archivo mayor de 4 GB | Prueba de tiempo agotado |
 | GPU | No expuesta: Cycles en CPU | Limitación aceptada |
@@ -37,14 +37,15 @@ La carpeta se abre una vez (`O_NOFOLLOW`), se valida sobre el descriptor abierto
 | Dentro, con el Python de Blender 5.1.2 | 17 de 17 |
 | Render Cycles 256 px y exportación GLB | Código 0 |
 
-`tests/test_sandbox.py` repite en cada corrida: rechazos de carpetas sensibles, enlaces, temporales no privados y componentes escribibles por otros; la sonda con canario, testigo, enlace y socket de control; el control fuera de la jaula; y el tiempo agotado. La sonda con Blender se corre a mano (no hay Blender en todas las máquinas).
+`tests/test_sandbox.py` repite en cada corrida: rechazos de carpetas sensibles, de `/tmp`, de enlaces finales e intermedios y de rutas sin directorio privado; canales y descriptores del invocador; la sonda con canario, testigo, enlace y socket de control; el control fuera de la jaula; y el tiempo agotado. La sonda con Blender se corre a mano (no hay Blender en todas las máquinas).
 
 ### Lo que NO está demostrado
 
 - **No es una frontera contra código hostil.** No hay filtro seccomp y se comparte el núcleo con el anfitrión. Sirve para scripts propios; no para abrir `.blend`, complementos o modelos de terceros.
 - **Sin límite de memoria, CPU ni espacio total en disco** (solo tiempo y tamaño por archivo). Requeriría cgroups.
 - **`/usr` y `/etc/alternatives` enteros son legibles** y dependen de este anfitrión. No se auditó su contenido; no se afirma que carezcan de datos sensibles en otras máquinas.
-- **Carrera residual:** el montaje va por descriptor, pero la validación de componentes supone que nadie más que el usuario escribe en la raíz autorizada. Otro proceso del mismo usuario sí podría.
+- **Otro proceso del mismo usuario** puede escribir en la raíz autorizada y en la carpeta de trabajo: la jaula protege al anfitrión del script, no al script de otros procesos del usuario.
+- **Salida retransmitida:** lo que el script imprime llega al terminal o registro del invocador tal cual (incluidas secuencias de escape).
 - **Lo escrito en `/work` vuelve al anfitrión.** Revisarlo antes de versionarlo y no ejecutar fuera lo generado dentro. Un enlace creado dentro no se sigue en la jaula, pero sí lo seguiría un programa del anfitrión.
 - **Una sola máquina.** En otra distribución pueden cambiar las bibliotecas y hasta el resultado de la sonda.
 

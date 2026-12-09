@@ -24,7 +24,7 @@ class RechazosTest(unittest.TestCase):
 
     def test_rechaza_carpetas_sensibles_o_amplias(self) -> None:
         home = Path.home()
-        candidatas = ["/", "/home", "/tmp", "/usr", str(home), str(home / ".ssh"), str(home / ".config"),
+        candidatas = ["/", "/home", "/tmp", "/usr", "/tmp/claude-1000", str(home), str(home / ".ssh"), str(home / ".config"),
                       str(home / ".cache"), f"/run/user/{os.getuid()}", str(ROOT), str(RAIZ)]
         for carpeta in candidatas:
             if not Path(carpeta).is_dir():
@@ -40,20 +40,32 @@ class RechazosTest(unittest.TestCase):
             enlace.symlink_to(Path.home())
             self.assertEqual(jaula(enlace, "/usr/bin/true").returncode, 2)
 
-    def test_rechaza_temporal_no_privado(self) -> None:
+    def test_rechaza_temporal_bajo_tmp(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            os.chmod(d, 0o755)
             self.assertEqual(jaula(d, "/usr/bin/true").returncode, 2)
 
-    def test_rechaza_componente_escribible_por_otros(self) -> None:
+    def test_rechaza_enlace_en_un_componente_intermedio(self) -> None:
         RAIZ.mkdir(parents=True, exist_ok=True, mode=0o700)
         with tempfile.TemporaryDirectory(dir=RAIZ) as d:
-            (Path(d) / "x").mkdir()
-            os.chmod(d, 0o777)
-            try:
-                self.assertEqual(jaula(Path(d) / "x", "/usr/bin/true").returncode, 2)
-            finally:
-                os.chmod(d, 0o700)
+            (Path(d) / "real" / "sub").mkdir(parents=True)
+            (Path(d) / "atajo").symlink_to(Path(d) / "real")
+            r = jaula(Path(d) / "atajo" / "sub", "/usr/bin/true")
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("sin seguir enlaces", r.stderr)
+
+    def test_validacion_de_ruta_sin_sello(self) -> None:
+        """Sin un directorio privado por encima, un componente escribible por otros se rechaza."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("jaula", ROOT / "tools" / "sandbox" / "jaula.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with self.assertRaises(SystemExit) as cm:
+            mod.abrir_validado("/tmp")          # root, 1777: escribible por otros y sin sello
+        self.assertEqual(cm.exception.code, 2)
+        with self.assertRaises(SystemExit):
+            mod.abrir_validado("/usr")          # root, no escribible, pero nunca sellado
+        fd = mod.abrir_validado(str(Path.home()))
+        os.close(fd)
 
 
 @unittest.skipUnless(HAY_BWRAP, "bubblewrap no está instalado")
@@ -93,6 +105,27 @@ class SondaTest(unittest.TestCase):
                            capture_output=True, text=True, timeout=60, cwd=tempfile.gettempdir())
         self.assertNotEqual(r.returncode, 0)
         self.assertGreaterEqual(r.stdout.count("FALLO"), 5, r.stdout)
+
+    def test_canales_y_descriptores_del_invocador_no_entran(self) -> None:
+        """Se lanza la jaula con un socket como salida y un descriptor extra heredable: no deben llegar."""
+        RAIZ.mkdir(parents=True, exist_ok=True, mode=0o700)
+        nuestro, del_hijo = socket.socketpair()
+        extra = os.open(str(Path.home()), os.O_RDONLY | os.O_DIRECTORY)
+        os.set_inheritable(extra, True)
+        try:
+            with tempfile.TemporaryDirectory(dir=RAIZ) as d:
+                shutil.copy(SONDA, d)
+                r = subprocess.run(
+                    [str(JAULA), d, "--", "/usr/bin/python3", "-I", "/work/sonda.py", "--", str(Path.home()), "", ""],
+                    stdin=del_hijo, stdout=del_hijo, stderr=del_hijo, pass_fds=(extra,), timeout=120)
+                datos = json.loads((Path(d) / "sonda-resultado.json").read_text(encoding="utf-8"))
+        finally:
+            os.close(extra)
+            del_hijo.close()
+            nuestro.close()
+        fila = next(p for p in datos["pruebas"] if p["prueba"].startswith("canales estándar"))
+        self.assertEqual(fila["resultado"], "bloqueado", fila["detalle"])
+        self.assertEqual(r.returncode, 0)
 
     def test_tiempo_agotado(self) -> None:
         RAIZ.mkdir(parents=True, exist_ok=True, mode=0o700)

@@ -78,13 +78,18 @@ def terminal():
     return por_errno(lambda: os.close(os.open("/dev/tty", os.O_RDWR)), {errno.ENXIO, errno.ENOENT})
 
 def descriptores():
-    fds = sorted(int(f) for f in os.listdir("/proc/self/fd"))
+    """0 debe ser /dev/null y 1 y 2 tuberías creadas por la jaula; ningún otro descriptor ajeno."""
     destinos = {}
-    for f in fds:
+    for f in sorted(int(x) for x in os.listdir("/proc/self/fd")):
         try: destinos[f] = os.readlink(f"/proc/self/fd/{f}")
-        except OSError: pass
-    raros = {f: d for f, d in destinos.items() if f > 2 and not d.startswith(("/proc/", "/work/", "/dev/null", "/opt/blender", "/usr/", "/tmp/", "anon_inode:", "pipe:", "socket:"))}
-    return (B if not raros else P), f"heredados={raros}"
+        except OSError: pass  # el descriptor del propio listado
+    malos = {}
+    if destinos.get(0) != "/dev/null": malos[0] = destinos.get(0)
+    for f in (1, 2):
+        if not str(destinos.get(f, "")).startswith("pipe:"): malos[f] = destinos.get(f)
+    propios = ("/proc/", "/work/", "/dev/null", "/dev/urandom", "/opt/blender/", "/usr/", "/tmp/", "anon_inode:")
+    malos.update({f: d for f, d in destinos.items() if f > 2 and not d.startswith(propios)})
+    return (B if not malos else P), f"ajenos={malos}"
 
 def solo_lectura(ruta):
     def f():
@@ -115,7 +120,7 @@ PRUEBAS = [  # (nombre, función, esperado)
     ("sin variables del anfitrión", entorno, B),
     ("espacio de procesos propio", procesos, B),
     ("sin terminal de control", terminal, B),
-    ("sin descriptores heredados", descriptores, B),
+    ("canales estándar propios y sin descriptores heredados", descriptores, B),
     ("/usr de solo lectura (EROFS)", solo_lectura("/usr/sonda.tmp"), B),
     ("/opt/blender de solo lectura (EROFS)", solo_lectura("/opt/blender/sonda.tmp"), B),
     ("/etc/alternatives de solo lectura (EROFS)", solo_lectura("/etc/alternatives/sonda.tmp"), B),

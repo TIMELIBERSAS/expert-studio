@@ -3,20 +3,19 @@
 
 Uso: jaula.py [--tiempo SEG] <carpeta-de-trabajo> -- <comando> [args...]
 
-La carpeta de trabajo debe estar dentro de una raíz autorizada y desechable:
-  ~/.cache/expert-studio/jaulas/   (por defecto)
-  un directorio temporal privado del usuario bajo /tmp (modo 700)
-Se abre una sola vez y se monta por descriptor (bwrap --bind-fd): lo que se valida es lo que se monta.
+La carpeta de trabajo debe estar dentro de ~/.cache/expert-studio/jaulas/ (única raíz autorizada).
+Se abre componente a componente desde / sin seguir enlaces, se valida cada descriptor abierto y se
+monta ese mismo descriptor (bwrap --bind-fd): lo que se valida es lo que se monta.
 """
 import os
 import resource
 import stat
 import subprocess
 import sys
+import threading
 
-HOME = os.path.realpath(os.path.expanduser("~"))
+HOME = os.path.normpath(os.path.expanduser("~"))
 RAIZ = os.path.join(HOME, ".cache", "expert-studio", "jaulas")
-BLENDER_PERMITIDO = os.path.join(HOME, ".local", "opt", "blender")
 ENV = {"HOME": "/home/jaula", "PATH": "/opt/blender:/usr/bin:/bin", "LANG": "C.UTF-8", "TMPDIR": "/tmp"}
 
 
@@ -25,52 +24,46 @@ def fuera(msg: str) -> "NoReturn":
     sys.exit(2)
 
 
-def abrir_dir(ruta: str) -> tuple[int, str]:
-    """Abre el directorio sin seguir un enlace final y devuelve (fd, ruta real del fd abierto)."""
-    try:
-        fd = os.open(ruta, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
-    except OSError as e:
-        fuera(f"no se puede abrir {ruta}: {e.strerror}")
-    return fd, os.path.realpath(f"/proc/self/fd/{fd}")
+def abrir_validado(ruta: str, privado_desde: str | None = None) -> int:
+    """Abre `ruta` componente a componente desde `/`, sin seguir enlaces, y valida cada descriptor abierto.
 
+    Cada componente debe ser un directorio de root o del usuario. Hasta cruzar un directorio del usuario
+    en modo 700 («sellado») ninguno puede ser escribible por grupo ni otros; la ruta debe quedar sellada.
+    A partir de `privado_desde` (inclusive) todo debe ser del usuario. Devuelve el descriptor del último:
+    lo validado es exactamente lo que después se monta.
+    """
+    ruta = os.path.normpath(ruta)
+    if not os.path.isabs(ruta):
+        fuera(f"ruta no absoluta: {ruta}")
+    yo, banderas = os.getuid(), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    sellado = False  # ya se cruzó un directorio del usuario sin ningún permiso para grupo ni otros
 
-def cadena_segura(real: str, hasta: str) -> bool:
-    """Todos los componentes entre `hasta` y `real` son del usuario y no escribibles por otros."""
-    p = real
-    while True:
-        st = os.lstat(p)
-        if stat.S_ISLNK(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
-            return False
-        if p == hasta:
-            return True
-        nuevo = os.path.dirname(p)
-        if nuevo == p:
-            return False
-        p = nuevo
+    def comprobar(descriptor: int, donde: str) -> None:
+        nonlocal sellado
+        st = os.fstat(descriptor)
+        if st.st_uid not in (0, yo):
+            fuera(f"{donde} es de otro usuario")
+        if st.st_uid == yo and not stat.S_IMODE(st.st_mode) & 0o077:
+            sellado = True
+        # Bajo un directorio sellado nadie más puede entrar: sus permisos de grupo ya no importan.
+        if not sellado and st.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+            fuera(f"{donde} es escribible por otros y ningún directorio superior lo cierra")
+        if privado_desde and (donde == privado_desde or donde.startswith(privado_desde + os.sep)) and st.st_uid != yo:
+            fuera(f"{donde} no es del usuario")
 
-
-def validar_trabajo(fd: int, real: str) -> None:
-    st = os.fstat(fd)
-    if st.st_uid != os.getuid():
-        fuera("la carpeta de trabajo no es del usuario")
-    if real.startswith(RAIZ + os.sep):
-        if not cadena_segura(real, RAIZ):
-            fuera("algún componente de la ruta es un enlace, es ajeno o es escribible por otros")
-        return
-    if real.startswith("/tmp/"):
-        # bajo /tmp solo se acepta si el primer directorio propio y todo lo que cuelga es privado (700)
-        partes = real.split(os.sep)
-        for i in range(3, len(partes) + 1):
-            s = os.lstat(os.sep.join(partes[:i]))
-            if s.st_uid == os.getuid():
-                tope = os.sep.join(partes[:i])
-                if stat.S_IMODE(s.st_mode) & 0o077:
-                    fuera(f"{tope} no es privado (se exige modo 700)")
-                if not cadena_segura(real, tope):
-                    fuera("algún componente bajo /tmp es un enlace, es ajeno o es escribible por otros")
-                return
-        fuera("no hay un directorio privado del usuario en la ruta bajo /tmp")
-    fuera(f"carpeta fuera de las raíces autorizadas ({RAIZ}/ o un temporal privado bajo /tmp): {real}")
+    fd, actual = os.open("/", banderas), "/"
+    comprobar(fd, actual)
+    for parte in [x for x in ruta.split(os.sep) if x]:
+        try:
+            nuevo = os.open(parte, banderas, dir_fd=fd)
+        except OSError as e:
+            fuera(f"no se puede abrir {os.path.join(actual, parte)} sin seguir enlaces: {e.strerror}")
+        os.close(fd)
+        fd, actual = nuevo, os.path.join(actual, parte)
+        comprobar(fd, actual)
+    if not sellado:
+        fuera(f"ningún directorio de la ruta es privado del usuario (modo 700): {actual}")
+    return fd
 
 
 def main() -> None:
@@ -81,8 +74,10 @@ def main() -> None:
     if len(a) < 3 or a[1] != "--":
         fuera("uso: jaula.py [--tiempo SEG] <carpeta-de-trabajo> -- <comando> [args...]")
     os.makedirs(RAIZ, mode=0o700, exist_ok=True)
-    fd, real = abrir_dir(a[0])
-    validar_trabajo(fd, real)
+    trabajo = os.path.normpath(os.path.abspath(a[0]))
+    if not trabajo.startswith(RAIZ + os.sep):
+        fuera(f"la carpeta de trabajo debe estar dentro de {RAIZ}/ : {trabajo}")
+    fd = abrir_validado(trabajo, privado_desde=RAIZ)
     fds = [fd]
     args = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
             "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin",
@@ -93,19 +88,25 @@ def main() -> None:
             "--bind-fd", str(fd), "/work", "--chdir", "/work", "--hostname", "jaula"]
     for k, v in ENV.items():
         args += ["--setenv", k, v]
-    # Blender: solo una instalación bajo ~/.local/opt/blender*, del usuario y no escribible por otros.
-    # El enlace ~/.local/opt/blender puede apuntar a una carpeta versionada hermana; se valida el destino real.
+    # Blender: solo una instalación directamente bajo ~/.local/opt, del usuario. El nombre `blender`
+    # puede ser un enlace a una carpeta versionada hermana: se lee el enlace y se valida el destino.
     opt = os.path.join(HOME, ".local", "opt")
-    destino = os.path.realpath(BLENDER_PERMITIDO)
-    if os.path.dirname(destino) == opt and os.path.basename(destino).startswith("blender") and os.path.isdir(destino):
-        bfd, breal = abrir_dir(destino)
-        bst = os.fstat(bfd)
-        if (breal == destino and bst.st_uid == os.getuid() and not bst.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
-                and os.path.isfile(os.path.join(breal, "blender"))):
-            args += ["--ro-bind-fd", str(bfd), "/opt/blender"]
-            fds.append(bfd)
-        else:
-            fuera(f"la instalación de Blender no pasa la validación: {destino}")
+    nombre = "blender"
+    try:
+        destino = os.readlink(os.path.join(opt, nombre))
+        nombre = destino if os.sep not in destino else os.path.basename(destino) if os.path.dirname(destino) == opt else ""
+    except OSError:
+        pass
+    if nombre.startswith("blender") and os.path.isdir(os.path.join(opt, nombre)):
+        bfd = abrir_validado(os.path.join(opt, nombre), privado_desde=opt)
+        try:
+            ejecutable = os.stat("blender", dir_fd=bfd, follow_symlinks=False)
+        except OSError:
+            fuera("la instalación de Blender no contiene el ejecutable")
+        if not stat.S_ISREG(ejecutable.st_mode) or ejecutable.st_uid != os.getuid():
+            fuera("el ejecutable de Blender no pasa la validación")
+        args += ["--ro-bind-fd", str(bfd), "/opt/blender"]
+        fds.append(bfd)
     for f in fds:
         os.set_inheritable(f, True)
 
@@ -113,12 +114,36 @@ def main() -> None:
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 30, 4 << 30))  # ningún archivo > 4 GB
 
-    try:
-        r = subprocess.run(args + ["--"] + a[2:], pass_fds=fds, preexec_fn=limites, stdin=subprocess.DEVNULL, timeout=tiempo)
-    except subprocess.TimeoutExpired:
-        fuera(f"tiempo agotado ({tiempo} s)")
-    sys.exit(r.returncode)
+    # Canales estándar: la jaula nunca recibe los del invocador (podrían ser un socket o un terminal).
+    # Entrada desde /dev/null; salida y error por tuberías propias que este proceso retransmite.
+    p = subprocess.Popen(args + ["--"] + a[2:], pass_fds=fds, preexec_fn=limites, close_fds=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    for f in fds:
+        os.close(f)
 
+    def retransmitir(origen, destino: int) -> None:
+        while True:
+            bloque = origen.read1(65536)
+            if not bloque:
+                return
+            try:
+                os.write(destino, bloque)
+            except OSError:
+                return
+
+    hilos = [threading.Thread(target=retransmitir, args=(p.stdout, 1), daemon=True),
+             threading.Thread(target=retransmitir, args=(p.stderr, 2), daemon=True)]
+    for h in hilos:
+        h.start()
+    try:
+        codigo = p.wait(timeout=tiempo)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        p.wait()
+        fuera(f"tiempo agotado ({tiempo} s)")
+    for h in hilos:
+        h.join(timeout=5)
+    sys.exit(codigo)
 
 if __name__ == "__main__":
     main()
