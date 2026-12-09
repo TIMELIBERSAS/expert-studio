@@ -22,6 +22,7 @@ Estado: **protocolos pendientes, sin ejecutar** (ES-0010, 2026-12-09). Aún no h
 6. **Veredicto de la skill, en dos fases.**
    - *Exploración (3 repeticiones por brazo):* solo produce «hay señal» o «no hay señal». **Nunca aprueba.** Sin señal, la skill queda `reforzar` o `retired`.
    - *Confirmación (8 repeticiones nuevas por brazo, solo si hubo señal):* la regla se escribe antes de correr y es esta: prueba exacta de Fisher a una cola sobre «supera el umbral / no lo supera», con p < 0,05. Con 8 por brazo eso equivale, por ejemplo, a B 7 de 8 frente a A 2 de 8 (p = 0,020); B 7 frente a A 3 no alcanza (p = 0,059). Además B no puede costar más del 25 % adicional (provisional). Solo entonces `approved`.
+   - *Resultado binario de una repetición:* «supera» solo si pasa **todas** las pruebas numeradas de la tabla de ese caso, con los umbrales congelados por escrito antes de la confirmación (los «provisional» se fijan con lo visto en la exploración y ya no se mueven). Si un archivo tiene dos casos, cada caso es una evaluación aparte, con su propia tabla de contingencia y su skill. Una prueba que no se pudo medir cuenta como no superada. Las comprobaciones manuales y la comparativa artística no entran en este cómputo: se informan aparte y solo pueden vetar una aprobación, nunca concederla.
    - Sin diferencia que pase esa regla, la skill no se aprueba aunque «parezca útil». El cambio de `eval_status` en `registry/skills.tsv` lo hace quien administra el registro, con `resultados.tsv` como evidencia.
 
 ## Lo que falta para poder ejecutarlas
