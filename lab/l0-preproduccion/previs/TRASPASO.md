@@ -45,7 +45,7 @@ Conforme a `docs/CONTRATO-PAQUETE-ARTISTICO.md`, sección «Propiedad y traspaso
 | `planos/L0-P01-16x9.png` … `L0-P05-16x9.png` (5) | `animatica.py --formato 16x9` |
 | `planos/L0-P01-9x16.png` … `L0-P05-9x16.png`, más `L0-P04a-9x16.png` y `L0-P04c-9x16.png` (7) | `animatica.py --formato 9x16` |
 
-**Binarios.** `.gitignore` de esta carpeta excluye `*.blend`, `*.glb`, `*.mp4`, `*.png` y `planos/`. No se versionan hasta que se revisen y se decida la política de binarios (regla 6 del contrato). `camaras.json` es texto y no está excluido, pero tampoco se versiona en esta entrega: todavía no existe.
+**Binarios.** `.gitignore` de esta carpeta excluye `*.blend`, `*.glb`, `*.mp4`, `*.png` y `planos/`. No se versionan hasta que se revisen y se decida la política de binarios (regla 6 del contrato). `camaras.json` es texto y no está excluido, pero tampoco se versiona en esta entrega: se regenera con `exportar.py` (365 KB) y queda en la carpeta de la jaula.
 
 ### Nombres que son interfaz
 
@@ -80,7 +80,7 @@ python3 -m unittest discover -s lab/l0-preproduccion/previs -p "prueba_*.py"
 
 Resultado en esta entrega: 18 pruebas, todas pasan. Dos de ellas no afirman nada: imprimen dónde cae cada cosa en cada encuadre y el informe del verificador con datos sintéticos.
 
-Con datos correctos, `verificar.py` debería dar ahora 52 comprobaciones bien (eran 43): seis de la llegada a C, dos de despeje y una más de encuadre. Es la cuenta con datos sintéticos; la real la dará la próxima ejecución.
+`verificar.py` da 52 comprobaciones bien (eran 43): seis de la llegada a C, dos de despeje y una más de encuadre. Es la cuenta real de la segunda ejecución con los datos exportados, y coincide con la de los datos sintéticos.
 
 ## 3. Qué está comprobado y qué no
 
@@ -90,8 +90,8 @@ Con datos correctos, `verificar.py` debería dar ahora 52 comprobaciones bien (e
 | La orientación calculada mira al punto de mira y no tiene alabeo | Comprobado (prueba automática) |
 | El verificador acepta datos correctos y rechaza posición desplazada, claves simplificadas, archivo ausente, llegada a C mal encuadrada y cámara a menos de 1,5 m de un volumen | Comprobado con datos sintéticos |
 | El centro del protagonista cae en cuadro en los doce encuadres | Comprobado por proyección con la fórmula |
-| En la llegada a C (9:16, fotograma 461) caben el pórtico entero, su hueco, la pieza que llega y el núcleo | Comprobado por proyección con la fórmula; con la cámara exportada lo comprobará la sección F |
-| La cámara no pasa a menos de 1,5 m de ningún volumen (mínimo 2,09 m, al Mundo C, fotograma 566) | Comprobado con la fórmula en los 577 fotogramas; con las posiciones exportadas lo comprobará la sección G |
+| En la llegada a C (9:16, fotograma 461) caben el pórtico entero, su hueco, la pieza que llega y el núcleo | Comprobado con la cámara exportada (sección F, segunda ejecución) y visto en el fotograma |
+| La cámara no pasa a menos de 1,5 m de ningún volumen (mínimo 2,09 m, al Mundo C, fotograma 566) | Comprobado con las posiciones exportadas en los 577 fotogramas de cada formato (sección G, segunda ejecución) |
 | Ninguna proyección informada es `NaN` ni infinita; detrás de la cámara se informa «fuera de cuadro» | Comprobado (prueba automática) |
 | Error de interpolación entre muestras: 0,19 mm; 0,12 px en horizontal y 0,31 px en vertical | Medido sobre un GLB **sintético**, no sobre el exportado por Blender |
 | `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** con el código de la ronda 3 (código 0; Workbench sin pantalla) |

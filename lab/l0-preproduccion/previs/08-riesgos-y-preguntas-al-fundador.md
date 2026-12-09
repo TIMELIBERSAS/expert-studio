@@ -18,7 +18,7 @@ Laboratorio 0 (ES-0011), ronda 3.
 | 2. Storyboard en fotogramas | Dibujado; centros comprobados por proyección | `05-storyboard.html` |
 | 3. Tabla de planos | Propuesta | `04-tabla-de-planos.md` |
 | 4. Blockout: `.blend` y su script | **Generado** el 2026-12-09 (ver `EJECUCION.md`) | `blockout.py` |
-| 5. Trayectorias de cámara exportables | **Exportadas y verificadas** (43 comprobaciones; ver `EJECUCION.md`) | `trayectoria.py`, `exportar.py`, `06-trayectorias-de-camara.md` |
+| 5. Trayectorias de cámara exportables | **Exportadas y verificadas** (52 comprobaciones en la segunda ejecución; ver `EJECUCION.md`) | `trayectoria.py`, `exportar.py`, `06-trayectorias-de-camara.md` |
 | 6. Animática horizontal y vertical | **Renderizadas**; falta la lectura por una persona ajena | `animatica.py` |
 | 7. Nota de ritmo y continuidad; lista de recursos | Propuestas | `04-tabla-de-planos.md` §3, §5 y §6 |
 
@@ -32,7 +32,7 @@ Criterios de aceptación del laboratorio y su estado:
 |---|---|
 | Un protagonista por plano, espacio negativo, continuidad espacial | Por evaluar sobre los fotogramas de `planos/` con la ficha del documento 02 |
 | Un revisor de otro proveedor describe la animática sin leer el guion | Pendiente de la animática. El revisor es Codex |
-| El script regenera el blockout con código 0, en segundo plano, aislado y sin red | Pendiente de la primera ejecución |
+| El script regenera el blockout con código 0, en segundo plano, aislado y sin red | Cumplido: código 0 en la jaula en las dos ejecuciones (`EJECUCION.md`) |
 | La versión vertical mantiene al protagonista en cuadro | Centros comprobados por proyección en los doce encuadres; contornos y movimiento, pendientes de la animática |
 
 Presupuesto del laboratorio: vueltas de refinamiento consumidas, cero de cinco (la primera empieza cuando se ejecute `blockout.py`). Tiempo y tokens: no hay medición con herramienta que anotar; los registra el orquestador.
@@ -45,7 +45,7 @@ Probabilidad e impacto son estimación propia, no medición.
 |---|---|---|---|---|---|
 | R1 | La metáfora «orden = tiempo liberado» se lee solo como «ordenar» | Media | Alto | Prueba de lectura del documento 03, §7, con tres personas | Apoyarla con el texto de la página, o cambiar de alternativa |
 | R2 | P04 no pasa la prueba de un protagonista: fila, núcleo y tres mundos en el mismo cuadro | Alta | Alto | Ficha del documento 02 sobre el fotograma | Apagar más los mundos; sacar el Mundo A del cuadro; como último recurso, partir P04 en dos planos |
-| R3 | P04 vertical: el paneo en tres tiempos no se lee como «de un mundo a otro por el centro». **Ocurrió en parte** en la primera ejecución: el tercer tiempo no dejaba reconocer el destino. Corregido en la ronda 3 (documento 07, §5), sin ver todavía el fotograma nuevo | Media | Alto | Fotograma `L0-P04c-9x16.png` regenerado y animática vertical vista por alguien sin contexto | Si el pórtico aún no se lee: lente más cerrada en ese tiempo; después, segunda curva de cámara para ese tramo |
+| R3 | P04 vertical: el paneo en tres tiempos no se lee como «de un mundo a otro por el centro». **Ocurrió en parte** en la primera ejecución: el tercer tiempo no dejaba reconocer el destino. Corregido en la ronda 3 (documento 07, §5); en el fotograma regenerado el pórtico se reconoce entero con las piezas ante su hueco (orquestador y revisor, ronda 4). Falta la lectura en movimiento | Media | Alto | Fotograma `L0-P04c-9x16.png` regenerado y animática vertical vista por alguien sin contexto | Si el pórtico aún no se lee: lente más cerrada en ese tiempo; después, segunda curva de cámara para ese tramo |
 | R4 | La lente se abre de 40 a 24 mm entre P03 y P04 mientras la cámara se acerca: puede parecer un efecto de zoom | Media | Medio | Animática | Repartir la apertura en todo el intervalo; o quedarse en 28 mm y aceptar menos marco |
 | R5 | Tangencias: núcleo contra A en P02 vertical; A detrás de B en el primer tiempo de P04 vertical; **nueva en la ronda 3**, C pegado al núcleo en el borde izquierdo de P02 (los dos formatos). La de C detrás de B en P03 debería haber desaparecido al mover C, por confirmar | Alta | Bajo | Fotogramas de `planos/` | Mover puntos de mira |
 | R6 | La cámara pasaba a 0,35 m del Mundo C antes de P05. **Resuelto en la ronda 3**: C se movió (el ancla P04 no); el mínimo es 2,09 m y `verificar.py` falla si baja de 1,5 m | — | — | `verificar.py`, sección G | — |
@@ -70,7 +70,7 @@ Probabilidad e impacto son estimación propia, no medición.
 
 - **La imagen en movimiento existe pero nadie ajeno la ha juzgado.** Las dos animáticas están renderizadas; el ritmo, los relevos de luz y la continuidad siguen siendo hipótesis hasta que las vea alguien de fuera del equipo. A mirar en concreto: el cruce del dintel de C ante el núcleo hacia el fotograma 540.
 - **Los encuadres del storyboard son dibujos.** Los centros coinciden con la proyección de la fórmula; lo demás es estimación.
-- **Ningún script de Blender se ha ejecutado.** Es código sin probar contra Blender 5.1.
+- **Los scripts se han ejecutado dos veces, en una sola máquina** (Blender 5.1.2, jaula, sin GPU), siempre con código 0. No se ha probado en otra máquina ni otra versión.
 - **No se abrió el storyboard en un navegador** ni se pasó por un validador de HTML o de accesibilidad. Está escrito para ser accesible (texto alternativo por dibujo, descripción en texto, niveles distinguibles sin color), pero no está comprobado.
 - **Fuentes leídas en parte.** De glTF: los esquemas JSON citados y la sección de animaciones de la especificación, literales; el resto no. De WCAG 2.2: nombres y niveles de los criterios citados vienen de un resumen automático.
 - **Lo de ScreenSkills** viene de `docs/CREATIVE-ENGINEERING.md`, que ya advierte que sus páginas no se pudieron abrir.
@@ -94,7 +94,7 @@ Ninguna de las cinco bloquea la ejecución del laboratorio.
 
 ## 5. Siguiente paso
 
-1. El orquestador vuelve a ejecutar los scripts en el orden de `TRASPASO.md` (el código cambió en la ronda 3) y devuelve la salida.
+1. Hecho: el orquestador volvió a ejecutar los scripts con el código de la ronda 3 (segunda ejecución en `EJECUCION.md`).
 2. Se corrige lo que falle y se comparan los fotogramas de `planos/` con el storyboard (R3, R5, R7, R17, R21), empezando por `L0-P04c-9x16.png`.
 3. Codex describe las dos animáticas sin leer el guion y rellena la ficha del documento 02.
 4. Prueba de lectura con tres personas (R1).
