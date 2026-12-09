@@ -152,6 +152,14 @@ class GltfTest(unittest.TestCase):
         # ES-0012: la CLI y su cadena (caporal -> glob -> minimatch) no vuelven al árbol.
         nombres = {ruta.split("node_modules/")[-1] for ruta in lock if ruta}
         self.assertFalse(nombres & {"glob", "minimatch", "@donmccurdy/caporal", "@gltf-transform/cli"}, nombres)
+        # La variante WebAssembly se impone en la instalación y el optimizador no resuelve recursos externos.
+        npmrc = (base / ".npmrc").read_text(encoding="utf-8").split()
+        self.assertIn("cpu=wasm32", npmrc)
+        self.assertIn("ignore-scripts=true", npmrc)
+        opt = (base / "optimizar.mjs").read_text(encoding="utf-8")
+        self.assertIn("readBinary(", opt)
+        self.assertNotIn("io.read(", opt)
+        self.assertIn(".endsWith('.node')", opt)
         # Los binarios nativos de sharp solo pueden figurar como opcionales (se instala con --cpu=wasm32).
         for ruta, datos in lock.items():
             if "/@img/sharp-" in ruta:

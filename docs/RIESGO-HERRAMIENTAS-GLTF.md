@@ -8,14 +8,14 @@ Fecha: 2026-12-09. Fuentes: base de advisories de GitHub (`gh api /advisories/<i
 
 | Advisory | Paquete | Afecta | Corregido en | Qué es | Condición de explotación |
 |---|---|---|---|---|---|
-| GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) | glob | ≥ 9.0.0 < 13.0.7 | 13.0.7 | Un recorrido cancelado con `AbortSignal` sigue leyendo directorios | Quien llama usa `signal` para acotar el recorrido |
+| GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) | glob | ≥ 9.0.0 < 13.0.7; y 14.0.0–14.0.1 | 13.0.7; 14.0.2 | Un recorrido cancelado con `AbortSignal` sigue leyendo directorios | Quien llama usa `signal` para acotar el recorrido |
 | GHSA-c6wh-w8c3-cv3g (CVE-2026-144291) | glob | ≤ 14.0.5 | 14.0.6 | La opción `ignore` con ruta absoluta se anula si `root`/`cwd` contiene llaves | Quien llama usa `ignore` y la carpeta tiene `{}` en el nombre |
 | GHSA-g3hv-75wg-m249 (CVE-2026-118764) | minimatch | ≥ 7.0.0 < 11.0.1 | 11.0.1 | Un patrón hostil dispara un cálculo cuadrático (denegación de servicio) | El atacante controla el **patrón** |
 | GHSA-c859-jr93-m5j4 (CVE-2026-140006, CVSS 5,4) | minimatch | ≥ 7.4.0 ≤ 11.0.7 | 11.0.8 | `escape()` no escapa `!` ni `#` iniciales ni ciertas barras | Quien llama usa `escape()` con texto no confiable |
 
 **Por dónde entran:** un solo camino, `@gltf-transform/cli` → `@donmccurdy/caporal` 0.0.10 → `glob` ^10.3.3 → `minimatch` ^9.0.4. No hay versión 10.x de `glob` corregida.
 
-**Uso real en el código instalado:** `caporal` llama a `glob` una vez (`caporal.modern.js:2033`), con un patrón fijo (`**/*.{js,ts}`), sin `signal`, sin `ignore` y sin `escape()`, y solo en la función de descubrimiento de comandos por carpeta; no encontré que la CLI de glTF Transform use esa función. `micromatch` (que la CLI usa para filtrar nombres) es otro paquete y no está afectado. **Conclusión: ninguna de las cuatro condiciones se cumple en nuestro uso.** El riesgo práctico era bajo; aun así, no hace falta aceptarlo (ver §3).
+**Uso real en el código instalado:** `caporal` llama a `glob` una vez (`caporal.modern.js:2033`), con un patrón fijo (`**/*.{js,ts}`), sin `signal`, sin `ignore` y sin `escape()`, y solo en la función de descubrimiento de comandos por carpeta; no encontré que la CLI de glTF Transform use esa función. `micromatch` (que la CLI usa para filtrar nombres) es otro paquete y no está afectado. **Conclusión, limitada a esta inspección del camino descrito (no es una prueba exhaustiva):** no encontré que se cumpla ninguna de las cuatro condiciones en nuestro uso. La exposición práctica era baja; aun así, no hace falta aceptarla (ver §3).
 
 ## 2. El binario de `sharp`
 
@@ -38,11 +38,15 @@ Fecha: 2026-12-09. Fuentes: base de advisories de GitHub (`gh api /advisories/<i
 
 **Se adopta D.** Cambios: `tools/gltf/package.json` fija `@gltf-transform/core`, `extensions`, `functions` 4.5.1, `meshoptimizer` 1.2.0 y `gltf-validator` 2.0.0-dev.3.10; `tools/gltf/optimizar.mjs` sustituye a la CLI (deduplicar, podar, soldar, reordenar, cuantizar, comprimir con meshopt). Desaparecen `caporal`, `glob`, `minimatch`, `listr2`, `prompts` y otros ≈ 150 paquetes.
 
-Por qué WebAssembly reduce el riesgo del binario: el mismo libvips corre dentro de la máquina virtual de Node, sin acceso directo a memoria del proceso ni a llamadas del sistema; un fallo en un decodificador queda contenido ahí, y además dentro de la jaula (sin red, sin home). Sigue siendo código precompilado que no leemos.
+Por qué WebAssembly reduce la superficie (no es una garantía): el mismo libvips corre dentro de la máquina virtual de Node, sin llamadas directas al sistema. Eso depende del runtime y de las funciones que se le importan; no evita la corrupción dentro de su propia memoria, el agotamiento de recursos ni un fallo del runtime. Las defensas reales siguen siendo la jaula y no procesar imágenes de terceros. Sigue siendo código precompilado que no leemos.
+
+**La variante WebAssembly se impone, no se supone:** `tools/gltf/.npmrc` fija `cpu=wasm32` e `ignore-scripts=true` (probado: `npm ci` sin banderas instala 0 archivos `.node`), y `optimizar.mjs` se niega a ejecutar (código 3) si encuentra algún `.node` bajo `node_modules` (probado instalando a propósito la variante nativa). El lockfile sigue listando los binarios nativos como opcionales: quien copie el lockfile sin el `.npmrc` los instalaría, y entonces el script no corre.
+
+**GLB hostil:** `optimizar.mjs` comprueba la cabecera binaria y lee con `readBinary()`, que no resuelve recursos externos. Probado en la jaula con tres archivos hostiles (imagen con URI relativa a un archivo local, buffer con ruta absoluta, y JSON renombrado a `.glb`): los tres se rechazan y el archivo señuelo no aparece en ninguna salida.
 
 ## 4. Riesgo residual tras el cambio
 
-- **0 vulnerabilidades conocidas** hoy (`npm audit`, 2026-12-09). Es una foto: `tests/test_sandbox.py` impide que vuelvan `glob`, `minimatch` o `caporal` al lockfile, pero no consulta advisories nuevos (necesitaría red).
+- **0 vulnerabilidades conocidas** hoy (`npm audit`, 2026-12-09). Es una foto: `tests/test_sandbox.py` comprueba metadatos del lockfile (que no vuelvan `glob`, `minimatch`, `caporal` ni la CLI; integridad declarada; sin scripts de instalación), que el `.npmrc` fija WebAssembly y que el optimizador usa `readBinary()`. No verifica criptográficamente los paquetes, no instala nada y no consulta advisories nuevos (necesitaría red): la instalación real y los GLB hostiles se probaron a mano, como se indica arriba.
 - **`sharp` en WebAssembly sigue siendo precompilado.** Mitigación: jaula, texturas propias, y no procesar imágenes de terceros sin revisarlas.
 - **No probado:** operaciones de textura con la variante WebAssembly (ningún recurso las necesita aún); rendimiento frente al nativo; compresión Draco y KTX2 (no incluidas; KTX2 exigiría otra herramienta externa).
 - **`npm ci` sigue necesitando red** y confía en el registro y en la integridad del lockfile.

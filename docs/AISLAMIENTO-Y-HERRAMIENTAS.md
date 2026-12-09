@@ -75,16 +75,16 @@ Desde ES-0012 no se usa `@gltf-transform/cli`: traía cuatro vulnerabilidades mo
 ## 4. Instalación reproducible
 
 ```bash
-mkdir -p ~/.cache/expert-studio/jaulas/<tarea>/gltf && cp tools/gltf/package*.json tools/gltf/*.mjs ~/.cache/expert-studio/jaulas/<tarea>/gltf/
-(cd ~/.cache/expert-studio/jaulas/<tarea>/gltf && npm ci --ignore-scripts --cpu=wasm32 --no-audit --no-fund)   # único paso con red
+mkdir -p ~/.cache/expert-studio/jaulas/<tarea>/gltf && cp tools/gltf/package*.json tools/gltf/.npmrc tools/gltf/*.mjs ~/.cache/expert-studio/jaulas/<tarea>/gltf/
+(cd ~/.cache/expert-studio/jaulas/<tarea>/gltf && npm ci)   # único paso con red; .npmrc fija cpu=wasm32 e ignore-scripts
 tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/optimizar.mjs /work/a.glb /work/b.glb
 tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/validar.mjs /work/b.glb
 ```
 
-Nada global. `node_modules/` no se versiona. `--cpu=wasm32` evita los binarios nativos de `sharp`.
+Nada global. `node_modules/` no se versiona. El `.npmrc` evita los binarios nativos de `sharp`; si aun así hubiera alguno, `optimizar.mjs` se niega a ejecutar.
 
 ## 5. Estado y decisiones
 
 - Jaula: las 17 comprobaciones pasan en esta máquina. Es un aislamiento para scripts propios, con los límites de §1; no una garantía general.
-- Herramientas glTF: 0 vulnerabilidades conocidas y sin binario nativo desde ES-0012; uso condicionado a la jaula.
+- Herramientas glTF: 0 vulnerabilidades conocidas en `npm audit` (2026-12-09) y sin binario nativo **si se instala con el `.npmrc` del repositorio** (el optimizador lo comprueba al arrancar); uso condicionado a la jaula.
 - **Pendiente del fundador:** si el riesgo residual (código precompilado en WebAssembly, jaula sin seccomp ni cgroups) basta para el Laboratorio 1 o se exige además un contenedor con imagen fijada.
