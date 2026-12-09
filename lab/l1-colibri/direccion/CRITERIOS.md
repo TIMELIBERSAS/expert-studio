@@ -4,7 +4,7 @@ Fecha: 2026-12-09. Autor: `art-director` (Claude Fable 5.2, solo lectura); archi
 
 ## 1. Qué dice el isotipo
 
-Es un colibrí de perfil, detenido en el aire, hecho de tres gestos: un pico recto y horizontal, un ala en abanico que sube hacia atrás y un cuerpo en S que se bifurca abajo en una cola de pluma y un tentáculo enroscado con ventosas. La tensión es precisión contra alcance: el pico apunta a un solo lugar, mientras el tentáculo agarra y sostiene varias cosas. No es un híbrido monstruoso: el tentáculo nace de la misma curva que el cuerpo y solo se descubre en la segunda mirada. Promete ligereza que sostiene mucho por debajo, con carácter sobrio, gráfico y nada tierno. La versión simplificada confirma la jerarquía: sin ventosas sigue siendo él, así que la silueta manda sobre el detalle.
+Es un colibrí de perfil, detenido en el aire, hecho de tres gestos: un pico recto y horizontal, un ala en abanico que sube hacia atrás y un cuerpo en S que se bifurca abajo en una cola de pluma y un tentáculo enroscado con ventosas. La tensión es precisión contra alcance: el pico apunta a un solo lugar, mientras el tentáculo agarra y sostiene varias cosas. No es un híbrido monstruoso: el tentáculo nace de la misma curva que el cuerpo y en el isotipo plano se descubre en la segunda mirada (si en 3D debe ser así es la pregunta 2 al fundador). Promete ligereza que sostiene mucho por debajo, con carácter sobrio, gráfico y nada tierno. La versión simplificada confirma la jerarquía: sin ventosas sigue siendo él, así que la silueta manda sobre el detalle.
 
 ## 2. Irrenunciables del paso a 3D
 
