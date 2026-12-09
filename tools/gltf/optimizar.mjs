@@ -1,5 +1,6 @@
 // Optimiza un GLB con la biblioteca glTF Transform, sin la CLI (solo geometría).
-// Defensas: (1) se niega a correr si hay binarios nativos instalados (debe ser la variante WebAssembly);
+// Defensas: (1) bloquea process.dlopen antes de importar nada: ningún .node puede cargarse; además avisa
+// pronto si ve binarios nativos en su node_modules (debe ser la variante WebAssembly);
 // (2) solo acepta un GLB binario real y lo lee con readBinary(), que no resuelve recursos externos.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -20,6 +21,10 @@ if (binarios.length) {
   console.error(`optimizar.mjs: hay binarios nativos instalados (${binarios[0]}). Reinstala con: npm ci --ignore-scripts --cpu=wasm32`);
   process.exit(3);
 }
+// Control real, independiente de cómo se instaló o de dónde resuelva Node los paquetes (enlaces,
+// node_modules de carpetas superiores, variables npm_config_*): a partir de aquí cargar cualquier
+// complemento nativo falla. El rastreo anterior solo sirve para dar un mensaje claro y temprano.
+process.dlopen = () => { throw new Error('optimizar.mjs: carga de complemento nativo bloqueada'); };
 const [, , entrada, salida] = process.argv;
 if (!entrada?.endsWith('.glb') || !salida?.endsWith('.glb')) { console.error('uso: optimizar.mjs entrada.glb salida.glb'); process.exit(2); }
 const bytes = new Uint8Array(readFileSync(entrada));

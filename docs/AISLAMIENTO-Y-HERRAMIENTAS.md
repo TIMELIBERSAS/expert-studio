@@ -81,10 +81,10 @@ tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /w
 tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/validar.mjs /work/b.glb
 ```
 
-Nada global. `node_modules/` no se versiona. El `.npmrc` evita los binarios nativos de `sharp`; si aun así hubiera alguno, `optimizar.mjs` se niega a ejecutar.
+Nada global. `node_modules/` no se versiona. El `.npmrc` evita los binarios nativos de `sharp` en el caso normal (las variables `npm_config_*` del entorno lo anulan); el control real es que `optimizar.mjs` bloquea la carga de cualquier complemento nativo al arrancar.
 
 ## 5. Estado y decisiones
 
 - Jaula: las 17 comprobaciones pasan en esta máquina. Es un aislamiento para scripts propios, con los límites de §1; no una garantía general.
-- Herramientas glTF: 0 vulnerabilidades conocidas en `npm audit` (2026-12-09) y sin binario nativo **si se instala con el `.npmrc` del repositorio** (el optimizador lo comprueba al arrancar); uso condicionado a la jaula.
+- Herramientas glTF: 0 vulnerabilidades conocidas en `npm audit` (2026-12-09) y el optimizador bloquea la carga de binarios nativos al arrancar, se haya instalado como se haya instalado; uso condicionado a la jaula.
 - **Pendiente del fundador:** si el riesgo residual (código precompilado en WebAssembly, jaula sin seccomp ni cgroups) basta para el Laboratorio 1 o se exige además un contenedor con imagen fijada.

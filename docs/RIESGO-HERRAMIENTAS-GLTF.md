@@ -40,7 +40,11 @@ Fecha: 2026-12-09. Fuentes: base de advisories de GitHub (`gh api /advisories/<i
 
 Por qué WebAssembly reduce la superficie (no es una garantía): el mismo libvips corre dentro de la máquina virtual de Node, sin llamadas directas al sistema. Eso depende del runtime y de las funciones que se le importan; no evita la corrupción dentro de su propia memoria, el agotamiento de recursos ni un fallo del runtime. Las defensas reales siguen siendo la jaula y no procesar imágenes de terceros. Sigue siendo código precompilado que no leemos.
 
-**La variante WebAssembly se impone, no se supone:** `tools/gltf/.npmrc` fija `cpu=wasm32` e `ignore-scripts=true` (probado: `npm ci` sin banderas instala 0 archivos `.node`), y `optimizar.mjs` se niega a ejecutar (código 3) si encuentra algún `.node` bajo `node_modules` (probado instalando a propósito la variante nativa). El lockfile sigue listando los binarios nativos como opcionales: quien copie el lockfile sin el `.npmrc` los instalaría, y entonces el script no corre.
+**La variante WebAssembly se exige al ejecutar, no se supone por la instalación:**
+
+- *Control real:* `optimizar.mjs` sustituye `process.dlopen` por una función que falla antes de importar ninguna dependencia. Ningún complemento nativo puede cargarse, venga de donde venga (enlace simbólico, `node_modules` de una carpeta superior o instalación con otras banderas). Probado instalando a propósito la variante nativa y saltándose el rastreo: la ejecución falla.
+- *Ayudas, no garantías:* `tools/gltf/.npmrc` fija `cpu=wasm32` e `ignore-scripts=true` (con él, `npm ci` instala 0 archivos `.node`), pero las variables de entorno `npm_config_cpu` y `npm_config_ignore_scripts` prevalecen sobre el archivo; y el rastreo de `.node` al arrancar solo mira el `node_modules` local sin seguir enlaces: da un mensaje claro en el caso habitual, nada más.
+- La instalación (`npm ci`) corre fuera de la jaula y con red: si alguien la hace con `ignore-scripts` desactivado, los scripts de instalación se ejecutarían. Hoy ningún paquete del lockfile declara scripts, y una prueba lo vigila.
 
 **GLB hostil:** `optimizar.mjs` comprueba la cabecera binaria y lee con `readBinary()`, que no resuelve recursos externos. Probado en la jaula con tres archivos hostiles (imagen con URI relativa a un archivo local, buffer con ruta absoluta, y JSON renombrado a `.glb`): los tres se rechazan y el archivo señuelo no aparece en ninguna salida.
 

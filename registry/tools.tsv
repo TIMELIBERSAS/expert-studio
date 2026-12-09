@@ -1,7 +1,7 @@
 id	origin	status	version	license	audit_status	scope	notes
 blender	https://www.blender.org	installed_by_user	5.1.2	GPL	sandbox_probe_17_of_17_2026-12-09	segundo plano, aislado, sin red	solo mediante tools/sandbox/jaula.sh y scripts propios; sin seccomp ni cgroups; GPU no expuesta
 bubblewrap	paquete del sistema	installed_by_system	0.13.1 (requiere --bind-fd)	LGPL-2.0-or-later (sin verificar)	preexisting_not_managed	base de la jaula	requisito de tools/sandbox/jaula.sh
-gltf-transform	https://gltf-transform.dev	audited_pinned	4.5.1	MIT	audited_2026-12-09	solo dentro de tools/sandbox/jaula.sh	biblioteca core/extensions/functions sin la CLI; sharp en WebAssembly impuesto por tools/gltf/.npmrc y comprobado por optimizar.mjs al arrancar; 0 vulnerabilidades en npm audit 2026-12-09; ver docs/RIESGO-HERRAMIENTAS-GLTF.md
+gltf-transform	https://gltf-transform.dev	audited_pinned	4.5.1	MIT	audited_2026-12-09	solo dentro de tools/sandbox/jaula.sh	biblioteca core/extensions/functions sin la CLI; sharp en WebAssembly; optimizar.mjs bloquea process.dlopen (ningun binario nativo se carga); 0 vulnerabilidades en npm audit 2026-12-09; ver docs/RIESGO-HERRAMIENTAS-GLTF.md
 gltf-validator	https://github.com/KhronosGroup/glTF-Validator	audited_pinned	2.0.0-dev.3.10	Apache-2.0	audited_2026-12-09	solo dentro de tools/sandbox/jaula.sh	sin dependencias; version dev (no hay estable); solo .glb; solo dentro de la jaula
 blender-mcp-lab	https://projects.blender.org/lab/blender_mcp	not_authorized	-	pending_verification	not_started	-	ejecuta codigo sin protecciones; no instalar
 mcp-for-blender	https://github.com/ahujasid/blender-mcp	not_authorized	-	GPL-3.0	not_started	-	socket sin autenticacion; no instalar

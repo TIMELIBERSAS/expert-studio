@@ -160,6 +160,9 @@ class GltfTest(unittest.TestCase):
         self.assertIn("readBinary(", opt)
         self.assertNotIn("io.read(", opt)
         self.assertIn(".endsWith('.node')", opt)
+        # El bloqueo de complementos nativos va antes de cualquier import de dependencias.
+        self.assertIn("process.dlopen = ", opt)
+        self.assertLess(opt.index("process.dlopen = "), opt.index("await import("))
         # Los binarios nativos de sharp solo pueden figurar como opcionales (se instala con --cpu=wasm32).
         for ruta, datos in lock.items():
             if "/@img/sharp-" in ruta:
