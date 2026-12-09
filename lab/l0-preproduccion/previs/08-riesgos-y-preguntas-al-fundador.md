@@ -1,8 +1,10 @@
 # 08 · Riesgos y preguntas al fundador
 
-Laboratorio 0 (ES-0011), ronda 2.
+Laboratorio 0 (ES-0011), ronda 3.
 
 **Nada aquí es definitivo.** Tema sintético y geometría provisional; no es la maqueta corporativa.
+
+**Ronda 3.** El revisor dejó un hallazgo sobre los fotogramas de la primera ejecución: el destino del plano 4 vertical no se leía. Se cambiaron el Mundo C (pórtico delgado, girado y más cerca del centro), el recorrido de las piezas del relevo y el punto de mira del fotograma 461, y se añadió la regla de que la cámara no pase a menos de 1,5 m de ningún volumen. **Esos cambios todavía no se han ejecutado en Blender**: lo que registra `EJECUCION.md` (blockout, cámaras exportadas, animáticas y fotogramas del 2026-12-09) corresponde al código de la ronda 2 y hay que regenerarlo.
 
 ---
 
@@ -22,7 +24,7 @@ Laboratorio 0 (ES-0011), ronda 2.
 
 Quién ejecuta: los scripts de Blender los corre el orquestador dentro de la jaula verificada en ES-0009; el especialista no ejecuta Blender. Comandos y orden en `TRASPASO.md`.
 
-Qué está comprobado a día de hoy: `trayectoria.py` y `verificar.py` pasan ocho pruebas con datos sintéticos (`prueba_previs.py`), y los tres scripts de Blender se ejecutaron en la jaula el 2026-12-09 con código 0; lo exportado pasa el verificador (`EJECUCION.md`). Sigue sin comprobar la lectura visual por alguien ajeno y la repetibilidad byte a byte.
+Qué está comprobado a día de hoy: `trayectoria.py` y `verificar.py` pasan dieciocho pruebas con datos sintéticos (`prueba_previs.py`), ya con los cambios de la ronda 3. Los tres scripts de Blender se ejecutaron en la jaula el 2026-12-09 con código 0 y lo exportado pasó el verificador (`EJECUCION.md`), pero **con el código de la ronda 2**: los estados «Generado», «Exportadas y verificadas» y «Renderizadas» de la tabla valen para esa versión. Con la ronda 3 cambian `blockout.py` (C, piezas) y la cámara vertical; falta volver a ejecutar. Sigue sin comprobar la lectura visual por alguien ajeno y la repetibilidad byte a byte.
 
 Criterios de aceptación del laboratorio y su estado:
 
@@ -43,10 +45,12 @@ Probabilidad e impacto son estimación propia, no medición.
 |---|---|---|---|---|---|
 | R1 | La metáfora «orden = tiempo liberado» se lee solo como «ordenar» | Media | Alto | Prueba de lectura del documento 03, §7, con tres personas | Apoyarla con el texto de la página, o cambiar de alternativa |
 | R2 | P04 no pasa la prueba de un protagonista: fila, núcleo y tres mundos en el mismo cuadro | Alta | Alto | Ficha del documento 02 sobre el fotograma | Apagar más los mundos; sacar el Mundo A del cuadro; como último recurso, partir P04 en dos planos |
-| R3 | P04 vertical: el paneo en tres tiempos no se lee como «de un mundo a otro por el centro» | Media | Alto | Animática vertical vista por alguien sin contexto | Segunda curva de cámara para ese tramo |
+| R3 | P04 vertical: el paneo en tres tiempos no se lee como «de un mundo a otro por el centro». **Ocurrió en parte** en la primera ejecución: el tercer tiempo no dejaba reconocer el destino. Corregido en la ronda 3 (documento 07, §5), sin ver todavía el fotograma nuevo | Media | Alto | Fotograma `L0-P04c-9x16.png` regenerado y animática vertical vista por alguien sin contexto | Si el pórtico aún no se lee: lente más cerrada en ese tiempo; después, segunda curva de cámara para ese tramo |
 | R4 | La lente se abre de 40 a 24 mm entre P03 y P04 mientras la cámara se acerca: puede parecer un efecto de zoom | Media | Medio | Animática | Repartir la apertura en todo el intervalo; o quedarse en 28 mm y aceptar menos marco |
-| R5 | Tangencias: C detrás de B en P03; núcleo contra A en P02 vertical; A detrás de B en el primer tiempo de P04 vertical | Alta | Bajo | Fotogramas de `planos/` | Mover puntos de mira o el azimut de C |
-| R6 | La cámara pasa a 0,35 m del Mundo C antes de P05 | Media | Medio | Animática | Mover C; con él se mueve el ancla P04 |
+| R5 | Tangencias: núcleo contra A en P02 vertical; A detrás de B en el primer tiempo de P04 vertical; **nueva en la ronda 3**, C pegado al núcleo en el borde izquierdo de P02 (los dos formatos). La de C detrás de B en P03 debería haber desaparecido al mover C, por confirmar | Alta | Bajo | Fotogramas de `planos/` | Mover puntos de mira |
+| R6 | La cámara pasaba a 0,35 m del Mundo C antes de P05. **Resuelto en la ronda 3**: C se movió (el ancla P04 no); el mínimo es 2,09 m y `verificar.py` falla si baja de 1,5 m | — | — | `verificar.py`, sección G | — |
+| R21 | Al llegar a P05, hacia el fotograma 540, el pórtico C cruza por delante de la cámara y su dintel tapa un momento al núcleo (los dos formatos). Es el barrido previsto, pero ahora pasa por el centro del cuadro | Media | Medio | Animática | Girar unos grados el pórtico o adelantar su azimut para que cruce antes; el despeje y la llegada del plano 4 se comprueban solos |
+| R22 | El Mundo C ya no sigue la regla de A y B (6 m, de cara al centro): está a 4,2 m y girado. Puede leerse como arbitrario en la planta | Baja | Bajo | Animática y plano P01 | Es geometría de blockout; la posición definitiva de los mundos se decide con la dirección artística |
 | R7 | Tamaños, contornos y primer término del storyboard son estimación; el blockout puede contradecirlos | Alta | Medio | Comparar `planos/` con el storyboard | Corregir tabla y storyboard; para eso existe la previs |
 | R8 | La cámara exportada no coincide con la fórmula | Media | Alto | `verificar.py` | Corregir `exportar.py`; el verificador dice en qué magnitud falla |
 | R9 | El campo de visión no se puede animar con glTF básico y la solución con vacíos resulta frágil | Media | Medio | Laboratorio 2 | Tabla JSON aparte (`camaras.json` ya lleva el campo por fotograma) |
@@ -90,7 +94,7 @@ Ninguna de las cinco bloquea la ejecución del laboratorio.
 
 ## 5. Siguiente paso
 
-1. El orquestador ejecuta los scripts en el orden de `TRASPASO.md` y devuelve la salida.
-2. Se corrige lo que falle y se comparan los fotogramas de `planos/` con el storyboard (R5, R7, R17).
+1. El orquestador vuelve a ejecutar los scripts en el orden de `TRASPASO.md` (el código cambió en la ronda 3) y devuelve la salida.
+2. Se corrige lo que falle y se comparan los fotogramas de `planos/` con el storyboard (R3, R5, R7, R17, R21), empezando por `L0-P04c-9x16.png`.
 3. Codex describe las dos animáticas sin leer el guion y rellena la ficha del documento 02.
 4. Prueba de lectura con tres personas (R1).

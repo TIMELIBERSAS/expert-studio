@@ -11,6 +11,7 @@ Todo es provisional: tema sintético y geometría de cajas grises.
 """
 
 import math
+import random
 
 FPS = 24
 FOTOGRAMA_FINAL = 576  # 24 s nominales
@@ -27,11 +28,33 @@ FORMATOS = {"16x9": (16, 9), "9x16": (9, 16)}
 SUFIJO = {"16x9": "H", "9x16": "V"}
 RESOLUCION = {"16x9": (480, 270), "9x16": (270, 480)}
 
+PLANO_CERCANO = 0.1  # metros; también es el recorte cercano de las cámaras
+DESPEJE_MINIMO = 1.5  # metros entre la cámara y cualquier volumen, siempre
+
 # Escena fija.
 NUCLEO = (0.0, 0.0, 1.0)
+NUCLEO_RADIO, NUCLEO_MEDIO_ALTO = 0.4, 0.5
 RADIO_MUNDOS = 6.0
-AZIMUT_MUNDOS = {"A": 60.0, "B": 135.0, "C": 255.0}
+AZIMUT_MUNDOS = {"A": 60.0, "B": 135.0, "C": 250.0}
 ANCHO_MUNDO, ALTO_MUNDO, FONDO_MUNDO = 2.4, 1.6, 1.2
+# El Mundo C es un pórtico (ronda 3). Tres diferencias con A y B:
+# - delgado (0,5 m de fondo), para que se lea el hueco y no un bloque;
+# - girado: su cara mira al azimut 186, hacia donde está la cámara cuando
+#   llegan las piezas (fotograma 461), en lugar de mirar al centro (70);
+# - más cerca del centro (4,2 m) y 5 grados antes: a 6 m ninguna orientación
+#   deja DESPEJE_MINIMO con la cámara, que al final pasa a 7 m del eje.
+RADIO_PROPIO = {"A": RADIO_MUNDOS, "B": RADIO_MUNDOS, "C": 4.2}
+FONDO_PROPIO = {"A": FONDO_MUNDO, "B": FONDO_MUNDO, "C": 0.5}
+GIRO_PROPIO = {"A": 0.0, "B": 0.0, "C": 116.0}  # cara a azimut + 180 + giro
+HUECO_C = 0.64 * ANCHO_MUNDO  # ancho libre entre pilares
+ALTO_HUECO_C = 0.75 * ALTO_MUNDO  # alto libre bajo el dintel
+
+# Piezas de cada mundo: de dispersas a asentadas en fila a su pie.
+SEMILLA_PIEZAS = 11
+PIEZAS_POR_MUNDO = 12
+LADO_PIEZA = 0.25
+DISPERSION = (1.8, 3.8)  # metros al centro de su mundo, al azar
+ASIENTO = {"A": (72, 216), "B": (216, 360), "C": (360, 504)}  # tramo en fotogramas
 
 # Anclas: (plano, fotograma).
 ANCLAS = [
@@ -63,7 +86,7 @@ MIRA = {
         (288, (-4.24, 4.24, 1.4)),
         (380, (-1.51, 2.52, 1.41)),
         (432, (0.0, 0.0, 1.1)),
-        (461, (0.87, -2.88, 1.01)),
+        (461, (-1.15, -3.16, 1.2)),
         (576, (0.0, 0.0, 1.3)),
     ],
 }
@@ -88,6 +111,12 @@ RELEVO_INICIO, RELEVO_FIN = 360, 504
 RELEVO_SEPARACION = 0.175  # en fracción del recorrido B -> núcleo -> C
 RELEVO_RITMO = 7.4  # avance del recorrido por unidad de u
 RELEVO_ALTURA = 0.15
+RELEVO_LADO = 0.30
+RELEVO_PASO_HUECO = HUECO_C / RELEVO_PIEZAS  # las cinco piezas llenan el hueco de C
+RELEVO_ENTRADA = 2.5  # metros delante del pórtico desde donde la pieza entra de frente
+# Tercer tiempo del plano 4 vertical: fotograma y pieza que está llegando en él.
+FOTOGRAMA_LLEGADA = 461
+PIEZA_QUE_LLEGA = 2
 
 
 # ---------------------------------------------------------------- utilidades
@@ -246,36 +275,92 @@ def angulo_entre(a, b):
     return math.degrees(math.acos(c))
 
 
-def proyectar(formato, fotograma, p):
-    """Proyecta un punto del mundo. Devuelve (x, y, profundidad) con x e y en -1..1
-    dentro del encuadre (x a la derecha, y hacia arriba)."""
-    derecha, arriba, frente = base(formato, fotograma)
-    v = restar(p, posicion(fotograma))
+def _proyectar(origen, derecha, arriba, frente, campo_grados, formato, p):
+    """Proyección común. Devuelve (x, y, profundidad), o None si el punto no está
+    delante del plano cercano: detrás de la cámara no hay posición en pantalla,
+    y dividir por una profundidad nula o negativa daría un número sin sentido."""
+    v = restar(p, origen)
     profundidad = punto(v, frente)
+    if not profundidad >= PLANO_CERCANO:  # también descarta NaN
+        return None
     ancho, alto = FORMATOS[formato]
-    tv = math.tan(math.radians(campo_vertical(formato, fotograma)) / 2.0)
+    tv = math.tan(math.radians(campo_grados) / 2.0)
     th = tv * ancho / float(alto)
-    return (
-        punto(v, derecha) / (profundidad * th),
-        punto(v, arriba) / (profundidad * tv),
-        profundidad,
-    )
+    return (punto(v, derecha) / (profundidad * th), punto(v, arriba) / (profundidad * tv), profundidad)
+
+
+def proyectar(formato, fotograma, p):
+    """Proyecta un punto del mundo con la cámara de la fórmula. Devuelve
+    (x, y, profundidad) con x e y en -1..1 dentro del encuadre (x a la derecha,
+    y hacia arriba), o None si el punto queda detrás de la cámara."""
+    derecha, arriba, frente = base(formato, fotograma)
+    return _proyectar(posicion(fotograma), derecha, arriba, frente,
+                      campo_vertical(formato, fotograma), formato, p)
+
+
+def proyectar_con(posicion_camara, cuaternion, campo_grados, formato, p):
+    """Como proyectar(), pero con una cámara dada (por ejemplo la de camaras.json)."""
+    return _proyectar(posicion_camara, girar(cuaternion, (1.0, 0.0, 0.0)),
+                      girar(cuaternion, (0.0, 1.0, 0.0)), girar(cuaternion, (0.0, 0.0, -1.0)),
+                      campo_grados, formato, p)
+
+
+def envolvente(proyecciones):
+    """(x mínimo, x máximo, y mínimo, y máximo) de varias proyecciones, o None
+    si alguna quedó detrás de la cámara."""
+    if not proyecciones or any(pr is None for pr in proyecciones):
+        return None
+    xs = [pr[0] for pr in proyecciones]
+    ys = [pr[1] for pr in proyecciones]
+    return (min(xs), max(xs), min(ys), max(ys))
 
 
 # ------------------------------------------------------------------- escena
 
 def centro_mundo(nombre):
     a = math.radians(AZIMUT_MUNDOS[nombre])
-    return (RADIO_MUNDOS * math.cos(a), RADIO_MUNDOS * math.sin(a), 0.0)
+    return (RADIO_PROPIO[nombre] * math.cos(a), RADIO_PROPIO[nombre] * math.sin(a), 0.0)
+
+
+def giro_mundo(nombre):
+    """Giro en planta (grados) del eje X local de un mundo."""
+    return AZIMUT_MUNDOS[nombre] + 90.0 + GIRO_PROPIO[nombre]
 
 
 def local_a_mundo(nombre, lx, ly, lz):
-    """Coordenadas locales de un mundo: X tangente (sentido de giro), Y hacia el centro."""
-    a = math.radians(AZIMUT_MUNDOS[nombre])
+    """Coordenadas locales de un mundo. Sin giro propio: X tangente (sentido de
+    giro de la cámara), Y hacia el centro. El giro propio rota ambos en planta."""
+    a = math.radians(giro_mundo(nombre))
     cx, cy, _ = centro_mundo(nombre)
-    tx, ty = -math.sin(a), math.cos(a)
-    nx, ny = -math.cos(a), -math.sin(a)
+    tx, ty = math.cos(a), math.sin(a)
+    nx, ny = -math.sin(a), math.cos(a)
     return (cx + lx * tx + ly * nx, cy + lx * ty + ly * ny, lz)
+
+
+def vertices_mundo(nombre):
+    """Los ocho vértices de la caja que envuelve a un mundo."""
+    mx, my = ANCHO_MUNDO / 2.0, FONDO_PROPIO[nombre] / 2.0
+    return [local_a_mundo(nombre, sx * mx, sy * my, z)
+            for sx in (-1.0, 1.0) for sy in (-1.0, 1.0) for z in (0.0, ALTO_MUNDO)]
+
+
+def carril_relevo(indice):
+    """X local, en C, del hueco de cada pieza. La primera va al fondo (el lado
+    opuesto a aquel por el que llegan, a la derecha en pantalla en el plano 4) y
+    las demás llenan hacia el lado de llegada: ninguna rebasa a otra, y las
+    últimas encajan en el lado del pórtico que más tarda en salir de cuadro."""
+    return (indice - (RELEVO_PIEZAS - 1) / 2.0) * RELEVO_PASO_HUECO
+
+
+def hueco_relevo(indice):
+    """Dónde encaja cada pieza del relevo: en fila dentro del hueco del pórtico C."""
+    return local_a_mundo("C", carril_relevo(indice), 0.0, 0.0)
+
+
+def esquinas_hueco():
+    """Las cuatro esquinas del hueco del pórtico C, en su plano medio."""
+    return [local_a_mundo("C", sx * HUECO_C / 2.0, 0.0, z)
+            for sx in (-1.0, 1.0) for z in (0.0, ALTO_HUECO_C)]
 
 
 def avance_relevo(indice, fotograma):
@@ -285,10 +370,112 @@ def avance_relevo(indice, fotograma):
 
 
 def posicion_relevo(indice, fotograma):
+    """De B al núcleo en recta; del núcleo a su hueco en C por una curva que
+    termina perpendicular al pórtico, para entrar por el hueco y no por un pilar."""
     w = avance_relevo(indice, fotograma)
-    b, c = centro_mundo("B"), centro_mundo("C")
     if w <= 0.5:
-        x, y, _ = mezclar(b, (0.0, 0.0, 0.0), w / 0.5)
+        x, y, _ = mezclar(centro_mundo("B"), (0.0, 0.0, 0.0), w / 0.5)
     else:
-        x, y, _ = mezclar((0.0, 0.0, 0.0), c, (w - 0.5) / 0.5)
+        t = (w - 0.5) / 0.5
+        s = 1.0 - t
+        fin = hueco_relevo(indice)
+        control = local_a_mundo("C", carril_relevo(indice), RELEVO_ENTRADA, 0.0)
+        x = 2.0 * t * s * control[0] + t * t * fin[0]
+        y = 2.0 * t * s * control[1] + t * t * fin[1]
     return (x, y, RELEVO_ALTURA)
+
+
+# ------------------------------------------------------- piezas de cada mundo
+
+def piezas_mundo(nombre):
+    """Las piezas de un mundo, de la más cercana a la más lejana: lista de
+    (disperso, asentado, giro inicial, fotograma de arranque). Sale de una
+    semilla fija consumida siempre en el mismo orden (A, B, C)."""
+    azar = random.Random(SEMILLA_PIEZAS)
+    paso = LADO_PIEZA + 0.02
+    for mundo in ("A", "B", "C"):
+        cx, cy, _ = centro_mundo(mundo)
+        datos = []
+        for i in range(PIEZAS_POR_MUNDO):
+            angulo = azar.uniform(0.0, 2.0 * math.pi)
+            dist = azar.uniform(*DISPERSION)
+            giro_inicial = azar.uniform(0.0, math.pi)
+            disperso = (cx + dist * math.cos(angulo), cy + dist * math.sin(angulo), LADO_PIEZA / 2.0)
+            asentado = local_a_mundo(
+                mundo,
+                (i % 6 - 2.5) * paso,
+                -(FONDO_PROPIO[mundo] / 2.0 + 0.25) - (i // 6) * paso,
+                LADO_PIEZA / 2.0,
+            )
+            datos.append((dist, disperso, asentado, giro_inicial))
+        if mundo != nombre:
+            continue
+        datos.sort(key=lambda d: d[0])  # las cercanas llegan primero
+        inicio, fin = ASIENTO[mundo]
+        duracion = duracion_asiento(mundo)
+        return [(disperso, asentado, giro_inicial,
+                 inicio + int(round((fin - inicio - duracion) * orden / float(PIEZAS_POR_MUNDO - 1))))
+                for orden, (_dist, disperso, asentado, giro_inicial) in enumerate(datos)]
+    raise KeyError(nombre)
+
+
+def duracion_asiento(nombre):
+    inicio, fin = ASIENTO[nombre]
+    return (fin - inicio) // 2
+
+
+def estado_pieza(nombre, pieza, fotograma):
+    """(posición, giro en planta en radianes) de una pieza de piezas_mundo()."""
+    disperso, asentado, giro_inicial, arranque = pieza
+    t = suavizar((fotograma - arranque) / float(duracion_asiento(nombre)))
+    giro_final = math.radians(giro_mundo(nombre))
+    return mezclar(disperso, asentado, t), giro_inicial + (giro_final - giro_inicial) * t
+
+
+# -------------------------------------------------------------------- despeje
+
+def distancia_a_mundo(nombre, p):
+    """Distancia (m) de un punto a la caja que envuelve a un mundo."""
+    mx, my = ANCHO_MUNDO / 2.0, FONDO_PROPIO[nombre] / 2.0
+    a = math.radians(giro_mundo(nombre))
+    cx, cy, _ = centro_mundo(nombre)
+    lx = (p[0] - cx) * math.cos(a) + (p[1] - cy) * math.sin(a)
+    ly = -(p[0] - cx) * math.sin(a) + (p[1] - cy) * math.cos(a)
+    return math.sqrt(max(0.0, abs(lx) - mx) ** 2 + max(0.0, abs(ly) - my) ** 2
+                     + max(0.0, p[2] - ALTO_MUNDO, -p[2]) ** 2)
+
+
+_PIEZAS = {}
+
+
+def despeje(posicion_camara, fotograma):
+    """Menor distancia (m) de una cámara a cualquier volumen de la escena en un
+    fotograma, y el nombre de ese volumen. Mundos: su caja envolvente, exacta.
+    Núcleo y piezas: una esfera que los contiene, así que la distancia nunca se
+    sobrestima. El suelo no cuenta: es un plano, no un volumen."""
+    if not _PIEZAS:
+        for nombre in ("A", "B", "C"):
+            _PIEZAS[nombre] = piezas_mundo(nombre)
+    candidatos = [(norma(restar(posicion_camara, NUCLEO)) - NUCLEO_MEDIO_ALTO, "núcleo")]
+    for nombre in ("A", "B", "C"):
+        candidatos.append((distancia_a_mundo(nombre, posicion_camara), "Mundo %s" % nombre))
+        radio = LADO_PIEZA * math.sqrt(3.0) / 2.0
+        for orden, pieza in enumerate(_PIEZAS[nombre]):
+            centro, _giro = estado_pieza(nombre, pieza, fotograma)
+            candidatos.append((norma(restar(posicion_camara, centro)) - radio,
+                               "pieza %d del Mundo %s" % (orden, nombre)))
+    radio = RELEVO_LADO * math.sqrt(3.0) / 2.0
+    for i in range(RELEVO_PIEZAS):
+        candidatos.append((norma(restar(posicion_camara, posicion_relevo(i, fotograma))) - radio,
+                           "pieza %d del relevo" % i))
+    return min(candidatos)
+
+
+def despeje_minimo():
+    """(distancia, volumen, fotograma) del punto más estrecho de la fórmula."""
+    mejor = (float("inf"), "", 0)
+    for f in range(FOTOGRAMA_FINAL + 1):
+        d, nombre = despeje(posicion(f), f)
+        if d < mejor[0]:
+            mejor = (d, nombre, f)
+    return mejor

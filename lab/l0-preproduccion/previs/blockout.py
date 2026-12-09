@@ -16,7 +16,6 @@ Todo es provisional: tema sintético, sin isotipo ni signos de tiempo.
 import argparse
 import math
 import os
-import random
 import sys
 
 import bpy
@@ -27,7 +26,6 @@ sys.path.insert(0, AQUI)
 import trayectoria as T  # noqa: E402
 
 SALIDA = os.path.join(AQUI, "blockout.blend")
-SEMILLA = 11
 
 # Niveles de gris (documento 02, §5).
 GRIS_PROTAGONISTA = 0.90
@@ -36,12 +34,8 @@ GRIS_APAGADO = 0.20
 GRIS_SUELO = 0.05
 GRIS_FONDO = 0.015
 
-PIEZAS_POR_MUNDO = 12
-LADO_PIEZA = 0.25
-LADO_RELEVO = 0.30
-
-# Tramo en que se asienta cada mundo (fotogramas).
-ASIENTO = {"A": (72, 216), "B": (216, 360), "C": (360, 504)}
+LADO_PIEZA = T.LADO_PIEZA
+LADO_RELEVO = T.RELEVO_LADO
 
 # Gris de cada elemento: claves (fotograma, gris), lineal entre ellas.
 # El saliente baja antes de que el entrante suba: se cruzan por debajo de la mitad.
@@ -182,16 +176,17 @@ def luces_y_fondo(escena):
 
 def construir_mundo(escena, nombre, cubo, material):
     """Cajas de un mundo, en coordenadas locales (X tangente, Y hacia el centro)."""
-    w, h, d = T.ANCHO_MUNDO, T.ALTO_MUNDO, T.FONDO_MUNDO
+    w, h, d = T.ANCHO_MUNDO, T.ALTO_MUNDO, T.FONDO_PROPIO[nombre]
     if nombre == "A":    # escalonado
         cajas = [((0.0, h / 6), (w, h / 3)), ((-w / 6, h / 2), (2 * w / 3, h / 3)),
                  ((-w / 3, 5 * h / 6), (w / 3, h / 3))]
     elif nombre == "B":  # torre sobre base
         cajas = [((0.0, 0.15 * h), (w, 0.30 * h)), ((0.30 * w, 0.65 * h), (0.30 * w, 0.70 * h))]
-    else:                # pórtico
-        cajas = [((-0.39 * w, h / 2), (0.22 * w, h)), ((0.39 * w, h / 2), (0.22 * w, h)),
-                 ((0.0, 0.875 * h), (0.56 * w, 0.25 * h))]
-    giro = math.radians(T.AZIMUT_MUNDOS[nombre] + 90.0)
+    else:                # pórtico: dos pilares y un dintel; el hueco mide T.HUECO_C
+        pilar = (w - T.HUECO_C) / 2.0
+        cajas = [((-(w - pilar) / 2.0, h / 2), (pilar, h)), (((w - pilar) / 2.0, h / 2), (pilar, h)),
+                 ((0.0, 0.875 * h), (T.HUECO_C, 0.25 * h))]
+    giro = math.radians(T.giro_mundo(nombre))
     partes = []
     for n, ((lx, lz), (ancho, alto)) in enumerate(cajas):
         obj = objeto(escena, "MUNDO_%s_%d" % (nombre, n), cubo, material, GRIS_APAGADO)
@@ -203,33 +198,19 @@ def construir_mundo(escena, nombre, cubo, material):
     return partes
 
 
-def construir_piezas(escena, nombre, cubo, material, azar):
-    """Piezas que pasan de dispersas a asentadas en fila al pie del mundo."""
-    inicio, fin = ASIENTO[nombre]
-    cx, cy, _ = T.centro_mundo(nombre)
-    giro_final = math.radians(T.AZIMUT_MUNDOS[nombre] + 90.0)
-    datos = []
-    for i in range(PIEZAS_POR_MUNDO):
-        angulo = azar.uniform(0.0, 2.0 * math.pi)
-        dist = azar.uniform(1.8, 3.8)
-        disperso = (cx + dist * math.cos(angulo), cy + dist * math.sin(angulo), LADO_PIEZA / 2)
-        asentado = T.local_a_mundo(
-            nombre,
-            (i % 6 - 2.5) * (LADO_PIEZA + 0.02),
-            -(T.FONDO_MUNDO / 2 + 0.25) - (i // 6) * (LADO_PIEZA + 0.02),
-            LADO_PIEZA / 2,
-        )
-        datos.append((dist, disperso, asentado, azar.uniform(0.0, math.pi)))
-    datos.sort(key=lambda d: d[0])  # las cercanas llegan primero
-    duracion = (fin - inicio) // 2
-    for orden, (_dist, disperso, asentado, giro_inicial) in enumerate(datos):
+def construir_piezas(escena, nombre, cubo, material):
+    """Piezas que pasan de dispersas a asentadas en fila al pie del mundo. Dónde
+    está cada una en cada fotograma lo dice trayectoria.py, que es también con
+    lo que verificar.py mide el despeje de la cámara."""
+    duracion = T.duracion_asiento(nombre)
+    for orden, pieza in enumerate(T.piezas_mundo(nombre)):
         obj = objeto(escena, "PIEZA_%s_%02d" % (nombre, orden), cubo, material, GRIS_APAGADO)
         obj.scale = (LADO_PIEZA, LADO_PIEZA, LADO_PIEZA)
-        arranque = inicio + int(round((fin - inicio - duracion) * orden / float(PIEZAS_POR_MUNDO - 1)))
+        arranque = pieza[3]
         for fotograma in [0] + list(range(arranque, arranque + duracion + 1)) + [T.FOTOGRAMA_FINAL]:
-            t = T.suavizar((fotograma - arranque) / float(duracion))
-            obj.location = T.mezclar(disperso, asentado, t)
-            obj.rotation_euler = (0.0, 0.0, giro_inicial + (giro_final - giro_inicial) * t)
+            lugar, giro = T.estado_pieza(nombre, pieza, fotograma)
+            obj.location = lugar
+            obj.rotation_euler = (0.0, 0.0, giro)
             clave(obj, "location", fotograma)
             clave(obj, "rotation_euler", fotograma)
         animar_gris(obj, LUZ[nombre])
@@ -239,9 +220,14 @@ def construir_relevo(escena, cubo, material):
     for i in range(T.RELEVO_PIEZAS):
         obj = objeto(escena, "RELEVO_%d" % i, cubo, material, GRIS_PROTAGONISTA)
         obj.scale = (LADO_RELEVO, LADO_RELEVO, LADO_RELEVO)
+        giro_hueco = math.radians(T.giro_mundo("C") % 90.0)  # un cubo es igual cada 90 grados
         for fotograma in [0] + list(range(T.RELEVO_INICIO, T.RELEVO_FIN + 1)) + [T.FOTOGRAMA_FINAL]:
             obj.location = T.posicion_relevo(i, fotograma)
+            # Al acercarse a C la pieza se alinea con el hueco donde encaja.
+            llegada = T.suavizar((T.avance_relevo(i, fotograma) - 0.5) / 0.5)
+            obj.rotation_euler = (0.0, 0.0, giro_hueco * llegada)
             clave(obj, "location", fotograma)
+            clave(obj, "rotation_euler", fotograma)
         animar_gris(obj, LUZ["RELEVO"])
 
 
@@ -251,7 +237,7 @@ def construir_camara(escena, formato):
     suf = T.SUFIJO[formato]
     datos = bpy.data.cameras.new("CAMDATA_%s" % suf)
     datos.type = "PERSP"
-    datos.clip_start = 0.1
+    datos.clip_start = T.PLANO_CERCANO
     datos.clip_end = 300.0
     if formato == "16x9":
         datos.sensor_fit = "HORIZONTAL"
@@ -313,7 +299,6 @@ def activar_formato(escena, formato):
 
 def principal():
     opciones = argumentos()
-    azar = random.Random(SEMILLA)
     escena = escena_vacia()
 
     cubo = malla_cubo()
@@ -322,13 +307,14 @@ def principal():
 
     objeto(escena, "SUELO", malla_suelo(60.0), material, GRIS_SUELO)
 
-    nucleo = objeto(escena, "NUCLEO", malla_rombo(0.4, 0.5), material, GRIS_PROTAGONISTA)
+    nucleo = objeto(escena, "NUCLEO", malla_rombo(T.NUCLEO_RADIO, T.NUCLEO_MEDIO_ALTO), material,
+                    GRIS_PROTAGONISTA)
     nucleo.location = T.NUCLEO
     animar_gris(nucleo, LUZ["NUCLEO"])
 
     for nombre in ("A", "B", "C"):
         construir_mundo(escena, nombre, cubo, material)
-        construir_piezas(escena, nombre, cubo, material, azar)
+        construir_piezas(escena, nombre, cubo, material)
     construir_relevo(escena, cubo, material)
 
     for formato in ("16x9", "9x16"):

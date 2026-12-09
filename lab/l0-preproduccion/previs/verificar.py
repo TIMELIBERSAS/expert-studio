@@ -14,6 +14,14 @@ Qué comprueba:
   E. camaras.glb (el archivo que consumiría el navegador): posición y orientación
      en las muestras, y error de interpolación ENTRE muestras, que es la hipótesis
      de 06-trayectorias-de-camara.md §6.2.
+  F. Llegada a C en vertical (fotograma 461), con la cámara de camaras.json:
+     el pórtico entero, su hueco y la pieza que llega caen dentro del cuadro.
+  G. Despeje: con las posiciones de camaras.json, la cámara nunca está a menos
+     de 1,5 m de ningún volumen (núcleo, mundos, sus piezas y las del relevo),
+     en ningún fotograma y en los dos formatos.
+
+Un punto detrás de la cámara no tiene posición en pantalla: se informa como
+«fuera de cuadro», nunca como número.
 """
 
 import argparse
@@ -43,6 +51,8 @@ TOL_GLB_ENTRE_MUESTRAS_PX = 0.5
 ALTO_REFERENCIA_PX = {"16x9": 1080, "9x16": 1920}
 TOL_GLB_LENTE_RAD = 1e-4
 MARGEN_ENCUADRE = 0.92       # 8 % de margen por lado (|x|, |y| <= 0,92)
+MAX_OBLICUIDAD_GRADOS = 30.0     # pórtico C visto desde la cámara en la llegada
+MAX_DISTANCIA_LLEGADA_M = 1.0    # la pieza que llega, respecto de su hueco
 
 # Tabla literal de 06-trayectorias-de-camara.md (independiente de trayectoria.py).
 TABLA_POSICION = {
@@ -79,12 +89,27 @@ EN_CUADRO = {
     ("9x16", 288): {"Mundo B": _centro(B)},
     ("9x16", 380): {"Mundo B (origen)": _centro(B), "núcleo": T.NUCLEO},
     ("9x16", 432): {"núcleo": T.NUCLEO},
-    ("9x16", 461): {"Mundo C (destino)": _centro(C), "núcleo": T.NUCLEO},
+    # Tercer tiempo: la pieza que llega, su destino y el núcleo, que sigue en
+    # cuadro (07-adaptacion-movil.md §5). El pórtico entero se comprueba aparte,
+    # con la cámara exportada (sección F).
+    ("9x16", 461): {"Mundo C (destino)": _centro(C), "núcleo": T.NUCLEO,
+                    "pieza %d del relevo" % T.PIEZA_QUE_LLEGA: None},
     ("9x16", 576): {"núcleo": T.NUCLEO},
 }
-# En el apoyo de llegada el centro de C puede quedar cortado por el borde: se
+FUERA = "fuera de cuadro (detrás de la cámara)"
+
+
+def texto_punto(proyeccion):
+    """Posición en pantalla de una proyección de trayectoria.py, para informar."""
+    return FUERA if proyeccion is None else "x %+.2f, y %+.2f" % proyeccion[:2]
+
+
+def texto_caja(envolvente):
+    """Lo mismo para la envolvente de varios puntos (trayectoria.envolvente)."""
+    return FUERA if envolvente is None else "x %+.2f a %+.2f, y %+.2f a %+.2f" % envolvente
+# En el apoyo de salida el centro de B puede quedar cortado por el borde: se
 # exige que entre en cuadro su borde interior, no su centro.
-MARGEN_PROPIO = {("9x16", 380, "Mundo B (origen)"): 1.0, ("9x16", 461, "Mundo C (destino)"): 1.0}
+MARGEN_PROPIO = {("9x16", 380, "Mundo B (origen)"): 1.0}
 
 
 class Informe:
@@ -195,6 +220,69 @@ def verificar_json(ruta, inf):
             peor = max(peor, distancia(por_formato["16x9"], por_formato["9x16"]))
     inf.medir("horizontal y vertical comparten posición", peor, TOL_POSICION_M, "m")
 
+    verificar_llegada(datos, inf)
+    verificar_despeje(datos, inf)
+
+
+def verificar_llegada(datos, inf):
+    """F. Tercer tiempo del plano 4 vertical, con la cámara exportada y no con la
+    fórmula: el pórtico C entero, su hueco y la pieza que llega caen en cuadro."""
+    fot = T.FOTOGRAMA_LLEGADA
+    inf.titulo("F. Llegada a C en 9x16, fotograma %d (cámara de camaras.json)" % fot)
+    cuadros = datos.get("formatos", {}).get("9x16", {}).get("fotogramas", [])
+    camara = next((c for c in cuadros if c.get("f") == fot), None)
+    if camara is None:
+        inf.fallo("camaras.json no trae el fotograma %d en 9x16" % fot)
+        return
+    grupos = [
+        ("vértices extremos del Mundo C", T.vertices_mundo("C")),
+        ("esquinas del hueco del pórtico", T.esquinas_hueco()),
+        ("pieza %d, que llega" % T.PIEZA_QUE_LLEGA, [T.posicion_relevo(T.PIEZA_QUE_LLEGA, fot)]),
+        ("hueco de la pieza %d" % T.PIEZA_QUE_LLEGA, [T.hueco_relevo(T.PIEZA_QUE_LLEGA)]),
+    ]
+    for nombre, puntos in grupos:
+        caja = T.envolvente([T.proyectar_con(camara["p"], camara["q"], camara["campo"], "9x16", p)
+                             for p in puntos])
+        texto = "%s: %s" % (nombre, texto_caja(caja))
+        if caja is not None and max(abs(v) for v in caja) <= MARGEN_ENCUADRE:
+            inf.ok(texto)
+        elif caja is None:
+            inf.fallo(texto)
+        else:
+            inf.fallo(texto + " (fuera del margen %.2f)" % MARGEN_ENCUADRE)
+    # El pórtico tiene que verse de frente lo bastante para que se lea el hueco.
+    centro = T.centro_mundo("C")
+    hacia_camara = (camara["p"][0] - centro[0], camara["p"][1] - centro[1], 0.0)
+    normal = T.restar(T.local_a_mundo("C", 0.0, 1.0, 0.0), centro)
+    oblicuidad = T.angulo_entre(hacia_camara, normal)
+    inf.medir("oblicuidad del pórtico respecto de la cámara", oblicuidad, MAX_OBLICUIDAD_GRADOS, "grados")
+    # Y la pieza que llega tiene que estar llegando: fuera aún, pero cerca.
+    falta = distancia(T.posicion_relevo(T.PIEZA_QUE_LLEGA, fot), T.hueco_relevo(T.PIEZA_QUE_LLEGA))
+    texto = "la pieza %d está a %.2f m de su hueco" % (T.PIEZA_QUE_LLEGA, falta)
+    if T.FONDO_PROPIO["C"] / 2.0 < falta <= MAX_DISTANCIA_LLEGADA_M:
+        inf.ok(texto)
+    else:
+        inf.fallo(texto + " (se esperaba entre %.2f y %.2f)" % (T.FONDO_PROPIO["C"] / 2.0, MAX_DISTANCIA_LLEGADA_M))
+
+
+def verificar_despeje(datos, inf):
+    """G. Con las posiciones exportadas, la cámara no se acerca a ningún volumen
+    a menos de T.DESPEJE_MINIMO. Los volúmenes salen de trayectoria.py, que es
+    con lo que blockout.py los construye; el suelo no cuenta (es un plano)."""
+    inf.titulo("G. Despeje de la cámara respecto de los volúmenes (posiciones de camaras.json)")
+    for formato in ("16x9", "9x16"):
+        cuadros = datos.get("formatos", {}).get(formato, {}).get("fotogramas", [])
+        if not cuadros:
+            inf.fallo("%s: sin fotogramas para medir el despeje" % formato)
+            continue
+        minimo, volumen, fot = min(T.despeje(c["p"], c["f"]) + (c["f"],) for c in cuadros)
+        texto = "%s: mínimo %.2f m (%s, fotograma %d) en %d fotogramas; se exige %.2f o más" % (
+            formato, minimo, volumen, fot, len(cuadros), T.DESPEJE_MINIMO)
+        if minimo >= T.DESPEJE_MINIMO:
+            inf.ok(texto)
+        else:
+            inf.fallo(texto)
+
 
 # ------------------------------------------------------- encuadre (fórmula)
 
@@ -205,10 +293,12 @@ def verificar_encuadre(inf):
             if p is None:
                 indice = int(nombre.split()[1])
                 p = T.posicion_relevo(indice, fot)
-            x, y, prof = T.proyectar(formato, fot, p)
+            proyeccion = T.proyectar(formato, fot, p)
             margen = MARGEN_PROPIO.get((formato, fot, nombre), MARGEN_ENCUADRE)
-            texto = "%s fotograma %3d, %s: x %+.2f, y %+.2f" % (formato, fot, nombre, x, y)
-            if prof > 0.0 and abs(x) <= margen and abs(y) <= margen:
+            texto = "%s fotograma %3d, %s: %s" % (formato, fot, nombre, texto_punto(proyeccion))
+            if proyeccion is None:
+                inf.fallo(texto)
+            elif abs(proyeccion[0]) <= margen and abs(proyeccion[1]) <= margen:
                 inf.ok(texto)
             else:
                 inf.fallo(texto + " (fuera del margen %.2f)" % margen)

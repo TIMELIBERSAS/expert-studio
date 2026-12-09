@@ -114,6 +114,34 @@ def glb_sintetico(paso=1):
             + struct.pack("<I4s", len(binario), b"BIN\x00") + bytes(binario))
 
 
+def _caja(formato, fotograma, puntos):
+    return V.texto_caja(T.envolvente([T.proyectar(formato, fotograma, p) for p in puntos]))
+
+
+def _punto(formato, fotograma, p):
+    return V.texto_punto(T.proyectar(formato, fotograma, p))
+
+
+def _lineas_de_proyeccion():
+    """Dónde cae cada cosa en cada ancla y apoyo, y en la llegada a C."""
+    lineas = []
+    for formato in ("16x9", "9x16"):
+        cuadros = sorted(set([f for _, f in T.ANCLAS] + [f for _, f in T.APOYOS[formato]]
+                             + [446, 480, 492, 540]))
+        for f in cuadros:
+            partes = ["núcleo %s" % _punto(formato, f, T.NUCLEO)]
+            for m in "ABC":
+                partes.append("Mundo %s %s" % (m, _caja(formato, f, T.vertices_mundo(m))))
+            partes.append("hueco de C %s" % _caja(formato, f, T.esquinas_hueco()))
+            if T.RELEVO_INICIO <= f <= T.RELEVO_FIN:
+                for i in range(T.RELEVO_PIEZAS):
+                    partes.append("pieza %d (avance %.2f) %s" % (
+                        i, T.avance_relevo(i, f), _punto(formato, f, T.posicion_relevo(i, f))))
+            lineas.append("%s f%3d campo %.1f, despeje %.2f m | %s" % (
+                formato, f, T.campo_vertical(formato, f), T.despeje(T.posicion(f), f)[0], " | ".join(partes)))
+    return lineas
+
+
 class Formula(unittest.TestCase):
     def test_anclas_coinciden_con_la_tabla(self):
         for f, esperado in V.TABLA_POSICION.items():
@@ -137,25 +165,72 @@ class Formula(unittest.TestCase):
             self.assertAlmostEqual(obtenido, esperado, places=6)
         self.assertEqual(T.avance_relevo(4, T.RELEVO_FIN), 1.0)
 
+    def test_las_piezas_del_relevo_llenan_el_hueco_sin_tocar_los_pilares(self):
+        medio_hueco = T.HUECO_C / 2.0
+        for i in range(T.RELEVO_PIEZAS):
+            self.assertLessEqual(abs(T.carril_relevo(i)) + T.RELEVO_LADO / 2.0, medio_hueco + 1e-9)
+            self.assertLess(V.distancia(T.posicion_relevo(i, T.RELEVO_FIN),
+                                        T.hueco_relevo(i)[:2] + (T.RELEVO_ALTURA,)), 1e-9)
+
+    def test_detras_de_la_camara_no_hay_posicion_en_pantalla(self):
+        f = T.FOTOGRAMA_FINAL
+        _derecha, _arriba, frente = T.base("16x9", f)
+        camara = T.posicion(f)
+        detras = tuple(c - 3.0 * d for c, d in zip(camara, frente))
+        self.assertIsNone(T.proyectar("16x9", f, detras))
+        self.assertIsNone(T.proyectar("16x9", f, camara))  # profundidad nula: sin división
+        self.assertIsNone(T.proyectar_con(camara, T.orientacion("16x9", f), 40.0, "16x9", detras))
+        self.assertIsNone(T.envolvente([T.proyectar("16x9", f, T.NUCLEO), None]))
+        self.assertEqual(V.texto_punto(None), V.FUERA)
+        self.assertEqual(V.texto_caja(None), V.FUERA)
+
+    def test_ninguna_proyeccion_informada_es_nan_ni_infinita(self):
+        texto = "\n".join(_lineas_de_proyeccion()).lower()
+        self.assertNotIn("nan", texto)
+        self.assertNotIn("inf", texto)
+        for formato in T.FORMATOS:
+            for f in range(T.FOTOGRAMA_FINAL + 1):
+                for p in T.vertices_mundo("C") + [T.NUCLEO]:
+                    proyeccion = T.proyectar(formato, f, p)
+                    if proyeccion is not None:
+                        self.assertTrue(all(math.isfinite(v) for v in proyeccion))
+
+    def test_la_camara_guarda_el_despeje_en_todo_el_recorrido(self):
+        distancia, volumen, fotograma = T.despeje_minimo()
+        self.assertGreaterEqual(distancia, T.DESPEJE_MINIMO,
+                                "%.2f m al %s en el fotograma %d" % (distancia, volumen, fotograma))
+
+    def test_el_despeje_de_un_mundo_es_la_distancia_a_su_caja(self):
+        cara = T.local_a_mundo("C", 0.0, T.FONDO_PROPIO["C"] / 2.0 + 2.0, 1.0)  # 2 m delante de la cara
+        self.assertAlmostEqual(T.distancia_a_mundo("C", cara), 2.0, places=9)
+        self.assertEqual(T.distancia_a_mundo("C", T.centro_mundo("C")[:2] + (0.5,)), 0.0)
+        encima = T.centro_mundo("A")[:2] + (T.ALTO_MUNDO + 0.7,)
+        self.assertAlmostEqual(T.distancia_a_mundo("A", encima), 0.7, places=9)
+
+    def test_las_piezas_de_cada_mundo_no_dependen_del_orden_de_consulta(self):
+        c_primero = T.piezas_mundo("C")
+        T.piezas_mundo("A")
+        self.assertEqual(c_primero, T.piezas_mundo("C"))
+        self.assertEqual(len(c_primero), T.PIEZAS_POR_MUNDO)
+        for nombre in "ABC":
+            for pieza in T.piezas_mundo(nombre):
+                lugar, _giro = T.estado_pieza(nombre, pieza, T.FOTOGRAMA_FINAL)
+                self.assertLess(V.distancia(lugar, pieza[1]), 1e-9)  # al final, asentada
+
     def test_imprime_proyecciones(self):
         """No afirma nada: deja a la vista dónde cae cada cosa en cada encuadre."""
-        puntos = {"núcleo": T.NUCLEO}
-        for m in "ABC":
-            c = T.centro_mundo(m)
-            puntos["Mundo " + m] = (c[0], c[1], T.ALTO_MUNDO / 2.0)
         print("")
-        for formato in ("16x9", "9x16"):
-            cuadros = sorted([f for _, f in T.ANCLAS] + [f for _, f in T.APOYOS[formato]])
-            for f in cuadros:
-                partes = []
-                for nombre, p in puntos.items():
-                    x, y, prof = T.proyectar(formato, f, p)
-                    partes.append("%s %+.2f %+.2f" % (nombre, x, y))
-                if 360 <= f <= 504:
-                    for i in range(T.RELEVO_PIEZAS):
-                        x, y, _ = T.proyectar(formato, f, T.posicion_relevo(i, f))
-                        partes.append("pieza%d %+.2f %+.2f" % (i, x, y))
-                print("%s f%3d campo %.1f | %s" % (formato, f, T.campo_vertical(formato, f), " | ".join(partes)))
+        for linea in _lineas_de_proyeccion():
+            print(linea)
+        falta = V.distancia(T.posicion_relevo(T.PIEZA_QUE_LLEGA, T.FOTOGRAMA_LLEGADA),
+                            T.hueco_relevo(T.PIEZA_QUE_LLEGA))
+        print("en el fotograma %d la pieza %d está a %.2f m de su hueco" % (
+            T.FOTOGRAMA_LLEGADA, T.PIEZA_QUE_LLEGA, falta))
+        print("despeje mínimo de la fórmula: %.2f m (%s, fotograma %d)" % T.despeje_minimo())
+        for m in "ABC":
+            minimo, fotograma = min((T.distancia_a_mundo(m, T.posicion(f)), f)
+                                    for f in range(T.FOTOGRAMA_FINAL + 1))
+            print("distancia mínima cámara-Mundo %s: %.2f m en el fotograma %d" % (m, minimo, fotograma))
 
 
 class Verificador(unittest.TestCase):
@@ -167,18 +242,69 @@ class Verificador(unittest.TestCase):
                 json.dump(datos, f)
             with open(ruta_glb, "wb") as f:
                 f.write(glb)
-            with contextlib.redirect_stdout(io.StringIO()):
-                return V.principal(["--json", ruta_json, "--glb", ruta_glb])
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida):
+                codigo = V.principal(["--json", ruta_json, "--glb", ruta_glb])
+            return codigo, salida.getvalue()
 
     def test_acepta_datos_correctos(self):
-        self.assertEqual(self._correr(json_sintetico(), glb_sintetico()), 0)
+        codigo, salida = self._correr(json_sintetico(), glb_sintetico())
+        self.assertEqual(codigo, 0, salida)
+        self.assertIn("G. Despeje", salida)
+        self.assertNotIn("nan", salida.lower())
+
+    def test_imprime_el_informe_con_datos_sinteticos(self):
+        """No afirma nada nuevo: deja a la vista el informe y sus medidas."""
+        _codigo, salida = self._correr(json_sintetico(), glb_sintetico())
+        print("")
+        print(salida)
 
     def test_rechaza_posicion_desplazada(self):
-        self.assertEqual(self._correr(json_sintetico(desfase=0.01), glb_sintetico()), 1)
+        self.assertEqual(self._correr(json_sintetico(desfase=0.01), glb_sintetico())[0], 1)
 
     def test_rechaza_claves_simplificadas(self):
         # Una muestra cada 24 fotogramas: el error ENTRE muestras debe superar la tolerancia.
-        self.assertEqual(self._correr(json_sintetico(), glb_sintetico(paso=24)), 1)
+        self.assertEqual(self._correr(json_sintetico(), glb_sintetico(paso=24))[0], 1)
+
+    def test_rechaza_llegada_mal_encuadrada(self):
+        # Si en la llegada la cámara exportada siguiera mirando al núcleo, como en
+        # el ancla, el pórtico C quedaría cortado por el borde derecho.
+        datos = json_sintetico()
+        cuadro = datos["formatos"]["9x16"]["fotogramas"][T.FOTOGRAMA_LLEGADA]
+        frente = T.unitario(T.restar(T.NUCLEO, T.posicion(T.FOTOGRAMA_LLEGADA)))
+        derecha = T.unitario(T.cruz(frente, (0.0, 0.0, 1.0)))
+        cuadro["q"] = list(T.cuaternion_de_base(derecha, T.cruz(derecha, frente), frente))
+        informe = V.Informe()
+        V.verificar_llegada(datos, informe)
+        self.assertTrue(any("Mundo C" in fallo for fallo in informe.fallos), informe.lineas)
+
+    def test_llegada_con_el_portico_detras_se_informa_fuera_de_cuadro(self):
+        # Cámara girada de espaldas a C: no debe salir ningún número, solo el aviso.
+        datos = json_sintetico()
+        cuadro = datos["formatos"]["9x16"]["fotogramas"][T.FOTOGRAMA_LLEGADA]
+        c = T.centro_mundo("C")
+        frente = T.unitario(T.restar(T.posicion(T.FOTOGRAMA_LLEGADA), (c[0], c[1], 1.0)))
+        derecha = T.unitario(T.cruz(frente, (0.0, 0.0, 1.0)))
+        cuadro["q"] = list(T.cuaternion_de_base(derecha, T.cruz(derecha, frente), frente))
+        informe = V.Informe()
+        V.verificar_llegada(datos, informe)
+        fallo = next(f for f in informe.fallos if "Mundo C" in f)
+        self.assertIn(V.FUERA, fallo)
+        self.assertNotIn("nan", "\n".join(informe.lineas).lower())
+
+    def test_rechaza_camara_pegada_a_un_volumen(self):
+        # Solo se mueve la posición exportada de un fotograma: a 1 m de la cara de C.
+        datos = json_sintetico()
+        cerca = T.local_a_mundo("C", 0.0, T.FONDO_PROPIO["C"] / 2.0 + 1.0, 1.0)
+        for formato in T.FORMATOS:
+            datos["formatos"][formato]["fotogramas"][520]["p"] = list(cerca)
+        informe = V.Informe()
+        V.verificar_despeje(datos, informe)
+        self.assertEqual(len(informe.fallos), 2, informe.lineas)
+        self.assertTrue(all("Mundo C, fotograma 520" in fallo for fallo in informe.fallos))
+        limpio = V.Informe()
+        V.verificar_despeje(json_sintetico(), limpio)
+        self.assertEqual(limpio.fallos, [])
 
     def test_falla_si_falta_el_archivo(self):
         with contextlib.redirect_stdout(io.StringIO()):

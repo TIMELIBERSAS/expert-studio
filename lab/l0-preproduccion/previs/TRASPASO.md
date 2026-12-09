@@ -1,11 +1,13 @@
 # Traspaso de la etapa de previs · Laboratorio 0
 
-Etapa: previs. Único escritor: `cinematic-designer` (Claude Fable 5.2, vía Herdr). Tarea: ES-0011, ronda 2. Fecha: 2026-12-09.
+Etapa: previs. Único escritor: `cinematic-designer` (Claude Fable 5.2, vía Herdr). Tarea: ES-0011, ronda 3. Fecha: 2026-12-09.
 Conforme a `docs/CONTRATO-PAQUETE-ARTISTICO.md`, sección «Propiedad y traspaso».
 
 **Nada es definitivo.** Tema sintético («un sistema que libera tiempo a negocios pequeños»), geometría de cajas grises, sin isotipo ni signos de tiempo. No es la maqueta corporativa.
 
 **Estado: scripts ejecutados una vez en la jaula el 2026-12-09, todos con código 0** (registro en [`EJECUCION.md`](EJECUCION.md)). El especialista no ejecuta Blender; lo hizo el orquestador. Los binarios generados no se versionan: se entregan al fundador en un zip y quedan en la carpeta de la jaula.
+
+**Pendiente de volver a ejecutar.** Esa ejecución fue con el código de la ronda 2. La ronda 3 cambia la escena (Mundo C, recorrido del relevo) y la cámara vertical del plano 4, y añade comprobaciones al verificador: `blockout.blend`, `camaras.*`, las animáticas y los fotogramas que existen hoy **no corresponden** a este código. De la ronda 3 solo están comprobadas las pruebas sin Blender (§2 y §3).
 
 ## 1. Qué entrega
 
@@ -26,11 +28,11 @@ Conforme a `docs/CONTRATO-PAQUETE-ARTISTICO.md`, sección «Propiedad y traspaso
 
 | Archivo | Qué hace | Dónde corre |
 |---|---|---|
-| `trayectoria.py` | Fuente única de la fórmula: posición, punto de mira, lente, orientación, proyección y relevo de piezas | Python puro |
-| `blockout.py` | Construye la escena en grises, las dos cámaras con una clave por fotograma y las anclas; guarda `blockout.blend` | Blender |
+| `trayectoria.py` | Fuente única de la fórmula: posición, punto de mira, lente, orientación y proyección de la cámara; y de la escena que se mide contra ella: mundos, pórtico C, piezas de cada mundo, relevo y despeje | Python puro |
+| `blockout.py` | Construye la escena en grises con lo que dice `trayectoria.py`, las dos cámaras con una clave por fotograma y las anclas; guarda `blockout.blend` | Blender |
 | `exportar.py` | Escribe `camaras.glb` y `camaras.json` | Blender |
 | `animatica.py` | Renderiza la animática y un fotograma por plano | Blender |
-| `verificar.py` | Comprueba `camaras.json` y `camaras.glb` contra la fórmula; sale con 1 si falla | Python puro |
+| `verificar.py` | Comprueba `camaras.json` y `camaras.glb` contra la fórmula, la llegada a C del plano 4 vertical y el despeje de 1,5 m; sale con 1 si falla | Python puro |
 | `prueba_previs.py` | Pruebas de `trayectoria.py` y `verificar.py` con datos sintéticos | Python puro |
 
 ### Productos generados (no versionados)
@@ -76,7 +78,9 @@ Fuera de la jaula, sin Blender, desde la raíz del repositorio:
 python3 -m unittest discover -s lab/l0-preproduccion/previs -p "prueba_*.py"
 ```
 
-Resultado en esta entrega: 8 pruebas, todas pasan.
+Resultado en esta entrega: 18 pruebas, todas pasan. Dos de ellas no afirman nada: imprimen dónde cae cada cosa en cada encuadre y el informe del verificador con datos sintéticos.
+
+Con datos correctos, `verificar.py` debería dar ahora 52 comprobaciones bien (eran 43): seis de la llegada a C, dos de despeje y una más de encuadre. Es la cuenta con datos sintéticos; la real la dará la próxima ejecución.
 
 ## 3. Qué está comprobado y qué no
 
@@ -84,12 +88,16 @@ Resultado en esta entrega: 8 pruebas, todas pasan.
 |---|---|
 | La fórmula coincide con la tabla de anclas del documento 06 | Comprobado (prueba automática) |
 | La orientación calculada mira al punto de mira y no tiene alabeo | Comprobado (prueba automática) |
-| El verificador acepta datos correctos y rechaza posición desplazada, claves simplificadas y archivo ausente | Comprobado con datos sintéticos |
+| El verificador acepta datos correctos y rechaza posición desplazada, claves simplificadas, archivo ausente, llegada a C mal encuadrada y cámara a menos de 1,5 m de un volumen | Comprobado con datos sintéticos |
 | El centro del protagonista cae en cuadro en los doce encuadres | Comprobado por proyección con la fórmula |
-| Error de interpolación entre muestras: 0,19 mm; 0,12 px en horizontal y 0,34 px en vertical | Medido sobre un GLB **sintético**, no sobre el exportado por Blender |
-| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** una vez (código 0; Workbench sin pantalla) |
-| El GLB exportado por Blender pasa el verificador | **Comprobado**: 43 bien, 0 fallos; validador de Khronos sin errores |
-| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar**: renderizada, falta que la lea alguien ajeno al equipo |
+| En la llegada a C (9:16, fotograma 461) caben el pórtico entero, su hueco, la pieza que llega y el núcleo | Comprobado por proyección con la fórmula; con la cámara exportada lo comprobará la sección F |
+| La cámara no pasa a menos de 1,5 m de ningún volumen (mínimo 2,09 m, al Mundo C, fotograma 566) | Comprobado con la fórmula en los 577 fotogramas; con las posiciones exportadas lo comprobará la sección G |
+| Ninguna proyección informada es `NaN` ni infinita; detrás de la cámara se informa «fuera de cuadro» | Comprobado (prueba automática) |
+| Error de interpolación entre muestras: 0,19 mm; 0,12 px en horizontal y 0,31 px en vertical | Medido sobre un GLB **sintético**, no sobre el exportado por Blender |
+| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** una vez con el código de la ronda 2 (código 0; Workbench sin pantalla). **Sin comprobar** con los cambios de la ronda 3 |
+| El GLB exportado por Blender pasa el verificador | **Comprobado** con el código de la ronda 2: 43 bien, 0 fallos; validador de Khronos sin errores. **Sin comprobar** con la ronda 3 |
+| El pórtico C se reconoce en el fotograma y las piezas se ven encajar | **Sin comprobar**: el especialista no ejecuta Blender ni ha visto el fotograma nuevo |
+| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar**: falta regenerarla y que la lea alguien ajeno al equipo |
 
 ## 4. Límites conocidos
 
@@ -107,8 +115,11 @@ Resultado en esta entrega: 8 pruebas, todas pasan.
 
 - Los encuadres del storyboard son dibujos. Los centros coinciden con la proyección; tamaños, contornos y primer término son estimación.
 - Primer término débil: desde la altura de la cámara el suelo cercano no entra en cuadro. El plano 5 no tiene primer término.
-- Tangencias conocidas: C detrás de B en el plano 3; núcleo contra A en el plano 2 vertical; A detrás de B en el primer tiempo del plano 4 vertical.
-- La cámara pasa a unos 0,35 m del Mundo C poco antes del plano 5.
+- Tangencias conocidas: núcleo contra A en el plano 2 vertical; A detrás de B en el primer tiempo del plano 4 vertical; y, nueva en la ronda 3, C pegado al núcleo en el borde izquierdo del plano 2. La de C detrás de B en el plano 3 debería haber desaparecido (C se ve de canto, a la izquierda de la torre); por confirmar en el fotograma.
+- Entre los planos 4 y 5, hacia el fotograma 540, el pórtico C cruza por delante de la cámara a 2,3 m y su dintel tapa un momento al núcleo. Es el barrido de primer término previsto; hay que verlo en la animática.
+- El despeje se mide contra cajas y esferas envolventes y contra las posiciones de `trayectoria.py`, no contra la malla de `blockout.blend`: vale mientras `blockout.py` construya la escena con esas mismas funciones. El suelo no cuenta (la cámara termina a 1,4 m de altura).
+- El Mundo C no sigue la regla de A y B: está a 4,2 m del centro y su cara mira al azimut 186°. El motivo está en `06-trayectorias-de-camara.md`, §3.
+- La comprobación del pórtico en cuadro es de un fotograma (461). Según la fórmula está entero del 461 al 480; en el 492, cuando encaja la última pieza, su pilar derecho ya sale.
 - La jerarquía de luz es un gris por objeto, con tres soles fijos. No es iluminación: es un diagrama.
 - No hay verificación en navegador (Laboratorio 2).
 - El blockout no es un entregable de modelado: son primitivas para encuadrar.
@@ -134,5 +145,14 @@ Ronda 1: Codex (GPT-6), veredicto «cambios». Los seis hallazgos se atienden en
 | P2 · P04 vertical no demuestra la intención | Paneo en tres tiempos: `07` §5, `06` §4, dibujado en `05`. Lectura pendiente de la animática vertical |
 | P2 · Preguntas de ejecución al fundador | Retiradas tres; corregida la afirmación sobre `AGENTS.md` en `08` §3 |
 | P3 · Garantía técnica exagerada | `06` §6.2: cita literal de la especificación, hipótesis, tolerancia y medición |
+
+Ronda 2: un hallazgo P2 sobre los fotogramas de la primera ejecución, más tres condiciones del orquestador. Se atienden en la ronda 3:
+
+| Hallazgo o condición | Qué se hizo |
+|---|---|
+| P2 · El destino de P04 vertical no se lee: C es un bloque cortado, no se reconoce el pórtico ni dónde encajan las piezas | C pasa a ser un pórtico delgado, girado de cara a la cámara del fotograma 461 y a 4,2 m del centro; las piezas entran de frente y llenan su hueco; punto de mira nuevo en el 461, con el núcleo aún en cuadro. `verificar.py`, sección F, lo comprueba con la cámara exportada |
+| Ninguna cámara a menos de 1,5 m de ningún volumen | Antes pasaba a 0,35 m de C. Ahora el mínimo es 2,09 m; `verificar.py`, sección G, con las posiciones exportadas |
+| Sin `NaN` ni divisiones por cero | `trayectoria.py` no proyecta lo que queda detrás del plano cercano; se informa «fuera de cuadro» |
+| Si 16:9 cambia, decirlo | Cambia, porque C es el mismo objeto en los dos formatos: fichas de P01 a P05 en `04` y dibujos en `05`. La cámara horizontal (posición, punto de mira, lente) no se tocó |
 
 El veredicto de cada ronda queda en el PR, no en este archivo.

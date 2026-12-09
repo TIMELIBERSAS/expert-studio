@@ -57,12 +57,23 @@ Elementos fijos de la escena:
 |---|---|---|
 | Núcleo | (0; 0; 1,0) | Centro a 1 m del suelo |
 | Mundo A | azimut 60°, radio 6 → (3,00; 5,20; 0) | 15° por delante del ancla P02 |
-| Mundo B | azimut 135° → (−4,24; 4,24; 0) | 15° por delante del ancla P03 |
-| Mundo C | azimut 255° → (−1,55; −5,80; 0) | La bisectriz entre B y C es 195°, el ancla P04 |
+| Mundo B | azimut 135°, radio 6 → (−4,24; 4,24; 0) | 15° por delante del ancla P03 |
+| Mundo C | azimut 250°, radio 4,2 → (−1,44; −3,95; 0) | Pórtico de 2,4 × 0,5 m en planta y 1,6 m de alto, con un hueco de 1,54 × 1,2 m. Su cara mira al azimut 186°, no al centro |
 
 Los mundos no están en el mismo azimut que su ancla a propósito: si lo estuvieran, el núcleo quedaría alineado justo detrás del mundo.
 
-**Punto estrecho.** En θ = 255° (`u` ≈ 0,95) la cámara está a 7,55 m del eje y el Mundo C a 6 m: pasa a unos 0,35 m de su borde y a 1,5 m de altura, casi a la altura de su techo. Sirve de barrido de primer término entre P04 y P05, pero hay que comprobar en el blockout que no atraviesa geometría ni corta por el plano cercano. Si no funciona, se mueve C y con él el ancla P04.
+**El Mundo C desde la ronda 3.** A y B están a 6 m y miran al centro. C no, por dos motivos que se resuelven juntos:
+
+- *Lectura.* En el primer fotograma real del plano 4 vertical, C era un bloque liso cortado por el borde: medía 1,2 m de fondo y se veía casi de canto. Ahora es delgado (0,5 m) y su cara mira hacia donde está la cámara cuando llegan las piezas (fotograma 461; oblicuidad 0° en ese instante, 16° en el ancla P04 y 21° cuando encaja la última pieza, en el 492).
+- *Despeje.* La cámara termina a 7 m del eje. Con C a 6 m, ni siquiera de canto quedan 1,5 m (6 + 0,25 + 1,5 = 7,75 m), y con la cara hacia la cámara su extremo exterior quedaba a 0,25 m de la trayectoria. A 4,2 m y 5° antes en azimut, el punto más estrecho es **2,09 m** (fotograma 566).
+
+Las piezas del relevo ya no van en recta del núcleo al centro de C: describen una curva que rodea el extremo del pórtico, entra perpendicular a su cara y deja cada pieza en su sitio dentro del hueco, que las cinco llenan de lado a lado (`posicion_relevo` y `carril_relevo` en `trayectoria.py`). La primera va al fondo y las demás llenan hacia el lado de llegada, de modo que ninguna rebasa a otra.
+
+Consecuencias en los demás planos (C es el mismo objeto en los dos formatos): fichas de P02, P03, P04 y P05 en el documento 04.
+
+**Punto estrecho y despeje.** Regla: la cámara no se acerca a menos de **1,5 m** de ningún volumen en ningún fotograma. La comprueba `verificar.py` (sección G) con las posiciones exportadas en `camaras.json`, contra el núcleo, la caja de cada mundo, sus piezas (dispersas y en movimiento incluidas) y las del relevo. El suelo no cuenta: es un plano, y la altura final de la cámara, 1,4 m, es un dato de la tabla de anclas. Con la fórmula: mínimo 2,09 m al Mundo C en el fotograma 566; 4,81 m al Mundo B; 7,60 m al Mundo A. Hasta la ronda 2 la cámara pasaba a 0,35 m de C.
+
+El barrido de primer término entre P04 y P05 se mantiene, más lejos: hacia el fotograma 540 el pórtico cruza por delante de la cámara a 2,3 m y su dintel tapa un momento al núcleo.
 
 ## 4. Objetivo (punto de mira)
 
@@ -81,7 +92,9 @@ Solo en vertical, dos claves más dentro del plano 4 (documento 07, §5):
 | Apoyo | Fotograma | Punto de mira (x, y, z) | Efecto |
 |---|---|---|---|
 | P04a · salida | 380 | (−1,51; 2,52; 1,41) | Mundo B a la izquierda y núcleo a la derecha |
-| P04c · llegada | 461 | (0,87; −2,88; 1,01) | Núcleo a la izquierda y Mundo C a la derecha |
+| P04c · llegada | 461 | (−1,15; −3,16; 1,20) | Núcleo a la izquierda (x −0,77); pórtico C entero del centro a la derecha (x −0,19 a +0,72), con la pieza que llega ante su hueco |
+
+La clave de P04c cambió en la ronda 3 (antes, (0,87; −2,88; 1,01)): apunta a un punto a cuatro quintos del camino entre el eje y el centro de C. Es la única clave de cámara que cambia; la pista horizontal no se tocó.
 
 Entre claves el punto de mira va en línea recta de una a otra, con mezcla suave (3t² − 2t³): sale y llega con velocidad nula, de modo que el encuadre reposa en cada clave. Es lo que implementa `trayectoria.py`. El eje vertical de la cámara es siempre +Z: **sin alabeo**.
 
@@ -128,7 +141,7 @@ Estos nombres serían interfaz según la regla 2 de `docs/CONTRATO-PAQUETE-ARTIS
    - *Qué dice la especificación* [F10, sección Animations]. Define tres modos, `STEP`, `LINEAR` y `CUBICSPLINE`, y el modo efectivo por defecto es `LINEAR`. Para la propiedad `rotation` describe la interpolación esférica en forma declarativa, sin palabra normativa que la imponga, y añade: «Implementations **MAY** approximate these equations to reach application-specific accuracy and/or performance targets». También indica que, si los dos cuaterniones están muy próximos (dentro de un umbral que fija cada implementación), la esférica «is replaced with the regular linear interpolation». El esquema JSON resume: «Rotation values use spherical linear interpolation» [F7]. **Consecuencia: no se puede dar por hecho que dos reproductores interpolen la rotación exactamente igual.** No se ha comprobado qué hace three.js [M].
    - *Hipótesis.* Con una muestra por fotograma, el error entre muestras queda por debajo de 1 mm en posición y de medio píxel en orientación (referencia: 1920 px en el lado largo).
    - *Cómo se mide.* `verificar.py`, sección E, evalúa el GLB a medio camino entre muestras (83 instantes por cámara) con interpolación lineal y esférica, y lo compara con la fórmula exacta en ese instante. Falla si supera la tolerancia.
-   - *Qué se sabe hoy.* Con un GLB sintético generado desde la fórmula (no exportado por Blender): 0,19 mm en posición; en orientación, 0,003° en horizontal (0,12 px) y 0,013° en vertical (0,34 px), este último en el paneo del plano 4. Cabe en la tolerancia, pero en vertical consume dos tercios de ella: **no es despreciable**, y con una muestra cada 24 fotogramas el mismo cálculo da 40 a 60 px. Falta medirlo sobre el GLB real y, en el Laboratorio 2, en el navegador.
+   - *Qué se sabe hoy.* Con un GLB sintético generado desde la fórmula (no exportado por Blender): 0,19 mm en posición; en orientación, 0,003° en horizontal (0,12 px) y 0,012° en vertical (0,31 px), este último en el paneo del plano 4 (cifra de la ronda 3, con el punto de mira nuevo del fotograma 461; antes, 0,013° y 0,34 px). Cabe en la tolerancia, pero en vertical consume casi dos tercios de ella: **no es despreciable**, y con una muestra cada 24 fotogramas el mismo cálculo da 40 a 60 px. Falta medirlo sobre el GLB real y, en el Laboratorio 2, en el navegador.
 3. **La lente va aparte.** En glTF 2.0 básico el destino de un canal de animación es una propiedad de nodo: «the value of the `path` property is one of `"translation"`, `"rotation"`, `"scale"`, or `"weights"`» [F10]; el campo de visión de la cámara no es propiedad de nodo y la especificación no lo menciona como animable. Hay una extensión para animar otras propiedades (`KHR_animation_pointer`) [M: no verificada, ni su soporte en three.js]. Se propone codificar el campo en un vacío, igual que Aether 1 usa vacíos animados como conductores [F1]. Alternativa: una tabla JSON junto al archivo; es más legible, pero rompe «un solo archivo».
 4. **Dos cámaras, no una con dos modos.** La posición coincide; cambian orientación y lente. El navegador elige según la proporción de la ventana (documento 07).
 5. **Sin relación de aspecto fija en la cámara.** En glTF `aspectRatio` es opcional y, si falta, se usa el de la ventana [F7].
@@ -156,7 +169,13 @@ Tolerancias que aplica hoy `verificar.py`:
 | Alabeo | componente vertical del eje derecho ≤ 0,0001 |
 | GLB en las muestras | 1 mm y 0,01° |
 | GLB entre muestras | 1 mm y 0,5 px |
-| Centro del protagonista en cuadro, en anclas y apoyos | dentro del 92 % central |
+| Centro del protagonista en cuadro, en anclas y apoyos (sección D, con la fórmula) | dentro del 92 % central |
+| Llegada a C en vertical, fotograma 461 (sección F, con la cámara de `camaras.json`): los ocho vértices de la caja de C, las cuatro esquinas del hueco, la pieza que llega y su sitio | dentro del 92 % central |
+| Oblicuidad del pórtico respecto de la cámara en ese fotograma | ≤ 30° |
+| La pieza que llega, respecto de su sitio | fuera aún del pórtico (más de 0,25 m) y a 1 m como mucho |
+| Despeje de la cámara respecto de cualquier volumen (sección G, con las posiciones de `camaras.json`, los 577 fotogramas de cada formato) | ≥ 1,5 m |
+
+Un punto que queda detrás de la cámara no tiene posición en pantalla. `trayectoria.py` devuelve «sin proyección» para todo lo que no esté delante del plano cercano (0,1 m), sin dividir, y el verificador lo informa como «fuera de cuadro», nunca como un número: así no aparecen valores absurdos ni `NaN` en los informes.
 
 ### Nivel 0 · Contra la fórmula
 
@@ -203,7 +222,7 @@ Render de Blender con las cajas en alambre frente a captura del navegador con la
 - El resultado de ejecutar los scripts: se añadirá a `TRASPASO.md` cuando el orquestador los corra.
 - La reproducción en el navegador (niveles 1 y 2).
 - El suavizado del scroll y el descanso en anclas (integración, Laboratorio 2).
-- La trayectoria de las piezas (documento 03, §8): son datos de escena, no de cámara.
+- La trayectoria de las piezas (documento 03, §8): son datos de escena, no de cámara. Desde la ronda 3 su fórmula está también en `trayectoria.py`, porque el despeje de la cámara se mide contra ellas; no se exportan en el GLB.
 
 ## Fuentes
 

@@ -22,7 +22,7 @@ Una restricción más, propia del medio: **el visitante puede ir hacia atrás**.
 ## 2. Vocabulario común a las tres alternativas
 
 - **El núcleo:** el sistema. Un objeto en el centro, siempre visible.
-- **Los mundos:** uno por vertical, en un anillo a 6 m del centro.
+- **Los mundos:** uno por vertical, en un anillo a 6 m del centro. (En el blockout de la ronda 3 el Mundo C quedó a 4,2 m y girado, por encuadre y por despeje de la cámara: documento 06, §3.)
 - **Las piezas:** el módulo mínimo, igual en todos los mundos. Es lo que hace que sean «de la misma casa».
 
 Lo que cambia entre alternativas es **qué se mueve y qué se transforma**.

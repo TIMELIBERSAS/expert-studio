@@ -59,7 +59,7 @@ Hay dos formas de pasar a vertical: mantener el campo vertical (el protagonista 
 
 | Plano | Horizontal | Vertical | Corrección respecto a la regla | Protagonista en cuadro |
 |---|---|---|---|---|
-| P01 | 24 mm | 24 mm | Ninguna | Sí. Los tres mundos caben por poco; C toca el borde |
+| P01 | 24 mm | 24 mm | Ninguna | Sí. Los tres mundos caben; el más justo es A, junto al borde derecho (desde la ronda 3 C ya no toca el izquierdo) |
 | P02 | 35 mm | 35 mm | El mundo pasa del tercio izquierdo al centro | Sí. Ocupa el 42 % del ancho |
 | P03 | 40 mm | 35 mm | Se abre la lente para que el núcleo no salga; el mundo pasa al centro | Sí. Ocupa el 58 % del ancho (con 40 mm ocuparía el 67 % y el núcleo quedaría en el borde) |
 | P04 | 24 mm | 24 mm | **Movimiento propio: paneo en tres tiempos** (§5) | Sí, en cada tiempo |
@@ -93,29 +93,38 @@ Reglas [P]:
 
 ## 5. P04 en vertical: paneo en tres tiempos
 
-**El problema.** Desde el ancla de P04, los mundos B y C quedan a 37,6° a cada lado del eje. Para que entren los dos en un encuadre 9:16 haría falta un campo vertical de más de 110°: inaceptable. Ningún encuadre fijo desde esa curva enseña origen, centro y destino a la vez.
+**El problema.** Desde el ancla de P04, el Mundo B queda 37,6° a la izquierda del eje y el Mundo C 25,1° a la derecha: 62,7° entre sus centros, y el campo horizontal de un 9:16 con 24 mm es de 45,7°. Para que entren solo los centros haría falta un campo vertical de unos 95°, y más para verlos enteros: inaceptable. Ningún encuadre fijo desde esa curva enseña origen, centro y destino a la vez. (Hasta la ronda 2 C estaba también a 37,6° y la cifra era de más de 110°; acercar C al centro reduce el problema, no lo quita.)
 
 **La solución.** En vertical, el plano 4 no es un encuadre: es un movimiento. El punto de mira acompaña al relevo, y la relación se cuenta en tres tiempos sin salir del plano ni tocar la curva de posición:
 
 | Tiempo | Fotograma (`u`) | Qué se ve | Posición en el cuadro (x de −1 a +1) |
 |---|---|---|---|
 | a · Salida | 380 (0,66) | Mundo B a la izquierda, núcleo a la derecha; las primeras piezas van de uno a otro | B −0,66 · núcleo +0,58 · piezas −0,36 y +0,12 |
-| b · Paso (ancla) | 432 (0,75) | Núcleo centrado; cuatro piezas cruzan por debajo | núcleo 0,00 · piezas −0,82, −0,26, +0,20, +0,73 |
-| c · Llegada | 461 (0,80) | Núcleo a la izquierda, Mundo C a la derecha; las piezas llegan y encajan | núcleo −0,81 · C +0,92 · piezas −0,55, −0,02, +0,67, +0,91 |
+| b · Paso (ancla) | 432 (0,75) | Núcleo centrado; cuatro piezas cruzan por debajo; por el borde derecho asoma el primer pilar de C | núcleo 0,00 · piezas −0,82, −0,26, +0,24, +0,91 · C desde +0,68 (cortado) |
+| c · Llegada | 461 (0,80) | Núcleo a la izquierda; **pórtico C entero y de frente** del centro a la derecha; dos piezas ya en su hueco, la tercera llegando ante el sitio que le toca, dos más en camino | núcleo −0,77 · C de −0,19 a +0,72 (hueco de −0,02 a +0,54) · piezas encajadas +0,47 y +0,36 · la que llega +0,24 · en camino −0,16 y −0,61 |
 
-Las posiciones salen de proyectar con `trayectoria.py` (sección D de `verificar.py`), no de dibujo a mano.
+Las posiciones salen de proyectar con `trayectoria.py` (secciones D y F de `verificar.py`), no de dibujo a mano.
+
+**Qué cambió en la ronda 3 en el tercer tiempo.** En el primer fotograma real, C ocupaba el borde derecho cortado por el cuadro, como un cubo liso: no se reconocía el pórtico ni dónde encajaban las piezas. Se cambiaron tres cosas (documento 06, §3 y §4):
+
+1. *La forma y la posición de C.* Pórtico delgado, con la cara hacia la cámara de este instante, y a 4,2 m del centro en lugar de 6.
+2. *El recorrido de las piezas.* Rodean el extremo del pórtico, entran de frente y llenan el hueco de derecha a izquierda. La última encaja en el fotograma 492, por el lado del pórtico que más tarda en salir de cuadro.
+3. *El punto de mira del fotograma 461.* Ahora cabe el pórtico entero con margen, **sin sacar al núcleo**: no hizo falta la excepción al criterio «protagonista en cuadro» que el encargo permitía.
+
+Cuánto dura: el pórtico está entero dentro del cuadro del fotograma 461 al 480 (del 446 al 461 entra por la derecha; en el 492 su pilar derecho ya sale, con las cinco piezas y el hueco aún dentro). En pantalla mide algo menos de la mitad del ancho y un 17 % del alto: en la animática de 270 × 480, unos 123 × 84 px, con un hueco de 76 × 58 px y piezas de unos 15 px.
 
 Por qué funciona como relato:
 
 - En cada tiempo hay **dos términos de la relación en cuadro**, y el núcleo está en los tres: origen y centro, centro solo, centro y destino.
 - El sentido es siempre de izquierda a derecha, igual que en horizontal. El paneo va en el mismo sentido que el giro de la cámara.
 - La lente no cambia durante los tres tiempos (24 mm); solo se mueve el punto de mira.
+- En el tercero se ve el destino como lo que es: un hueco que se llena.
 
 Qué cuesta:
 
 - Dos claves más en la pista `MIRA_V` (fotogramas 380 y 461). Nada más: misma curva, mismas anclas.
 - En el respaldo sin movimiento, el plano 4 vertical son **tres imágenes** en lugar de una (a, b, c). El respaldo vertical pasa de cinco a siete imágenes.
-- El paneo es el tramo donde la orientación cambia más deprisa: es donde más error de interpolación hay (0,013° entre muestras con datos sintéticos; ver documento 06, §6.2).
+- El paneo es el tramo donde la orientación cambia más deprisa: es donde más error de interpolación hay (0,012° entre muestras con datos sintéticos; ver documento 06, §6.2).
 
 Qué queda por comprobar, y solo la animática vertical puede hacerlo: que alguien sin contexto, viendo solo el vertical, diga que algo pasa de un mundo a otro a través del centro. Si no, el siguiente recurso es una segunda curva para ese tramo.
 
@@ -125,8 +134,10 @@ Qué queda por comprobar, y solo la animática vertical puede hacerlo: que algui
 |---|---|---|---|
 | P05 | No entra ningún mundo: el fondo es solo el horizonte | Media: la tercera capa queda débil | Aceptar, o bajar a 50 mm y comprobar si entra el borde de un mundo |
 | P02 | El núcleo roza la esquina del Mundo A | Baja | Desplazar el punto de mira en el blockout |
-| P03 | El Mundo C queda en tangencia sobre B (también en horizontal) | Baja | Igual |
-| P01 | El Mundo C toca el borde izquierdo | Baja | Aceptar: está apagado y cortarlo ayuda a que no compita |
+| P03 | El Mundo C quedaba en tangencia sobre B (también en horizontal). Desde la ronda 3 se ve de canto y cae a la izquierda de la torre de B, encima de su base | Baja | Confirmar en el fotograma |
+| P02 | Nuevo en la ronda 3: el Mundo C entra por el borde izquierdo y queda pegado al núcleo (también en horizontal) | Baja | Verlo en el fotograma; si molesta, desplazar el punto de mira |
+| P01 | El Mundo C tocaba el borde izquierdo. Desde la ronda 3 queda dentro (x −0,74 a −0,40) | Resuelto | — |
+| P05 | Nuevo en la ronda 3: al llegar, hacia el fotograma 540, el dintel de C cruza por delante del núcleo | Media | Verlo en la animática: cortinilla o estorbo |
 
 ## 6. Proporciones intermedias
 
@@ -177,7 +188,7 @@ Del encargo del laboratorio: «la versión vertical mantiene al protagonista en 
 
 Estado frente a estos criterios:
 
-- **Criterio 1:** `verificar.py` (sección D) proyecta el centro de cada protagonista en cada ancla y apoyo y exige que caiga dentro del margen. Con la fórmula actual pasa en los doce encuadres. Comprueba centros, no contornos: que el protagonista esté *entero* lo dirán los fotogramas de `planos/`.
+- **Criterio 1:** `verificar.py` (sección D) proyecta el centro de cada protagonista en cada ancla y apoyo y exige que caiga dentro del margen. Con la fórmula actual pasa en los doce encuadres. Comprueba centros, no contornos: que el protagonista esté *entero* lo dirán los fotogramas de `planos/`. La excepción es la llegada a C (fotograma 461): ahí la sección F sí comprueba el contorno, con la cámara exportada: los ocho vértices de la caja de C, las esquinas del hueco, la pieza que llega y su sitio.
 - **Criterios 2 y 4:** necesitan la animática; `animatica.py` la genera.
 - **Criterio 3:** pendiente del revisor.
 
