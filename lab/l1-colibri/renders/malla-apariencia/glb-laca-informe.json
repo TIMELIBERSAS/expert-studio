@@ -1,0 +1,243 @@
+{
+ "archivos": {
+  "colibri_B_heroe_laca.glb": {
+   "exportado": {
+    "atributos_por_malla": {
+     "colibri_ala_der_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ala_izq_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cola_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cuerpo_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ventosas_B_heroe": [
+      "NORMAL",
+      "POSITION"
+     ]
+    },
+    "bytes": 351772,
+    "extensionsRequired": [],
+    "extensionsUsed": [
+     "KHR_materials_clearcoat"
+    ],
+    "generador": "Khronos glTF Blender I/O v5.1.20",
+    "imagenes": 0,
+    "mallas": 5,
+    "materiales": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_clearcoat": {
+        "clearcoatFactor": 1
+       }
+      },
+      "name": "laca-azul-tinta",
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0043914420530200005,
+        0.010960093699395657,
+        0.09758734703063965,
+        1
+       ],
+       "metallicFactor": 0,
+       "roughnessFactor": 0.550000011920929
+      }
+     }
+    ],
+    "nodos": 5,
+    "primitivas": 5,
+    "texturas": 0,
+    "triangulos": 15800,
+    "vertices": 8209
+   },
+   "origen": {
+    "atributos_por_malla": {
+     "colibri_ala_der_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ala_izq_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cola_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cuerpo_B_heroe": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ventosas_B_heroe": [
+      "NORMAL",
+      "POSITION"
+     ]
+    },
+    "bytes": 351636,
+    "extensionsRequired": [],
+    "extensionsUsed": [],
+    "generador": "Khronos glTF Blender I/O v5.1.20",
+    "imagenes": 0,
+    "mallas": 5,
+    "materiales": [
+     {
+      "doubleSided": true,
+      "name": "mat_colibri",
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1
+       ],
+       "metallicFactor": 0,
+       "roughnessFactor": 0.5
+      }
+     }
+    ],
+    "nodos": 5,
+    "primitivas": 5,
+    "texturas": 0,
+    "triangulos": 15800,
+    "vertices": 8209
+   }
+  },
+  "colibri_B_movil_laca.glb": {
+   "exportado": {
+    "atributos_por_malla": {
+     "colibri_ala_der_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ala_izq_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cola_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cuerpo_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ventosas_B_movil": [
+      "NORMAL",
+      "POSITION"
+     ]
+    },
+    "bytes": 135128,
+    "extensionsRequired": [],
+    "extensionsUsed": [
+     "KHR_materials_clearcoat"
+    ],
+    "generador": "Khronos glTF Blender I/O v5.1.20",
+    "imagenes": 0,
+    "mallas": 5,
+    "materiales": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_clearcoat": {
+        "clearcoatFactor": 1
+       }
+      },
+      "name": "laca-azul-tinta",
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0043914420530200005,
+        0.010960093699395657,
+        0.09758734703063965,
+        1
+       ],
+       "metallicFactor": 0,
+       "roughnessFactor": 0.550000011920929
+      }
+     }
+    ],
+    "nodos": 5,
+    "primitivas": 5,
+    "texturas": 0,
+    "triangulos": 5896,
+    "vertices": 3137
+   },
+   "origen": {
+    "atributos_por_malla": {
+     "colibri_ala_der_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ala_izq_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cola_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_cuerpo_B_movil": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "colibri_ventosas_B_movil": [
+      "NORMAL",
+      "POSITION"
+     ]
+    },
+    "bytes": 134996,
+    "extensionsRequired": [],
+    "extensionsUsed": [],
+    "generador": "Khronos glTF Blender I/O v5.1.20",
+    "imagenes": 0,
+    "mallas": 5,
+    "materiales": [
+     {
+      "doubleSided": true,
+      "name": "mat_colibri",
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1
+       ],
+       "metallicFactor": 0,
+       "roughnessFactor": 0.5
+      }
+     }
+    ],
+    "nodos": 5,
+    "primitivas": 5,
+    "texturas": 0,
+    "triangulos": 5896,
+    "vertices": 3137
+   }
+  }
+ },
+ "blender": "5.1.2"
+}

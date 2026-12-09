@@ -1,0 +1,2 @@
+colibri_B_heroe_laca.glb {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":4,"triangulos":15800,"vertices":8209,"drawCalls":5}
+colibri_B_movil_laca.glb {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":4,"triangulos":5896,"vertices":3137,"drawCalls":5}

@@ -1,0 +1,364 @@
+{
+ "colibri_B_heroe": {
+  "bytes": 351636,
+  "objetos": [
+   {
+    "nombre": "colibri_cuerpo_B_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 2539,
+    "triangulos": 4760,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 4760,
+    "caras": 4760
+   },
+   {
+    "nombre": "colibri_ala_izq_B_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1640,
+    "triangulos": 3276,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 3276,
+    "caras": 3276
+   },
+   {
+    "nombre": "colibri_ala_der_B_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1640,
+    "triangulos": 3276,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 3276,
+    "caras": 3276
+   },
+   {
+    "nombre": "colibri_cola_B_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1094,
+    "triangulos": 2184,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 2184,
+    "caras": 2184
+   },
+   {
+    "nombre": "colibri_ventosas_B_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1296,
+    "triangulos": 2304,
+    "capas_uv": [],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 2304,
+    "caras": 2304
+   }
+  ],
+  "triangulos_total": 15800,
+  "caja_min": [
+   -0.4372,
+   -0.1385,
+   -0.4643
+  ],
+  "caja_max": [
+   0.4428,
+   0.1385,
+   0.456
+  ]
+ },
+ "colibri_A_heroe": {
+  "bytes": 582464,
+  "objetos": [
+   {
+    "nombre": "colibri_cuerpo_A_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 3692,
+    "triangulos": 7380,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 7380,
+    "caras": 7380
+   },
+   {
+    "nombre": "colibri_ala_izq_A_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 3180,
+    "triangulos": 6356,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 6292,
+    "caras": 6356
+   },
+   {
+    "nombre": "colibri_ala_der_A_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 3180,
+    "triangulos": 6356,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 6292,
+    "caras": 6356
+   },
+   {
+    "nombre": "colibri_cola_A_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 2064,
+    "triangulos": 4124,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 4014,
+    "caras": 4124
+   },
+   {
+    "nombre": "colibri_ventosas_A_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1296,
+    "triangulos": 2304,
+    "capas_uv": [],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 2304,
+    "caras": 2304
+   }
+  ],
+  "triangulos_total": 26520,
+  "caja_min": [
+   -0.4374,
+   -0.1384,
+   -0.4645
+  ],
+  "caja_max": [
+   0.4483,
+   0.1384,
+   0.4545
+  ]
+ },
+ "colibri_B_movil": {
+  "bytes": 134996,
+  "objetos": [
+   {
+    "nombre": "colibri_cuerpo_B_movil",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 843,
+    "triangulos": 1512,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 1512,
+    "caras": 1512
+   },
+   {
+    "nombre": "colibri_ala_izq_B_movil",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 614,
+    "triangulos": 1224,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 1224,
+    "caras": 1224
+   },
+   {
+    "nombre": "colibri_ala_der_B_movil",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 614,
+    "triangulos": 1224,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 1224,
+    "caras": 1224
+   },
+   {
+    "nombre": "colibri_cola_B_movil",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 410,
+    "triangulos": 816,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 816,
+    "caras": 816
+   },
+   {
+    "nombre": "colibri_ventosas_B_movil",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 656,
+    "triangulos": 1120,
+    "capas_uv": [],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 1120,
+    "caras": 1120
+   }
+  ],
+  "triangulos_total": 5896,
+  "caja_min": [
+   -0.4373,
+   -0.1382,
+   -0.4643
+  ],
+  "caja_max": [
+   0.4428,
+   0.1382,
+   0.456
+  ]
+ },
+ "colibri_B_heroe_sin_ventosas": {
+  "bytes": 306012,
+  "objetos": [
+   {
+    "nombre": "colibri_cuerpo_Bs_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 2539,
+    "triangulos": 4760,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 4760,
+    "caras": 4760
+   },
+   {
+    "nombre": "colibri_ala_izq_Bs_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1640,
+    "triangulos": 3276,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 3276,
+    "caras": 3276
+   },
+   {
+    "nombre": "colibri_ala_der_Bs_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1640,
+    "triangulos": 3276,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 3276,
+    "caras": 3276
+   },
+   {
+    "nombre": "colibri_cola_Bs_heroe",
+    "tipo": "MESH",
+    "padre": null,
+    "vertices": 1094,
+    "triangulos": 2184,
+    "capas_uv": [
+     "UVMap"
+    ],
+    "atributos_color": [],
+    "materiales": [
+     "mat_colibri"
+    ],
+    "caras_suaves": 2184,
+    "caras": 2184
+   }
+  ],
+  "triangulos_total": 13496,
+  "caja_min": [
+   -0.4372,
+   -0.1385,
+   -0.4643
+  ],
+  "caja_max": [
+   0.4428,
+   0.1385,
+   0.456
+  ]
+ }
+}

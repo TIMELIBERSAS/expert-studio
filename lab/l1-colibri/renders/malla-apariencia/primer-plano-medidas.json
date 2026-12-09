@@ -1,0 +1,46 @@
+{
+ "union": {
+  "ala": "colibri_ala_der_B_heroe",
+  "objetivo": [
+   0.079,
+   -0.031,
+   -0.081
+  ],
+  "medidas": {
+   "objeto_fundido_pct": 7.4,
+   "lima_pct": 0.0,
+   "encuadre_vacio_pct": 41.7,
+   "contraste_borde_pct": 75.1,
+   "delta_L_borde": 0.249,
+   "desviacion_L_interior": 0.232,
+   "L_media_objeto": 0.36
+  }
+ },
+ "ventosas": {
+  "objetivo": [
+   0.013,
+   0.0,
+   -0.872
+  ],
+  "normal_media": [
+   0.934,
+   -0.0,
+   -0.357
+  ],
+  "modulo_normal_media": 0.467,
+  "hacia_camara": [
+   0.661,
+   -0.707,
+   -0.252
+  ],
+  "medidas": {
+   "objeto_fundido_pct": 7.5,
+   "lima_pct": 0.0,
+   "encuadre_vacio_pct": 67.1,
+   "contraste_borde_pct": 56.9,
+   "delta_L_borde": 0.318,
+   "desviacion_L_interior": 0.268,
+   "L_media_objeto": 0.557
+  }
+ }
+}
