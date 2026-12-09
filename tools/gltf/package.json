@@ -1,11 +1,14 @@
 {
   "name": "expert-studio-gltf-tools",
   "private": true,
-  "description": "Herramientas glTF fijadas para el laboratorio. Se instalan solo en una carpeta de trabajo, con --ignore-scripts, y se ejecutan dentro de tools/sandbox/jaula.sh (sin red).",
+  "description": "Herramientas glTF fijadas para el laboratorio: biblioteca glTF Transform (sin su CLI) y validador de Khronos. Instalar con `npm ci --ignore-scripts --cpu=wasm32` (sin binarios nativos) y ejecutar solo dentro de tools/sandbox/jaula.sh.",
   "license": "UNLICENSED",
   "engines": { "node": ">=20" },
   "dependencies": {
-    "@gltf-transform/cli": "4.5.1",
-    "gltf-validator": "2.0.0-dev.3.10"
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.2.0"
   }
 }

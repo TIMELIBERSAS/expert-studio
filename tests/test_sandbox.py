@@ -149,6 +149,13 @@ class GltfTest(unittest.TestCase):
                 self.assertTrue(datos.get("integrity", "").startswith("sha512-"), f"sin integridad: {ruta}")
                 self.assertFalse(datos.get("hasInstallScript"), f"script de instalación: {ruta}")
                 self.assertTrue(datos["resolved"].startswith("https://registry.npmjs.org/"), ruta)
+        # ES-0012: la CLI y su cadena (caporal -> glob -> minimatch) no vuelven al árbol.
+        nombres = {ruta.split("node_modules/")[-1] for ruta in lock if ruta}
+        self.assertFalse(nombres & {"glob", "minimatch", "@donmccurdy/caporal", "@gltf-transform/cli"}, nombres)
+        # Los binarios nativos de sharp solo pueden figurar como opcionales (se instala con --cpu=wasm32).
+        for ruta, datos in lock.items():
+            if "/@img/sharp-" in ruta:
+                self.assertTrue(datos.get("optional"), f"binario de sharp no opcional: {ruta}")
 
 
 if __name__ == "__main__":

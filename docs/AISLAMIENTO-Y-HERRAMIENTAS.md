@@ -58,21 +58,9 @@ tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- blender -b --fac
 
 Ningún laboratorio ejecuta Blender fuera de la jaula. Los resultados se copian al worktree después de revisarlos. Los MCP de Blender siguen sin autorización.
 
-## 2. glTF Transform (`@gltf-transform/cli` 4.5.1)
+## 2. glTF Transform (biblioteca 4.5.1, sin la CLI)
 
-| Punto | Resultado |
-|---|---|
-| Origen | Registro npm; mantenedor `donmccurdy`; sitio https://gltf-transform.dev |
-| Licencia | MIT |
-| Versión fijada | 4.5.1, con `package-lock.json` (integridad sha512 en los 200 paquetes; todos del registro npm) |
-| Scripts de instalación | Ninguno en todo el árbol. Además se instala con `--ignore-scripts` |
-| Árbol | 200 paquetes resueltos, 174 instalados en linux-x64, 56 MB |
-| Licencias del árbol | MIT 152, Apache-2.0 16, ISC 10, LGPL-3.0-or-later 10 (+4 combinadas), BlueOak 5, BSD 3. Las LGPL son `sharp`/libvips precompilado: se usa como herramienta, no se redistribuye ni se enlaza en producto |
-| Binario nativo | `sharp` (`@img/sharp-linux-x64`), precompilado. Es el punto de mayor confianza delegada |
-| Vulnerabilidades (`npm audit`, 2026-12-09) | 0 altas o críticas; 4 moderadas, todas por `glob`/`minimatch` vía el analizador de argumentos. Afectan a patrones de archivo no confiables; aquí los patrones son propios y la ejecución va enjaulada. Sin arreglo salvo bajar a 3.5.1. Mitigación propuesta: patrones propios y ejecución enjaulada. **La aceptación es decisión del fundador y está pendiente** |
-| Prueba funcional en la jaula, sin red | `--version` 4.5.1; `optimize --compress meshopt` código 0; `resize` (usa `sharp`) código 0 |
-
-Observación: en un cubo de 12 triángulos, `optimize` dejó el archivo más grande (1,92 KB → 2,32 KB). La compresión no garantiza ahorro en recursos diminutos: siempre se mide antes y después.
+Desde ES-0012 no se usa `@gltf-transform/cli`: traía cuatro vulnerabilidades moderadas por `glob`/`minimatch` y un binario nativo de `sharp`. Se usa la biblioteca (`core`, `extensions`, `functions`, MIT) con `meshoptimizer`, mediante `tools/gltf/optimizar.mjs`, y `sharp` en WebAssembly. Investigación, alternativas y riesgo residual: [`RIESGO-HERRAMIENTAS-GLTF.md`](RIESGO-HERRAMIENTAS-GLTF.md).
 
 ## 3. Khronos glTF Validator (`gltf-validator` 2.0.0-dev.3.10)
 
@@ -87,16 +75,16 @@ Observación: en un cubo de 12 triángulos, `optimize` dejó el archivo más gra
 ## 4. Instalación reproducible
 
 ```bash
-mkdir -p ~/.cache/expert-studio/jaulas/<tarea>/gltf && cp tools/gltf/package*.json tools/gltf/validar.mjs ~/.cache/expert-studio/jaulas/<tarea>/gltf/
-(cd ~/.cache/expert-studio/jaulas/<tarea>/gltf && npm ci --ignore-scripts --no-audit --no-fund)   # único paso con red
-tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/node_modules/@gltf-transform/cli/bin/cli.js optimize /work/a.glb /work/b.glb --compress meshopt
+mkdir -p ~/.cache/expert-studio/jaulas/<tarea>/gltf && cp tools/gltf/package*.json tools/gltf/*.mjs ~/.cache/expert-studio/jaulas/<tarea>/gltf/
+(cd ~/.cache/expert-studio/jaulas/<tarea>/gltf && npm ci --ignore-scripts --cpu=wasm32 --no-audit --no-fund)   # único paso con red
+tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/optimizar.mjs /work/a.glb /work/b.glb
 tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/validar.mjs /work/b.glb
 ```
 
-Nada global. `node_modules/` no se versiona. `npm ci` es el único paso con red y corre fuera de la jaula: confía en el registro npm y en la integridad del `package-lock.json`.
+Nada global. `node_modules/` no se versiona. `--cpu=wasm32` evita los binarios nativos de `sharp`.
 
 ## 5. Estado y decisiones
 
 - Jaula: las 17 comprobaciones pasan en esta máquina. Es un aislamiento para scripts propios, con los límites de §1; no una garantía general.
-- glTF Transform y validador: auditados, fijados y probados dentro de la jaula. Su uso queda **condicionado** a la jaula y a la decisión siguiente.
-- **Pendiente del fundador:** aceptar o no el riesgo residual (4 vulnerabilidades moderadas, binario precompilado de `sharp`, jaula sin seccomp ni cgroups). Alternativa: exigir un contenedor con imagen fijada antes del Laboratorio 1. El Laboratorio 0 no usa estas herramientas.
+- Herramientas glTF: 0 vulnerabilidades conocidas y sin binario nativo desde ES-0012; uso condicionado a la jaula.
+- **Pendiente del fundador:** si el riesgo residual (código precompilado en WebAssembly, jaula sin seccomp ni cgroups) basta para el Laboratorio 1 o se exige además un contenedor con imagen fijada.
