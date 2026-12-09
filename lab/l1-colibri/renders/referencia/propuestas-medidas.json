@@ -1,0 +1,16 @@
+{
+ "laca+borde-y-clave": {
+  "contorno_legible_pct": 76.4,
+  "delta_L_contorno": 0.295,
+  "desviacion_L_interior": 0.237,
+  "encuadre_vacio_pct": 89.0,
+  "lima_pct": 0.28
+ },
+ "iridiscente+entorno-y-borde": {
+  "contorno_legible_pct": 57.6,
+  "delta_L_contorno": 0.275,
+  "desviacion_L_interior": 0.263,
+  "encuadre_vacio_pct": 89.0,
+  "lima_pct": 0.28
+ }
+}

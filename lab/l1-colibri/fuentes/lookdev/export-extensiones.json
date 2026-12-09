@@ -1,0 +1,272 @@
+{
+ "blender": "5.1.2",
+ "bytes_glb": 1107848,
+ "extensiones_que_menciona_el_exportador": [
+  "KHR_materials_anisotropy",
+  "KHR_materials_clearcoat",
+  "KHR_materials_emissive_strength",
+  "KHR_materials_ior",
+  "KHR_materials_iridescence",
+  "KHR_materials_sheen",
+  "KHR_materials_specular",
+  "KHR_materials_transmission",
+  "KHR_materials_unlit",
+  "KHR_materials_variant_pointer",
+  "KHR_materials_variants",
+  "KHR_materials_variants_default_material",
+  "KHR_materials_variants_primitive",
+  "KHR_materials_variants_ui",
+  "KHR_materials_variants_variant",
+  "KHR_materials_variants_variants",
+  "KHR_materials_volume"
+ ],
+ "extensionsRequired": [],
+ "extensionsUsed": [
+  "KHR_materials_anisotropy",
+  "KHR_materials_clearcoat",
+  "KHR_materials_emissive_strength",
+  "KHR_materials_ior",
+  "KHR_materials_sheen",
+  "KHR_materials_specular",
+  "KHR_materials_transmission",
+  "KHR_materials_volume"
+ ],
+ "generador": "Khronos glTF Blender I/O v5.1.20",
+ "materiales": {
+  "anodizado": {
+   "extensions": {
+    "KHR_materials_anisotropy": {
+     "anisotropyStrength": 0.75
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "roughnessFactor": 0.3799999952316284
+   }
+  },
+  "iridiscente": {
+   "extensions": {},
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "roughnessFactor": 0.2199999988079071
+   }
+  },
+  "laca": {
+   "extensions": {
+    "KHR_materials_clearcoat": {
+     "clearcoatFactor": 1
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.550000011920929
+   }
+  },
+  "terciopelo": {
+   "extensions": {
+    "KHR_materials_sheen": {
+     "sheenColorFactor": [
+      0.26209765672683716,
+      0.3690224885940552,
+      1.0
+     ],
+     "sheenRoughnessFactor": 0.3499999940395355
+    },
+    "KHR_materials_specular": {
+     "specularFactor": 0.30000001192092896
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.949999988079071
+   }
+  },
+  "translucido": {
+   "extensions": {},
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.3499999940395355
+   }
+  },
+  "vidrio": {
+   "extensions": {
+    "KHR_materials_transmission": {
+     "transmissionFactor": 1
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.5527219772338867,
+     0.5767800807952881,
+     0.8099111914634705,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.029999999329447746
+   }
+  },
+  "x-emisivo-fuerte": {
+   "extensions": {
+    "KHR_materials_emissive_strength": {
+     "emissiveStrength": 3.6186447143554688
+    }
+   },
+   "otros": {
+    "doubleSided": true,
+    "emissiveFactor": [
+     0.6313135406058996,
+     1,
+     0.08203465960841487
+    ]
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.5
+   }
+  },
+  "x-especular-tintado": {
+   "extensions": {
+    "KHR_materials_ior": {
+     "ior": 1.3300000429153442
+    },
+    "KHR_materials_specular": {
+     "specularColorFactor": [
+      1.7999999523162842,
+      1.0800000143051136,
+      0.3599999958276747
+     ]
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.5
+   }
+  },
+  "x-pelicula-dielectrica": {
+   "extensions": {},
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.20000000298023224
+   }
+  },
+  "x-subsuperficie-y-transmision": {
+   "extensions": {
+    "KHR_materials_transmission": {
+     "transmissionFactor": 0.5
+    }
+   },
+   "otros": {
+    "doubleSided": true
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.05951123684644699,
+     0.577580451965332,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.5
+   }
+  },
+  "x-vidrio-con-grosor": {
+   "extensions": {
+    "KHR_materials_transmission": {
+     "transmissionFactor": 1
+    },
+    "KHR_materials_volume": {
+     "attenuationColor": [
+      0.006048833020031452,
+      0.05951123684644699,
+      0.577580451965332
+     ],
+     "attenuationDistance": 0.4545454446934474,
+     "thicknessFactor": 0.30000001192092896
+    }
+   },
+   "otros": {
+    "doubleSided": false
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.5527219772338867,
+     0.5767800807952881,
+     0.8099111914634705,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.029999999329447746
+   }
+  }
+ }
+}
