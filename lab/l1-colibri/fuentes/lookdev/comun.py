@@ -533,7 +533,10 @@ def etiqueta(texto, ancho, alto=20, color=TIZA_APAGADA, fondo=PIZARRA_HUNDIDA):
     sc.cycles.samples = 16
     sc.cycles.use_denoising = False
     sc.render.film_transparent = True
-    sc.render.resolution_x, sc.render.resolution_y = ancho * 2, alto * 2
+    # sobremuestreo ×2 solo si el render no pasa de 640 px (límite del contrato); si no, ×1
+    sobre = 2 if max(ancho, alto) * 2 <= 640 else 1
+    assert max(ancho, alto) * sobre <= 640, (ancho, alto)
+    sc.render.resolution_x, sc.render.resolution_y = ancho * sobre, alto * sobre
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     sc.view_settings.view_transform = "Standard"
@@ -565,7 +568,7 @@ def etiqueta(texto, ancho, alto=20, color=TIZA_APAGADA, fondo=PIZARRA_HUNDIDA):
     sc.render.filepath = ruta
     bpy.ops.render.render(write_still=True, scene=sc.name)
     a = leer(ruta)[..., 3]
-    a = a.reshape(alto, 2, ancho, 2).mean(axis=(1, 3))[..., None]
+    a = a.reshape(alto, sobre, ancho, sobre).mean(axis=(1, 3))[..., None]
     c = np.array(hex_srgb(color), dtype=np.float32)
     f = np.array(hex_srgb(fondo), dtype=np.float32)
     out = c * a + f * (1 - a)

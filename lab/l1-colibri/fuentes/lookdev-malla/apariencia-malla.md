@@ -21,7 +21,8 @@ Solo comprobé que la capa UV existe; no su calidad ni si hay solapes. Las pieza
 | `heroe-16x9-laca.png`, `-iridiscente.png`, `-tallado.png` | Los mismos planos a tamaño completo (640×360) |
 | `02-heroes-9x16-color.png`, `03-heroes-9x16-gris.png` | Las tres en 9:16, a media resolución |
 | `heroe-9x16-laca.png`, `-iridiscente.png`, `-tallado.png` | Los mismos a tamaño completo (360×640) |
-| `04-lima-frente-a-sin-lima.png` | Cada propuesta con ventosas lima y sin lima, lado a lado, con el porcentaje de lima medido |
+| `04-lima-frente-a-sin-lima.png` | 16:9: cada propuesta con ventosas lima y sin lima, lado a lado, con el porcentaje de lima medido |
+| `07-lima-frente-a-sin-lima-9x16.png` | 9:16: lo mismo. Para que el par quepa lado a lado en 640 px es un **recorte** de las filas 40–400 del plano (la zona del ave); el encuadre vertical completo está en la 02 |
 | `05-giro-laca.png` | Ocho vistas con la laca; cámara y luz fijas, gira el objeto |
 | `06-primer-plano-rasante.png` | Unión ala–cuerpo y tentáculo con ventosas, laca en gris neutro, luz rasante |
 
@@ -39,7 +40,7 @@ Versión sin lima. «Borde» es contraste de borde: **no valida la silueta**. «
 
 El «fundido» bajo del tallado no significa que se lea mejor: a la vista es un hueco negro con filos de luz. Mi explicación, sin medir: su interior es más oscuro que el fondo y el indicador cuenta esa diferencia como separación.
 
-## Lima (`04-lima-frente-a-sin-lima.png`)
+## Lima (`04-lima-frente-a-sin-lima.png`, `07-lima-frente-a-sin-lima-9x16.png`)
 
 La lima sobre el colibrí **no está autorizada**; se muestra solo para comparar. «Sin lima» = ventosas en azul vivo `#1245c8` (laca, iridiscente) o de la misma materia (tallado).
 
@@ -49,7 +50,17 @@ La lima sobre el colibrí **no está autorizada**; se muestra solo para comparar
 | Iridiscente | 0,044 % | 0,033 % | 0,000 % |
 | Tallado | 0,010 % | 0,005 % | 0,000 % |
 
-Todas quedan muy por debajo del 3 %. La razón no es contención: las ventosas son pequeñas y están hundidas, y el acento **casi no se ve** con ningún color. En el iridiscente el azul vivo coincide con el color del cuerpo y las ventosas desaparecen.
+La máscara de lima queda muy por debajo del 3 % en las tres. Esa cifra cuenta píxeles de color lima, no la superficie de las ventosas.
+
+Para no depender del color, el guion mide también qué parte del encuadre **cambia** al pasar de ventosas lima a «sin lima» (diferencia mayor de 0,04 en algún canal, mismo encuadre y luz; clave `<propuesta>:cambio-de-acento` de los JSON):
+
+| Propuesta | Cambia, 16:9 | Cambia, 9:16 | Comparado con |
+|---|---|---|---|
+| Laca | 0,070 % | 0,055 % | azul vivo |
+| Iridiscente | 0,106 % | 0,081 % | azul vivo |
+| Tallado | 0,063 % | 0,052 % | misma materia |
+
+Es decir: cambiar el acento altera alrededor de una milésima del encuadre. No mide cuánto se ve el azul vivo por sí solo. A la vista, en las láminas 04 y 07: la lima se distingue como puntos muy pequeños; el azul vivo sobre el iridiscente no lo distingo del cuerpo. Las ventosas son pequeñas y están hundidas.
 
 ## Defectos visibles
 
@@ -81,16 +92,17 @@ Laca azul tinta, un solo material en las cinco piezas (el acento está sin decid
 
 - Material escrito: `clearcoatFactor` 1, rugosidad 0,55, metal 0, `doubleSided` verdadero. **La rugosidad de capa (0,03) no se escribió.**
 - Cinco nodos, cinco mallas, cinco primitivas; sin texturas. `TEXCOORD_0` en cuatro mallas; las ventosas solo llevan posición y normal.
-- **No se abrieron en ningún visor ni navegador, ni se pasaron por el validador.** No se sabe cómo se ven fuera de Blender.
+- **Validación: la ejecutó el orquestador, no yo,** después de mi cierre, con `tools/gltf/validar.mjs` en la jaula `l0`. Comando, por archivo: `tools/sandbox/jaula.sh --tiempo 120 ~/.cache/expert-studio/jaulas/l0 -- /usr/bin/node /work/gltf/validar.mjs /work/l1-glb/<archivo>.glb`. Resultado, en `../../renders/malla-apariencia/validacion-khronos.txt`: validador 2.0.0-dev.3.10, 0 errores, 0 advertencias y 4 notas informativas en cada uno. Yo no repetí la ejecución; cito ese archivo.
+- **No se abrieron en ningún visor ni navegador.** No se sabe cómo se ven fuera de Blender.
 
 ## Autoevaluación (criterios 5 y 6 del art-director)
 
-Es mi propia puntuación, no la de un revisor. Escala 1–4.
+Es mi propia puntuación, no la de un revisor. Escala 1–4, notas enteras, puestas mirando las láminas 01 a 03; no se apoyan en el porcentaje de borde.
 
 | Propuesta | 5 · Riqueza por material | 6 · Luz selectiva y espacio negativo |
 |---|---|---|
-| Laca azul tinta | **3.** La riqueza viene del reflejo y sigue en gris; un tercio del objeto se pierde en el fondo | **3.** Sujeto dominante y 89 % vacío; el borde de luz no cierra vientre ni tentáculo, así que no llega a 4 |
-| Iridiscente contenido | **2.** El viraje de color se nota como efecto; en gris se sostiene | **3.** Mismo encuadre; borde 71 % |
-| Tallado | **3.** Nada depende del color; pero es poca información, no riqueza | **2–3.** Borde 61 %, el más bajo; la forma se sostiene con muy poco |
+| Laca azul tinta | **3.** El reflejo da el volumen de alas, lomo y cola, y en gris sigue ahí. No llega a 4: vientre y parte baja del tentáculo son una mancha sin información | **3.** Sujeto dominante sobre fondo limpio y casi todo el encuadre vacío. No llega a 4: el borde de luz dibuja alas, lomo y pico, pero no cierra vientre ni tentáculo |
+| Iridiscente contenido | **2.** El viraje a lavanda y azul saturado se ve como efecto. En gris conserva volumen, pero en color manda el efecto | **3.** Mismo encuadre y fondo limpio; el cuerpo se separa del fondo por color. No llega a 4: vientre y tentáculo se pierden igual que en la laca |
+| Tallado | **2.** En gris es un hueco negro con filos finos: poca información, no riqueza. No alcanza «el reflejo da la riqueza» | **2.** El fondo está limpio, pero el sujeto no domina: se lee como líneas de luz sobre negro y el cuerpo no se separa del fondo |
 
-Ninguna alcanza el 4 en el criterio 6: en ninguna el borde de luz dibuja la silueta completa.
+Ninguna alcanza el 4 en ninguno de los dos criterios.
