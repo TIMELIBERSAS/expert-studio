@@ -17,6 +17,11 @@
   "desviacion_L_interior": 0.253,
   "L_media_objeto": 0.208
  },
+ "laca:cambio-de-acento": {
+  "imagen_que_cambia_pct": 0.07,
+  "umbral": 0.04,
+  "frente_a": "azul"
+ },
  "iridiscente+lima": {
   "objeto_fundido_pct": 33.9,
   "lima_pct": 0.044,
@@ -35,6 +40,11 @@
   "desviacion_L_interior": 0.294,
   "L_media_objeto": 0.26
  },
+ "iridiscente:cambio-de-acento": {
+  "imagen_que_cambia_pct": 0.106,
+  "umbral": 0.04,
+  "frente_a": "azul"
+ },
  "tallado+lima": {
   "objeto_fundido_pct": 13.3,
   "lima_pct": 0.01,
@@ -52,5 +62,10 @@
   "delta_L_borde": 0.284,
   "desviacion_L_interior": 0.253,
   "L_media_objeto": 0.148
+ },
+ "tallado:cambio-de-acento": {
+  "imagen_que_cambia_pct": 0.063,
+  "umbral": 0.04,
+  "frente_a": "ninguno"
  }
 }
