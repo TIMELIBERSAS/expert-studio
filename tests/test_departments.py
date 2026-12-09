@@ -62,7 +62,10 @@ class DepartmentsAndSpecialistsTest(unittest.TestCase):
                 hits = [i for i, ln in enumerate(lines) if ln.startswith(f"{n}. **{title}:**")]
                 self.assertEqual(len(hits), 1, f"{sid}: sección {n} «{title}» ausente o repetida")
                 # El contenido puede ir en la misma línea o en una lista bajo el encabezado.
-                fin = next((i for i in range(hits[0] + 1, len(lines)) if re.match(r"\d+\. \*\*", lines[i])), len(lines))
+                # La sección termina en el siguiente encabezado numerado, título o línea en blanco:
+                # así la última no absorbe las notas ni las fuentes que siguen al contrato.
+                fin = next((i for i in range(hits[0] + 1, len(lines))
+                            if re.match(r"\d+\. \*\*", lines[i]) or lines[i].startswith("#") or not lines[i].strip()), len(lines))
                 cuerpo = " ".join(lines[hits[0]:fin])
                 self.assertGreater(len(cuerpo), len(title) + 60, f"{sid}: sección {n} sin contenido")
             limits = next(ln for ln in lines if ln.startswith("2. **"))

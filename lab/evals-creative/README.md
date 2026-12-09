@@ -1,6 +1,6 @@
 # Evaluaciones comparativas de skills creativas (diseño)
 
-Estado: **diseñadas, sin ejecutar** (ES-0010, 2026-12-09). Cumplen el requisito 7 de [`docs/ESTANDAR-DE-SKILLS-CREATIVAS.md`](../../docs/ESTANDAR-DE-SKILLS-CREATIVAS.md). Ningún número de estos archivos es una medición: los umbrales marcados «provisional» se calibran en la primera ejecución.
+Estado: **protocolos pendientes, sin ejecutar** (ES-0010, 2026-12-09). Aún no hay carpetas de partida, scripts de medición ni resultados: ninguna skill cumple todavía el requisito 7 de [`docs/ESTANDAR-DE-SKILLS-CREATIVAS.md`](../../docs/ESTANDAR-DE-SKILLS-CREATIVAS.md). Ningún número de estos archivos es una medición: los umbrales marcados «provisional» se calibran en la primera ejecución.
 
 | Archivo | Skills | Tipo |
 |---|---|---|
@@ -15,7 +15,7 @@ Estado: **diseñadas, sin ejecutar** (ES-0010, 2026-12-09). Cumplen el requisito
 ## Protocolo común
 
 1. **Dos brazos, mismo encargo.** Brazo A sin la skill, brazo B con la skill cargada. Mismo proveedor, modelo, perfil de especialista, texto del encargo, archivos de partida y presupuesto (vueltas, minutos, tokens). Cada brazo en un worktree limpio distinto; ninguno ve el resultado del otro.
-2. **Tres repeticiones por brazo** como mínimo. Con menos, la diferencia no se distingue del azar del modelo. Se informa cada repetición, no solo el promedio.
+2. **Tres repeticiones por brazo** como mínimo exploratorio. Tres no bastan para separar una diferencia del azar del modelo: sirven para ver si hay señal. Se informa cada repetición, no solo el promedio, y no se concluye «la skill mejora» sin más repeticiones y una regla de decisión escrita antes de correr.
 3. **Partida fija.** Cada caso indica su carpeta de partida (`partida/`) con los recursos ya dentro. Sin red durante la ejecución; bibliotecas en versión fijada y servidas localmente.
 4. **Medición por otro agente.** Quien mide no es quien produjo. Las pruebas técnicas las corre un script contra la página entregada; las artísticas las puntúa un revisor de **otro proveedor**, a ciegas (las entregas se rotulan X e Y al azar).
 5. **Registro por repetición:** resultado de cada prueba, vueltas usadas, minutos, tokens y costo, versión de cada herramienta y semilla si la hay. Formato: una fila por repetición en `resultados.tsv` dentro de la carpeta de la ejecución.

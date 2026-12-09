@@ -23,7 +23,7 @@ Veredictos: **conservar** (útil tal cual), **reforzar** (útil, se le añade lo
 
 «Parcial» en la columna 1 de las `threejs-*` significa lo mismo en las cinco: enlazan una página de la documentación oficial al final, pero ningún consejo lleva su fuente ni la revisión de Three.js a la que aplica. En la columna 6: terminan con una lista de casos que verificar, sin umbral. Ninguna trae scripts, ejemplo con resultado ni evaluación comparativa.
 
-Las cinco `threejs-*` son listas de comprobación de un revisor con oficio: dicen qué vigilar, no cómo construir. Lo que afirman es, en lo contrastado, correcto. Su carencia no es de calidad sino de cobertura: nada sobre animación horneada, instancias, MatCap, carga de GLB ni partículas, que es justo el trabajo del frente.
+Las cinco `threejs-*` son listas de comprobación de un revisor con oficio: dicen qué vigilar, no cómo construir. Lo que afirman es, en lo contrastado, correcto. Su carencia no es de calidad sino de cobertura: nada sobre animación horneada, MatCap, carga de GLB ni partículas, y de instancias solo la selección por `instanceId` (`threejs-interaction`), no su creación, actualización ni costo; es justo el trabajo del frente.
 
 ## Skills de Three.js
 
@@ -112,7 +112,7 @@ Origen según el registro: `github.com/anthropics/skills`, Apache-2.0, auditada 
 ### `creative-developer`
 
 1. **Skills declaradas frente a competencias.** Su trabajo central es Three.js y scroll, pero solo declara `top-design`, `gsap-core` y `gsap-performance`. Propuesta: añadir `threejs-scene`, `threejs-performance`, `threejs-accessibility`, `threejs-interaction`, `gsap-scrolltrigger` y `gsap-timeline` (ya auditadas) en el perfil y en `departments/creative-engineering.json`.
-2. **Mecanismo exacto del scroll:** `AnimationMixer.setTime(t)` o `action.time`, en segundos, con `t = progreso × duración del clip` y mapeo lineal [T12]; la curva la aporta el archivo o el suavizado del scroll, no ambos (ver `motion-designer`).
+2. **Mecanismo exacto del scroll:** `AnimationMixer.setTime(t)` (en un mixer dedicado al scroll con `timeScale = 1`, porque reinicia todas sus acciones) o `action.time`, en segundos, con `t = progreso × duración del clip` y mapeo lineal [T12]; la curva la aporta el archivo o el suavizado del scroll, no ambos (ver `motion-designer`).
 3. **Reloj:** `Timer`, no `Clock` (obsoleto desde r183) [T4].
 4. **Primera pintura:** `compileAsync` antes de mostrar [T2] y carga diferida del GLB; cargadores de compresión (`setDRACOLoader`, `setKTX2Loader`, `setMeshoptDecoder`) solo si el paquete los usa [T3].
 5. **Instancias:** recalcular límites al mover instancias [T10] y valorar `BatchedMesh` [T11] antes de escribir un recorte propio.
