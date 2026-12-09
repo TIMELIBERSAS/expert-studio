@@ -35,7 +35,7 @@ Criterios de aceptación del laboratorio y su estado:
 | El script regenera el blockout con código 0, en segundo plano, aislado y sin red | Cumplido: código 0 en la jaula en las dos ejecuciones (`EJECUCION.md`) |
 | La versión vertical mantiene al protagonista en cuadro | Centros comprobados por proyección en los doce encuadres; contornos y movimiento, pendientes de la animática |
 
-Presupuesto del laboratorio: vueltas de refinamiento consumidas, cero de cinco (la primera empieza cuando se ejecute `blockout.py`). Tiempo y tokens: no hay medición con herramienta que anotar; los registra el orquestador.
+Presupuesto del laboratorio. Criterio: una vuelta de refinamiento es un ciclo completo de ejecutar los scripts en Blender y revisar el resultado. **Consumidas: dos de cinco** (primera ejecución; segunda tras corregir el plano 4 vertical; ambas en `EJECUCION.md`). Las rondas de revisión que solo cambiaron documentos no cuentan como vuelta. Tiempo de máquina registrado: unos 9 minutos de Blender por vuelta. **Tokens y tiempo de los agentes: no se midieron** con ninguna herramienta; no hay cifra que anotar.
 
 ## 2. Riesgos
 
@@ -62,7 +62,7 @@ Probabilidad e impacto son estimación propia, no medición.
 | R15 | El núcleo se interpreta como sustituto del isotipo | Baja | Alto | Revisión de dirección | Es un rombo de caja gris sin relación con la marca; su forma definitiva es decisión aparte (pregunta 4) |
 | R16 | Fuentes de gramática débiles: Wikipedia y memoria | Segura | Bajo | Revisión | Cada dato está marcado; contrastar con bibliografía si se va a citar fuera |
 | R17 | Primer término débil: desde la altura de la cámara el suelo cercano no entra en cuadro (en P05, nada antes de 7 m) | Alta | Medio | Fotogramas de `planos/` | Elementos de primer término con altura, o aceptar dos capas en apertura y cierre |
-| R18 | Los scripts de Blender fallan en la primera ejecución: están escritos contra la interfaz de Blender 5.1 sin poder probarla | Alta | Bajo | Salida del orquestador | Corregir y repetir; cuenta como vuelta de refinamiento. Los puntos dudosos están listados en `TRASPASO.md` |
+| R18 | (No ocurrió) Los scripts de Blender podían fallar en la primera ejecución por estar escritos sin poder probarlos; corrieron con código 0 las dos veces. Queda el riesgo de otra máquina u otra versión de Blender | Baja | Bajo | Salida del orquestador | Corregir y repetir; cuenta como vuelta de refinamiento. Los puntos dudosos están listados en `TRASPASO.md` |
 | R19 | Workbench no dibuja sin pantalla ni GPU dentro de la jaula | Media | Bajo | `animatica.py` avisa y pasa a Cycles; si Blender se cae, repetir con `--motor cycles` | Cycles en CPU con 8 muestras |
 | R20 | La interpolación de rotaciones entre muestras difiere entre reproductores: glTF permite aproximarla | Baja | Medio | `verificar.py`, sección E; después, medición en navegador | Ya se exporta una muestra por fotograma; si no basta, más muestras en el paneo |
 

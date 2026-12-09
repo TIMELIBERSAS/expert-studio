@@ -101,7 +101,7 @@ Resultado en esta entrega: 18 pruebas, todas pasan. Dos de ellas no afirman nada
 
 ## 4. Límites conocidos
 
-**Puntos donde los scripts pueden fallar en la primera ejecución.** Están escritos contra la interfaz de Python de Blender 5.1 sin poder probarla. Donde había duda se usó la forma más conservadora y se envolvió en un aviso en lugar de un error:
+**Puntos donde los scripts podrían fallar en otra máquina o versión.** Se escribieron sin poder probarlos y después corrieron con código 0 en Blender 5.1.2 las dos veces; donde había duda se usó la forma más conservadora y se envolvió en un aviso en lugar de un error. Siguen siendo los puntos frágiles:
 
 1. *Exportador glTF.* Los nombres de sus opciones cambian entre versiones. `exportar.py` filtra las que el exportador instalado no conoce y las lista en un aviso. Si falta `export_animation_mode`, pueden salir varias animaciones en vez de una; `verificar.py` busca los canales en todas.
 2. *Cámaras en glTF.* `verificar.py` supone que el exportador convierte a Y arriba y que el nodo de cámara mira por −Z local. Si el exportador pone la cámara en un nodo hijo con una rotación de corrección, lo tiene en cuenta. Si aun así falla la orientación del GLB y no la del JSON, el error está en esa suposición, no en la trayectoria.
