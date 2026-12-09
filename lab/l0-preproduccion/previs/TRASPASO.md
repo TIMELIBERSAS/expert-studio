@@ -5,9 +5,9 @@ Conforme a `docs/CONTRATO-PAQUETE-ARTISTICO.md`, sección «Propiedad y traspaso
 
 **Nada es definitivo.** Tema sintético («un sistema que libera tiempo a negocios pequeños»), geometría de cajas grises, sin isotipo ni signos de tiempo. No es la maqueta corporativa.
 
-**Estado: scripts ejecutados una vez en la jaula el 2026-12-09, todos con código 0** (registro en [`EJECUCION.md`](EJECUCION.md)). El especialista no ejecuta Blender; lo hizo el orquestador. Los binarios generados no se versionan: se entregan al fundador en un zip y quedan en la carpeta de la jaula.
+**Estado: scripts ejecutados dos veces en la jaula el 2026-12-09, todos con código 0; la segunda, con el código de la ronda 3** (registro en [`EJECUCION.md`](EJECUCION.md)). El especialista no ejecuta Blender; lo hizo el orquestador. Los binarios generados no se versionan: se entregan al fundador en un zip y quedan en la carpeta de la jaula.
 
-**Pendiente de volver a ejecutar.** Esa ejecución fue con el código de la ronda 2. La ronda 3 cambia la escena (Mundo C, recorrido del relevo) y la cámara vertical del plano 4, y añade comprobaciones al verificador: `blockout.blend`, `camaras.*`, las animáticas y los fotogramas que existen hoy **no corresponden** a este código. De la ronda 3 solo están comprobadas las pruebas sin Blender (§2 y §3).
+**Regenerado con la ronda 3.** `blockout.blend`, `camaras.*`, las animáticas y los fotogramas que existen hoy corresponden a este código (segunda ejecución en `EJECUCION.md`): 52 comprobaciones bien. **Queda por revisar:** la animática en movimiento por una persona ajena al equipo, y en particular el cruce del dintel de C ante el núcleo hacia el fotograma 540.
 
 ## 1. Qué entrega
 
@@ -94,10 +94,10 @@ Con datos correctos, `verificar.py` debería dar ahora 52 comprobaciones bien (e
 | La cámara no pasa a menos de 1,5 m de ningún volumen (mínimo 2,09 m, al Mundo C, fotograma 566) | Comprobado con la fórmula en los 577 fotogramas; con las posiciones exportadas lo comprobará la sección G |
 | Ninguna proyección informada es `NaN` ni infinita; detrás de la cámara se informa «fuera de cuadro» | Comprobado (prueba automática) |
 | Error de interpolación entre muestras: 0,19 mm; 0,12 px en horizontal y 0,31 px en vertical | Medido sobre un GLB **sintético**, no sobre el exportado por Blender |
-| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** una vez con el código de la ronda 2 (código 0; Workbench sin pantalla). **Sin comprobar** con los cambios de la ronda 3 |
-| El GLB exportado por Blender pasa el verificador | **Comprobado** con el código de la ronda 2: 43 bien, 0 fallos; validador de Khronos sin errores. **Sin comprobar** con la ronda 3 |
-| El pórtico C se reconoce en el fotograma y las piezas se ven encajar | **Sin comprobar**: el especialista no ejecuta Blender ni ha visto el fotograma nuevo |
-| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar**: falta regenerarla y que la lea alguien ajeno al equipo |
+| `blockout.py`, `exportar.py` y `animatica.py` funcionan | **Comprobado** con el código de la ronda 3 (código 0; Workbench sin pantalla) |
+| El GLB exportado por Blender pasa el verificador | **Comprobado** con la ronda 3: 52 bien, 0 fallos; validador de Khronos sin errores |
+| El pórtico C se reconoce en el fotograma y las piezas se ven encajar | **Comprobado en imagen fija** por el orquestador y por el revisor (ronda 4): pórtico entero y piezas ante su hueco. El encaje en movimiento, sin comprobar |
+| La animática se entiende sin texto; el plano 4 vertical se lee | **Sin comprobar**: regenerada; falta que la lea alguien ajeno al equipo |
 
 ## 4. Límites conocidos
 

@@ -4,7 +4,7 @@ Laboratorio 0 (ES-0011), ronda 3.
 
 **Nada aquí es definitivo.** Tema sintético y geometría provisional; no es la maqueta corporativa.
 
-**Ronda 3.** El revisor dejó un hallazgo sobre los fotogramas de la primera ejecución: el destino del plano 4 vertical no se leía. Se cambiaron el Mundo C (pórtico delgado, girado y más cerca del centro), el recorrido de las piezas del relevo y el punto de mira del fotograma 461, y se añadió la regla de que la cámara no pase a menos de 1,5 m de ningún volumen. **Esos cambios todavía no se han ejecutado en Blender**: lo que registra `EJECUCION.md` (blockout, cámaras exportadas, animáticas y fotogramas del 2026-12-09) corresponde al código de la ronda 2 y hay que regenerarlo.
+**Ronda 3.** El revisor dejó un hallazgo sobre los fotogramas de la primera ejecución: el destino del plano 4 vertical no se leía. Se cambiaron el Mundo C (pórtico delgado, girado y más cerca del centro), el recorrido de las piezas del relevo y el punto de mira del fotograma 461, y se añadió la regla de que la cámara no pase a menos de 1,5 m de ningún volumen. **Esos cambios ya se ejecutaron en Blender** (segunda ejecución en `EJECUCION.md`, 2026-12-09): blockout, cámaras, animáticas y fotogramas corresponden al código de la ronda 3, y el verificador da 52 de 52.
 
 ---
 
@@ -24,7 +24,7 @@ Laboratorio 0 (ES-0011), ronda 3.
 
 Quién ejecuta: los scripts de Blender los corre el orquestador dentro de la jaula verificada en ES-0009; el especialista no ejecuta Blender. Comandos y orden en `TRASPASO.md`.
 
-Qué está comprobado a día de hoy: `trayectoria.py` y `verificar.py` pasan dieciocho pruebas con datos sintéticos (`prueba_previs.py`), ya con los cambios de la ronda 3. Los tres scripts de Blender se ejecutaron en la jaula el 2026-12-09 con código 0 y lo exportado pasó el verificador (`EJECUCION.md`), pero **con el código de la ronda 2**: los estados «Generado», «Exportadas y verificadas» y «Renderizadas» de la tabla valen para esa versión. Con la ronda 3 cambian `blockout.py` (C, piezas) y la cámara vertical; falta volver a ejecutar. Sigue sin comprobar la lectura visual por alguien ajeno y la repetibilidad byte a byte.
+Qué está comprobado a día de hoy: `trayectoria.py` y `verificar.py` pasan dieciocho pruebas con datos sintéticos (`prueba_previs.py`), ya con los cambios de la ronda 3. Los tres scripts de Blender se ejecutaron en la jaula el 2026-12-09 con código 0 y lo exportado pasó el verificador (`EJECUCION.md`), la segunda vez ya **con el código de la ronda 3** (52 comprobaciones bien): los estados «Generado», «Exportadas y verificadas» y «Renderizadas» de la tabla valen para la versión actual. Sigue sin comprobar la lectura visual por alguien ajeno y la repetibilidad byte a byte.
 
 Criterios de aceptación del laboratorio y su estado:
 
@@ -68,7 +68,7 @@ Probabilidad e impacto son estimación propia, no medición.
 
 ## 3. Límites de esta entrega
 
-- **No hay imagen en movimiento todavía.** Todo lo que depende del ritmo, de los relevos de luz y de la continuidad en movimiento sigue siendo hipótesis hasta que se ejecute `animatica.py`.
+- **La imagen en movimiento existe pero nadie ajeno la ha juzgado.** Las dos animáticas están renderizadas; el ritmo, los relevos de luz y la continuidad siguen siendo hipótesis hasta que las vea alguien de fuera del equipo. A mirar en concreto: el cruce del dintel de C ante el núcleo hacia el fotograma 540.
 - **Los encuadres del storyboard son dibujos.** Los centros coinciden con la proyección de la fórmula; lo demás es estimación.
 - **Ningún script de Blender se ha ejecutado.** Es código sin probar contra Blender 5.1.
 - **No se abrió el storyboard en un navegador** ni se pasó por un validador de HTML o de accesibilidad. Está escrito para ser accesible (texto alternativo por dibujo, descripción en texto, niveles distinguibles sin color), pero no está comprobado.
