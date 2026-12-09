@@ -1,0 +1,96 @@
+# 08 · Riesgos y preguntas al fundador
+
+Laboratorio 0 (ES-0011), ronda 2.
+
+**Nada aquí es definitivo.** Tema sintético y geometría provisional; no es la maqueta corporativa.
+
+---
+
+## 1. Estado frente al encargo del laboratorio
+
+`lab/l0-preproduccion/ENCARGO.md` pide siete entregables. Todo lo de esta etapa está en `previs/`.
+
+| Entregable del laboratorio | Estado | Dónde |
+|---|---|---|
+| 1. Guion de intención por tramo | Propuesto | `04-tabla-de-planos.md` §1 |
+| 2. Storyboard en fotogramas | Dibujado; centros comprobados por proyección | `05-storyboard.html` |
+| 3. Tabla de planos | Propuesta | `04-tabla-de-planos.md` |
+| 4. Blockout: `.blend` y su script | Script escrito, **sin ejecutar** | `blockout.py` |
+| 5. Trayectorias de cámara exportables | Fórmula y script de exportación escritos, **sin ejecutar** | `trayectoria.py`, `exportar.py`, `06-trayectorias-de-camara.md` |
+| 6. Animática horizontal y vertical | Script escrito, **sin ejecutar** | `animatica.py` |
+| 7. Nota de ritmo y continuidad; lista de recursos | Propuestas | `04-tabla-de-planos.md` §3, §5 y §6 |
+
+Quién ejecuta: los scripts de Blender los corre el orquestador dentro de la jaula verificada en ES-0009; el especialista no ejecuta Blender. Comandos y orden en `TRASPASO.md`.
+
+Qué está comprobado de verdad a día de hoy: solo lo que no necesita Blender. `trayectoria.py` y `verificar.py` pasan ocho pruebas con datos sintéticos (`prueba_previs.py`). Ningún script de Blender se ha ejecutado todavía; pueden fallar en la primera vuelta.
+
+Criterios de aceptación del laboratorio y su estado:
+
+| Criterio | Estado |
+|---|---|
+| Un protagonista por plano, espacio negativo, continuidad espacial | Por evaluar sobre los fotogramas de `planos/` con la ficha del documento 02 |
+| Un revisor de otro proveedor describe la animática sin leer el guion | Pendiente de la animática. El revisor es Codex |
+| El script regenera el blockout con código 0, en segundo plano, aislado y sin red | Pendiente de la primera ejecución |
+| La versión vertical mantiene al protagonista en cuadro | Centros comprobados por proyección en los doce encuadres; contornos y movimiento, pendientes de la animática |
+
+Presupuesto del laboratorio: vueltas de refinamiento consumidas, cero de cinco (la primera empieza cuando se ejecute `blockout.py`). Tiempo y tokens: no hay medición con herramienta que anotar; los registra el orquestador.
+
+## 2. Riesgos
+
+Probabilidad e impacto son estimación propia, no medición.
+
+| Id | Riesgo | Prob. | Impacto | Cómo se detecta | Qué se haría |
+|---|---|---|---|---|---|
+| R1 | La metáfora «orden = tiempo liberado» se lee solo como «ordenar» | Media | Alto | Prueba de lectura del documento 03, §7, con tres personas | Apoyarla con el texto de la página, o cambiar de alternativa |
+| R2 | P04 no pasa la prueba de un protagonista: fila, núcleo y tres mundos en el mismo cuadro | Alta | Alto | Ficha del documento 02 sobre el fotograma | Apagar más los mundos; sacar el Mundo A del cuadro; como último recurso, partir P04 en dos planos |
+| R3 | P04 vertical: el paneo en tres tiempos no se lee como «de un mundo a otro por el centro» | Media | Alto | Animática vertical vista por alguien sin contexto | Segunda curva de cámara para ese tramo |
+| R4 | La lente se abre de 40 a 24 mm entre P03 y P04 mientras la cámara se acerca: puede parecer un efecto de zoom | Media | Medio | Animática | Repartir la apertura en todo el intervalo; o quedarse en 28 mm y aceptar menos marco |
+| R5 | Tangencias: C detrás de B en P03; núcleo contra A en P02 vertical; A detrás de B en el primer tiempo de P04 vertical | Alta | Bajo | Fotogramas de `planos/` | Mover puntos de mira o el azimut de C |
+| R6 | La cámara pasa a 0,35 m del Mundo C antes de P05 | Media | Medio | Animática | Mover C; con él se mueve el ancla P04 |
+| R7 | Tamaños, contornos y primer término del storyboard son estimación; el blockout puede contradecirlos | Alta | Medio | Comparar `planos/` con el storyboard | Corregir tabla y storyboard; para eso existe la previs |
+| R8 | La cámara exportada no coincide con la fórmula | Media | Alto | `verificar.py` | Corregir `exportar.py`; el verificador dice en qué magnitud falla |
+| R9 | El campo de visión no se puede animar con glTF básico y la solución con vacíos resulta frágil | Media | Medio | Laboratorio 2 | Tabla JSON aparte (`camaras.json` ya lleva el campo por fotograma) |
+| R10 | La jerarquía de luz no se sostiene en 300° de órbita | Media | Alto | Lookdev (Laboratorio 3) | Crosswire tuvo este problema con el entorno HDR y lo resolvió con MatCaps (`docs/CREATIVE-ENGINEERING.md` §1) |
+| R11 | Sin movimiento, las imágenes fijas no cuentan la historia | Media | Alto | Enseñar solo `planos/` | Añadir una imagen intermedia; reforzar con texto |
+| R12 | El recorrido de 400 alturas de pantalla resulta largo o corto | Media | Medio | Prueba con personas en teléfono | Calibrar; el reparto relativo se mantiene |
+| R13 | El ritmo 3-6-6-6-3 resulta monótono | Media | Bajo | Animática | Variar la duración de los planos centrales |
+| R14 | La escena sintética se toma por la maqueta corporativa | Baja | Alto | — | Cada documento lo dice arriba; mantener el aviso |
+| R15 | El núcleo se interpreta como sustituto del isotipo | Baja | Alto | Revisión de dirección | Es un rombo de caja gris sin relación con la marca; su forma definitiva es decisión aparte (pregunta 4) |
+| R16 | Fuentes de gramática débiles: Wikipedia y memoria | Segura | Bajo | Revisión | Cada dato está marcado; contrastar con bibliografía si se va a citar fuera |
+| R17 | Primer término débil: desde la altura de la cámara el suelo cercano no entra en cuadro (en P05, nada antes de 7 m) | Alta | Medio | Fotogramas de `planos/` | Elementos de primer término con altura, o aceptar dos capas en apertura y cierre |
+| R18 | Los scripts de Blender fallan en la primera ejecución: están escritos contra la interfaz de Blender 5.1 sin poder probarla | Alta | Bajo | Salida del orquestador | Corregir y repetir; cuenta como vuelta de refinamiento. Los puntos dudosos están listados en `TRASPASO.md` |
+| R19 | Workbench no dibuja sin pantalla ni GPU dentro de la jaula | Media | Bajo | `animatica.py` avisa y pasa a Cycles; si Blender se cae, repetir con `--motor cycles` | Cycles en CPU con 8 muestras |
+| R20 | La interpolación de rotaciones entre muestras difiere entre reproductores: glTF permite aproximarla | Baja | Medio | `verificar.py`, sección E; después, medición en navegador | Ya se exporta una muestra por fotograma; si no basta, más muestras en el paneo |
+
+## 3. Límites de esta entrega
+
+- **No hay imagen en movimiento todavía.** Todo lo que depende del ritmo, de los relevos de luz y de la continuidad en movimiento sigue siendo hipótesis hasta que se ejecute `animatica.py`.
+- **Los encuadres del storyboard son dibujos.** Los centros coinciden con la proyección de la fórmula; lo demás es estimación.
+- **Ningún script de Blender se ha ejecutado.** Es código sin probar contra Blender 5.1.
+- **No se abrió el storyboard en un navegador** ni se pasó por un validador de HTML o de accesibilidad. Está escrito para ser accesible (texto alternativo por dibujo, descripción en texto, niveles distinguibles sin color), pero no está comprobado.
+- **Fuentes leídas en parte.** De glTF: los esquemas JSON citados y la sección de animaciones de la especificación, literales; el resto no. De WCAG 2.2: nombres y niveles de los criterios citados vienen de un resumen automático.
+- **Lo de ScreenSkills** viene de `docs/CREATIVE-ENGINEERING.md`, que ya advierte que sus páginas no se pudieron abrir.
+- **La verificación en navegador** (niveles 1 y 2 del documento 06) es del Laboratorio 2.
+
+Sobre herramientas: `AGENTS.md` restringe instalaciones globales, dependencias y scripts externos sin autorización y auditoría. Esta entrega no instala nada ni trae código externo: los scripts son propios, usan solo Blender y su exportador glTF incluido, y Python estándar. La restricción que sí aplicaba a Blender era de aislamiento (`docs/CREATIVE-ENGINEERING.md` §6) y quedó resuelta en ES-0009.
+
+## 4. Preguntas al fundador
+
+Solo dirección, marca y alcance. Lo que es de ejecución lo decide el especialista y no está aquí: lentes, encuadres, tolerancias, la adaptación a móvil (se resuelve dentro del criterio aprobado de mantener al protagonista en cuadro) y la revisión (la hace otro proveedor, como pide el encargo).
+
+| N.º | Pregunta | Por qué es suya | Recomendación | Qué pasa si no se decide |
+|---|---|---|---|---|
+| 1 | ¿Vale «el tiempo liberado se ve como espacio liberado» como idea central (alternativa A), o prefiere explorar otra? | Es la decisión de dirección de la que cuelga todo lo demás | A, con la prueba de lectura antes de darla por buena | Se sigue con A como hipótesis de laboratorio |
+| 2 | ¿La película tiene un centro (un objeto que representa al sistema) o los mundos se bastan? | Decide qué protagoniza la apertura y el cierre | Con centro: da un ancla de orientación y un protagonista claro | Se sigue con centro |
+| 3 | ¿Qué relaciones reales entre verticales debe mostrar la película? | La dirección exige que cada conexión visible sea una relación real del producto; solo usted sabe cuáles lo son | Confirmar o corregir las tres de la tabla del documento 03, §8 | El plano P04 se queda con una relación genérica |
+| 4 | El centro, ¿puede llegar a ser un recurso inspirado en la marca (por ejemplo el colibrí del Laboratorio 1) o debe ser un objeto abstracto? | Roza la marca. El isotipo no se toca en ningún caso | No decidir hasta ver el Laboratorio 1 | El núcleo sigue siendo una caja gris |
+| 5 | ¿Cuántas verticales y cuáles aparecen? | Es alcance y es estrategia comercial | Tres en la maqueta; la estructura admite más alargando la espiral | Se sigue con tres mundos inventados |
+
+Ninguna de las cinco bloquea la ejecución del laboratorio.
+
+## 5. Siguiente paso
+
+1. El orquestador ejecuta los scripts en el orden de `TRASPASO.md` y devuelve la salida.
+2. Se corrige lo que falle y se comparan los fotogramas de `planos/` con el storyboard (R5, R7, R17).
+3. Codex describe las dos animáticas sin leer el guion y rellena la ficha del documento 02.
+4. Prueba de lectura con tres personas (R1).

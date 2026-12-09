@@ -2,7 +2,7 @@
 
 Laboratorio 0, preparación conceptual (ES-0011). Descripción geométrica, propuesta de exportación y método de verificación. Marcas de procedencia como en el documento 01 (**[F n]** leído en fuente, **[M]** de memoria sin verificar, **[P]** propuesta propia).
 
-**Nada aquí es definitivo.** No se ha ejecutado Blender ni se ha escrito ningún script: el aislamiento no está verificado (`docs/CREATIVE-ENGINEERING.md` §6). Todos los números salen de cálculo a mano y hay que confirmarlos en el blockout.
+**Nada aquí es definitivo.** Desde la ronda 2 la fórmula vive en `trayectoria.py`, que es la fuente única: la usan `blockout.py` para construir las cámaras y `verificar.py` para comprobarlas. Si este documento y ese archivo difieren, manda el archivo. Los scripts están escritos pero **todavía no se han ejecutado en Blender**; lo que aquí se da como medido lo es solo con datos sintéticos, y se dice en cada caso.
 
 ---
 
@@ -10,7 +10,7 @@ Laboratorio 0, preparación conceptual (ES-0011). Descripción geométrica, prop
 
 - **Una cámara.**
 - **Una curva de posición:** una espiral cónica que gira 300°, se cierra de 18 m a 7 m y baja de 4,2 m a 1,4 m. Lineal en el recorrido `u`.
-- **Un objetivo:** un punto de mira que se desplaza entre cinco posiciones. Hay una pista para horizontal y otra para vertical; en cada momento solo una está activa.
+- **Un objetivo:** un punto de mira que se desplaza entre posiciones clave. Hay una pista para horizontal (cinco claves) y otra para vertical (siete: las cinco anclas y dos apoyos del plano 4); en cada momento solo una está activa.
 - **Una pista de lente** por formato.
 
 Como referencia: Aether 1 usa una cámara, dos trayectorias circulares de centro y tamaño distintos y un objeto nulo como objetivo [F1]. Aquí la trayectoria es una sola y tiene fórmula cerrada, lo que permite verificarla contra la fórmula además de contra Blender.
@@ -73,10 +73,17 @@ La cámara mira siempre a un punto. Ese punto no es el protagonista: está despl
 | P01 | (0; 0; 3,6) | Núcleo sobre el tercio inferior | (0; 0; 3,6) | Igual |
 | P02 | (2,16; 6,59; 0,8) | Mundo A sobre el tercio izquierdo | (3,00; 5,20; 1,6) | Mundo A centrado, algo bajo |
 | P03 | (−5,24; 4,01; 0,8) | Mundo B sobre el tercio izquierdo | (−4,24; 4,24; 1,4) | Mundo B centrado, algo bajo |
-| P04 | (0; 0; 0,4) | Núcleo en el centro, fila debajo | (0; 0; 2,6) | Fila y núcleo en el tercio inferior |
+| P04 | (0; 0; 0,4) | Núcleo en el centro, fila debajo | (0; 0; 1,1) | Núcleo centrado, fila debajo |
 | P05 | (0; 0; 1,0) | Núcleo centrado | (0; 0; 1,3) | Núcleo algo por debajo del centro |
 
-Entre anclas el punto de mira se interpola con una curva suave que pasa por los cinco puntos [P: tipo de curva por decidir en el blockout; lo que importa es que se hornea fotograma a fotograma]. El eje vertical de la cámara es siempre +Z: **sin alabeo**.
+Solo en vertical, dos claves más dentro del plano 4 (documento 07, §5):
+
+| Apoyo | Fotograma | Punto de mira (x, y, z) | Efecto |
+|---|---|---|---|
+| P04a · salida | 380 | (−1,51; 2,52; 1,41) | Mundo B a la izquierda y núcleo a la derecha |
+| P04c · llegada | 461 | (0,87; −2,88; 1,01) | Núcleo a la izquierda y Mundo C a la derecha |
+
+Entre claves el punto de mira va en línea recta de una a otra, con mezcla suave (3t² − 2t³): sale y llega con velocidad nula, de modo que el encuadre reposa en cada clave. Es lo que implementa `trayectoria.py`. El eje vertical de la cámara es siempre +Z: **sin alabeo**.
 
 ## 5. Lente
 
@@ -92,9 +99,11 @@ Campo de visión **vertical** en grados en cada ancla. Es el valor que consume e
 
 Los milímetros son equivalentes sobre 36 mm en el lado largo y solo sirven para hablar entre personas. **No se deben pasar milímetros al navegador**: three.js convierte focal a campo usando un ancho de película de 35 mm por defecto [F6], distinto de los 36 mm de Blender [M], y el resultado no coincidiría.
 
-Entre anclas el campo se interpola de forma monótona, sin rebotes.
+Entre claves se interpola el campo (no la focal) con la misma mezcla suave: monótono, sin rebotes. En vertical la lente se mantiene en 24 mm durante los tres tiempos del plano 4.
 
-## 6. Cómo se exportaría
+## 6. Cómo se exporta
+
+Lo hace `exportar.py` a partir de `blockout.blend`. Comandos en `TRASPASO.md`.
 
 Principio tomado del referente: el contrato es el archivo. En Aether 1 la cámara se hornea, se exporta a `.glb` y se reproduce con `AnimationMixer` según el avance del scroll [F1].
 
@@ -115,8 +124,12 @@ Estos nombres serían interfaz según la regla 2 de `docs/CONTRATO-PAQUETE-ARTIS
 ### 6.2 Decisiones y por qué
 
 1. **Se hornea la orientación; no se calcula en el navegador.** Calcular «mirar a» en el navegador ahorra datos, pero hace que el encuadre dependa de código y de convenciones de eje que pueden diferir. Horneada, la orientación es la de Blender.
-2. **Una muestra por fotograma, sin simplificar claves.** La interpolación lineal de glTF usa interpolación esférica para las rotaciones [F7]. Con una muestra cada 1/24 s y una cámara lenta, el error entre muestras es despreciable; simplificar claves es justo lo que lo haría visible. Esto excluye la cámara de cualquier optimización de animación posterior.
-3. **La lente va aparte.** En glTF 2.0 básico, los destinos de animación son traslación, rotación, escala y pesos [F7]; el campo de visión de la cámara no está entre ellos. Hay una extensión para animar otras propiedades (`KHR_animation_pointer`) [M: no verificada, ni su soporte en three.js]. Se propone codificar el campo en un vacío, igual que Aether 1 usa vacíos animados como conductores [F1]. Alternativa: una tabla JSON junto al archivo; es más legible, pero rompe «un solo archivo».
+2. **Una muestra por fotograma, sin simplificar claves.** Esto excluye la cámara de cualquier optimización de animación posterior. Sobre lo que ocurre entre muestras:
+   - *Qué dice la especificación* [F10, sección Animations]. Define tres modos, `STEP`, `LINEAR` y `CUBICSPLINE`, y el modo efectivo por defecto es `LINEAR`. Para la propiedad `rotation` describe la interpolación esférica en forma declarativa, sin palabra normativa que la imponga, y añade: «Implementations **MAY** approximate these equations to reach application-specific accuracy and/or performance targets». También indica que, si los dos cuaterniones están muy próximos (dentro de un umbral que fija cada implementación), la esférica «is replaced with the regular linear interpolation». El esquema JSON resume: «Rotation values use spherical linear interpolation» [F7]. **Consecuencia: no se puede dar por hecho que dos reproductores interpolen la rotación exactamente igual.** No se ha comprobado qué hace three.js [M].
+   - *Hipótesis.* Con una muestra por fotograma, el error entre muestras queda por debajo de 1 mm en posición y de medio píxel en orientación (referencia: 1920 px en el lado largo).
+   - *Cómo se mide.* `verificar.py`, sección E, evalúa el GLB a medio camino entre muestras (83 instantes por cámara) con interpolación lineal y esférica, y lo compara con la fórmula exacta en ese instante. Falla si supera la tolerancia.
+   - *Qué se sabe hoy.* Con un GLB sintético generado desde la fórmula (no exportado por Blender): 0,19 mm en posición; en orientación, 0,003° en horizontal (0,12 px) y 0,013° en vertical (0,34 px), este último en el paneo del plano 4. Cabe en la tolerancia, pero en vertical consume dos tercios de ella: **no es despreciable**, y con una muestra cada 24 fotogramas el mismo cálculo da 40 a 60 px. Falta medirlo sobre el GLB real y, en el Laboratorio 2, en el navegador.
+3. **La lente va aparte.** En glTF 2.0 básico el destino de un canal de animación es una propiedad de nodo: «the value of the `path` property is one of `"translation"`, `"rotation"`, `"scale"`, or `"weights"`» [F10]; el campo de visión de la cámara no es propiedad de nodo y la especificación no lo menciona como animable. Hay una extensión para animar otras propiedades (`KHR_animation_pointer`) [M: no verificada, ni su soporte en three.js]. Se propone codificar el campo en un vacío, igual que Aether 1 usa vacíos animados como conductores [F1]. Alternativa: una tabla JSON junto al archivo; es más legible, pero rompe «un solo archivo».
 4. **Dos cámaras, no una con dos modos.** La posición coincide; cambian orientación y lente. El navegador elige según la proporción de la ventana (documento 07).
 5. **Sin relación de aspecto fija en la cámara.** En glTF `aspectRatio` es opcional y, si falta, se usa el de la ventana [F7].
 
@@ -131,7 +144,19 @@ mezclador.setTime(tiempo)
 
 ## 7. Cómo se verificaría que el navegador la reproduce igual
 
-Es la medida que pide el perfil del especialista: diferencia entre la cámara de Blender y la reproducida en three.js. Se propone en tres niveles. La ejecución corresponde al Laboratorio 2 (plano con cámara horneada); aquí solo se define.
+Es la medida que pide el perfil del especialista: diferencia entre la cámara de Blender y la reproducida en three.js. Se propone en tres niveles. El nivel 0 ya está implementado en `verificar.py` (contra `camaras.json` y contra `camaras.glb`); los niveles 1 y 2 necesitan navegador y corresponden al Laboratorio 2.
+
+Tolerancias que aplica hoy `verificar.py`:
+
+| Comprobación | Tolerancia |
+|---|---|
+| Posición evaluada por Blender contra la fórmula | 0,1 mm |
+| Orientación y campo vertical contra la fórmula | 0,01° |
+| Anclas contra la tabla de este documento (redondeada) | 1 cm y 0,06° |
+| Alabeo | componente vertical del eje derecho ≤ 0,0001 |
+| GLB en las muestras | 1 mm y 0,01° |
+| GLB entre muestras | 1 mm y 0,5 px |
+| Centro del protagonista en cuadro, en anclas y apoyos | dentro del 92 % central |
 
 ### Nivel 0 · Contra la fórmula
 
@@ -175,11 +200,11 @@ Render de Blender con las cajas en alambre frente a captura del navegador con la
 
 ## 8. Qué no cubre este documento
 
-- El script del blockout y el `.blend` (bloqueados hasta verificar el aislamiento).
-- La animática, que depende de lo anterior.
+- El resultado de ejecutar los scripts: se añadirá a `TRASPASO.md` cuando el orquestador los corra.
+- La reproducción en el navegador (niveles 1 y 2).
 - El suavizado del scroll y el descanso en anclas (integración, Laboratorio 2).
 - La trayectoria de las piezas (documento 03, §8): son datos de escena, no de cámara.
 
 ## Fuentes
 
-Las mismas claves que en el documento 01: **F1** Aether 1 en Codrops; **F6** código fuente de three.js (`PerspectiveCamera`, `AnimationMixer`); **F7** esquemas JSON de glTF 2.0 de Khronos (`camera.perspective`, `animation.channel.target`, `animation.sampler`) y lectura parcial de la especificación en https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html (solo se pudo leer hasta la sección de transformaciones).
+Las mismas claves que en el documento 01: **F1** Aether 1 en Codrops; **F6** código fuente de three.js (`PerspectiveCamera`, `AnimationMixer`); **F7** esquemas JSON de glTF 2.0 de Khronos (`camera.perspective`, `animation.channel.target`, `animation.sampler`) y lectura parcial de la especificación en https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html (solo se pudo leer hasta la sección de transformaciones); **F10** fuente de la especificación glTF 2.0, https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc, sección Animations leída literalmente el 2026-12-09 (el tramo final del archivo, con los apéndices, no se leyó).

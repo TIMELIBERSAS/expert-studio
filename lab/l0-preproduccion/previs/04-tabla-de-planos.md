@@ -36,7 +36,7 @@ Frase de control para el revisor que describe la animática sin leer esto: *«Un
 | L0-P01 | Situar: el lugar y su centro | El núcleo | Gran plano general | 24 mm (45,8°) | Inicio de la espiral; avance y descenso apenas perceptibles | 50 vh · 3 s | `u` 0,00 · 0 vh | Relevo de objetivo y de luz hacia el Mundo A | 24 mm (73,7°); mismo punto de mira |
 | L0-P02 | Presentar un mundo y ver cómo se asienta | Mundo A | Plano general | 35 mm (32,3°) | Órbita a la derecha con acercamiento | 100 vh · 6 s | `u` 0,25 · 100 vh | Relevo de objetivo y de luz hacia el Mundo B | 35 mm (54,4°); mundo centrado |
 | L0-P03 | Mostrar que otro mundo es distinto y de la misma casa | Mundo B | Plano entero | 40 mm (28,4°) | Órbita a la derecha con acercamiento | 100 vh · 6 s | `u` 0,50 · 200 vh | Relevo de luz hacia el relevo de piezas; la lente se abre | 35 mm (54,4°); mundo centrado |
-| L0-P04 | Mostrar la relación: lo de un mundo llega a otro por el centro | El relevo (fila de piezas en tránsito) | Plano general | 24 mm (45,8°) | Órbita a la derecha; la cámara queda en la bisectriz entre B y C | 100 vh · 6 s | `u` 0,75 · 300 vh | Barrido de primer término (el Mundo C pasa junto a la cámara) y relevo de luz al núcleo | 24 mm (73,7°); punto de mira más alto |
+| L0-P04 | Mostrar la relación: lo de un mundo llega a otro por el centro | El relevo (fila de piezas en tránsito) | Plano general | 24 mm (45,8°) | Órbita a la derecha; la cámara queda en la bisectriz entre B y C | 100 vh · 6 s | `u` 0,75 · 300 vh | Barrido de primer término (el Mundo C pasa junto a la cámara) y relevo de luz al núcleo | 24 mm (73,7°); **paneo en tres tiempos**: salida de B (fotograma 380), paso bajo el núcleo (ancla), llegada a C (fotograma 461) |
 | L0-P05 | Cerrar: el centro de cerca y el suelo libre | El núcleo | Plano entero | 70 mm (16,5°) | Final de la espiral; la cámara casi se detiene | 50 vh · 3 s | `u` 1,00 · 400 vh | Ninguna (fin del recorrido) | 70 mm (28,8°); punto de mira algo más alto |
 
 Ritmo: 3 – 6 – 6 – 6 – 3. Apertura y cierre cortos, tres planos centrales iguales. Es deliberadamente regular para una primera animática; la variación se decide viéndola.
@@ -80,6 +80,7 @@ Ritmo: 3 – 6 – 6 – 6 – 3. Apertura y cierre cortos, tres planos centrale
 - **Capas:** primer término, bordes de B y C (nivel 3), que hacen de marco; sujeto, la fila de piezas (nivel 1); fondo, núcleo (nivel 2), Mundo A lejano y horizonte.
 - **Estado de la escena:** B asentado; la fila sale de B, entra en el núcleo, sale y llega a C, donde las piezas encajan y C empieza a asentarse.
 - **Por qué abre la lente:** es el único plano que necesita dos mundos a la vez. Es la excepción a la regla de que la focal acompaña al acercamiento.
+- **En vertical:** los dos mundos no caben en ningún encuadre fijo desde esta curva (quedan a 37,6° a cada lado). El plano se resuelve con movimiento propio: el punto de mira acompaña al relevo en tres tiempos, y en cada uno hay dos términos de la relación en cuadro (B y núcleo; núcleo; núcleo y C). Detalle y posiciones en el documento 07, §5; dibujado en el storyboard. Sin movimiento, este plano son tres imágenes.
 - **Vigilar:** es el plano con más elementos (fila, núcleo, tres mundos). Las piezas miden 7 px en un fotograma de 180 px de alto: solas no se ven; por eso el protagonista es la fila entera y no una pieza. Es el candidato a fallar la prueba de «un protagonista» (riesgo R2).
 
 ### L0-P05 · Claro
@@ -87,7 +88,7 @@ Ritmo: 3 – 6 – 6 – 6 – 3. Apertura y cierre cortos, tres planos centrale
 - **Intervalo:** `u` 0,875 – 1,000 (fotogramas 504 – 576). Ancla en 1,00.
 - **Cámara en el ancla:** a 7,0 m del núcleo, 1,4 m de altura.
 - **Encuadre:** núcleo centrado, 49 % del alto. Suelo despejado alrededor. El Mundo A, asentado y apagado, entra a medias por el borde derecho, lejos y sin foco.
-- **Capas:** primer término, una sola pieza quieta en la esquina inferior izquierda; sujeto, núcleo (nivel 1); fondo, Mundo A (nivel 3) y horizonte.
+- **Capas:** sujeto, núcleo (nivel 1); fondo, Mundo A (nivel 3) y horizonte. **Sin primer término**: la primera versión ponía una pieza quieta en la esquina inferior, pero con la cámara a 1,4 m y esta lente el suelo solo entra en cuadro a partir de unos 7 m, más allá del núcleo; una pieza cercana sobre el suelo no se ve. El blockout no la incluye. Queda como defecto conocido del plano: dos capas en lugar de tres.
 - **Estado de la escena:** los tres mundos asentados. Ninguna pieza dispersa.
 - **Rima con P01:** mismo protagonista, mismo centrado, misma pieza de 1 m; pasa del 6 % al 49 % del alto sin cambiar de tamaño. Lo que cambió es el entorno.
 - **Vigilar:** que el último encuadre no parezca una foto de producto. El protagonista es el núcleo, pero el mensaje es el suelo.
@@ -115,4 +116,4 @@ Lista de recursos que la película necesitaría. Es una lista de necesidades, no
 | Jerarquía de luz estable en 300° de órbita | `lookdev-artist` | Ver advertencia del documento 02, §5 |
 | Dos estados por pieza y su interpolación | `technical-artist`, `shader-artist` | Reversible |
 | Cámara y dos objetivos horneados, con tabla de nombres | `technical-artist` | Documento 06 |
-| Cinco imágenes fijas de respaldo, horizontal y vertical | `technical-artist` | Para menos movimiento y sin WebGL |
+| Imágenes fijas de respaldo: cinco en horizontal y siete en vertical | `technical-artist` | Para menos movimiento y sin WebGL. El plano 4 vertical son tres |

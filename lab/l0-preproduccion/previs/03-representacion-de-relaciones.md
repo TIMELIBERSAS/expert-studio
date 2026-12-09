@@ -41,7 +41,7 @@ Lo que cambia entre alternativas es **qué se mueve y qué se transforma**.
 |---|---|
 | El vacío final es literalmente el mensaje, y coincide con el principio de espacio negativo | Puede leerse como «ordenar» o «limpiar» y no como «ganar tiempo». Hay que probarlo con personas que no conozcan el guion |
 | Reversible sin trucos: la posición de cada pieza es una interpolación entre dos estados | Si el movimiento es demasiado regular parece un efecto de software; necesita desfase y trayectorias con peso |
-| Las piezas dispersas dan primer término gratis en los planos iniciales | El último plano se queda sin primer término; hay que dejar una pieza a propósito |
+| Las piezas dispersas dan primer término gratis en los planos iniciales | El último plano se queda sin primer término, y no se arregla dejando una pieza: el suelo cercano no entra en cuadro |
 | Barata: una geometría instanciada y dos posiciones por pieza. Crosswire usa mallas instanciadas colocadas desde Blender (`docs/CREATIVE-ENGINEERING.md` §1) | Con 36 piezas el efecto puede quedarse corto; con 300 se vuelve saturación. El número se decide viendo, no calculando |
 | No depende de la luz: funciona con iluminación fija | El «desorden» inicial tiene que estar compuesto. El caos real es feo y rompe el minimalismo |
 
@@ -103,7 +103,7 @@ Qué hay que comprobar antes de darla por buena:
 
 1. **Prueba de lectura.** Se enseñan el primer y el último fotograma a tres personas sin contexto y se les pregunta «¿qué ha cambiado?». Si dicen «está más ordenado» pero nadie llega a «hay más sitio» o «hay menos que hacer», la metáfora no alcanza sola y necesitará apoyo del texto.
 2. **Prueba al revés.** La animática se ve hacia atrás. Si parece una explosión o un fallo, hay que rediseñar las trayectorias de las piezas.
-3. **Prueba fija.** Con menos movimiento solo hay cinco imágenes. El orden creciente tiene que leerse en la secuencia de las cinco.
+3. **Prueba fija.** Con menos movimiento solo hay imágenes fijas (cinco en horizontal, siete en vertical). El orden creciente tiene que leerse en esa secuencia.
 
 ## 8. Cómo se anima la alternativa A (intención, no implementación)
 
@@ -112,7 +112,7 @@ Qué hay que comprobar antes de darla por buena:
 - Las piezas no llegan todas a la vez. Desfase por distancia: las cercanas primero.
 - Trayectoria con peso: deslizan sobre el suelo, no vuelan. Frenan al llegar.
 - El relevo viaja de B al núcleo y del núcleo a C entre `u` = 0,625 y 0,875. En el ancla de P04 (`u` = 0,75) la fila está repartida a ambos lados del núcleo.
-- En P05 queda una sola pieza en primer término, quieta y alineada con el núcleo. Es la única que no pertenece a ningún mundo.
+- En P05 no queda ninguna pieza suelta. (La primera versión dejaba una en primer término; desde la altura de esa cámara el suelo cercano no entra en cuadro, así que se retiró: documento 04, ficha de P05.)
 
 Qué relación real representa cada elemento, para cumplir «relaciones significativas»:
 

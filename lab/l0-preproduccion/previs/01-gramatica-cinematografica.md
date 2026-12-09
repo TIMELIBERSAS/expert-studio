@@ -151,7 +151,7 @@ Decisiones de detalle [P]:
 - **Descanso en anclas opcional y suave.** Imponer el salto al ancla quita control al visitante; se propone solo una atracción leve cuando el scroll se detiene cerca. A validar con personas.
 - **Teclado.** Cada ancla es un destino enfocable; avanzar y retroceder de ancla en ancla con teclado es obligatorio (operable por teclado es criterio que bloquea en `docs/CREATIVE-ENGINEERING.md` §8; WCAG 2.1.1, nivel A [F8]).
 - **Menos movimiento.** Con `prefers-reduced-motion: reduce` (el usuario pidió minimizar el movimiento no esencial [F9]) la película se sustituye por los cinco encuadres fijos, uno por ancla, con el mismo texto. No hay recorrido de cámara.
-- **Sin WebGL.** Mismo respaldo: cinco imágenes fijas (`respaldo/` del paquete artístico).
+- **Sin WebGL.** Mismo respaldo: imágenes fijas, cinco en horizontal y siete en vertical (`respaldo/` del paquete artístico; ver documento 07, §8).
 
 ## 8. Lista de comprobación de gramática
 
