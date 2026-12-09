@@ -35,7 +35,7 @@ Coincide: pico largo y fino, cabeza pequeña, cuerpo erguido, ala larga y estrec
 | Perfil frente a isotipo (IoU a 640 px / a 64 px) | 0,893 / 0,908 | 0,897 / 0,908 | 0,867 / 0,876 |
 | Hoja de modelo | ![A](laminas/hoja-de-modelo-a.png) | ![B](laminas/hoja-de-modelo-b.png) | ![C](laminas/hoja-de-modelo-c.png) |
 
-Referencia, no techo general: `medir_isotipo.py` da 0,964 para una máscara concreta, el isotipo con todos sus huecos cerrados rellenados. Es lo máximo que alcanzaría una silueta que respete la banda y no tenga perforaciones; un sólido con perforaciones pasantes (como las de B) puede proyectar huecos y superarlo.
+Referencia, no techo general: `medir_isotipo.py` da 0,964 para una máscara concreta, el isotipo con todos sus huecos cerrados rellenados. La cifra vale solo para esa máscara: no demuestra un máximo para ninguna familia de formas. Una silueta con perforaciones pasantes (como las de B) o con ranuras abiertas al exterior puede coincidir más.
 
 ## 4. Prueba de silueta
 
