@@ -77,7 +77,7 @@ Desde ES-0012 no se usa `@gltf-transform/cli`: traía cuatro vulnerabilidades mo
 ```bash
 mkdir -p ~/.cache/expert-studio/jaulas/<tarea>/gltf && cp tools/gltf/package*.json tools/gltf/.npmrc tools/gltf/*.mjs ~/.cache/expert-studio/jaulas/<tarea>/gltf/
 (cd ~/.cache/expert-studio/jaulas/<tarea>/gltf && npm ci)   # único paso con red; .npmrc fija cpu=wasm32 e ignore-scripts
-tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/optimizar.mjs /work/a.glb /work/b.glb
+tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node --no-addons /work/gltf/optimizar.mjs /work/a.glb /work/b.glb
 tools/sandbox/jaula.sh ~/.cache/expert-studio/jaulas/<tarea> -- /usr/bin/node /work/gltf/validar.mjs /work/b.glb
 ```
 
