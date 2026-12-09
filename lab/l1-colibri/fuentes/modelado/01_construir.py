@@ -11,6 +11,8 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import bpy
+import bmesh
+from mathutils.bvhtree import BVHTree
 import colibri_geo as G
 import colibri_malla as M
 
@@ -178,16 +180,72 @@ def estiramiento(o0, o1):
                 area_min=round(float((a1[oka] / a0[oka]).min()), 3), area_max=round(float((a1[oka] / a0[oka]).max()), 3))
 
 
+def _bm(o):
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    bm.normal_update()
+    return bm
+
+
+def conectividad(o):
+    """Lista exacta de índices de vértice de cada cara: dos mallas con la misma lista tienen la misma topología."""
+    return [tuple(p.vertices) for p in o.data.polygons]
+
+
+def autocruces(o):
+    """Pares de caras de una misma malla cuyas cajas se solapan y se cortan sin compartir ningún vértice."""
+    bm = _bm(o)
+    t = BVHTree.FromBMesh(bm, epsilon=0.0)
+    vs = [frozenset(v.index for v in f.verts) for f in bm.faces]
+    n = sum(1 for a, b in t.overlap(t) if a < b and not (vs[a] & vs[b]))
+    bm.free()
+    return n
+
+
+def cruces(o1, o2):
+    """Pares de caras de dos mallas distintas que se cortan (los objetos no tienen transformación)."""
+    b1, b2 = _bm(o1), _bm(o2)
+    n = len(BVHTree.FromBMesh(b1, epsilon=0.0).overlap(BVHTree.FromBMesh(b2, epsilon=0.0)))
+    b1.free()
+    b2.free()
+    return n
+
+
+def pliegues(o0, o1):
+    """Aristas donde dos caras vecinas pasan de formar menos de 90° a más de 150°: una de las dos se volteó."""
+    def diedros(o):
+        bm = _bm(o)
+        d = {tuple(sorted(v.index for v in e.verts)): e.link_faces[0].normal.dot(e.link_faces[1].normal)
+             for e in bm.edges if len(e.link_faces) == 2}
+        bm.free()
+        return d
+    d0, d1 = diedros(o0), diedros(o1)
+    return sum(1 for k, v in d0.items() if v > 0 and d1.get(k, 1.0) < -0.866)
+
+
 POSES = {"abre": dict(curva=-40.0, vaiven=10.0, aleteo=45.0), "cierra": dict(curva=30.0, vaiven=-10.0, aleteo=-9.0)}
 neutra = refs[("B", "heroe")]
+res["pose_neutra"] = dict(autocruces={k: autocruces(neutra[k]) for k in ("cuerpo", "ala_izq", "cola")},
+                          cruces_ala_izq_ala_der=cruces(neutra["ala_izq"], neutra["ala_der"]),
+                          cruces_cuerpo_ala_izq=cruces(neutra["cuerpo"], neutra["ala_izq"]),
+                          cruces_cuerpo_cola=cruces(neutra["cuerpo"], neutra["cola"]),
+                          # control: las ventosas van incrustadas, así que aquí la prueba debe dar más de cero
+                          control_cruces_cuerpo_ventosas=cruces(neutra["cuerpo"], neutra["ventosas"]))
+print("MEDIDA", json.dumps(res["pose_neutra"]))
 for nombre, pose in POSES.items():
     col = coleccion("B_pose_" + nombre)
     obs = M.construir(D, "B", "heroe", col, pose=pose, suf="Bp_" + nombre)
-    r = dict(pose=nombre, parametros=pose)
+    r = dict(pose=nombre, parametros=pose,
+             cruces_ala_izq_ala_der=cruces(obs["ala_izq"], obs["ala_der"]),
+             cruces_cuerpo_ala_izq=cruces(obs["cuerpo"], obs["ala_izq"]),
+             cruces_cuerpo_cola=cruces(obs["cuerpo"], obs["cola"]))
     for k in ("cuerpo", "ala_izq", "ventosas"):
-        igual = len(obs[k].data.vertices) == len(neutra[k].data.vertices) and \
-            len(obs[k].data.polygons) == len(neutra[k].data.polygons)
-        r[k] = dict(misma_topologia=igual, **(estiramiento(neutra[k], obs[k]) if igual else {}))
+        igual = conectividad(obs[k]) == conectividad(neutra[k])
+        r[k] = dict(misma_conectividad=igual, **(estiramiento(neutra[k], obs[k]) if igual else {}))
+        if igual and k != "ventosas":
+            r[k].update(caras_volteadas=pliegues(neutra[k], obs[k]), autocruces=autocruces(obs[k]),
+                        volumen_positivo=M.revisar(obs[k])["volumen"] > 0)
     print("MEDIDA", json.dumps(r))
     res["poses"].append(r)
 

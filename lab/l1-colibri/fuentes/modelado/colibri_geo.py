@@ -12,6 +12,14 @@ def trazados(ruta):
         return re.findall(r'<path d="([^"]+)"', f.read())
 
 
+def capas(ruta):
+    """Grupos <g fill> del SVG, en orden de pintado: lista de (color, [d, ...])."""
+    with open(ruta, encoding="utf-8") as f:
+        txt = f.read()
+    return [(c.lower(), re.findall(r'<path d="([^"]+)"', g))
+            for c, g in re.findall(r'<g fill="(#[0-9a-fA-F]+)">(.*?)</g>', txt, re.S)]
+
+
 def aplanar(d, seg=12):
     """Trazado SVG (M L H V C S Z, absolutos o relativos) -> lista de polilíneas cerradas (N,2)."""
     tok = _TOK.findall(d)

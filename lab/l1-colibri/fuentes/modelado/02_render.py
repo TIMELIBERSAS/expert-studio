@@ -1,6 +1,7 @@
 # Renders de evidencia desde /work/out/colibri_l1.blend (lo escribe 01_construir.py).
 # Uso: blender -b --factory-startup --offline-mode --python-exit-code 1 -P /work/02_render.py -- [nombres...]
 # Sin nombres genera todas las láminas en /work/out/renders/.
+import json
 import math
 import os
 import sys
@@ -142,9 +143,25 @@ def L_silueta():
     c, f = np.meshgrid(50 + (np.arange(n) + .5) * 400 / n, 30 + (np.arange(n) + .5) * 400 / n)
     Q = np.c_[c.ravel(), f.ravel()]
     ref = (G.dentro(Q, P1) | G.dentro(Q, P2)).reshape(n, n)
-    iou = (masc & ref).sum() / (masc | ref).sum()
-    print("MEDIDA silueta perfil B_heroe vs contorno SVG a %d px: IoU=%.4f, solo isotipo=%.4f, solo malla=%.4f"
-          % (n, iou, (ref & ~masc).sum() / ref.sum(), (masc & ~ref).sum() / ref.sum()))
+    # Isotipo completo: las capas de la máscara en su orden (blanco suma, negro resta), cada trazado por
+    # regla par-impar. Incluye los anillos de las ventosas y el surco, que la malla de perfil no perfora.
+    comp = np.zeros(n * n, bool)
+    for color, ds in G.capas("/work/ref/logoisotipo.svg"):
+        for d_ in ds:
+            m = np.zeros(n * n, bool)
+            for s in G.aplanar(d_):
+                if len(s) >= 3:
+                    m ^= G.dentro(Q, s)
+            comp = (comp | m) if color == "#fff" else (comp & ~m)
+    comp = comp.reshape(n, n)
+    med = dict(pixeles=n, malla="B_heroe", vista="perfil ortográfico, pose neutra")
+    for nom, rf in (("contorno_exterior", ref), ("isotipo_completo", comp)):
+        med[nom] = dict(iou=round(float((masc & rf).sum() / (masc | rf).sum()), 4),
+                        falta=round(float((rf & ~masc).sum() / rf.sum()), 4),
+                        sobra=round(float((masc & ~rf).sum() / rf.sum()), 4))
+    with open("/work/out/medidas_silueta.json", "w", encoding="utf-8") as fh:
+        json.dump(med, fh, indent=1)
+    print("MEDIDA silueta", json.dumps(med))
     plano = lambda x: x[..., :3] * x[..., 3:] + (1 - x[..., 3:])
     iso, iso_g = plano(leer("/work/ref/colibri-negro.png")), plano(leer("/work/ref/colibri-negro.png", n, n))
     negro = np.repeat((1 - r[..., 3:]), 3, 2)
