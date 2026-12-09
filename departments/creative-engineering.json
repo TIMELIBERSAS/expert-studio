@@ -1,46 +1,164 @@
 {
   "id": "creative-engineering",
-  "name": "Creative Engineering",
-  "version": "0.1.0",
+  "name": "Creative Engineering & Immersive Experiences",
+  "version": "0.2.0",
   "status": "draft",
-  "description": "Departamento para arte generativo, creative coding, animación, 3D, shaders, motion design y visualización interactiva.",
+  "description": "Frente único para dirección de arte tridimensional, concepto, previsualización, producción 3D, apariencia, arte técnico, shaders, movimiento y desarrollo creativo. No se divide en departamentos físicos.",
   "specialists": {
     "initial": [
       {
         "id": "creative-developer",
         "name": "Creative Developer",
-        "role": "Prototipos interactivos en Canvas/SVG/WebGL con fallback estático y presupuesto de rendimiento (escritura solo en lab/ o worktrees autorizados)",
+        "role": "Integración web de recursos artísticos: cámara y animación horneadas, interacción, carga y respaldo (escritura solo en lab/ o worktrees autorizados)",
         "write_access": true,
         "write_scope": "lab_or_authorized_worktree",
-        "skills": ["top-design", "gsap-core", "gsap-performance"]
+        "skills": [
+          "top-design",
+          "gsap-core",
+          "gsap-performance"
+        ]
       },
       {
         "id": "generative-art-expert",
         "name": "Generative Art Expert",
         "role": "Sistemas algorítmicos y visuales generativos con propósito comunicativo",
         "write_access": false,
-        "skills": ["algorithmic-art"]
+        "skills": [
+          "algorithmic-art"
+        ]
       },
       {
-        "id": "3d-shader-expert",
-        "name": "3D & Shader Expert",
-        "role": "Escenas Three.js, shaders, iluminación, interacción y accesibilidad 3D",
+        "id": "shader-artist",
+        "name": "Shader Artist",
+        "role": "Shaders, partículas, composición en tiempo real y degradación por dispositivo",
         "write_access": false,
-        "skills": ["threejs-scene", "threejs-shaders", "threejs-interaction", "threejs-performance", "threejs-accessibility"]
+        "skills": [
+          "threejs-scene",
+          "threejs-shaders",
+          "threejs-interaction",
+          "threejs-performance",
+          "threejs-accessibility"
+        ]
       },
       {
         "id": "motion-designer",
         "name": "Motion Designer",
         "role": "Coreografía de movimiento, líneas de tiempo, scroll narrativo y prefers-reduced-motion",
         "write_access": false,
-        "skills": ["gsap-core", "gsap-timeline", "gsap-scrolltrigger", "microinteractions"]
+        "skills": [
+          "gsap-core",
+          "gsap-timeline",
+          "gsap-scrolltrigger",
+          "microinteractions"
+        ]
+      },
+      {
+        "id": "concept-artist",
+        "name": "Concept Artist",
+        "role": "Hojas de concepto, siluetas, valores, color y hoja de modelo",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": [],
+        "planned_skills": [
+          "concept-sheets"
+        ]
+      },
+      {
+        "id": "cinematic-designer",
+        "name": "Cinematic Designer",
+        "role": "Storyboard, previsualización, cámaras, lentes, ritmo y continuidad",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": [],
+        "planned_skills": [
+          "cinematic-previs",
+          "blender-headless"
+        ]
+      },
+      {
+        "id": "modeling-artist",
+        "name": "Modeling Artist",
+        "role": "Geometría reproducible por script: objetos, entornos y personajes",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": [],
+        "planned_skills": [
+          "blender-headless",
+          "blender-modeling-scripts"
+        ]
+      },
+      {
+        "id": "lookdev-artist",
+        "name": "LookDev Artist",
+        "role": "Materiales, iluminación, render de referencia y horneado",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": [],
+        "planned_skills": [
+          "blender-lookdev-bake",
+          "blender-headless"
+        ]
+      },
+      {
+        "id": "technical-artist",
+        "name": "Technical Artist",
+        "role": "Presupuestos, exportación, optimización, validación y paquete artístico",
+        "write_access": true,
+        "write_scope": "lab_or_authorized_worktree",
+        "skills": [],
+        "planned_skills": [
+          "gltf-export-optimize"
+        ]
       }
     ],
-    "planned": []
+    "planned": [
+      {
+        "id": "character-animator",
+        "condition": "solo si el laboratorio 6 lo exige"
+      },
+      {
+        "id": "procedural-fx-artist",
+        "condition": "o ampliar generative-art-expert; laboratorio 5"
+      },
+      {
+        "id": "spatial-ux-designer",
+        "condition": "o ampliar interaction-designer"
+      }
+    ]
   },
   "dependencies": {
-    "required_tools": ["herdr"],
-    "supported_providers": ["agy", "claude", "codex", "gemini", "opencode", "cursor"]
+    "required_tools": [
+      "herdr",
+      "blender>=5.1 (segundo plano, aislado)"
+    ],
+    "supported_providers": [
+      "agy",
+      "claude",
+      "codex",
+      "gemini",
+      "opencode",
+      "cursor"
+    ],
+    "candidate_tools": [
+      "gltf-transform",
+      "gltf-validator"
+    ]
   },
-  "evaluation_criteria": ["originalidad", "proposito", "rendimiento", "accesibilidad", "fallback_estatico"]
+  "evaluation_criteria": [
+    "proposito",
+    "fidelidad_al_concepto",
+    "composicion_y_camara",
+    "material_y_luz",
+    "rendimiento",
+    "accesibilidad",
+    "fallback_estatico",
+    "reproducibilidad"
+  ],
+  "collaborators": [
+    "art-director",
+    "interaction-designer",
+    "accessibility-expert",
+    "performance-expert",
+    "design-reviewer"
+  ]
 }

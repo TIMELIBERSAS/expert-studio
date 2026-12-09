@@ -8,6 +8,7 @@ Infraestructura privada, portable e instalable por usuario de especialistas agé
 
 - **CLI ([bin/expert-studio](bin/expert-studio)):** `doctor`, `list`, `verify`, `status`, `install` (`--dry-run`, `--skip-conflicts`, `--home`), `uninstall` y `rollback` con pruebas unitarias en [tests/test_cli.py](tests/test_cli.py) y [tests/test_departments.py](tests/test_departments.py).
 - **Departamentos ([departments/](departments/)):** `product-design`, `creative-engineering`, `web-experience` y `quality-research`.
+- **Creative Engineering & Immersive Experiences ([docs/CREATIVE-ENGINEERING.md](docs/CREATIVE-ENGINEERING.md)):** primera ola de especialistas de arte 3D, contrato del paquete artístico y plan de laboratorios (preparación; sin ejecutar).
 - **Especialistas ([specialists/](specialists/)):** contratos reutilizables con divulgación progresiva.
 - **Conocimiento ([registry/skills.tsv](registry/skills.tsv), [skills/](skills/)):** skills auditadas y verificadas por `tree_sha256`.
 - **Coordinación Herdr ([workflows/herdr-activation.md](workflows/herdr-activation.md)):** activación bajo demanda en la sesión `ExpertStudio` sobre repositorios consumidores autorizados.
