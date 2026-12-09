@@ -13,15 +13,17 @@ Es un colibrí de perfil, detenido en el aire, hecho de tres gestos: un pico rec
 | Silueta de perfil reconocible | Render en negro plano, perfil derecho, junto a `colibri-negro.png` a 64 px: un tercero dice «es el mismo» sin dudar |
 | Tres gestos legibles: pico recto, ala ascendente, S que se bifurca | En esa silueta se señala cada gesto y ninguno se funde con otro |
 | El tentáculo es continuidad del cuerpo, no un añadido | Vista de tres cuartos: no hay costura, cambio de material ni cambio de grosor brusco en la unión |
-| El tentáculo se descubre en segunda lectura | A 64 px se lee «colibrí»; a pantalla completa aparecen las ventosas |
+| A 64 px se lee «colibrí» antes que «tentáculo» | Silueta negra a 64 px mostrada a un tercero. Si el tentáculo debe además leerse siempre o descubrirse de cerca **no es un innegociable: es la pregunta 2 al fundador**, y hasta que responda se evalúan las dos alternativas |
 | Sin rostro expresivo | Primer plano de cabeza: ojo ausente o mínimo, sin cejas, sin sonrisa, sin brillo de ojo de mascota |
 | Pieza independiente, no logo extruido | Giro de 8 vistas: tiene volumen propio en todas, y en ninguna aparece junto al nombre ni como firma |
-| Lima como señal | Máscara de píxeles lima por debajo del 3 % del encuadre (regla del token `acento`) |
+| Lima como señal, si el fundador la autoriza (pregunta 1) | Máscara de píxeles lima por debajo del 3 % del encuadre. El límite sale de `packages/timeliber-marca/tokens/tokens.json` en `timeliber-workspace`, donde la lima es el acento del registro *persona*, experimental |
 | Sin relojes ni metáforas de tiempo | Inspección directa: ni agujas, ni esferas, ni engranajes, ni arena |
 
 ## 3. Rúbrica de evaluación
 
-Escala de 1 a 4. Para aprobar: ningún criterio en 1 y los criterios 1 y 2 en 3 o más.
+Escala de 1 a 4. Cada entrega se puntúa **solo en los criterios de su etapa** (entre paréntesis); los demás se anotan como «no aplica todavía». Esta primera ronda del Laboratorio 1 es paralela: concepto responde de 1, 2 y 4; modelado de 1, 2, 3, 4 y la parte de malla del 7; apariencia de 5 y 6 sobre un objeto sustituto. El plano héroe del criterio 6 y la comparación referencia/optimizado del 7 **no existen en esta ronda**: quedan pendientes de medición y no cuentan contra nadie. Para dar una etapa por buena: ningún criterio aplicable en 1 y, donde apliquen, los criterios 1 y 2 en 3 o más.
+
+Cómo distinguir las notas altas. Criterio 2: se muestra el tres cuartos trasero a un tercero y se le pide señalar dónde termina el ave y empieza el tentáculo; es 3 si señala una zona, 4 si no logra señalar un punto ni hay cambio visible de grosor, pliegue o sombra. Criterio 4: se compara la lámina con y sin cada detalle (ventosas, surcos de pluma); es 3 si el detalle puede quitarse sin que cambie la silueta, 4 si al quitarlo se pierde uno de los tres gestos o la unión.
 
 | # | Criterio (etapa) | 1 | 2 | 3 | 4 | Imagen |
 |---|---|---|---|---|---|---|
@@ -44,8 +46,8 @@ Escala de 1 a 4. Para aprobar: ningún criterio en 1 y los criterios 1 y 2 en 3 
 ## 5. Tres territorios posibles
 
 - **Objeto tallado:** una sola materia oscura y pulida, como una escultura de mano, donde la luz hace el dibujo. Riesgo: trofeo corporativo inerte.
-- **Organismo translúcido:** un cuerpo que deja pasar la luz, con profundidad interior y borde nítido. Riesgo: medusa o pompa, caro en tiempo real y fácil de caer en el efecto.
-- **Dibujo en el espacio:** la línea del isotipo vuelta cinta o lámina que solo coincide con el logo desde un punto de vista. Riesgo: truco de anamorfosis sin presencia fuera de ese ángulo, y el más cercano a «modificar el isotipo».
+- **Organismo translúcido:** un cuerpo que deja pasar la luz, con profundidad interior y borde nítido. Riesgo: medusa o pompa, fácil de caer en el efecto; su costo en tiempo real es un riesgo por verificar, sin medición ni fuente todavía.
+- **Dibujo en el espacio:** la línea del isotipo vuelta cinta o lámina que solo coincide con el logo desde un punto de vista. Riesgo: truco de anamorfosis sin presencia fuera de ese ángulo, y el más cercano a «modificar el isotipo»: es solo un territorio de exploración para el objeto 3D; el isotipo oficial no se toca en ningún caso.
 
 ## 6. Preguntas al fundador
 
