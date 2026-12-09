@@ -6,6 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENT_NAME = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")  # regla de nombres de agente de Herdr
+SECTIONS = (
+    "Identidad y misión", "Responsabilidades y límites", "Competencias", "Skills disponibles", "Herramientas",
+    "Metodología", "Entradas y entregables", "Criterios de calidad", "Evaluación",
+    "Contexto dinámico del proyecto", "Configuración por proveedor",
+)
 WRITERS = {
     "design-engineer", "creative-developer", "concept-artist", "cinematic-designer",
     "modeling-artist", "lookdev-artist", "technical-artist",
@@ -44,14 +49,39 @@ class DepartmentsAndSpecialistsTest(unittest.TestCase):
             self.assertEqual(len(match), 1)
             self.assertFalse(match[0]["write_access"])
 
-    def test_no_template_competencies(self) -> None:
+    def test_creative_wave_contract(self) -> None:
         ce = json.loads((ROOT / "departments" / "creative-engineering.json").read_text(encoding="utf-8"))
-        ids = [s["id"] for s in ce["specialists"]["initial"] if s["id"] not in ("generative-art-expert", "motion-designer")]
-        for sid in ids + ["art-director"]:
-            text = (ROOT / "specialists" / f"{sid}.md").read_text(encoding="utf-8")
-            self.assertNotIn("Especialización delimitada en", text, f"{sid} sigue con competencias de plantilla")
-            for n in range(1, 12):
-                self.assertIn(f"\n{n}. **", text, f"{sid}: falta la sección {n} del contrato")
+        with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
+            reg = {row["id"] for row in csv.DictReader(f, delimiter="\t")}
+        legacy = {"generative-art-expert", "motion-designer"}  # fuera de ES-0008
+        wave = [s for s in ce["specialists"]["initial"] if s["id"] not in legacy]
+        for spec in wave:
+            sid = spec["id"]
+            lines = (ROOT / "specialists" / f"{sid}.md").read_text(encoding="utf-8").splitlines()
+            self.assertNotIn("Especialización delimitada en", "\n".join(lines), f"{sid}: competencias de plantilla")
+            for n, title in enumerate(SECTIONS, start=1):
+                hits = [ln for ln in lines if ln.startswith(f"{n}. **{title}:** ")]
+                self.assertEqual(len(hits), 1, f"{sid}: sección {n} «{title}» ausente o repetida")
+                self.assertGreater(len(hits[0]), len(title) + 60, f"{sid}: sección {n} sin contenido")
+            limits = next(ln for ln in lines if ln.startswith("2. **"))
+            if spec.get("write_access"):
+                self.assertIn(sid, WRITERS)
+                self.assertRegex(limits, r"[Ee]scritura (solo|\*\*únicamente\*\*)", f"{sid}: el JSON permite escribir y el perfil no lo dice")
+                self.assertNotIn("Solo lectura** (", limits)
+            else:
+                self.assertIn("Solo lectura", limits, f"{sid}: el JSON es de solo lectura y el perfil no lo dice")
+                self.assertNotIn("workspace-write", lines[-1], f"{sid}: solo lectura con configuración de escritura")
+            planned = spec.get("planned_skills", [])
+            self.assertIsInstance(planned, list)
+            self.assertFalse(set(planned) & set(spec.get("skills", [])), f"{sid}: skill planificada y declarada a la vez")
+            self.assertFalse(set(planned) & reg, f"{sid}: una skill planificada ya está en el registro")
+        for cid in ce.get("collaborators", []):
+            self.assertTrue((ROOT / "specialists" / f"{cid}.md").is_file(), f"colaborador sin perfil: {cid}")
+            self.assertNotIn(cid, {s["id"] for s in ce["specialists"]["initial"]})
+        for p in ce["specialists"]["planned"]:
+            self.assertFalse((ROOT / "specialists" / f"{p['id']}.md").exists(), f"{p['id']} está planificado pero ya tiene perfil")
+        ad = (ROOT / "specialists" / "art-director.md").read_text(encoding="utf-8")
+        self.assertNotIn("Especialización delimitada en", ad)
 
     def test_lab_structural_gates(self) -> None:
         lab_a = (ROOT / "lab" / "a-admin-panel" / "index.html").read_text(encoding="utf-8")

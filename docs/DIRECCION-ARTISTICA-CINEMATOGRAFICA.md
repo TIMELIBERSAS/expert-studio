@@ -1,6 +1,6 @@
-# Dirección artística cinematográfica (obligatoria)
+# Dirección artística cinematográfica — encargo TimeLiber «película explorable»
 
-Decisión del fundador del 2026-12-09. Vale para todo trabajo del frente Creative Engineering & Immersive Experiences. La marca oficial del consumidor prevalece; esto la complementa, no la sustituye.
+**Alcance:** es la dirección de un encargo concreto de un consumidor (TimeLiber, decisión de su fundador del 2026-12-09), no una regla de Expert Studio. Es obligatoria para los laboratorios y tareas que la citen en su contrato. Los perfiles de especialistas son agnósticos al producto: reciben la dirección artística por el contrato de tarea. Otro consumidor u otro encargo trae la suya. La marca oficial del consumidor prevalece; esto la complementa, no la sustituye.
 
 **Qué construimos:** una película tridimensional explorable, no una landing convencional con efectos.
 

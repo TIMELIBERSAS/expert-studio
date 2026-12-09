@@ -4,7 +4,7 @@ Estado: ES-0008, primera ola. Investigación, arquitectura y preparación. Sin h
 
 Objetivo: demostrar que Expert Studio adquiere capacidades creativas reales y reproducibles, reutilizables por cualquier vertical. No es aumentar el número de especialistas.
 
-Documentos hermanos: [dirección artística](DIRECCION-ARTISTICA-CINEMATOGRAFICA.md) · [contrato del paquete artístico](CONTRATO-PAQUETE-ARTISTICO.md) · [estándar de skills](ESTANDAR-DE-SKILLS-CREATIVAS.md) · [criterios de excelencia visual](CRITERIOS-EXCELENCIA-VISUAL.md).
+Documentos hermanos: [dirección artística del encargo TimeLiber](DIRECCION-ARTISTICA-CINEMATOGRAFICA.md) · [contrato del paquete artístico](CONTRATO-PAQUETE-ARTISTICO.md) · [estándar de skills](ESTANDAR-DE-SKILLS-CREATIVAS.md) · [criterios de excelencia visual](CRITERIOS-EXCELENCIA-VISUAL.md).
 
 ## 1. Qué enseñan los referentes
 
