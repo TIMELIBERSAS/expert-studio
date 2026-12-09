@@ -76,7 +76,7 @@ Una ventosa mide 144 triángulos y 81 vértices; hay 16 (las 8 del isotipo a cad
 
 Las poses se generan con la misma función que la malla neutra, cambiando tres parámetros: enroscar el tentáculo, mecerlo de lado y abrir las alas desde el hombro. No hay huesos ni pesos.
 
-| Pose | Pieza | Misma conectividad | Arista (mín–máx) | Área de cara (mín–máx) | Caras volteadas | Autocruces |
+| Pose | Pieza | Misma conectividad | Arista (mín–máx) | Área de cara (mín–máx) | Pliegues detectados | Autocruces |
 |---|---|---|---:|---:|---:|---:|
 | «abre» (tentáculo −40°, vaivén 10, alas +45°) | cuerpo | sí | 0,914–1,091 | 0,881–1,090 | 0 | 0 |
 | | ala | sí | 0,990–1,010 | 0,989–1,011 | 0 | 0 |
@@ -94,12 +94,12 @@ Cruces entre piezas (pares de caras que se cortan):
 Cómo se midió:
 
 - **Misma conectividad:** la lista de índices de vértice de cada cara es idéntica a la de la pose neutra (no solo las cantidades).
-- **Caras volteadas:** aristas donde dos caras vecinas pasan de formar menos de 90° a más de 150°.
+- **Pliegues detectados:** aristas donde dos caras vecinas pasan de formar menos de 90° a más de 150°. Es un criterio concreto de pliegue: que dé cero no demuestra que ninguna cara se haya volteado.
 - **Autocruces y cruces:** pares que devuelve `BVHTree.overlap` de Blender, descartando en los autocruces las caras que comparten vértice. Control: cuerpo contra ventosas, que van incrustadas, da 457 pares, así que la prueba sí detecta cortes.
 
 Qué se puede concluir y qué no:
 
-- En estas dos poses, y solo en ellas, cuerpo y ala no se voltean ni se cortan a sí mismos, y ninguna arista cambia más del 15 %.
+- En estas dos poses, y solo en ellas, en cuerpo y ala ese criterio no detecta pliegues, `BVHTree.overlap` no devuelve autocruces y ninguna arista cambia más del 15 %. No se comprobó la orientación de cada cara.
 - **En «cierra» el tentáculo atraviesa la cola.** Enroscarlo 30° ya no cabe sin mover la cola o limitar el giro.
 - No se probó ningún otro rango, ni deformación con huesos y pesos reales, ni cómo queda el sombreado al doblar. La lámina `09-poses.png` muestra las dos poses pero no demuestra nada de lo anterior por sí sola.
 

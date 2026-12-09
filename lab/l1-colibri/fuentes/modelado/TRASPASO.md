@@ -95,7 +95,7 @@ Yo no lo ejecuté (en la ronda 1 las herramientas glTF no estaban aprobadas). Lo
 - 0 errores en los 20. Una advertencia en `colibri_B_heroe_normal.glb` y en su versión Draco; ninguna en los demás.
 - Sus triángulos y vértices coinciden con la tabla de `presupuestos.md` en los seis niveles de A y B (los vértices, con la columna «Vértices GPU»).
 - En los GLB con instancias cuenta la malla una sola vez (13 640 triángulos, 5 en `drawCalls`), no los 16 nodos. Su `drawCalls` es un conteo de primitivas, no una medición en un motor.
-- Esos GLB son los de la ronda 1. En la ronda 2 regeneré los GLB con el mismo código de geometría, pero no comprobé byte a byte que sean iguales ni se volvió a pasar el validador.
+- Esos GLB son los de la ronda 1. En la ronda 2 regeneré los GLB con el mismo código de geometría, pero no comprobé byte a byte que sean iguales. El orquestador volvió a pasar el validador a los 20 GLB regenerados: salida idéntica a `validacion-khronos.txt`. La única advertencia, en las dos variantes con mapa de normales, es `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE`: el material pide espacio tangente y la malla no lo trae, así que cada motor lo generaría a su manera.
 
 ## Qué decide el fundador
 
