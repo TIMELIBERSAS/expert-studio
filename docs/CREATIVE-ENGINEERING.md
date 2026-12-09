@@ -97,7 +97,7 @@ Estado y condiciones en [`registry/tools.tsv`](../registry/tools.tsv). glTF Tran
 
 Un script de Blender es código con acceso a archivos y red; correrlo sin MCP no lo hace seguro por sí solo.
 
-- Blender y las herramientas de Node corren en contenedor o con `bwrap`: sin red, con solo la carpeta del laboratorio montada, usuario sin privilegios.
+- Blender y las herramientas de Node corren dentro de `tools/sandbox/jaula.sh` (bubblewrap; ver `docs/AISLAMIENTO-Y-HERRAMIENTAS.md`): sin red, con solo la carpeta del laboratorio montada, usuario sin privilegios.
 - `--offline-mode` y `--factory-startup` siempre; no se abren `.blend` de terceros.
 - Recursos externos: solo con licencia registrada; nada se descarga durante una ejecución.
 - Un agente `blocked` no se contesta por él: decide el fundador.
