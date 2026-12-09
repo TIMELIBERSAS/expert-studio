@@ -35,7 +35,7 @@ Coincide: pico largo y fino, cabeza pequeña, cuerpo erguido, ala larga y estrec
 | Perfil frente a isotipo (IoU a 640 px / a 64 px) | 0,893 / 0,908 | 0,897 / 0,908 | 0,867 / 0,876 |
 | Hoja de modelo | ![A](laminas/hoja-de-modelo-a.png) | ![B](laminas/hoja-de-modelo-b.png) | ![C](laminas/hoja-de-modelo-c.png) |
 
-El techo de esta medida para un sólido que respete la banda es 0,964 (calculado en `medir_isotipo.py`): los huecos cerrados del isotipo no se pueden reproducir en silueta.
+Referencia, no techo general: `medir_isotipo.py` da 0,964 para una máscara concreta, el isotipo con todos sus huecos cerrados rellenados. Es lo máximo que alcanzaría una silueta que respete la banda y no tenga perforaciones; un sólido con perforaciones pasantes (como las de B) puede proyectar huecos y superarlo.
 
 ## 4. Prueba de silueta
 
@@ -57,7 +57,7 @@ La superposición de cada perfil con el isotipo y la comparación a 64 px (`silu
 
 ![Poses extremas superpuestas](laminas/animacion.png)
 
-IoU del perfil con el isotipo en cada paso (`medir_volumen.py`; reposo = 0,893). Solo se midió la silueta de perfil de poses rígidas; no hay animación ni otra vista.
+IoU del perfil con el isotipo en cada paso (`medir_volumen.py`; reposo = 0,893). Solo se midió la silueta de perfil de poses rígidas; no hay animación. `animacion.png` muestra además el barrido de alas desde arriba, pero esa vista solo se ilustra: no tiene medición.
 
 | Parte | Pasos ensayados (grados desde el reposo) | IoU en cada paso | Mínimo |
 |---|---|---|---|
