@@ -19,7 +19,10 @@ Estado: **protocolos pendientes, sin ejecutar** (ES-0010, 2026-12-09). Aún no h
 3. **Partida fija.** Cada caso indica su carpeta de partida (`partida/`) con los recursos ya dentro. Sin red durante la ejecución; bibliotecas en versión fijada y servidas localmente.
 4. **Medición por otro agente.** Quien mide no es quien produjo. Las pruebas técnicas las corre un script contra la página entregada; las artísticas las puntúa un revisor de **otro proveedor**, a ciegas (las entregas se rotulan X e Y al azar).
 5. **Registro por repetición:** resultado de cada prueba, vueltas usadas, minutos, tokens y costo, versión de cada herramienta y semilla si la hay. Formato: una fila por repetición en `resultados.tsv` dentro de la carpeta de la ejecución.
-6. **Veredicto de la skill.** `approved` si el brazo B supera el umbral en más repeticiones que A y no cuesta más del 25 % adicional (provisional); `retired` o `reforzar` si no hay diferencia. Sin diferencia medible, la skill no se aprueba aunque «parezca útil». El cambio de `eval_status` en `registry/skills.tsv` lo hace quien administra el registro, con este registro como evidencia.
+6. **Veredicto de la skill, en dos fases.**
+   - *Exploración (3 repeticiones por brazo):* solo produce «hay señal» o «no hay señal». **Nunca aprueba.** Sin señal, la skill queda `reforzar` o `retired`.
+   - *Confirmación (8 repeticiones nuevas por brazo, solo si hubo señal):* la regla se escribe antes de correr y es esta: prueba exacta de Fisher a una cola sobre «supera el umbral / no lo supera», con p < 0,05. Con 8 por brazo eso equivale, por ejemplo, a B 7 de 8 frente a A 2 de 8 (p = 0,020); B 7 frente a A 3 no alcanza (p = 0,059). Además B no puede costar más del 25 % adicional (provisional). Solo entonces `approved`.
+   - Sin diferencia que pase esa regla, la skill no se aprueba aunque «parezca útil». El cambio de `eval_status` en `registry/skills.tsv` lo hace quien administra el registro, con `resultados.tsv` como evidencia.
 
 ## Lo que falta para poder ejecutarlas
 
