@@ -6,6 +6,7 @@ La oclusión aquí sale del nodo AO de Cycles (equivalente visual): NO se horne�
 
 Uso: blender -b --factory-startup --offline-mode --python-exit-code 1 -P /work/04_horneado.py
 """
+import json
 import sys
 
 sys.path.insert(0, "/work")
@@ -104,7 +105,9 @@ def poner(m1, m2):
 def tesela(nombre, vista, transform, miniaturas=()):
     c.camara(**vista)
     sc.view_settings.view_transform = transform
-    comp = c.sobre_fondo(c.leer(c.render(f"{c.TMP}/horno-{nombre}.png")))
+    rgba = c.leer(c.render(f"{c.TMP}/horno-{nombre}.png"))
+    crudos[nombre] = rgba
+    comp = c.sobre_fondo(rgba)
     x = 4 if vista is VISTA_A else comp.shape[1] - 4 - 68 * len(miniaturas)
     y = comp.shape[0] - 68
     for ruta in miniaturas:  # la textura usada, a la vista en una esquina vacía
@@ -114,6 +117,7 @@ def tesela(nombre, vista, transform, miniaturas=()):
     return comp
 
 
+crudos, medidas = {}, {}
 teselas = []
 for fam, alfa in (("iridiscente", 1.0), ("vidrio", 0.6)):
     completo = c.vestir(principales, acentos, fam, "marca")
@@ -129,5 +133,11 @@ for fam, alfa in (("iridiscente", 1.0), ("vidrio", 0.6)):
         poner(*barato)
         que = "MatCap + oclusión" if alfa == 1.0 else "MatCap + alfa 0,6, sin refracción"
         teselas.append((tesela(f"{fam}-{letra}-barato", vista, "Standard", (mc1, mc2)), f"{rot} barato · {que}"))
+        d, la, lb = c.diferencia(crudos[f"{fam}-{letra}-completo"], crudos[f"{fam}-{letra}-barato"])
+        medidas[f"{fam}-{letra}"] = {"delta_L_medio": round(d, 3), "L_media_completo": round(la, 3),
+                                     "L_media_barato": round(lb, 3)}
+        print("MEDIDA", fam, letra, medidas[f"{fam}-{letra}"])
 
+with open(f"{c.SALIDA}/horneado-medidas.json", "w", encoding="utf-8") as f:
+    json.dump(medidas, f, indent=1, ensure_ascii=False)
 c.hoja(teselas, 2, f"{c.SALIDA}/05-horneado.png", "Completo (izquierda) frente a barato para móvil (derecha)")

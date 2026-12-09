@@ -622,11 +622,26 @@ def _erosion(m, pasos):
     return m
 
 
-def medir_silueta(rgba, fondo=PIZARRA_HUNDIDA, banda=3, umbral=0.06):
-    """Mide, sobre la banda interior del contorno, cuánto se separa del fondo en gris.
+def diferencia(rgba_a, rgba_b, fondo=PIZARRA_HUNDIDA):
+    """Diferencia entre dos renders de la misma vista, sobre los píxeles que ocupa el objeto en alguno.
 
-    Devuelve (% del contorno con |ΔL| > umbral, ΔL medio del contorno, desviación de L
-    dentro del objeto). L es luma Rec.709 sobre valores de pantalla 0..1.
+    Devuelve (|ΔL| medio, L media de a, L media de b). L es luma Rec.709 en valores de pantalla.
+    """
+    mask = (rgba_a[..., 3] > 0.5) | (rgba_b[..., 3] > 0.5)
+    La = luma(sobre_fondo(rgba_a, fondo))[mask]
+    Lb = luma(sobre_fondo(rgba_b, fondo))[mask]
+    return float(np.abs(La - Lb).mean()), float(La.mean()), float(Lb.mean())
+
+
+def contraste_de_borde(rgba, fondo=PIZARRA_HUNDIDA, banda=3, umbral=0.06):
+    """Indicador de contraste, NO de legibilidad de silueta.
+
+    Sobre una banda interior de `banda` píxeles junto al borde del objeto, compara la luma con la
+    del fondo plano. Cuenta igual un borde más claro que uno más oscuro que el fondo, y no mide
+    continuidad ni si se reconoce la forma: un esquema puede puntuar alto con una parte perdida.
+
+    Devuelve (% de la banda con |ΔL| > umbral, |ΔL| medio de la banda, desviación de L dentro del
+    objeto). L es luma Rec.709 sobre valores de pantalla 0..1.
     """
     mask = rgba[..., 3] > 0.5
     borde = mask & ~_erosion(mask, banda)
