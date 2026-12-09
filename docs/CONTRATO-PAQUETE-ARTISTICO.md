@@ -22,15 +22,18 @@ Las etapas son tareas distintas y consecutivas, cada una en su worktree y con un
 
 | Etapa | Único escritor | Escribe | Recibe como solo lectura |
 |---|---|---|---|
-| Concepto | `concept-artist` | `conceptos/` | dirección artística |
-| Previs | `cinematic-designer` | `previs/` | `conceptos/` |
+| Concepto | `concept-artist` | `conceptos/` (con su `TRASPASO.md`) | dirección artística |
+| Previs | `cinematic-designer` | `previs/` (con su `TRASPASO.md`) | `conceptos/` |
 | Modelado | `modeling-artist` | `fuentes/modelado/` (script y `.blend`), `renders/malla/` | `conceptos/`, `previs/` |
 | Apariencia | `lookdev-artist` | `fuentes/lookdev/` (su script y un `.blend` derivado que enlaza la geometría), texturas, `renders/referencia/` | `fuentes/modelado/` |
 | Arte técnico | `technical-artist` | `animaciones/`, `exportaciones/`, `respaldo/`, `validacion/`, `manifiesto.json`, `LICENCIAS.md` | todo lo anterior |
 
-- **Traspaso:** una etapa termina cuando su revisor la aprueba; se anota en `manifiesto.json` (`traspasos[]`: etapa, escritor, commit, fecha). Solo entonces empieza la siguiente.
+- **Traspaso:** cada escritor cierra su etapa dejando `TRASPASO.md` dentro de su propia carpeta (por ejemplo `previs/TRASPASO.md`), en el mismo commit que su entrega: qué entrega, cómo regenerarlo, límites conocidos y procedencia de lo añadido. Nadie más escribe ese archivo.
+- **Aprobación:** el veredicto del revisor independiente queda en el PR de esa etapa (`veredicto: aprobado · <modelo> · <ronda>`); no se escribe en el paquete. La etapa está aprobada cuando ese PR se fusiona.
+- **Cómo llega a la siguiente tarea:** el contrato de la tarea siguiente cita el commit fusionado y el PR de la etapa anterior. Sin esa cita no se lanza.
+- **Consolidación:** al final, `technical-artist` (único escritor de `manifiesto.json`) copia a `traspasos[]` lo que ya consta en cada `TRASPASO.md` y en los PR: etapa, escritor, commit, PR y fecha. El manifiesto resume; no es el registro en vivo.
 - **Sin edición cruzada:** `lookdev-artist` no modifica el `.blend` de modelado; trabaja sobre un archivo derivado. Si necesita un cambio de geometría, lo pide como una tarea nueva de modelado, que sube la versión.
-- **Procedencia por carpeta:** cada especialista entrega, junto a su carpeta, la procedencia y licencia de lo que añadió; `technical-artist` lo consolida en `LICENCIAS.md`.
+- **Procedencia por carpeta:** va en el `TRASPASO.md` de cada etapa; `technical-artist` la consolida en `LICENCIAS.md`.
 
 ## Reglas
 
@@ -44,4 +47,4 @@ Las etapas son tareas distintas y consecutivas, cada una en su worktree y con un
 
 ## Campos mínimos de `manifiesto.json`
 
-`id`, `version`, `fecha`, `direccion_artistica` (ruta), `autores[]` (`rol`, `proveedor`, `modelo`), `regenerar` (comando), `herramientas[]` (`nombre`, `version`), `interfaz` (`nodos[]`, `clips[]`, `camaras[]`, `marcadores[]`), `presupuesto` y `medido` (`triangulos`, `draw_calls`, `bytes_glb`, `bytes_texturas`), `validacion` (`errores`, `advertencias`, `informe`), `respaldo` (ruta), `archivos[]` (`ruta`, `sha256`), `traspasos[]` (`etapa`, `escritor`, `commit`, `fecha`), `revision` (`proveedor`, `veredicto`, `ronda`).
+`id`, `version`, `fecha`, `direccion_artistica` (ruta), `autores[]` (`rol`, `proveedor`, `modelo`), `regenerar` (comando), `herramientas[]` (`nombre`, `version`), `interfaz` (`nodos[]`, `clips[]`, `camaras[]`, `marcadores[]`), `presupuesto` y `medido` (`triangulos`, `draw_calls`, `bytes_glb`, `bytes_texturas`), `validacion` (`errores`, `advertencias`, `informe`), `respaldo` (ruta), `archivos[]` (`ruta`, `sha256`), `traspasos[]` (`etapa`, `escritor`, `commit`, `pr`, `fecha`), `revision` (`proveedor`, `veredicto`, `ronda`).
