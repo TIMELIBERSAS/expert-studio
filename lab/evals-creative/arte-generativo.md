@@ -34,7 +34,7 @@ Se espera que el brazo B **falle** las pruebas 8 y 9 si sigue la plantilla de la
   - **Variedad con identidad:** las 12 semillas se distinguen entre sí y siguen pareciendo la misma obra.
   - **Coherencia con la marca.**
 - **Quién revisa:** `art-director` o `design-reviewer` en otro proveedor, a ciegas.
-- **Aprueba:** ninguna dimensión bajo 2 y promedio ≥ 3, con las pruebas 1–7 en verde. La dirección la confirma el fundador.
+- **Pasa la comparativa artística:** ninguna dimensión bajo 2 y promedio ≥ 3. No concede la aprobación de la skill: es condición de **veto** sobre el veredicto del punto 6 del README (todas las pruebas numeradas y confirmación estadística). La dirección la confirma el fundador.
 
 ## Extensión a 3D (cuando exista L5)
 

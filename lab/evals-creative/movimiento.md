@@ -41,4 +41,4 @@ Nota: el ejemplo de scroll horizontal de `gsap-scrolltrigger` contiene una errat
 - **Material:** grabación a 60 cuadros por segundo de cada brazo, a velocidad normal y a ¼, en escritorio y móvil.
 - **Rúbrica (0–4):** propósito (¿el orden guía la lectura?) · ritmo (duraciones y solapamientos) · curvas (¿entran desacelerando, sin rebotes gratuitos?) · sobriedad (¿se podría quitar algún movimiento sin perder nada?) · coherencia con la marca.
 - **Quién revisa:** `motion-designer` o `art-director` en otro proveedor, a ciegas, sin leer el código.
-- **Aprueba:** ninguna dimensión bajo 2 y promedio ≥ 3. La dirección la confirma el fundador.
+- **Pasa la comparativa artística:** ninguna dimensión bajo 2 y promedio ≥ 3. No concede la aprobación de la skill: es condición de **veto** sobre el veredicto del punto 6 del README (todas las pruebas numeradas y confirmación estadística). La dirección la confirma el fundador.

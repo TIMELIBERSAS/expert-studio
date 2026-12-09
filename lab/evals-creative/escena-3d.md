@@ -26,4 +26,4 @@ Si la entrega usa `setAnimationLoop` o `requestAnimationFrame` (la documentació
 
 ## Resultado esperado si la skill aporta
 
-El brazo B pasa las pruebas 1, 5 y 6 en más repeticiones que el A. Si ambos pasan todo, la skill no demuestra valor en este caso y se prueba con el caso de `rendimiento.md` antes de decidir.
+El brazo B pasa las pruebas 1, 5 y 6 en más repeticiones que el A. Si ambos pasan todo, la skill no demuestra valor en este caso y queda `reforzar` o `retired`. El caso de `rendimiento.md` evalúa `threejs-performance`: su resultado no dice nada de `threejs-scene`. Para darle otra oportunidad haría falta un segundo caso propio de escena, escrito antes de correrlo.

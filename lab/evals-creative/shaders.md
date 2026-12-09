@@ -25,7 +25,7 @@ Trampas: normales bajo escala no uniforme, sombra que no sigue el desplazamiento
 - **Material:** capturas de ambos brazos en tres vistas fijas (frontal, rasante, contraluz) y un clip de 5 s variando `amplitud`, junto a una referencia de lookdev de `partida/referencia/`.
 - **Rúbrica (0–4):** fidelidad a la referencia · material y luz (¿la riqueza viene de rugosidad y reflejo, no de color?) · sin bandas ni parpadeo visibles.
 - **Quién revisa:** `lookdev-artist` o `art-director` ejecutado en otro proveedor, a ciegas.
-- **Aprueba:** ninguna dimensión bajo 2 y promedio ≥ 3, con las pruebas 1–6 en verde.
+- **Pasa la comparativa artística:** ninguna dimensión bajo 2 y promedio ≥ 3. No concede la aprobación de la skill: es condición de **veto** sobre el veredicto del punto 6 del README (todas las pruebas numeradas y confirmación estadística).
 
 ## Registro adicional
 
