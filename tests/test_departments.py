@@ -53,16 +53,18 @@ class DepartmentsAndSpecialistsTest(unittest.TestCase):
         ce = json.loads((ROOT / "departments" / "creative-engineering.json").read_text(encoding="utf-8"))
         with (ROOT / "registry" / "skills.tsv").open(encoding="utf-8") as f:
             reg = {row["id"] for row in csv.DictReader(f, delimiter="\t")}
-        legacy = {"generative-art-expert", "motion-designer"}  # fuera de ES-0008
-        wave = [s for s in ce["specialists"]["initial"] if s["id"] not in legacy]
+        wave = ce["specialists"]["initial"]  # ES-0010: ya sin excepciones
         for spec in wave:
             sid = spec["id"]
             lines = (ROOT / "specialists" / f"{sid}.md").read_text(encoding="utf-8").splitlines()
             self.assertNotIn("Especialización delimitada en", "\n".join(lines), f"{sid}: competencias de plantilla")
             for n, title in enumerate(SECTIONS, start=1):
-                hits = [ln for ln in lines if ln.startswith(f"{n}. **{title}:** ")]
+                hits = [i for i, ln in enumerate(lines) if ln.startswith(f"{n}. **{title}:**")]
                 self.assertEqual(len(hits), 1, f"{sid}: sección {n} «{title}» ausente o repetida")
-                self.assertGreater(len(hits[0]), len(title) + 60, f"{sid}: sección {n} sin contenido")
+                # El contenido puede ir en la misma línea o en una lista bajo el encabezado.
+                fin = next((i for i in range(hits[0] + 1, len(lines)) if re.match(r"\d+\. \*\*", lines[i])), len(lines))
+                cuerpo = " ".join(lines[hits[0]:fin])
+                self.assertGreater(len(cuerpo), len(title) + 60, f"{sid}: sección {n} sin contenido")
             limits = next(ln for ln in lines if ln.startswith("2. **"))
             if spec.get("write_access"):
                 self.assertIn(sid, WRITERS)
@@ -70,7 +72,8 @@ class DepartmentsAndSpecialistsTest(unittest.TestCase):
                 self.assertNotIn("Solo lectura** (", limits)
             else:
                 self.assertIn("Solo lectura", limits, f"{sid}: el JSON es de solo lectura y el perfil no lo dice")
-                self.assertNotIn("workspace-write", lines[-1], f"{sid}: solo lectura con configuración de escritura")
+                config = next(ln for ln in lines if ln.startswith("11. **"))
+                self.assertNotIn("workspace-write", config, f"{sid}: solo lectura con configuración de escritura")
             planned = spec.get("planned_skills", [])
             self.assertIsInstance(planned, list)
             self.assertFalse(set(planned) & set(spec.get("skills", [])), f"{sid}: skill planificada y declarada a la vez")
