@@ -2,7 +2,7 @@
 
 Tipo: técnica y artística. Protocolo en [README.md](README.md). Perfiles: `motion-designer` (partitura) y `creative-developer` (implementación). Laboratorio relacionado: L2.
 
-Las tres skills se cargan juntas en el brazo B: en la práctica se usan como conjunto. Requiere GSAP local en versión fijada y la decisión del fundador sobre su licencia.
+Las tres skills se cargan juntas en el brazo B: en la práctica se usan como conjunto. El veredicto del caso 1 es, por tanto, del conjunto (ver README, punto 6). Requiere GSAP local en versión fijada y la decisión del fundador sobre su licencia.
 
 ## Caso 1 — Secuencia ligada al scroll (técnica)
 
@@ -33,7 +33,7 @@ Nota: el ejemplo de scroll horizontal de `gsap-scrolltrigger` contiene una errat
 | 3 | Independencia del reloj | Repetir la prueba 1 limitando a 30 cuadros por segundo | Mismo resultado |
 | 4 | Eventos | Cruzar cada marcador en ambos sentidos | Se dispara una vez por cruce |
 
-Ninguna skill instalada cubre este caso: se espera que A y B empaten. Sirve de línea de base para la futura `threejs-baked-animation`.
+**Línea de base:** ninguna skill instalada cubre este caso; se espera que A y B empaten y su resultado no aprueba ni retira ninguna skill. Queda como referencia para la futura `threejs-baked-animation`.
 
 ## Comparativa artística
 
