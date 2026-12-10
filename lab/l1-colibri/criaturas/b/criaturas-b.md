@@ -5,7 +5,7 @@
 Quedaron sin hacer: el fotograma de dirección definitivo de cada concepto (del 3 hay una primera pasada, anterior a los últimos ajustes; del 4, ninguno) y la hoja de movimiento del 3 con las alas ya alargadas.
 
 ## Dónde está cada cosa
-Nada de esto se copió al repositorio. Todo está en la jaula `~/.cache/expert-studio/jaulas/l1-concepto/criaturas/b/`:
+Las imágenes no se copiaron al repositorio. Todo está en la jaula `~/.cache/expert-studio/jaulas/l1-concepto/criaturas/b/`; de los scripts hay además copia en esta carpeta, salvo los dos que indica la tabla:
 
 | Archivo | Qué es |
 |---|---|
@@ -16,9 +16,10 @@ Nada de esto se copió al repositorio. Todo está en la jaula `~/.cache/expert-s
 | `entrega/c3-fotograma-1.png` | 1280×720, primera pasada (ala corta, dorso aún demasiado azul) |
 | `entrega/c4-material.png` | gel: cabeza y collar, vista superior, trasera, extremo del tentáculo |
 | `entrega/c4-movimiento.png` | reposo, despegue, desplazamiento y reposo de frente |
-| `criatura_lib.py`, `concepto3.py`, `concepto4.py`, `hacer.py`, `siluetas3.py`, `siluetas4.py`, `montar.py` | scripts (Blender 5.1.2, sin interfaz). No versionados: si se quieren conservar, copiarlos a `lab/l1-colibri/criaturas/b/archivo/` |
+| `criatura_lib.py`, `concepto3.py`, `concepto4.py`, `hacer.py`, `montar.py` | scripts (Blender 5.1.2, sin interfaz). **Versionados en esta carpeta** (`lab/l1-colibri/criaturas/b/`) |
+| `siluetas3.py`, `siluetas4.py` | scripts de las miniaturas en negro. **Solo en la jaula, sin versionar** |
 
-Regenerar una vista: `tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-concepto -- blender -b --factory-startup --offline-mode -t 4 --python-exit-code 1 -P /work/criaturas/b/hacer.py -- c=3 pose=reposo det=2 res=318x300 spp=32 "vistas=35,8,85:1.25,0.19,0,0.12" out=/work/criaturas/b/salida/x`
+Regenerar una vista (`hacer.py` importa `criatura_lib.py`, `concepto3.py` y `concepto4.py`, que deben estar junto a él; la jaula monta su carpeta en `/work`, así que para reproducir desde una copia limpia de la rama hay que copiar antes estos scripts a `criaturas/b/` dentro de la jaula): `tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-concepto -- blender -b --factory-startup --offline-mode -t 4 --python-exit-code 1 -P /work/criaturas/b/hacer.py -- c=3 pose=reposo det=2 res=318x300 spp=32 "vistas=35,8,85:1.25,0.19,0,0.12" out=/work/criaturas/b/salida/x`
 
 ## Concepto 3 — «La cola que aprendió a sujetar»
 - **Idea.** Colibrí verdadero de cintura para arriba; la cola es un único apéndice prensil que hace de timón, contrapeso y mano. Silueta elegida: espiral bajo el cuerpo (B), con la hélice de agarre (F) como pose propia.

@@ -1,6 +1,6 @@
 # ES-0036 — Colibrí unificado (silueta y paleta de A + plumaje de B)
 
-Un solo modelo: `colibri.py`. Toma de A, **por importación y sin copiarlo**, la anatomía, las poses, el ala, la cola, los ojos y los cuatro materiales (`/work/criaturas/a/criatura_comun.py` y `conceptos_a.py`). El plumaje del cuerpo es el sistema de B: una nube de puntos guía por fórmula, en filas imbricadas, con campos por punto (flujo, normal, escala, tipo, azar, zona); un árbol de Geometry Nodes instancia el molde de cada tipo y realiza. Ninguna pluma se coloca a mano.
+Un solo modelo: `colibri.py`. Toma de A, **por importación y sin copiarlo**, la anatomía, las poses, el ala, la cola, los ojos y los cuatro materiales. **Dependencia exacta:** `criatura_comun.py` y `conceptos_a.py` de la rama `feat/ES-0037-l1-fotogramas-universo`, carpeta `lab/l1-colibri/criaturas/a/`, en su último commit `04f417a` (2026-12-10, «ES-0032: colibrí natural — hoja de personaje, estudio anatómico y cuatro materiales (diseñador a)»), copiados a `/work/criaturas/a/` en la jaula. Con otra versión de esos dos archivos el resultado puede cambiar. El plumaje del cuerpo es el sistema de B: una nube de puntos guía por fórmula, en filas imbricadas, con campos por punto (flujo, normal, escala, tipo, azar, zona); un árbol de Geometry Nodes instancia el molde de cada tipo y realiza. Ninguna pluma se coloca a mano.
 
 ## Dónde está
 - Jaula: `~/.cache/expert-studio/jaulas/l1-concepto/criaturas/b/unificado/`
@@ -18,7 +18,7 @@ raiz.location = (x, y, z); raiz.rotation_euler = (0, 0, giro)
 - Materiales: `optico`, `laca`, `cristal`, `satinado`.
 - Mira a +X, arriba +Z, ala izquierda +Y; la unidad es más o menos el largo del ave. No crea cámara ni luces; `colibri.luces(centro, alto)` da las de las láminas.
 - Probado: `reposo`, `extendido`, `plano` y `vuelo`. `despegue` no se renderizó.
-- Depende de que `/work/criaturas/a/` siga como está. Si A cambia sus funciones, este modelo cambia con ellas.
+- Depende de que `/work/criaturas/a/` contenga los dos módulos de A en la versión indicada arriba (`04f417a`). Si A cambia sus funciones, este modelo cambia con ellas.
 
 ## Regenerar
 `tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-concepto -- blender -b --factory-startup --offline-mode -t 4 --python-exit-code 1 -P /work/criaturas/b/unificado/colibri.py -- vista=trescuartos res=640x480 spp=96 out=/work/criaturas/b/unificado/salida/unificado-trescuartos.png blend=/work/criaturas/b/unificado/colibri-unificado.blend`
