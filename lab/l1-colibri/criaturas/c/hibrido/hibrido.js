@@ -16,7 +16,7 @@ const num = (k, a, b) => (q.has(k) && q.get(k) !== '' && Number.isFinite(Number(
 const SEC = q.get('sec') === 'giro' ? 'giro' : 'bucle';
 const FOT = SEC === 'giro' ? 'recorrido' : (q.get('fot') === 'recorrido' ? 'recorrido' : 'tiempo');
 const RELUM = q.get('relum') !== '0';
-const VAR = ['entera', 'mitad'].includes(q.get('var')) ? q.get('var') : (Math.min(innerWidth, innerHeight) < 700 ? 'mitad' : 'entera');
+const VAR = ['entera', 'media', 'mitad'].includes(q.get('var')) ? q.get('var') : (Math.min(innerWidth, innerHeight) < 700 ? 'media' : 'entera');
 const FMT = q.get('fmt') === 'png' ? 'png' : 'webp';
 const VER = q.get('ver') === 'normales' ? 1 : 0;
 const MEZCLA = q.get('mezcla') !== '0';
@@ -51,14 +51,18 @@ escena.add(camara);
 // ───────────────────────── secuencia ─────────────────────────
 let man;
 try {
-  const r = await fetch(`sec/${q.get('ave') === 'u' ? 'u' : 'a1'}-${SEC}.json`); /* a1: criatura-a · u: unificado */
-  if (!r.ok) throw new Error(String(r.status));
-  man = await r.json();
+  /* u: modelo unificado (ES-0036), el de por defecto · a1: criatura-a, que además sirve de reserva si falta la de u */
+  const aves = q.get('ave') === 'a1' ? ['a1'] : ['u', 'a1'];
+  for (const a of aves) {
+    const r = await fetch(`sec/${a}-${SEC}.json`);
+    if (r.ok) { man = await r.json(); break; }
+  }
+  if (!man) throw new Error('sin manifiesto');
 } catch (e) {
   fallar(`Falta la secuencia «${SEC}» en sec/ (se genera en la jaula y se copia aparte; ver LEEME.md).`);
 }
 const sinMan = !man;
-const variante = man?.variantes[VAR], N = man?.fotogramas ?? 1;
+const variante = man?.variantes[VAR] ?? man?.variantes.mitad, N = man?.fotogramas ?? 1;
 const cargar = async (clave, premultiplicar) => {
   const t = await new THREE.TextureLoader().loadAsync(`sec/${variante.archivos[clave].archivo}`);
   t.colorSpace = THREE.NoColorSpace;
@@ -229,10 +233,17 @@ if (!sinMan && texColor) {
         if (uVer > 0.5) { gl_FragColor = vec4((n * 0.5 + 0.5) * c.a, c.a); return; }
         vec3 L = normalize(uLuzV), H = normalize(L + vec3(0.0, 0.0, 1.0));
         float nl = dot(n, L);
-        vec3 rgb = c.rgb * mix(1.0, mix(0.62, 1.45, smoothstep(-0.35, 0.85, nl)), uRelum);  // la forma responde a la luz
-        float filo = pow(1.0 - max(n.z, 0.0), 2.5) * max(dot(normalize(n.xy + 1e-4), normalize(L.xy + 1e-4)), 0.0);
-        vec3 extra = vec3(0.55, 0.50, 0.95) * filo * 0.55 + vec3(0.25, 0.60, 1.0) * pow(max(dot(n, H), 0.0), 26.0) * 0.5;
-        rgb += extra * c.a * uRelum * (0.35 + 0.65 * max(L.z, 0.0) + 0.65 * (1.0 - abs(L.z)));
+        // lo que el prerender dejó casi blanco (contraluz en la coronilla) se comprime: sobre el fondo se leía como un arco pegado
+        float pico = max(c.r, max(c.g, c.b)) / max(c.a, 1e-4);
+        vec3 rgb = c.rgb * (pico > 0.62 ? (0.62 + (pico - 0.62) * 0.30) / pico : 1.0);
+        // la luz del puntero tiñe: cálido donde da, frío y más oscuro donde no
+        float da = smoothstep(-0.25, 0.9, nl);
+        rgb *= mix(vec3(1.0), mix(vec3(0.50, 0.58, 0.85), vec3(1.42, 1.16, 0.96), da), uRelum);
+        float claro = dot(rgb, vec3(0.3, 0.5, 0.2)) / max(c.a, 1e-4);
+        vec3 extra = vec3(1.0, 0.66, 0.42) * pow(max(nl, 0.0), 1.6) * (0.05 + 0.5 * claro);   // difuso cálido, más donde la pluma ya refleja
+        float filo = pow(1.0 - max(n.z, 0.0), 3.0) * max(dot(normalize(n.xy + 1e-4), normalize(L.xy + 1e-4)), 0.0);
+        extra += vec3(1.0, 0.72, 0.55) * filo * 0.22 + vec3(0.9, 0.8, 0.7) * pow(max(dot(n, H), 0.0), 30.0) * 0.30;
+        rgb += extra * c.a * uRelum;
         rgb += vec3(0.010, 0.018, 0.050) * c.a * (1.0 - max(n.z, 0.0));           // el aire azul tiñe lo que no mira a cámara
         gl_FragColor = vec4(rgb, c.a);
       }`,
@@ -332,7 +343,7 @@ function cuadro(ahora) {
     medido = true;
     const i = renderer.info.render, ar = variante.archivos, hoja = variante.hoja;
     window.__medidas = {
-      secuencia: SEC, fotograma_por: FOT, variante: VAR, formato: FMT, reiluminacion: RELUM, fotogramas: N, lado_px: variante.lado, hoja_px: hoja,
+      ave: man.ave, secuencia: SEC, fotograma_por: FOT, variante: VAR, formato: FMT, reiluminacion: RELUM, fotogramas: N, lado_px: variante.lado, hoja_px: hoja,
       bytes_color: ar[`color_${FMT}`].bytes, bytes_normales: ar[`normales_${FMT}`].bytes,
       bytes_descarga: ar[`color_${FMT}`].bytes + (RELUM ? ar[`normales_${FMT}`].bytes : 0),
       bytes_todas_las_variantes: Object.fromEntries(Object.entries(man.variantes).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.archivos).map(([c, d]) => [c, d.bytes]))])),
@@ -345,7 +356,7 @@ function cuadro(ahora) {
   }
   if (window.__medidas && !window.__medidas.error) {
     const m = window.__medidas;
-    cifras.textContent = `${SEC} · ${N} fotogramas de ${m.lado_px} px · ${FMT} ${(m.bytes_descarga / 1024).toFixed(0)} KB`
+    cifras.textContent = `${m.ave} · ${SEC} · ${N} fotogramas de ${m.lado_px} px · ${FMT} ${(m.bytes_descarga / 1024).toFixed(0)} KB`
       + ` · ${m.llamadas_de_dibujo} llamadas · fotograma ${f.toFixed(1)} · recorrido ${(p * 100).toFixed(0)} %`;
   }
   window.__listo = true;

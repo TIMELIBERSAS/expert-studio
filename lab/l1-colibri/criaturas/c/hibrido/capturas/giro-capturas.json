@@ -1,0 +1,568 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T15:47:45.240Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab",
+  "pagina": "l1-colibri/criaturas/c/hibrido/index.html?sec=giro&px=0.5&py=0.4",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab/l1-colibri/criaturas/c/hibrido/capturas",
+  "perfiles": [
+   "escritorio",
+   "movil"
+  ],
+  "pasos": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "giro",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    28.58,
+    27.55,
+    23.15
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    28.3,
+    27.79,
+    23.52
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 6,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l1-colibri/criaturas/c/hibrido/index.html?sec=giro&px=0.5&py=0.4",
+   "capturas": [
+    {
+     "paso": 0.1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p010.png",
+     "bytes": 1116409,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 126,
+      "cuadros_por_segundo": 41.77,
+      "cuadro_ms": {
+       "media": 23.94,
+       "p95": 50,
+       "max": 83.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       2048
+      ],
+      "bytes_color": 355660,
+      "bytes_normales": 221172,
+      "bytes_descarga": 576832,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 50331648,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 1.767,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      28.26,
+      27.5,
+      23.18
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p050.png",
+     "bytes": 1100744,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 151,
+      "cuadros_por_segundo": 50.06,
+      "cuadro_ms": {
+       "media": 19.98,
+       "p95": 33.4,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       2048
+      ],
+      "bytes_color": 355660,
+      "bytes_normales": 221172,
+      "bytes_descarga": 576832,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 50331648,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 1.767,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      29.93,
+      27.88,
+      23.35
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.9,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p090.png",
+     "bytes": 1118794,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 126,
+      "cuadros_por_segundo": 41.77,
+      "cuadro_ms": {
+       "media": 23.94,
+       "p95": 33.4,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       2048
+      ],
+      "bytes_color": 355660,
+      "bytes_normales": 221172,
+      "bytes_descarga": 576832,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 50331648,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 1.767,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      31.01,
+      28.17,
+      23.5
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 2726,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 29137,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  },
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l1-colibri/criaturas/c/hibrido/index.html?sec=giro&px=0.5&py=0.4",
+   "capturas": [
+    {
+     "paso": 0.1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p010.png",
+     "bytes": 1651414,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 118,
+      "cuadros_por_segundo": 39.12,
+      "cuadro_ms": {
+       "media": 25.56,
+       "p95": 50,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "mitad",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 256,
+      "hoja_px": [
+       1536,
+       1024
+      ],
+      "bytes_color": 154172,
+      "bytes_normales": 105784,
+      "bytes_descarga": 259956,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 12582912,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 10.63,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      29.35,
+      27.96,
+      23.5
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p050.png",
+     "bytes": 1600158,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 149,
+      "cuadros_por_segundo": 49.67,
+      "cuadro_ms": {
+       "media": 20.13,
+       "p95": 33.4,
+       "max": 49.9
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "mitad",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 256,
+      "hoja_px": [
+       1536,
+       1024
+      ],
+      "bytes_color": 154172,
+      "bytes_normales": 105784,
+      "bytes_descarga": 259956,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 12582912,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 10.63,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      28.59,
+      27.83,
+      23.51
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.9,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p090.png",
+     "bytes": 1651674,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 107,
+      "cuadros_por_segundo": 35.67,
+      "cuadro_ms": {
+       "media": 28.04,
+       "p95": 50,
+       "max": 83.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "mitad",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 24,
+      "lado_px": 256,
+      "hoja_px": [
+       1536,
+       1024
+      ],
+      "bytes_color": 154172,
+      "bytes_normales": 105784,
+      "bytes_descarga": 259956,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 355660,
+        "color_png": 4518677,
+        "normales_webp": 221172,
+        "normales_png": 2312209
+       },
+       "mitad": {
+        "color_webp": 154172,
+        "color_png": 881382,
+        "normales_webp": 105784,
+        "normales_png": 686903
+       }
+      },
+      "memoria_gpu_texturas_bytes": 12582912,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 10.63,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      28.3,
+      27.79,
+      23.52
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 5604,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 31901,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
