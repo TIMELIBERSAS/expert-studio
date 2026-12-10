@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T17:00:50.626Z",
+ "fecha": "2026-12-10T17:06:16.260Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -20,7 +20,11 @@
   ],
   "pasos": [
    0.1,
+   0.3,
+   0.45,
    0.5,
+   0.55,
+   0.7,
    0.9
   ],
   "espera_ms": 1500,
@@ -66,24 +70,24 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    3.32,
-    7.17,
-    9.51
+    4.29,
+    5.8,
+    8.35
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    5.23,
-    7.14,
-    9.4
+    6.06,
+    5.98,
+    8.17
    ],
    "nucleos_logicos": 16
   },
   "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
  },
  "resumen": {
-  "capturas": 6,
+  "capturas": 14,
   "errores_de_consola_y_excepciones": 0,
   "avisos_de_consola": 0,
   "peticiones_externas": 0,
@@ -110,7 +114,157 @@
       "metodo": "__irA"
      },
      "fichero": "giro-escritorio-p010.png",
-     "bytes": 1112574,
+     "bytes": 1113837,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 181,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       3072
+      ],
+      "bytes_color": 599246,
+      "bytes_normales": 327306,
+      "bytes_descarga": 926552,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 75497472,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 0.997,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      4.81,
+      5.85,
+      8.34
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.3,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p030.png",
+     "bytes": 1109849,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       3072
+      ],
+      "bytes_color": 599246,
+      "bytes_normales": 327306,
+      "bytes_descarga": 926552,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 75497472,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 0.997,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      4.59,
+      5.79,
+      8.31
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.45,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p045.png",
+     "bytes": 1119532,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -168,14 +322,14 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.95,
+      "ms_por_cuadro_forzado": 0.997,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      3.35,
-      7.05,
-      9.44
+      4.62,
+      5.78,
+      8.29
      ],
      "errores_nuevos": 0
     },
@@ -185,7 +339,7 @@
       "metodo": "__irA"
      },
      "fichero": "giro-escritorio-p050.png",
-     "bytes": 1024523,
+     "bytes": 1127100,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -243,14 +397,164 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.95,
+      "ms_por_cuadro_forzado": 0.997,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      3.49,
-      7.02,
-      9.42
+      4.25,
+      5.68,
+      8.24
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.55,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p055.png",
+     "bytes": 1121760,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.8,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       3072
+      ],
+      "bytes_color": 599246,
+      "bytes_normales": 327306,
+      "bytes_descarga": 926552,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 75497472,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 0.997,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      4.23,
+      5.65,
+      8.22
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.7,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-escritorio-p070.png",
+     "bytes": 1119026,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 512,
+      "hoja_px": [
+       3072,
+       3072
+      ],
+      "bytes_color": 599246,
+      "bytes_normales": 327306,
+      "bytes_descarga": 926552,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 75497472,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 0.997,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      4.53,
+      5.69,
+      8.22
      ],
      "errores_nuevos": 0
     },
@@ -260,7 +564,7 @@
       "metodo": "__irA"
      },
      "fichero": "giro-escritorio-p090.png",
-     "bytes": 1112536,
+     "bytes": 1109330,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -318,20 +622,20 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.95,
+      "ms_por_cuadro_forzado": 0.997,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      3.45,
-      6.95,
-      9.38
+      4.97,
+      5.76,
+      8.23
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 862,
+   "listo_ms": 1526,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -341,7 +645,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 17136,
+   "duracion_ms": 40964,
    "consola": {
     "errores": [],
     "avisos": []
@@ -367,7 +671,82 @@
       "metodo": "__irA"
      },
      "fichero": "giro-movil-p010.png",
-     "bytes": 1655286,
+     "bytes": 1654705,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 178,
+      "cuadros_por_segundo": 59.34,
+      "cuadro_ms": {
+       "media": 16.85,
+       "p95": 16.8,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "media",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 384,
+      "hoja_px": [
+       2304,
+       2304
+      ],
+      "bytes_color": 458784,
+      "bytes_normales": 192572,
+      "bytes_descarga": 651356,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 42467328,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 7.26,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      5.87,
+      5.94,
+      8.26
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.3,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p030.png",
+     "bytes": 1652625,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -425,14 +804,89 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.935,
+      "ms_por_cuadro_forzado": 7.26,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      3.73,
-      6.95,
-      9.37
+      5.73,
+      5.9,
+      8.22
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.45,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p045.png",
+     "bytes": 1674420,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "media",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 384,
+      "hoja_px": [
+       2304,
+       2304
+      ],
+      "bytes_color": 458784,
+      "bytes_normales": 192572,
+      "bytes_descarga": 651356,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 42467328,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 7.26,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      5.67,
+      5.89,
+      8.2
      ],
      "errores_nuevos": 0
     },
@@ -442,7 +896,7 @@
       "metodo": "__irA"
      },
      "fichero": "giro-movil-p050.png",
-     "bytes": 1561248,
+     "bytes": 1685871,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -500,14 +954,164 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.935,
+      "ms_por_cuadro_forzado": 7.26,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      5.42,
-      7.22,
-      9.43
+      5.69,
+      5.89,
+      8.19
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.55,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p055.png",
+     "bytes": 1679503,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "media",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 384,
+      "hoja_px": [
+       2304,
+       2304
+      ],
+      "bytes_color": 458784,
+      "bytes_normales": 192572,
+      "bytes_descarga": 651356,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 42467328,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 7.26,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      6.5,
+      6.06,
+      8.22
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.7,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "giro-movil-p070.png",
+     "bytes": 1675257,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.8,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "giro",
+      "fotograma_por": "recorrido",
+      "variante": "media",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 36,
+      "lado_px": 384,
+      "hoja_px": [
+       2304,
+       2304
+      ],
+      "bytes_color": 458784,
+      "bytes_normales": 192572,
+      "bytes_descarga": 651356,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 599246,
+        "color_png": 6811877,
+        "normales_webp": 327306,
+        "normales_png": 3384467
+       },
+       "media": {
+        "color_webp": 458784,
+        "color_png": 2688111,
+        "normales_webp": 192572,
+        "normales_png": 2024192
+       },
+       "mitad": {
+        "color_webp": 250064,
+        "color_png": 1313950,
+        "normales_webp": 111016,
+        "normales_png": 986365
+       }
+      },
+      "memoria_gpu_texturas_bytes": 42467328,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 7.26,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      6.06,
+      5.97,
+      8.18
      ],
      "errores_nuevos": 0
     },
@@ -517,7 +1121,7 @@
       "metodo": "__irA"
      },
      "fichero": "giro-movil-p090.png",
-     "bytes": 1677616,
+     "bytes": 1670099,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -575,20 +1179,20 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.935,
+      "ms_por_cuadro_forzado": 7.26,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      5.23,
-      7.14,
-      9.4
+      6.06,
+      5.98,
+      8.17
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 1461,
+   "listo_ms": 3293,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -598,7 +1202,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 19025,
+   "duracion_ms": 48012,
    "consola": {
     "errores": [],
     "avisos": []
