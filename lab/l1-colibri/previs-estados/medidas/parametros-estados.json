@@ -45,7 +45,7 @@
    3.0
   ],
   "recorrido_del_giro_E1_grados": 10.0,
-  "giro_E3_min_grados": -9.0,
+  "giro_E3_min_grados": 0.0,
   "baja_grados": [
    -5.0,
    6.0
@@ -98,11 +98,281 @@
  },
  "recorrido": {
   "longitud_m": 10.4,
-  "giro_a_su_derecha_grados": 72.0,
-  "alabeo_max_grados": 14.0,
+  "giro_a_su_izquierda_grados": 30.0,
+  "alabeo_max_grados": 8.0,
   "altura_reposo_m": 1.6,
-  "altura_max_m": 2.45,
-  "altura_final_m": 2.2
+  "altura_max_m": 2.25,
+  "altura_final_m": 2.1
+ },
+ "escenario": {
+  "mundo2_desvio_del_rumbo_final_grados": 44.0,
+  "mundo2_distancia_al_final_m": 15.0,
+  "umbrales": 7,
+  "hitos": 5,
+  "alto_de_los_hitos_m": [
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4
+  ],
+  "volumenes": [
+   {
+    "nombre": "MUNDO1_pedestal",
+    "centro": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "medidas": [
+     0.3,
+     0.3,
+     1.0
+    ],
+    "giro_grados": 0.0,
+    "forma": "cilindro"
+   },
+   {
+    "nombre": "MUNDO1_peana",
+    "centro": [
+     0.0,
+     0.0,
+     0.06
+    ],
+    "medidas": [
+     1.5,
+     1.5,
+     0.12
+    ],
+    "giro_grados": 0.0,
+    "forma": "cilindro"
+   },
+   {
+    "nombre": "TRAMO_umbral_0",
+    "centro": [
+     1.559,
+     4.003,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 0.6,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_1",
+    "centro": [
+     3.167,
+     4.083,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 6.2,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_2",
+    "centro": [
+     4.526,
+     4.332,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 15.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_3",
+    "centro": [
+     5.828,
+     4.796,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 23.8,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_4",
+    "centro": [
+     7.261,
+     5.53,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 29.4,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_5",
+    "centro": [
+     8.958,
+     6.508,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 30.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_umbral_6",
+    "centro": [
+     10.69,
+     7.508,
+     0.03
+    ],
+    "medidas": [
+     0.5,
+     9.0,
+     0.06
+    ],
+    "giro_grados": 30.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_hito_0",
+    "centro": [
+     2.445,
+     3.226,
+     0.1
+    ],
+    "medidas": [
+     0.7,
+     0.7,
+     0.2
+    ],
+    "giro_grados": 2.8,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_hito_1",
+    "centro": [
+     4.009,
+     3.397,
+     0.125
+    ],
+    "medidas": [
+     0.8,
+     0.8,
+     0.25
+    ],
+    "giro_grados": 10.4,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_hito_2",
+    "centro": [
+     5.441,
+     3.781,
+     0.15
+    ],
+    "medidas": [
+     0.9,
+     0.9,
+     0.3
+    ],
+    "giro_grados": 19.6,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_hito_3",
+    "centro": [
+     6.881,
+     4.415,
+     0.175
+    ],
+    "medidas": [
+     1.0,
+     1.0,
+     0.35
+    ],
+    "giro_grados": 27.2,
+    "forma": "caja"
+   },
+   {
+    "nombre": "TRAMO_hito_4",
+    "centro": [
+     8.492,
+     5.315,
+     0.2
+    ],
+    "medidas": [
+     1.0,
+     1.0,
+     0.4
+    ],
+    "giro_grados": 30.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "MUNDO2_base",
+    "centro": [
+     14.054,
+     16.862,
+     0.15
+    ],
+    "medidas": [
+     3.0,
+     3.0,
+     0.3
+    ],
+    "giro_grados": 74.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "MUNDO2_torre",
+    "centro": [
+     14.645,
+     17.109,
+     1.8
+    ],
+    "medidas": [
+     1.0,
+     1.3,
+     3.6
+    ],
+    "giro_grados": 74.0,
+    "forma": "caja"
+   },
+   {
+    "nombre": "MUNDO2_cuerpo",
+    "centro": [
+     13.271,
+     16.671,
+     1.2
+    ],
+    "medidas": [
+     0.9,
+     1.2,
+     2.4
+    ],
+    "giro_grados": 74.0,
+    "forma": "caja"
+   }
+  ]
  },
  "camaras": {
   "16x9": {
@@ -136,8 +406,8 @@
     },
     {
      "f": 157,
-     "beta": -22,
-     "eps": 12,
+     "beta": -18,
+     "eps": 10,
      "d": 4.2,
      "mm": 50,
      "sx": -0.28,
@@ -145,54 +415,54 @@
     },
     {
      "f": 204,
-     "beta": -38,
-     "eps": 16,
-     "d": 5.0,
+     "beta": -28,
+     "eps": 12,
+     "d": 4.3,
      "mm": 45,
      "sx": -0.22,
-     "sy": -0.1
-    },
-    {
-     "f": 276,
-     "beta": -26,
-     "eps": 10,
-     "d": 5.0,
-     "mm": 40,
-     "sx": -0.2,
-     "sy": 0.0
-    },
-    {
-     "f": 336,
-     "beta": -38,
-     "eps": 8,
-     "d": 5.6,
-     "mm": 35,
-     "sx": -0.32,
      "sy": -0.08
     },
     {
+     "f": 276,
+     "beta": -24,
+     "eps": 9,
+     "d": 4.0,
+     "mm": 40,
+     "sx": -0.25,
+     "sy": -0.02
+    },
+    {
+     "f": 336,
+     "beta": -26,
+     "eps": 8,
+     "d": 4.0,
+     "mm": 40,
+     "sx": -0.32,
+     "sy": -0.06
+    },
+    {
      "f": 384,
-     "beta": -48,
-     "eps": 6,
-     "d": 6.4,
-     "mm": 35,
-     "sx": -0.44,
-     "sy": -0.14
+     "beta": -28,
+     "eps": 7,
+     "d": 4.2,
+     "mm": 40,
+     "sx": -0.38,
+     "sy": -0.12
     }
    ],
    "acimut_inicio_grados": 30,
-   "acimut_final_grados": -48,
+   "acimut_final_grados": -28,
    "distancia_E1_m": [
     5.2,
     4.3
    ],
    "elevacion_E2_grados": [
     3.0,
-    16.0
+    12.0
    ],
    "focal_E3_mm": [
     45.0,
-    35
+    40
    ]
   },
   "9x16": {
@@ -226,8 +496,8 @@
     },
     {
      "f": 157,
-     "beta": -24,
-     "eps": 14,
+     "beta": -20,
+     "eps": 12,
      "d": 3.9,
      "mm": 45,
      "sx": -0.04,
@@ -235,54 +505,54 @@
     },
     {
      "f": 204,
-     "beta": -42,
-     "eps": 24,
-     "d": 4.4,
+     "beta": -22,
+     "eps": 16,
+     "d": 4.0,
      "mm": 35,
-     "sx": -0.08,
-     "sy": -0.26
+     "sx": -0.12,
+     "sy": -0.24
     },
     {
      "f": 276,
-     "beta": -46,
-     "eps": 18,
-     "d": 5.0,
+     "beta": -27,
+     "eps": 13,
+     "d": 3.6,
      "mm": 35,
-     "sx": -0.08,
-     "sy": -0.22
+     "sx": -0.16,
+     "sy": -0.26
     },
     {
      "f": 336,
-     "beta": -60,
-     "eps": 18,
-     "d": 5.4,
+     "beta": -31,
+     "eps": 12,
+     "d": 3.6,
      "mm": 35,
-     "sx": -0.1,
-     "sy": -0.28
+     "sx": -0.22,
+     "sy": -0.3
     },
     {
      "f": 384,
-     "beta": -72,
-     "eps": 15,
-     "d": 5.6,
-     "mm": 32,
-     "sx": -0.12,
+     "beta": -33,
+     "eps": 11,
+     "d": 3.8,
+     "mm": 35,
+     "sx": -0.28,
      "sy": -0.36
     }
    ],
    "acimut_inicio_grados": 30,
-   "acimut_final_grados": -72,
+   "acimut_final_grados": -33,
    "distancia_E1_m": [
     4.2,
     3.4
    ],
    "elevacion_E2_grados": [
     3.0,
-    24.0
+    16.0
    ],
    "focal_E3_mm": [
     35.0,
-    32
+    35
    ]
   }
  },
@@ -297,8 +567,8 @@
     0.62
    ],
    "E3": [
-    0.06,
-    0.4
+    0.22,
+    0.6
    ]
   },
   "9x16": {
@@ -311,11 +581,14 @@
     0.45
    ],
    "E3": [
-    0.03,
-    0.3
+    0.12,
+    0.4
    ]
   }
  },
+ "area_min_E3": 0.06,
+ "beta_max_atras_grados": 35.0,
+ "mundo2_asoma_antes_de_fotograma": 300,
  "margen": 0.96,
  "tolerancia_centro": 0.03
 }

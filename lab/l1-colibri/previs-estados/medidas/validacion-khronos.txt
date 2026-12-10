@@ -1,2 +1,2 @@
-# Validador de Khronos sobre estados.glb de la ronda 2 (867 172 bytes; lo ejecutó el orquestador, 2026-12-09)
-{"validador":"2.0.0-dev.3.10","errores":0,"advertencias":2,"info":15,"triangulos":16162,"vertices":8789,"drawCalls":12}
+# Validador de Khronos sobre estados.glb de la ronda 3 (1 037 064 bytes; lo ejecutó el orquestador, 2026-12-09)
+{"validador":"2.0.0-dev.3.10","errores":0,"advertencias":2,"info":26,"triangulos":16294,"vertices":9053,"drawCalls":23}
