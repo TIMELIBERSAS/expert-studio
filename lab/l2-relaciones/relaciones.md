@@ -63,8 +63,10 @@ Opcionales: `enlaces`, `vigores`, `semilla`, `movimientoReducido`, `particulas`,
 `actualizar` acepta un tercer argumento `{ crecimientos, retiros, ave }`; además `ajustar()` e `info()`.
 
 - **Dos llamadas de dibujo** en total: una malla con todas las hebras y una nube de puntos.
-- Sin estado que integrar: la imagen es función de (semilla, t, progreso). El scroll hacia atrás
-  devuelve la misma imagen. El progreso fija estado; el tiempo solo mece.
+- Sin estela (sin pasar `ave`), no hay estado que integrar: la imagen es función de (semilla, t,
+  progreso) y el scroll hacia atrás devuelve la misma imagen. Con estela sí hay estado: guarda
+  muestras anteriores de la posición del ave, así que la imagen depende también de la trayectoria
+  y de las actualizaciones previas. No se comprobó por hash en ninguno de los dos casos.
 - Campo ABC (tres senos, sin divergencia) compartido por hebras y partículas.
 - **Movimiento reducido**: instante congelado, deriva 0, sin estela, partículas redondas. El
   progreso sigue revelando.
@@ -94,10 +96,10 @@ Triángulos, puntos y llamadas son exactos (de `window.__medidas`, en `medidas/g
 **Tiempo de cuadro: no concluyente.** Se midió sin pantalla con la GPU física del equipo (ni equipo
 real ni móvil real) mientras la carga del sistema era de 37 sobre 16 núcleos. La escena más simple
 (filamentos, 3 llamadas) dio 24 c/s y la síntesis dio 47 (alto), 59 (medio) y 45 (bajo) en
-escritorio: el orden no sigue al coste, así que lo que se midió es la saturación del equipo. Las
+escritorio: el orden no sigue al coste. La saturación del equipo es la explicación más probable (hipótesis, no demostrada). Las
 cifras quedan en los JSON; hay que repetirlas con el equipo libre y en un navegador con pantalla.
-Lo que sí se puede decir: el módulo son 2 llamadas y menos de 2000 triángulos; su coste real será
-de relleno de píxeles (mezcla aditiva y partículas desenfocadas), no de geometría.
+Lo que sí se puede decir: el módulo son 2 llamadas y menos de 2000 triángulos; dónde está su coste
+(se sospecha del relleno de píxeles por la mezcla aditiva y las partículas desenfocadas) queda sin medir.
 
 ## Límites
 
