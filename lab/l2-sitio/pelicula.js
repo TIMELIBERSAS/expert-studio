@@ -141,6 +141,33 @@ export async function iniciar(ctx) {
   }
 
   /**
+   * REGLA ÚNICA DE LOS RELEVOS (mundo con su cúpula, filamento de parada y filamento de cierre).
+   * Un relevo se conserva, aunque esté invisible, MIENTRAS haya algún montaje pendiente o en curso
+   * (de la escena o de un mundo); si vuelve a hacer falta antes de que exista su sustituto, se vuelve
+   * a mostrar. Se libera en exactamente dos momentos:
+   *   (a) cuando su sustituto queda montado, o
+   *   (b) cuando la cola de montajes queda vacía y el relevo no es visible.
+   * Así la retención dura como mucho lo que duren los montajes y nunca hay plano vacío mientras
+   * exista relevo. Este es el único punto donde se decide (se llama una vez por cuadro compuesto);
+   * aparte solo se sueltan todos de golpe al cambiar de camino, porque sus posiciones dejan de valer.
+   * `E` es la evaluación del camino en este cuadro: «visible» es lo que el cuadro va a enseñar.
+   */
+  function soltarRelevosCumplidos(E) {
+    if (!S.relevos?.size && !S.relevoCierre) return;
+    const colaVacia = S.montajes === 0 && S.pendientes.size === 0;
+    S.camino.orden.forEach((id, i) => {
+      if (!S.relevos?.has(id)) return;
+      const r = E.relaciones.paradas[i];
+      const visible = E.visibles[id] || (r.crece > 0.001 && r.retira < 0.999);
+      if (S.mundos.get(id)?.estado === 'listo' || (colaVacia && !visible)) soltarRelevo(id);
+    });
+    if (S.relevoCierre && (S.rel.cierre || (colaVacia && !(E.relaciones.cierre[0] > 0.001)))) {
+      soltarHaz(S.relevoCierre);
+      S.relevoCierre = null;
+    }
+  }
+
+  /**
    * Libera mundos y relaciones. Con `conservar` (solo cambia la calidad: las posiciones son las
    * mismas), lo que está en cuadro pasa a ser relevo y se sigue viendo hasta que llega su sustituto:
    * un descenso en mitad de una transición no deja el plano vacío mientras se vuelve a montar.
@@ -221,7 +248,10 @@ export async function iniciar(ctx) {
         );
       }
       S.sucio = true;
-    })().catch(ctx.alFallar).finally(() => S.pendientes.delete(entrada.promesa));
+    })().catch(ctx.alFallar).finally(() => {
+      S.pendientes.delete(entrada.promesa);
+      S.sucio = true; // un cuadro más, también si falló: ahí se aplica la regla de los relevos con la cola al día
+    });
     S.pendientes.add(entrada.promesa);
     S.mundos.set(id, entrada);
     return entrada.promesa;
@@ -272,7 +302,7 @@ export async function iniciar(ctx) {
   function montar() {
     if (enCola) return enCola;
     S.montajes++;
-    const promesa = S.montando.catch(() => {}).then(() => { enCola = null; return montarAhora(); }).finally(() => { S.montajes--; });
+    const promesa = S.montando.catch(() => {}).then(() => { enCola = null; return montarAhora(); }).finally(() => { S.montajes--; S.sucio = true; });
     enCola = promesa;
     S.montando = promesa;
     return promesa;
@@ -330,17 +360,11 @@ export async function iniciar(ctx) {
     camara.lookAt(mira);
 
     // Mundos: se montan al acercarse su tramo; solo se actualiza y se dibuja el que toca.
-    for (const [i, id] of S.camino.orden.entries()) {
-      const hace_falta = E.montar[id] || E.visibles[id];
-      if (hace_falta) asegurarMundo(id);
+    for (const id of S.camino.orden) if (E.montar[id] || E.visibles[id]) asegurarMundo(id);
+    soltarRelevosCumplidos(E); // después de pedir los montajes de este cuadro: cuentan como pendientes
+    for (const id of S.camino.orden) {
       let e = S.mundos.get(id);
-      // El relevo (nivel anterior) se suelta cuando su sustituto está listo o, sin esperarlo, en cuanto
-      // deja de verse (ni el mundo con su cúpula ni su filamento): un relevo existe solo para no
-      // vaciar el plano, así que fuera de cuadro no se guarda aunque el sustituto no llegue nunca.
-      const R = E.relaciones.paradas[i];
-      const seVe = E.visibles[id] || (R.crece > 0.001 && R.retira < 0.999);
-      if (S.relevos?.has(id) && (e?.estado === 'listo' || !seVe)) soltarRelevo(id);
-      if (e?.estado !== 'listo') e = S.relevos?.get(id)?.e;
+      if (e?.estado !== 'listo') e = S.relevos?.get(id)?.e; // sin sustituto todavía: se muestra el relevo
       if (!e) continue;
       e.visible = E.visibles[id];
       e.progreso = E.mundos[id];
@@ -365,7 +389,6 @@ export async function iniciar(ctx) {
       extra.ave = animar ? E.ave : undefined; // la estela guarda estado: solo con las animaciones en marcha
       haz.actualizar(S.t, crece, extra);
     });
-    if (S.rel.cierre && S.relevoCierre) { soltarHaz(S.relevoCierre); S.relevoCierre = null; }
     const cierre = S.rel.cierre ?? S.relevoCierre;
     if (cierre) {
       const c = E.relaciones.cierre;
@@ -373,11 +396,6 @@ export async function iniciar(ctx) {
       if (cierre.grupo.visible) {
         for (let i = 0; i < c.length; i++) extraCierre.crecimientos[i] = c[i];
         cierre.actualizar(S.t, (c[0] + c[1] + c[2]) / 3, extraCierre);
-      } else if (cierre === S.relevoCierre) {
-        // El haz de cierre conservado ya no se ve (el visitante retrocedió): se libera ahora. Su
-        // sustituto se creará si el avance vuelve a pedir los tres mundos.
-        soltarHaz(S.relevoCierre);
-        S.relevoCierre = null;
       }
     }
     S.luz.actualizar(camara, E.ave, E.rumbo);

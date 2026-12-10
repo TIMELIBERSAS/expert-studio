@@ -67,6 +67,22 @@ Ronda 2 de revisión:
   mundo ni su filamento están en cuadro; antes esperaba a que el mundo dejara de estar pedido, y
   si el sustituto fallaba al montarse se quedaba para siempre.
 
+Ronda 3 de revisión: las rondas 1 y 2 oscilaban entre liberar tarde (retención) y liberar pronto
+(plano vacío si se vuelve a avanzar con el montaje pendiente). Queda una **regla única**, que
+sustituye a lo dicho arriba sobre cuándo se suelta un relevo y vale igual para el mundo con su
+cúpula, el filamento de parada y el filamento de cierre:
+
+> Un relevo se conserva, aunque esté invisible, mientras haya algún montaje pendiente o en curso
+> (de la escena o de un mundo); si vuelve a hacer falta antes de que exista su sustituto, se
+> vuelve a mostrar. Se libera en exactamente dos momentos: (a) cuando su sustituto queda montado,
+> o (b) cuando la cola de montajes queda vacía y el relevo no es visible.
+
+La retención dura como mucho lo que duren los montajes y nunca hay plano vacío mientras exista
+relevo. Se decide en un único punto, `soltarRelevosCumplidos()` en `pelicula.js`, una vez por
+cuadro y después de pedir los montajes de ese cuadro. Aparte solo se sueltan todos de golpe al
+cambiar de formato o de preferencia de movimiento, porque el camino es otro. Cada montaje que
+termina (bien o mal) pide un cuadro más, para que la regla se aplique con la cola al día.
+
 Para ejercitarlo hay un parámetro de ensayo: `?descenso=0.45,0.65` baja un nivel al pasar por
 cada avance (queda anotado en `__medidas.calidad.descensos` con motivo «ensayo»).
 
