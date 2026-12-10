@@ -52,10 +52,25 @@ def parametros(estado="reposo"):
     base = [(t, w * (1.06 if t == 0.66 else 1), a * (1.06 if t == 0.66 else 1), b * (1.06 if t == 0.66 else 1))
             for t, w, a, b in p["perfil"] if t < 0.70]
     cabeza = [(0.74, 0.0520, 0.0480, 0.0500), (0.80, 0.0530, 0.0525, 0.0490), (0.86, 0.0535, 0.0550, 0.0480),
-              (0.90, 0.0510, 0.0530, 0.0455), (0.94, 0.0425, 0.0440, 0.0385), (0.97, 0.0305, 0.0315, 0.0275),
-              (0.99, 0.0170, 0.0185, 0.0150), (1.00, 0.0100, 0.0108, 0.0088)]
+              (0.90, 0.0505, 0.0525, 0.0450), (0.94, 0.0415, 0.0420, 0.0375), (0.97, 0.0300, 0.0300, 0.0270),
+              (0.99, 0.0172, 0.0180, 0.0150), (1.00, 0.0104, 0.0112, 0.0090)]
     p["perfil"] = base + cabeza
+    p["morro"] = 0.018      # el cráneo se alarga hacia delante: frente y pico en una línea continua
     return p
+
+
+class Cuerpo(cc.Cuerpo):
+    """El cuerpo de A con el último tramo de la línea central (cara) más largo: p['morro']."""
+
+    def __init__(self, p):
+        super().__init__(p)
+        L = [0.13, 0.12, 0.055 * p["cuello"], 0.055, 0.065 + p.get("morro", 0.0)]
+        A = [p["cabeceo"] - 10, p["cabeceo"], p["ang_cuello"], p["ang_cabeza"], p["ang_pico"]]
+        pts = [(0.0, 0.0)]
+        for l, a in zip(L, A):
+            pts.append((pts[-1][0] + l * math.cos(rad(a)), pts[-1][1] + l * math.sin(rad(a))))
+        self.J = np.array(pts)
+        self.J = self.J - cc.spline(self.TK, self.J, 0.45)[0]
 
 
 # ------------------------------------------------------------------ pico y patas
@@ -69,7 +84,7 @@ def _eje_pico(cu, p, u):
     base = np.array([c1[0], 0, c1[1]]) - d * 0.018
     u = np.atleast_1d(np.asarray(u, float))
     eje = base[None] + d[None] * (u[:, None] * (L + 0.018)) - n[None] * (p["pico_dec"] * L * u[:, None] ** 2)
-    r = p["pico_r"] * (1 - u) ** 0.75 + 0.0011 + 0.0046 * np.exp(-(u / 0.16) ** 2)
+    r = p["pico_r"] * (1 - u) ** 0.75 + 0.0011 + 0.0050 * np.exp(-(u / 0.19) ** 2)
     return eje, r, d, n
 
 
@@ -165,15 +180,15 @@ def patas(cu, p, A):
         P = cu.punto(t0, s * 0.91 * PI, infla=0.010)[0]
         u = np.linspace(0, 1, 6)[:, None]
         tar = P + Uv * 0.014 * (1 - u) + Tv * 0.010 * (1 - u)          # tarso: sale del plumaje
-        V, F = cc._tubo(tar, np.full(6, 0.0030), np.full(6, 0.0030), lados=6)
-        A["pico"].add(V, F, 0.5, 0.5, 0.5)
+        V, F = cc._tubo(tar, np.full(6, 0.0036), np.full(6, 0.0036), lados=8)
+        A["patas"].add(V, F, 0.5, 0.5, 0.5)
         for dd in (-1, 0, 1):
             u = np.linspace(0, 1, 8)[:, None]
             lat = np.array([0, s * 0.0042 * dd, 0])
             Pd = P + lat * (0.4 + 1.4 * u) - Uv * 0.011 * np.sin(u * 2.5) - Tv * 0.024 * u * (1 - 0.45 * u)
-            rr = cc.lerp(0.0026, 0.0009, u[:, 0])
-            V, F = cc._tubo(Pd, rr, rr, lados=6)
-            A["pico"].add(V, F, 0.5, 0.5, 0.5)
+            rr = cc.lerp(0.0032, 0.0011, u[:, 0])
+            V, F = cc._tubo(Pd, rr, rr, lados=8)
+            A["patas"].add(V, F, 0.5, 0.5, 0.5)
 
 
 # ------------------------------------------------------------------ guía del plumaje (por fórmula)
@@ -242,12 +257,17 @@ def filas_cuerpo(cu, p, ojos_c, rng, plumon=True):
             cuello = 0.63 < t < 0.81
             if cuello:
                 incl = rad(4 + 4 * rng.random())     # cuello: pegadas, para que no asomen como un collar de púas
+            papada = 0.66 < t < 0.87 and ad > 0.60 * PI
+            if papada:                               # pliegue bajo la garganta: cortas y a ras, sin escamas sueltas
+                incl = 0.0
+                L *= 0.82
+                Wf *= 0.82
             giro = rng.normal(0, 0.05)
             Y0 = np.cross(N[k], D[k])
             Dk = cc.unit(D[k] * math.cos(giro) + Y0 * math.sin(giro))
             X = Dk * math.cos(incl) + N[k] * math.sin(incl)
             Z = N[k] * math.cos(incl) - Dk * math.sin(incl)
-            O = P0[k] - X * 0.18 * L - N[k] * 0.02 * L
+            O = P0[k] - X * 0.18 * L - N[k] * (0.035 if papada else 0.02) * L
             if gor:
                 borde = min(1.0, (ag - av) / (0.10 * PI))
                 reg["gorguera"].append((O, X, Z, L, Wf, tipo, rn, borde))
@@ -512,19 +532,72 @@ def materiales(variante="optico"):
             extra={"Sheen Weight": 0.2, "Sheen Roughness": 0.5, "Sheen Tint": (0.2, 0.4, 1.0, 1)})
     m["pico"] = cc.mat_simple("pico", **{"Base Color": (0.006, 0.006, 0.008, 1), "Roughness": 0.52,
                                          "Specular IOR Level": 0.35})
+    m["patas"] = cc.mat_simple("patas", **{"Base Color": (0.085, 0.070, 0.075, 1), "Roughness": 0.42,
+                                           "Specular IOR Level": 0.6})
     m["ojo"] = cc.mat_simple("iris", **{"Base Color": (0.004, 0.003, 0.003, 1), "Roughness": 0.25})
     return m
 
 
 # ------------------------------------------------------------------ construir
 
+BATIDA = dict(e=14, b=-6, p=13, arco=0.12, torsion=14, amp=24)   # vuelo: ala media y semiamplitud de la batida
+
+
+def alas_moviles(cu, p, mats, raiz, nombre):
+    """Vuelo: cada ala es un objeto propio que gira en el hombro entre tres fotogramas (0, 1, 2). Con el
+    desenfoque de movimiento de Cycles (obturador 2 centrado en el fotograma 1) el ala se funde en su barrido
+    y cuerpo y cabeza quedan nítidos. Sin desenfoque, queda UNA ala nítida en la posición media."""
+    from mathutils import Matrix
+    est = {k: v for k, v in BATIDA.items() if k != "amp"}
+    hd0 = cu.punto(p["hombro_t"], -p["hombro_th"] * PI)[0]
+    c, T, U = cu.marco(p["hombro_t"])
+    eje = np.array([c[0, 0], 0, c[0, 1]])
+    hd = eje + (hd0 - eje) * 0.86
+    ac = {"vuelo": cc.Acum(), "coberteras": cc.Acum()}
+    for tr, V, F, uu, rn, zo in cc.ala_local(p, est, np.random.default_rng(7)):
+        ac[tr].add(V, F, uu, rn, zo)
+    mallas = {}
+    for tr in ac:
+        ob = ac[tr].objeto("tmp-" + tr)
+        ob.data.materials.append(mats[tr])
+        mallas[tr] = ob.data
+        bpy.data.objects.remove(ob)
+    sc = bpy.context.scene
+    for lado, sg in (("d", 1.0), ("i", -1.0)):
+        esp = bpy.data.objects.new(f"{nombre}-espejo_{lado}", None)
+        sc.collection.objects.link(esp)
+        esp.parent = raiz
+        esp.scale = (1.0, sg, 1.0)
+        for tr, me in mallas.items():
+            ob = bpy.data.objects.new(f"{nombre}-ala_{lado}-{tr}", me)
+            sc.collection.objects.link(ob)
+            ob.parent = esp
+            ob.rotation_mode = "QUATERNION"
+            previo = None
+            for fr, k in ((0, -1), (1, 0), (2, 1)):
+                e = est["e"] + k * BATIDA["amp"]
+                M = Matrix(cc.matriz_ala(hd, dict(est, e=e, p=est["p"] + 0.25 * (e - est["e"]))).tolist())
+                q = M.to_quaternion()
+                if previo is not None and q.dot(previo) < 0:
+                    q.negate()
+                previo = q.copy()
+                ob.location = M.translation
+                ob.rotation_quaternion = q
+                ob.keyframe_insert("location", frame=fr)
+                ob.keyframe_insert("rotation_quaternion", frame=fr)
+    sc.frame_set(1)
+    return est
+
+
 def construir(estado="reposo", material="optico", nombre="colibri", semilla=3, p=None, mats=None):
-    """Devuelve (raíz, info). raíz es un vacío en el origen, padre de todas las piezas: muévelo o gíralo."""
+    """Devuelve (raíz, info). raíz es un vacío en el origen, padre de todas las piezas: muévelo o gíralo.
+    En `vuelo` las alas son objetos animados (ver alas_moviles); activa el desenfoque con desenfoque()."""
     p = p or parametros(estado)
     mats = mats or materiales(material)
     rng = np.random.default_rng(semilla)
-    cu = cc.Cuerpo(p)
+    cu = Cuerpo(p)
     A = {t: cc.Acum() for t in cc.TRACTOS}
+    A["patas"] = cc.Acum()
     raiz = bpy.data.objects.new(nombre, None)
     bpy.context.scene.collection.objects.link(raiz)
     piel = cu.malla()
@@ -533,10 +606,18 @@ def construir(estado="reposo", material="optico", nombre="colibri", semilla=3, p
     objs = [piel]
     pico(cu, p, A)
     oc, on = ojos(cu, p, A)
-    cc.alas(cu, p, A, rng)
-    cc.cola(cu, p, A, rng)
+    if estado == "vuelo":
+        p["alas"] = [alas_moviles(cu, p, mats, raiz, nombre)]
+    else:
+        cc.alas(cu, p, A, rng)
+    Ac = {"vuelo": cc.Acum()}                  # la cola, objeto aparte: admite luces enlazadas solo a ella
+    cc.cola(cu, p, Ac, rng)
     patas(cu, p, A)
     info = {}
+    for ac, nom, mk in ((A["patas"], "patas", "patas"), (Ac["vuelo"], "cola", "vuelo")):
+        ob = ac.objeto(f"{nombre}-{nom}")
+        ob.data.materials.append(mats[mk])
+        objs.append(ob)
     for t in cc.TRACTOS:
         ob = A[t].objeto(f"{nombre}-{t}")
         if ob is not None:
@@ -574,10 +655,11 @@ NOCHE = (0.0026, 0.0048, 0.018)
 ROSA = (1.0, 0.68, 0.66)
 VISTAS = {
     "trescuartos": dict(estado="reposo", rx=0, rz=-34, k=1.16, el=3, lente=85, alto=0.30, expo=0.28),
-    "vuelo": dict(estado="vuelo", rx=0, rz=-28, k=1.10, el=4, lente=85, alto=0.35, expo=0.0, filo=0.3),
-    "frontal": dict(estado="extendido", rx=0, rz=-90, k=1.12, el=0, lente=85, alto=0.6),
-    "dorsal": dict(estado="plano", rx=90, rz=0, k=1.12, el=0, lente=85, alto=0.6),
-    "perfil": dict(estado="reposo", rx=0, rz=0, k=1.12, el=0, lente=85, alto=0.55),
+    "vuelo": dict(estado="vuelo", rx=0, rz=-28, sobre=(0.50, 1.30, 0.0, 0.04), el=4, lente=85, alto=0.35, expo=0.28),
+    "frontal": dict(estado="extendido", rx=0, rz=-90, k=1.10, el=0, lente=85, alto=0.6, expo=0.6),
+    "dorsal": dict(estado="plano", rx=90, rz=0, k=1.10, el=0, lente=85, alto=0.6, expo=0.6),
+    "perfil": dict(estado="reposo", rx=0, rz=0, k=1.10, el=0, lente=85, alto=0.55, expo=0.6),
+    "trasera": dict(estado="reposo", rx=0, rz=146, k=1.10, el=8, lente=85, alto=0.5, expo=0.6),
     "cabeza": dict(estado="reposo", rx=0, rz=-38, sobre=(0.87, 0.40, 0.085, -0.025), el=3, lente=110, alto=0.35, dof=11),
     "materiales": dict(estado="reposo", rx=0, rz=-36, sobre=(0.66, 0.30, -0.045, -0.03), el=3, lente=110, alto=0.40),
     "abajo": dict(estado="reposo", rx=0, rz=-34, sobre=(0.50, 0.42, 0.0, 0.0), el=-38, lente=110, alto=-0.5),
@@ -613,7 +695,7 @@ def escena(res, muestras):
     return sc
 
 
-def luces(cen, alto, borde=90.0, principal=44.0, raiz=None, cam=None, mira=None, filo=1.0):
+def luces(cen, alto, borde=75.0, principal=44.0, raiz=None, cam=None, mira=None, filo=1.0):
     """Luz de la lámina: principal lateral neutra, contraluz rosado, relleno frío. Con `raiz`, además, luces
     enlazadas SOLO a alas y cola (light linking): filo rosado desde atrás y un toque frío para la cola, que
     no tocan cuerpo ni coronilla. Con `cam`, un punto pequeño junto a la cámara, visible solo en reflejos:
@@ -626,20 +708,26 @@ def luces(cen, alto, borde=90.0, principal=44.0, raiz=None, cam=None, mira=None,
         cc.area("relleno", c + np.array([0.6, -1.4, -0.9]) * k, c, 12 * k * k, 1.6 * k, (0.45, 0.6, 1.0)),
     ]
     if raiz is not None:
-        rec = [o for o in raiz.children if o.name.split("-")[-1] in ("vuelo", "coberteras", "vuelo_f", "coberteras_f")]
-        col = bpy.data.collections.new("solo_alas_y_cola")
+        rec = [o for o in raiz.children_recursive
+               if o.name.split("-")[-1] in ("vuelo", "coberteras", "vuelo_f", "coberteras_f")]
+        col = bpy.data.collections.new("solo_alas")
         for o in rec:
             col.objects.link(o)
+        colc = bpy.data.collections.new("solo_cola")
+        for o in raiz.children_recursive:
+            if o.name.split("-")[-1] == "cola":
+                colc.objects.link(o)
         solo = [
-            cc.area("filo_alas", c + np.array([0.35, 1.6, 0.95]) * k, c + np.array([-0.1, 0, 0.25]), 120 * filo * k * k,
+            cc.area("filo_alas", c + np.array([0.35, 1.6, 0.95]) * k, c + np.array([-0.1, 0, 0.25]), 45 * filo * k * k,
                     0.5 * k, ROSA),
             cc.area("filo_cola", c + np.array([-1.2, 1.4, -0.15]) * k, c + np.array([-0.3, 0, -0.3]), 200 * filo * k * k,
                     0.5 * k, ROSA),
             cc.area("toque_cola", c + np.array([-1.3, -0.9, -0.8]) * k, c + np.array([-0.3, 0, -0.3]), 24 * filo * k * k,
                     0.9 * k, (0.55, 0.6, 1.0)),
         ]
-        for o in solo:
-            o.light_linking.receiver_collection = col
+        solo[0].light_linking.receiver_collection = col
+        solo[1].light_linking.receiver_collection = colc
+        solo[2].light_linking.receiver_collection = colc
         ls += solo
     if cam is not None:
         pc = np.array(cam.location)
@@ -649,11 +737,24 @@ def luces(cen, alto, borde=90.0, principal=44.0, raiz=None, cam=None, mira=None,
     return ls
 
 
+def desenfoque(obturador=2.0):
+    """Desenfoque de movimiento real: el obturador abarca los tres fotogramas de la batida, centrado en el 1."""
+    sc = bpy.context.scene
+    sc.render.use_motion_blur = obturador > 0
+    sc.render.motion_blur_shutter = max(obturador, 0.01)
+    for due in (sc.render, sc.cycles):
+        if hasattr(due, "motion_blur_position"):
+            due.motion_blur_position = "CENTER"
+    sc.frame_set(1)
+
+
 def fotografiar(vista, material="optico", res=(640, 480), muestras=64, out=None, rotulo=False, blend=None,
                 estado=None):
     V = VISTAS[vista]
     escena(res, muestras)
     raiz, info = construir(estado or V["estado"], material)
+    if (estado or V["estado"]) == "vuelo":
+        desenfoque(V.get("obturador", 2.0))
     raiz.rotation_euler = (rad(V["rx"]), 0, rad(V["rz"]))
     print("INFO", json.dumps(info))
     cen, _F, (lo, hi) = cc.encuadre(raiz)
@@ -661,7 +762,7 @@ def fotografiar(vista, material="optico", res=(640, 480), muestras=64, out=None,
     p = parametros(estado or V["estado"])
     if "sobre" in V:
         t, F, dx, dz = V["sobre"]
-        c = cc.Cuerpo(p).c(t)[0]
+        c = Cuerpo(p).c(t)[0]
         rz = rad(V["rz"])
         m = (c[0] * math.cos(rz) + dx, 0.0, c[1] + dz)
         prof = c[0] * math.sin(rz)
