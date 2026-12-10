@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>Laboratorio 2 · prototipo cinematográfico (provisional)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sitio.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../l1-colibri/visor/node_modules/three/build/three.module.js",
+    "three/addons/": "../l1-colibri/visor/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="arranque.js"></script>
+</head>
+<body>
+<div id="lienzo-marco" class="lienzo-marco" aria-hidden="true"></div>
+
+<p class="aviso-prototipo">Prototipo · textos y mundos provisionales</p>
+
+<nav class="momentos" aria-label="Momentos del recorrido">
+  <ol>
+    <li><a href="#m-apertura" data-paso="0"><span>Apertura</span></a></li>
+    <li><a href="#m-partida" data-paso="1"><span>Partida</span></a></li>
+    <li><a href="#m-gastro" data-paso="2"><span>Gastro</span></a></li>
+    <li><a href="#m-travel" data-paso="3"><span>Travel</span></a></li>
+    <li><a href="#m-operis" data-paso="4"><span>Operis</span></a></li>
+    <li><a href="#m-relaciones" data-paso="5"><span>Relaciones</span></a></li>
+  </ol>
+</nav>
+
+<button id="b-animacion" class="control-animacion" type="button" aria-pressed="false" hidden>Detener animaciones</button>
+
+<main id="planos" class="planos">
+  <section id="m-apertura" class="plano plano-apertura" data-paso="0" aria-labelledby="t-apertura">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <p class="sobre">TimeLiber</p>
+      <h1 id="t-apertura" tabindex="-1">El valor está en las relaciones.</h1>
+      <p class="pista">Desplázate para seguir al colibrí</p>
+    </div>
+  </section>
+
+  <section id="m-partida" class="plano plano-partida" data-paso="1" aria-labelledby="t-partida">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <h2 id="t-partida" tabindex="-1">Tres mundos, uno a uno.</h2>
+      <p class="detalle">El colibrí guía.</p>
+    </div>
+  </section>
+
+  <section id="m-gastro" class="plano plano-mundo" data-paso="2" aria-labelledby="t-gastro">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <p class="sobre">Primer mundo</p>
+      <h2 id="t-gastro" tabindex="-1">Gastro</h2>
+      <p class="detalle">POS y carta digital para restaurantes.</p>
+    </div>
+  </section>
+
+  <section id="m-travel" class="plano plano-mundo" data-paso="3" aria-labelledby="t-travel">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <p class="sobre">Segundo mundo</p>
+      <h2 id="t-travel" tabindex="-1">Travel</h2>
+      <p class="detalle">PMS hotelero.</p>
+    </div>
+  </section>
+
+  <section id="m-operis" class="plano plano-mundo" data-paso="4" aria-labelledby="t-operis">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <p class="sobre">Tercer mundo</p>
+      <h2 id="t-operis" tabindex="-1">Operis</h2>
+      <p class="detalle">Formación en pensamiento por procesos con IA. En prevalidación.</p>
+    </div>
+  </section>
+
+  <section id="m-relaciones" class="plano plano-cierre" data-paso="5" aria-labelledby="t-relaciones">
+    <img class="fotograma" alt="" hidden>
+    <div class="texto">
+      <p class="sobre">TimeLiber</p>
+      <h2 id="t-relaciones" tabindex="-1">El valor está en las relaciones.</h2>
+      <p class="detalle">Gastro · Travel · Operis</p>
+    </div>
+  </section>
+</main>
+
+<!-- Recorrido de scroll de la película: solo ocupa espacio cuando el 3D está activo. -->
+<div id="recorrido" class="recorrido" aria-hidden="true">
+  <div class="tramo"></div><div class="tramo"></div><div class="tramo"></div>
+  <div class="tramo"></div><div class="tramo"></div><div class="tramo"></div>
+</div>
+
+<p id="estado" class="oculto-visual" role="status" aria-live="polite"></p>
+<p id="descripcion-escena" class="oculto-visual">Escena tridimensional decorativa: un colibrí azul oscuro, cuya cola se resuelve en un tentáculo, flota en un espacio casi negro y vuela hacia tres formas abstractas lejanas, una por producto, que al final quedan unidas por filamentos de luz. Todo lo que dice la página está en el texto.</p>
+</body>
+</html>

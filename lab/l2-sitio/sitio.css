@@ -1,0 +1,215 @@
+/* Laboratorio 2 · prototipo cinematográfico (ES-0027). Tipografía del sistema; sin recursos externos.
+   Por defecto la página es un documento estático legible (sin JS o sin WebGL). La clase «pelicula»
+   en <html>, que pone arranque.js cuando hay WebGL, la convierte en la película gobernada por scroll. */
+
+:root {
+  --fondo: #04060a;
+  --tinta: #e9edf7;
+  --tinta-suave: rgba(233, 237, 247, 0.66);
+  --tinta-tenue: rgba(233, 237, 247, 0.42);
+  --acento: #9db2ff;
+  --tramo: 170vh;
+  --margen: clamp(1.5rem, 7vw, 7rem);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--fondo); }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.oculto-visual {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 2px; }
+h1:focus, h2:focus { outline: none; }
+
+/* ───────── Texto ───────── */
+
+.plano { position: relative; min-height: 100vh; min-height: 100svh; display: flex; padding: var(--margen); }
+.texto { position: relative; max-width: 31rem; align-self: center; }
+
+h1, h2 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.plano-mundo h2 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); letter-spacing: -0.02em; }
+
+.sobre {
+  margin: 0 0 1.1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+.detalle { margin: 1.1rem 0 0; max-width: 24rem; color: var(--tinta-suave); font-size: 1.02rem; }
+.pista {
+  margin: 2.6rem 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+.pista::before {
+  content: "";
+  display: inline-block;
+  width: 2.2rem; height: 1px;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.aviso-prototipo {
+  position: fixed; z-index: 5;
+  top: max(1.1rem, env(safe-area-inset-top)); left: var(--margen);
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+/* ───────── Navegación entre momentos ───────── */
+
+.momentos { position: fixed; z-index: 5; right: clamp(0.6rem, 2vw, 1.8rem); top: 50%; transform: translateY(-50%); }
+.momentos ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.momentos a {
+  position: relative;
+  display: flex; align-items: center; justify-content: flex-end;
+  min-width: 28px; height: 28px;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.momentos a::after {
+  content: "";
+  flex: none;
+  width: 7px; height: 7px; margin: 0 10px;
+  border-radius: 50%;
+  border: 1px solid var(--tinta-suave);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.momentos a[aria-current="true"]::after { background: var(--tinta); border-color: var(--tinta); }
+.momentos a span { opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+.momentos a:hover span, .momentos a:focus-visible span { opacity: 1; }
+
+.control-animacion {
+  position: fixed; z-index: 5;
+  left: var(--margen); bottom: max(1.3rem, env(safe-area-inset-bottom));
+  min-height: 32px; padding: 0.35rem 0.9rem;
+  font: inherit; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tinta-suave);
+  background: rgba(4, 6, 10, 0.5);
+  border: 1px solid rgba(233, 237, 247, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.control-animacion:hover { color: var(--tinta); border-color: rgba(233, 237, 247, 0.6); }
+.control-animacion[aria-pressed="true"] { color: var(--tinta); border-color: var(--tinta-suave); }
+
+/* ───────── Lienzo ───────── */
+
+.lienzo-marco { display: none; }
+.recorrido { display: none; }
+
+.pelicula .lienzo-marco {
+  display: block;
+  position: fixed; inset: 0; z-index: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.pelicula .lienzo-marco.visible { opacity: 1; }
+.pelicula .lienzo-marco canvas { display: block; width: 100%; height: 100%; }
+/* Viñeta: oscurece los bordes sin tocar el render. */
+.pelicula .lienzo-marco::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, rgba(4, 6, 10, 0) 42%, rgba(4, 6, 10, 0.62) 100%);
+}
+.pelicula .lienzo-marco.corte canvas { animation: aparecer 0.28s ease both; }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* ───────── Película: el texto queda fijo sobre el lienzo y el scroll lo da «recorrido» ───────── */
+
+.pelicula .recorrido { display: block; position: relative; z-index: 1; pointer-events: none; }
+.pelicula .tramo { height: var(--tramo); }
+.pelicula .tramo:last-child { height: 100vh; }
+
+.pelicula .planos { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.pelicula .plano { position: absolute; inset: 0; min-height: 0; opacity: 0; will-change: opacity; }
+.pelicula .plano-apertura { opacity: 1; }
+.pelicula .texto { align-self: center; margin-top: 6vh; }
+.pelicula .plano-mundo { justify-content: flex-end; }
+.pelicula .plano-mundo .texto { width: min(31rem, 30vw); margin-right: 5vw; }
+.pelicula .plano-partida .texto { align-self: flex-end; margin-bottom: 14vh; }
+.pelicula .plano-cierre .texto { align-self: flex-end; margin-bottom: 14vh; }
+
+.fotograma { display: none; }
+
+/* ───────── Alternativa estática (sin WebGL o pedida): fotogramas fijos con su texto ───────── */
+
+.estatico .plano { padding: 0; align-items: stretch; }
+.estatico .fotograma:not([hidden]) { display: block; width: 100%; height: auto; }
+.estatico .plano.con-fotograma { min-height: 0; display: block; }
+.estatico .plano.con-fotograma .texto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.estatico .plano:not(.con-fotograma) { padding: var(--margen); }
+.estatico .momentos { display: none; }
+
+/* ───────── Móvil vertical: composición propia, texto abajo ───────── */
+
+@media (max-aspect-ratio: 4/5) {
+  :root { --tramo: 150vh; --margen: 7vw; }
+  h1, h2 { font-size: clamp(1.75rem, 8.2vw, 2.5rem); }
+  .plano-mundo h2 { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+  .sobre { margin-bottom: 0.8rem; }
+  .detalle { font-size: 0.98rem; margin-top: 0.8rem; }
+  .pista { margin-top: 1.6rem; }
+
+  .pelicula .plano, .pelicula .plano-mundo, .pelicula .plano-partida, .pelicula .plano-cierre {
+    justify-content: flex-start; align-items: flex-end;
+    padding-bottom: calc(max(1.2rem, env(safe-area-inset-bottom)) + 4.6rem);
+  }
+  .pelicula .texto, .pelicula .plano-mundo .texto, .pelicula .plano-partida .texto, .pelicula .plano-cierre .texto {
+    align-self: flex-end; width: auto; max-width: 21rem; margin: 0;
+  }
+
+  .momentos { top: auto; right: auto; left: 50%; bottom: max(0.7rem, env(safe-area-inset-bottom)); transform: translateX(-50%); }
+  .momentos ol { flex-direction: row; gap: 0; }
+  .momentos a { min-width: 32px; height: 32px; justify-content: center; }
+  .momentos a::after { margin: 0; }
+  .momentos a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .control-animacion {
+    left: auto; right: var(--margen); bottom: auto;
+    top: max(0.7rem, env(safe-area-inset-top));
+    font-size: 0.625rem; padding: 0.3rem 0.7rem;
+  }
+  .control-animacion { font-size: 0.5625rem; letter-spacing: 0.1em; padding: 0.3rem 0.65rem; }
+  .aviso-prototipo { max-width: 40vw; font-size: 0.5625rem; line-height: 1.6; top: max(0.85rem, env(safe-area-inset-top)); }
+  /* En vertical la viñeta es más leve: con tanto negro, un degradado fuerte se ve en bandas. */
+  .pelicula .lienzo-marco::after { background: radial-gradient(ellipse at 50% 45%, rgba(4, 6, 10, 0) 55%, rgba(4, 6, 10, 0.4) 120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelicula .lienzo-marco { transition: none; }
+  .momentos a::after, .momentos a span { transition: none; }
+}
