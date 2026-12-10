@@ -6,8 +6,8 @@
  "filas": 4,
  "encuadre": {
   "centro": [
-   -0.007150378126112411,
-   0.07110670124954577,
+   -0.007199587101335003,
+   0.0711796565595066,
    0.07215400040149689
   ],
   "ancho": 1.0108137309551237,
@@ -60,19 +60,19 @@
    "archivos": {
     "color_webp": {
      "archivo": "u-bucle-512-color.webp",
-     "bytes": 508950
+     "bytes": 513404
     },
     "color_png": {
      "archivo": "u-bucle-512-color.png",
-     "bytes": 5763550
+     "bytes": 5771930
     },
     "normales_webp": {
      "archivo": "u-bucle-512-normales.webp",
-     "bytes": 279368
+     "bytes": 277724
     },
     "normales_png": {
      "archivo": "u-bucle-512-normales.png",
-     "bytes": 2748640
+     "bytes": 2745791
     }
    }
   },
@@ -85,19 +85,19 @@
    "archivos": {
     "color_webp": {
      "archivo": "u-bucle-384-color.webp",
-     "bytes": 391304
+     "bytes": 392652
     },
     "color_png": {
      "archivo": "u-bucle-384-color.png",
-     "bytes": 2225387
+     "bytes": 2230541
     },
     "normales_webp": {
      "archivo": "u-bucle-384-normales.webp",
-     "bytes": 160736
+     "bytes": 160566
     },
     "normales_png": {
      "archivo": "u-bucle-384-normales.png",
-     "bytes": 1653419
+     "bytes": 1651364
     }
    }
   },
@@ -110,19 +110,19 @@
    "archivos": {
     "color_webp": {
      "archivo": "u-bucle-256-color.webp",
-     "bytes": 210998
+     "bytes": 211634
     },
     "color_png": {
      "archivo": "u-bucle-256-color.png",
-     "bytes": 1087392
+     "bytes": 1089771
     },
     "normales_webp": {
      "archivo": "u-bucle-256-normales.webp",
-     "bytes": 92462
+     "bytes": 92186
     },
     "normales_png": {
      "archivo": "u-bucle-256-normales.png",
-     "bytes": 803245
+     "bytes": 802882
     }
    }
   }

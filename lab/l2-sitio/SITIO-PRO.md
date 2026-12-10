@@ -40,8 +40,9 @@ Textos en `TEXTOS.md`. El rótulo de prototipo sigue fijo, abajo.
 
 ## Ronda 2 (tras ver las capturas el orquestador)
 
-Las 17 capturas de la ronda 1 salieron con 0 errores. Estos ajustes, en cambio, **no se han
-ejecutado**; las capturas de comprobación están al final.
+Las 17 capturas de la ronda 1 salieron con 0 errores. El orquestador ejecutó después las de
+esta ronda: 12 capturas (escritorio y móvil emulado), 0 errores, 0 avisos, 0 peticiones externas,
+y `en_pausa_bajo_el_cierre: true` en las dos del cierre.
 
 - **Carga de hojas**: si falla una hoja de una secuencia, la que sí cargó se libera.
 - **Halo**: 60 % del radio y 55 % de la intensidad, menos violeta y caída suave en redondo. En
@@ -61,7 +62,27 @@ ejecutado**; las capturas de comprobación están al final.
   criatura-c: mismo esquema de manifiesto, mismo ángulo que la suspensión, fotograma 0 = silueta
   y último = ave iluminada (con un solo fotograma, silueta fija que funde a la suspensión). Su
   peso se suma a la carga inicial; con movimiento reducido no se pide.
-- **Versionado**: `sec/*.webp` sale del `.gitignore`; las hojas actuales siguen sin añadir.
+- **Versionado**: `sec/*.webp` sale del `.gitignore`.
+
+## Hojas definitivas (ES-0041, añadidas por el orquestador)
+
+Las hojas de `sec/` son ya las definitivas de criatura-c, hechas con la cabeza final del modelo
+(copia congelada `modelo-r4`): suspensión de 32 fotogramas, giro de 48 ángulos (de −34° a 62°
+desde el perfil, unos 2° por paso; la hoja pasa a 8 columnas) y revelación de 8 fotogramas, en
+512, 384 y 256 px, color y normales. Las 18 WebP suman 4 355 162 bytes y **están versionadas**.
+Pesos de color + normales: 2 083 KB a 512 px, 1 464 KB a 384 y 809 KB a 256.
+
+- **La revelación está activa** (`secuencias.revelacion: "revelacion"` en `escena.json`). El
+  fotograma k de la revelación tiene la pose del fotograma 4k de la suspensión. Capturas del
+  arranque (p 0 a 0,1; escritorio y móvil emulado): 8 capturas, 0 errores, y las medidas dicen
+  `revelacion: "secuencia propia"`.
+- Recorrido completo con las tres secuencias (10 pasos, escritorio y móvil emulado): 20 capturas,
+  0 errores, 0 avisos, 0 peticiones externas.
+- `capturas/` (alternativa estática) está regenerada con estas hojas, en PNG de 48 colores.
+- **Sin comprobar:** el móvil a 384 px carga ahora 1 464 KB de hojas, pegado al tope de 1,5 MB.
+  La memoria de GPU del giro es de unos 101 MB a 512 px y 57 MB a 384 (cálculo de criatura-c,
+  sin medir): si pesa en móvil, la salida es volver a 36 ángulos. El filo de la revelación sale
+  cobalto, no cálido.
 
 ```
 ORDEN: node --check lab/l2-sitio/colibri-sprite.js
@@ -107,12 +128,9 @@ medir los archivos). El GLB ya no se descarga por defecto, ni `GLTFLoader`.
   apaga su luz original.
 - Las cintas del séquito miran a cámara y no tienen paralaje propio; el retraso al seguir al ave
   lo disimula, no lo resuelve.
-- Mientras se lee el cierre, la película sigue dibujándose debajo.
-- Las imágenes de la alternativa estática (`capturas/`) siguen siendo las del colibrí viejo hasta
-  que se lancen las capturas de abajo, y no incluyen el cierre (que en estático es HTML normal).
-- **Las hojas no están versionadas** (`sec/*.webp` en `.gitignore`; sí los dos manifiestos): son
-  3,7 MB de binarios que criatura-c va a sustituir. Sin ellas la página cae al GLB con un aviso
-  en consola. Decide el orquestador si entran al repositorio.
+- Las imágenes de la alternativa estática (`capturas/`) no incluyen el cierre (que en estático
+  es HTML normal).
+- La cinta de contraluz de la apertura tiene el borde duro en escritorio.
 - Textos: ver las dudas al final de `TEXTOS.md`.
 - Sin probar en Safari, iOS ni ningún equipo real.
 

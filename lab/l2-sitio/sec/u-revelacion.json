@@ -1,0 +1,116 @@
+{
+ "ave": "u",
+ "modo": "revelacion",
+ "fotogramas": 8,
+ "columnas": 4,
+ "filas": 2,
+ "encuadre": {
+  "centro": [
+   -0.007199587101335003,
+   0.0711796565595066,
+   0.07215400040149689
+  ],
+  "ancho": 1.0108137309551237,
+  "distancia": 2.98664353142182,
+  "lente": 106.36892222426583,
+  "elevacion": 3.0,
+  "rz": -34.0,
+  "az": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "variantes": {
+  "entera": {
+   "lado": 512,
+   "hoja": [
+    2048,
+    1024
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-revelacion-512-color.webp",
+     "bytes": 117782
+    },
+    "color_png": {
+     "archivo": "u-revelacion-512-color.png",
+     "bytes": 1353570
+    },
+    "normales_webp": {
+     "archivo": "u-revelacion-512-normales.webp",
+     "bytes": 69726
+    },
+    "normales_png": {
+     "archivo": "u-revelacion-512-normales.png",
+     "bytes": 711889
+    }
+   }
+  },
+  "media": {
+   "lado": 384,
+   "hoja": [
+    1536,
+    768
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-revelacion-384-color.webp",
+     "bytes": 94268
+    },
+    "color_png": {
+     "archivo": "u-revelacion-384-color.png",
+     "bytes": 505014
+    },
+    "normales_webp": {
+     "archivo": "u-revelacion-384-normales.webp",
+     "bytes": 40262
+    },
+    "normales_png": {
+     "archivo": "u-revelacion-384-normales.png",
+     "bytes": 426477
+    }
+   }
+  },
+  "mitad": {
+   "lado": 256,
+   "hoja": [
+    1024,
+    512
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-revelacion-256-color.webp",
+     "bytes": 51894
+    },
+    "color_png": {
+     "archivo": "u-revelacion-256-color.png",
+     "bytes": 246031
+    },
+    "normales_webp": {
+     "archivo": "u-revelacion-256-normales.webp",
+     "bytes": 23192
+    },
+    "normales_png": {
+     "archivo": "u-revelacion-256-normales.png",
+     "bytes": 208558
+    }
+   }
+  }
+ },
+ "fotograma_del_bucle": [
+  0,
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  28
+ ]
+}
