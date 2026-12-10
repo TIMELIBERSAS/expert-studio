@@ -22,17 +22,18 @@ GRIS, TINTA = (0.62, 0.62, 0.64, 1), (0.08, 0.08, 0.10)
 S = {}          # estado de la escena abierta
 
 
-def abrir(nivel="heroe"):
-    bpy.ops.wm.open_mainfile(filepath="/work/out/%s.blend" % ("rig" if nivel == "heroe" else "rig_" + nivel))
+def abrir(nivel="heroe", blend=None, npz=None, analizar=None):
+    """Abre el .blend de un rig. Los tres argumentos opcionales son para la V2 (06_laminas_v2.py)."""
+    bpy.ops.wm.open_mainfile(filepath=blend or "/work/out/%s.blend" % ("rig" if nivel == "heroe" else "rig_" + nivel))
     esc = bpy.context.scene
     piezas = {k: bpy.data.objects["colibri_" + k] for k in C.PIEZAS if "colibri_" + k in bpy.data.objects}
     arm = bpy.data.objects["colibri_rig"]
     arm.animation_data.use_nla = False
     arm.animation_data.action = None
-    G = C.analizar(piezas)
+    G = (analizar or C.analizar)(piezas)
     G["arm"] = arm
     C.ejes(G, arm)
-    D = np.load("/work/out/rig_%s.npz" % nivel)
+    D = np.load(npz or "/work/out/rig_%s.npz" % nivel)
     clips = {}
     for k in D.files:
         p = k.split("/")
@@ -456,12 +457,13 @@ def L_movil():
 LAMINAS = dict(esqueleto=L_esqueleto, pesos=L_pesos, reposo=L_reposo, aleteo=L_aleteo, avance=L_avance,
                deformaciones=L_deformaciones, tentaculo=L_tentaculo, colisiones=L_colisiones,
                frecuencia=L_frecuencia, fallos=L_fallos, movil=L_movil)
-for k in (pedir or LAMINAS):
-    if S.get("nivel") != "heroe" or k in ("deformaciones",):
-        abrir("heroe")          # «deformaciones» cambia los pesos: se parte siempre de un archivo limpio
-    LAMINAS[k]()
-    if k == "deformaciones":
-        S.clear()
-if os.path.exists(OUT + "/_tmp.png"):
-    os.remove(OUT + "/_tmp.png")
-print("LISTO laminas")
+if __name__ == "__main__":      # 06_laminas_v2.py importa este archivo para reutilizar sus funciones
+    for k in (pedir or LAMINAS):
+        if S.get("nivel") != "heroe" or k in ("deformaciones",):
+            abrir("heroe")          # «deformaciones» cambia los pesos: se parte siempre de un archivo limpio
+        LAMINAS[k]()
+        if k == "deformaciones":
+            S.clear()
+    if os.path.exists(OUT + "/_tmp.png"):
+        os.remove(OUT + "/_tmp.png")
+    print("LISTO laminas")

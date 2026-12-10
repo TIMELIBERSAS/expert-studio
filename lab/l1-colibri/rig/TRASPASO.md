@@ -67,3 +67,65 @@ El orquestador copió láminas y `medidas_rig.json` el 2026-12-09 y pasó los do
 - Mallas de entrada: `colibri_B_heroe.glb` y `colibri_B_movil.glb`, tal como estaban en `malla/` de la jaula (malla V1, provisional; no comprobé de qué encargo salen).
 - Hitos del esqueleto: derivados de la geometría del isotipo; la marca no se copió al repositorio.
 - Sin dependencias externas: solo Blender 5.1.2 y su Python con NumPy. Sin red.
+
+## V2
+
+Segunda parte, misma rama, sin push. El rig reaplicado a la malla V2 de ES-0019. Resultado y cifras: sección «V2» de `rig.md`.
+
+### Archivos nuevos o cambiados
+
+| En `lab/l1-colibri/rig/` | Qué es |
+|---|---|
+| `rig_v2.py` (nuevo) | Análisis y pesos para la V2: piel que se bifurca, cola, cuello por planos, manguito del ala, aros de ventosa |
+| `05_rig_v2.py` (nuevo) | Canal V2: de un GLB V2 a GLB con rig, `.blend`, recorridos libres y medidas |
+| `06_laminas_v2.py` (nuevo) | Las 4 láminas V2 (12 a 15) |
+| `07_tabla_v2.py` (nuevo) | Tablas y `medidas_rig_v2.json`, con la comparación V1 frente a V2 |
+| `rig_comun.py` (cambiado) | `importar` acepta los nombres de la V2 y puede conservar normales; eje de aleteo configurable |
+| `rig_anim.py` (cambiado) | Factores `AVANCE` y `REPOSO`; por defecto valen lo de la V1 |
+| `02_laminas.py` (cambiado) | Se puede importar desde `06_laminas_v2.py` |
+
+Copia idéntica a `/work/rig/` de la jaula (comprobado con `git diff --no-index`, sin salida en los siete).
+
+### Reproducir la V2
+
+Desde la raíz del worktree, uno cada vez y en este orden. Las mallas V2 deben estar en `~/.cache/expert-studio/jaulas/l1-rig/malla-v2/`. Los pasos 3 y 4 necesitan además las salidas de la V1 en `/work/out/` (`rig.blend`, `rig_heroe.npz`, `medidas_rig.json`).
+
+```zsh
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 --quiet -P /work/rig/05_rig_v2.py -- /work/malla-v2/colibri_v2_heroe.glb
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 --quiet -P /work/rig/05_rig_v2.py -- /work/malla-v2/colibri_v2_movil.glb
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 --quiet -P /work/rig/06_laminas_v2.py -- heroe
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 --quiet -P /work/rig/07_tabla_v2.py
+```
+
+- `05_rig_v2.py` decide el nivel por el nombre del archivo. Tiempos medidos: héroe 40 a 66 s, móvil 12 a 18 s.
+- `06_laminas_v2.py` admite nombres: `-- heroe esqueleto ciclos comparacion fallos`. Con `movil` escribe las mismas láminas con el sufijo `-movil` (no se entregan).
+- Las cuatro órdenes se ejecutaron tal cual con código 0. La última ejecución de `05_rig_v2.py` es anterior a un cambio de dos comentarios en ese archivo; no lo volví a lanzar.
+
+### Salidas en la jaula (`/work/out/v2/`)
+
+| Archivo | Se versiona |
+|---|---|
+| `colibri_v2_rig_heroe.glb` (1 127 160 bytes), `colibri_v2_rig_movil.glb` (326 384 bytes) | no |
+| `rig_v2_heroe.blend`, `rig_v2_movil.blend`, `rig_v2_heroe.npz`, `rig_v2_movil.npz` | no |
+| `medidas_rig_v2_heroe.json`, `medidas_rig_v2_movil.json`, `tabla_rig_v2.md` | no (intermedios) |
+| `medidas_rig_v2.json` (resumen) | **sí, por copiar** |
+| `laminas/12-v2-esqueleto-y-pesos.png`, `13-v2-ciclos.png`, `14-v1-frente-a-v2.png`, `15-v2-fallos.png` (≤ 638 px) | **sí, por copiar** |
+
+### Por copiar al repositorio (V2)
+
+- `~/.cache/expert-studio/jaulas/l1-rig/out/v2/laminas/12-v2-esqueleto-y-pesos.png`, `13-v2-ciclos.png`, `14-v1-frente-a-v2.png`, `15-v2-fallos.png` → `lab/l1-colibri/rig/laminas/`
+- `~/.cache/expert-studio/jaulas/l1-rig/out/v2/medidas_rig_v2.json` → `lab/l1-colibri/rig/medidas_rig_v2.json`
+
+En esa carpeta hay también láminas `*-movil.png` de pruebas intermedias, anteriores a los últimos cambios: no se copian.
+
+### Para el visor (V2)
+
+- Mismos nombres de animación y de hueso que en la V1. Un skin de 21 huesos compartido por 3 mallas (el cuerpo trae dos primitivas, una por material); máximo 4 influencias.
+- El aleteo ya no es simétrico respecto al reposo: el hombro va de −35° a +65°.
+- Los GLB V2 no han pasado por el validador de Khronos ni por el visor.
+
+### Procedencia (V2)
+
+- Mallas de entrada: `colibri_v2_heroe.glb` y `colibri_v2_movil.glb` de ES-0019, tal como estaban en `malla-v2/` de la jaula. Interfaz leída en `TRASPASO.md` y `presupuestos-v2.md` de ese encargo.
+- `colibri_v2_lejano.glb` no se usó: el encargo pedía héroe y móvil.
+- Sin dependencias nuevas.

@@ -16,6 +16,10 @@ ALETEO = dict(medio=54.0, amplitud=50.0, torsion=20.0, retardo=(0.08, 0.18), gan
 # Muelle del método B: rad/s, amortiguamiento, subpasos por fotograma. Con zeta 0,4 y w 7,85 la cadena de 8
 # resonaba en el segundo armónico (giros locales de 23°); estos valores no tienen pico de resonancia fuerte.
 RETARDO = dict(w=10.5, zeta=0.5, sub=10)
+# Ajustes por malla (los valores por defecto son los de la V1; 05_rig_v2.py los cambia para la V2):
+# «tentaculo» en AVANCE es el giro fijo por hueso (grados, hacia atrás); lo demás son factores de escala.
+AVANCE = dict(tentaculo=4.0, onda=1.0, lateral=1.0, flexion=1.0)
+REPOSO = dict(tentaculo=1.0, lateral=1.0)
 
 
 def onda(fase, k=1, desfase=0.0):
@@ -85,8 +89,8 @@ def pose_reposo(G, fase):
     n = len(G["tent"])
     for i, nom in enumerate(G["tent"]):
         f = (i + 1) / n
-        P[nom] = dict(rot=[(Y, rad(0.8 + 2.6 * f) * onda(fase, 1, 0.10 * i)),
-                           (e[nom]["h"], rad(0.8 + 3.2 * f) * onda(fase, 2, 0.25 + 0.11 * i))])
+        P[nom] = dict(rot=[(Y, rad(0.8 + 2.6 * f) * REPOSO["tentaculo"] * onda(fase, 1, 0.10 * i)),
+                           (e[nom]["h"], rad(0.8 + 3.2 * f) * REPOSO["lateral"] * onda(fase, 2, 0.25 + 0.11 * i))])
     return P
 
 
@@ -105,24 +109,26 @@ def pose_aleteo(G, fase, A=ALETEO):
     for lado, ala in ((1, "ala_izq"), (-1, "ala_der")):
         if ala + "_hombro" not in e:
             continue
-        P[ala + "_hombro"] = dict(rot=[(e[ala + "_hombro"]["d"], lado * rad(tor)), (e[ala + "_hombro"]["h"], -lado * rad(th))])
-        P[ala + "_01"] = dict(rot=[(e[ala + "_01"]["h"], -lado * rad(f1))])
-        P[ala + "_02"] = dict(rot=[(e[ala + "_02"]["h"], -lado * rad(f2))])
+        P[ala + "_hombro"] = dict(rot=[(e[ala + "_hombro"]["d"], lado * rad(tor)), (e[ala + "_hombro"]["f"], -lado * rad(th))])
+        P[ala + "_01"] = dict(rot=[(e[ala + "_01"]["f"], -lado * rad(f1))])
+        P[ala + "_02"] = dict(rot=[(e[ala + "_02"]["f"], -lado * rad(f2))])
     return P
 
 
 def pose_avance(G, fase, tent):
     """tent: ángulos locales del tentáculo (n, 2) en grados para este fotograma (cabeceo, balanceo)."""
     e = G["ejes"]
+    k = AVANCE["flexion"]
     P = {"raiz": dict(rot=[(Y, rad(24.0 + 2.0 * onda(fase)))], loc=(0.006 * onda(fase, 1, 0.25), 0, 0.012 * onda(fase))),
          "columna_01": dict(rot=[(Y, rad(1.0) * onda(fase, 2, 0.1))]),
-         "columna_02": dict(rot=[(Y, rad(6.0 + 2.0 * onda(fase, 1, 0.12)))]),
+         "columna_02": dict(rot=[(Y, rad(k * (6.0 + 2.0 * onda(fase, 1, 0.12))))]),
          "cuello": dict(rot=[(Y, rad(-8.0 - 1.5 * onda(fase, 1, 0.1)))]),
          "cabeza": dict(rot=[(Y, rad(-8.0 - 1.0 * onda(fase, 1, 0.15)))]),
-         "cola_01": dict(rot=[(Y, rad(8.0 + 2.0 * onda(fase, 1, 0.2))), (e["cola_01"]["h"], rad(1.5) * onda(fase, 1, 0.45))]),
-         "cola_02": dict(rot=[(Y, rad(5.0 + 3.0 * onda(fase, 1, 0.35))), (e["cola_02"]["h"], rad(2.5) * onda(fase, 1, 0.6))])}
+         "cola_01": dict(rot=[(Y, rad(k * (8.0 + 2.0 * onda(fase, 1, 0.2)))), (e["cola_01"]["h"], rad(1.5) * onda(fase, 1, 0.45))]),
+         "cola_02": dict(rot=[(Y, rad(k * (5.0 + 3.0 * onda(fase, 1, 0.35)))), (e["cola_02"]["h"], rad(2.5) * onda(fase, 1, 0.6))])}
     for i, nom in enumerate(G["tent"]):
-        P[nom] = dict(rot=[(Y, rad(4.0 + tent[i][0])), (e[nom]["h"], rad(tent[i][1]))])
+        P[nom] = dict(rot=[(Y, rad(AVANCE["tentaculo"] + AVANCE["onda"] * tent[i][0])),
+                           (e[nom]["h"], rad(AVANCE["lateral"] * tent[i][1]))])
     return P
 
 

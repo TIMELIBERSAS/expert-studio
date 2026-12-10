@@ -118,3 +118,97 @@ Para el modeling-artist. Lámina `11-fallos-que-pide-la-malla.png` salvo que se 
 - No se usó glTF Transform ni ninguna otra herramienta fuera de Blender.
 - Los GLB no se han abierto en el visor de ES-0021; se comprobó leyendo su JSON y que las pistas NLA reproducen lo horneado (diferencia 0,0).
 - Las láminas son Workbench en gris: muestran forma y movimiento, no apariencia.
+
+## V2
+
+Segunda parte: el mismo rig reaplicado por script a la malla V2 de ES-0019 (`colibri_v2_heroe.glb`, `colibri_v2_movil.glb`). Todas las cifras salen de `medidas_rig_v2.json` (resumen que escribe `07_tabla_v2.py`); las de la V1, de `medidas_rig.json`. V1 y V2 son mallas, poses de reposo y ejes de ala distintos: se compara la misma prueba, no el mismo vértice.
+
+### Qué cambia en el rig
+
+Mismos 21 huesos y mismos nombres. Lo nuevo está en `rig_v2.py`:
+
+- **Piel que se bifurca.** El cuerpo es una sola piel con tentáculo y cola. La cola se separa cortando la piel por distancia al pico, con el corte más cercano al pico que deja tentáculo y cola en piezas distintas. La cadena del tentáculo empieza justo bajo esa horquilla.
+- **Cola.** Cuelga de `columna_01` (en la V1, de `columna_02`): en la V2 sale del lomo, por encima de la cintura.
+- **Cuello y cabeza por planos**, sin pesos de calor. El ave va encorvada y los hombros quedan a la altura de la nuca; la distancia a lo largo del cuerpo no los separa.
+- **Alas.** El hueso del hombro nace en el pivote que trae la malla y el aleteo gira sobre el eje +X de ese pivote. La parte del ala que entra bajo la piel (manguito) toma los pesos del cuerpo: 448 de 1 870 vértices en el ala izquierda del héroe, 337 del todo.
+- **Ventosas.** Los 16 aros del héroe son conchas dentro de la malla del cuerpo; cada aro va rígido con el punto de piel más cercano. El móvil no trae aros.
+- Se conservan las normales personalizadas del GLB de entrada. Están calculadas para la pose de reposo; no comprobé cómo se ven al deformar.
+
+### GLB con rig
+
+| Nivel | Triángulos | Vértices GPU | Huesos | Influencias máx. | Primitivas | Materiales | Entrada (bytes) | Con rig (bytes) |
+|---|---|---|---|---|---|---|---|---|
+| héroe | 29 690 | 17 151 | 21 | 4 | 4 | 2 | 731 036 | 1 127 160 |
+| móvil | 6 862 | 4 387 | 21 | 4 | 4 | 2 | 185 572 | 326 384 |
+
+Un skin, 3 mallas (`colibri_cuerpo` con dos primitivas, `colibri_ala_izq`, `colibri_ala_der`), materiales `mat_colibri` y `mat_tentaculo`, sin extensiones. Todas las primitivas llevan `JOINTS_0`, `WEIGHTS_0`, `NORMAL` y `TEXCOORD_0`; ningún vértice sin peso. Animaciones `reposo` (15 canales, 1 455 claves), `aleteo` (6, 54) y `avance` (16, 784), iguales en los dos niveles. Leído del JSON del GLB por `glb_leer.py`.
+
+El héroe sale con 6 triángulos menos que la entrada (29 696) y el móvil con 2 menos (6 864). No investigué cuáles; modelado ya avisaba de una cara de área cero en el ala izquierda del héroe.
+
+### (a) Ciclos adaptados
+
+Recorridos libres medidos con huesos y pesos finales (ángulos respecto al reposo):
+
+| Nivel | Alas, hombro | Tentáculo de perfil, por hueso | Tentáculo lateral, por hueso |
+|---|---|---|---|
+| héroe | −45° a +80° | −14° a +5° | −14° a +14° |
+| móvil | −45° a +100° | −2° a +5° | −6° a 0° |
+
+Modelado midió −40° a +80° en alas y −40° a +30° de curva total en el tentáculo, con pesos de prueba y sin huesos. En alas coincide. En el tentáculo no son la misma medida: aquí el giro es el mismo en cada uno de los 8 huesos.
+
+- **Aleteo: batido asimétrico.** Hombro de −35° a +65° respecto al reposo (recorrido 100°), el mismo en los dos niveles. Queda a 10° del choque por arriba y a 15° por abajo en el héroe (35° en el móvil). En la V1 iba de +4° a +104° sobre otro eje. Torsión 10° (en la V1, 20°): con 20° el borde de salida rozaba el lomo. Sigue a 3 Hz, 8 fotogramas.
+- **Reposo.** Mismo ciclo, con la onda del tentáculo al 60 % y el vaivén lateral al 20 %.
+- **Avance.** El tentáculo va 1° por hueso hacia atrás (en la V1, 4°), con la onda al 50 % y el lateral al 20 %. La flexión de columna y cola baja al 15 %: con la de la V1 el ala baja rozaba la cola.
+
+| Nivel | Ciclo | Fotogramas | Ala–cuerpo | Ala–ala | Cuerpo consigo (en reposo) | Cuerpo: aristas ±25 % | Manguito izq.: aristas ±25 % |
+|---|---|---|---|---|---|---|---|
+| héroe | reposo + aleteo | 96 | 0 | 0 | 4 (4) | 0 | 99 de 1 287 |
+| héroe | aleteo | 8 | 0 | 0 | — | 0 | 97 |
+| héroe | avance + aleteo | 48 | 0 | 0 | 4 (4) | 4 | 98 |
+| móvil | reposo + aleteo | 96 | 0 | 0 | 2 (1) | 0 | 17 de 304 |
+| móvil | aleteo | 8 | 0 | 0 | — | 0 | 17 |
+| móvil | avance + aleteo | 48 | 0 | 0 | 2 (1) | 1 | 17 |
+
+Las colisiones son pares de caras que se cruzan. «Cuerpo consigo» cuenta solo la piel, sin los aros de ventosa, y ya vale 4 (héroe) y 1 (móvil) con la malla en reposo. Control: con las alas subidas 70° y el tentáculo 14° por hueso hacia atrás, el héroe da 412 pares ala–ala y 234 del cuerpo consigo.
+
+Lámina `13-v2-ciclos.png`: cuatro fotogramas de cada ciclo.
+
+### (b) V1 frente a V2
+
+Pesos finales de cada una, héroe. Cada celda: arista más corta – más larga (1 = reposo) · aristas que cambian más de un 25 %.
+
+| Zona | Prueba | V1 | V2 |
+|---|---|---|---|
+| Hombro | ala bajada 100°, pieza del ala | 1,00 – 1,00 · 0 de 4 914 | 0,44 – 2,95 · 189 de 5 607 |
+| Hombro | ala bajada 80° (límite libre de la V2) | — | 0,40 – 2,63 · 159 de 5 607 |
+| Hombro | ala bajada 100°, arrastre del cuerpo | 0 de 7 140 | 0 de 33 312 |
+| Cuello | cuello 18° + cabeza 14° | 0,52 – 1,30 · 48 de 7 140 | 0,69 – 1,46 · 445 de 33 312 |
+| Tentáculo | −12° por hueso, base | 0,81 – 1,16 · 0 de 1 230 | 0,80 – 1,21 · 0 de 3 707 |
+| Tentáculo | −12° por hueso, todo el cuerpo | 0,76 – 1,22 · 0 | 0,78 – 1,28 · 5 |
+| Tentáculo | 12° laterales por hueso | 0,79 – 1,16 · 0 | 0,71 – 1,26 · 15 |
+
+- **Hombro.** En la V1 el ala era una pieza rígida que atravesaba el cuerpo: no se estiraba nada y se cruzaba con todo. En la V2 la unión queda cubierta y el cuerpo no se arrastra, pero el giro lo paga el manguito: 117 de sus 1 287 aristas fuera de ±25 % a 80°, hasta 2,46 veces su largo. El problema cambia de sitio; no desaparece.
+- **Cuello.** Menos aplastamiento (mínimo 0,69 frente a 0,52) y más estiramiento (máximo 1,46 frente a 1,30). En proporción, 1,3 % de las aristas del cuerpo frente a 0,7 %; todas caen en la zona de cuello y cabeza (445 de 12 783). No mejora.
+- **Tentáculo.** La base se deforma igual de bien que en la V1. Aparecen 5 y 15 aristas fuera de ±25 % repartidas por el cuerpo, que en la V1 eran 0.
+- El móvil sigue el mismo patrón (tabla completa en `medidas_rig_v2.json`, clave `comparacion`).
+
+Lámina `14-v1-frente-a-v2.png`: V1 arriba, V2 abajo; rojo = la arista cambia un 25 % o más.
+
+### (d) Qué sigue fallando en la V2
+
+Lámina `15-v2-fallos.png`, una toma por punto del 1 al 3.
+
+1. **Manguito del ala.** A 80° hacia abajo, 117 aristas fuera de ±25 % (0,40 – 2,46); a 40° hacia arriba, 89 (0,51 – 1,88). En los tres ciclos, 97 a 99. En la lámina 13 (avance f12 y f36) se ve un pliegue que asoma sobre el hombro (juicio propio a partir de la imagen). Suavizar el peso del manguito lo empeoró. Pide a la malla: anillos concéntricos alrededor del pivote en la zona que queda al aire, o que el manguito no se pliegue bajo la piel.
+2. **Cuello.** 445 aristas fuera de ±25 % con 32° de giro total. En el ciclo de avance son solo 4, porque el giro es menor. Los 5 anillos del cuello no bastan para ese giro con estos pesos.
+3. **Holgura entre tentáculo y cola.** El tentáculo solo admite 5° por hueso hacia atrás antes de cruzarse con la cola (60 pares a 6°); en la V1 eran 4°. Hacia delante sí hay recorrido en el héroe (−14°).
+4. **Móvil más justo que el héroe.** Su tentáculo solo tiene −2° a +5° de perfil y −6° a 0° de lateral. En los ciclos aparece 1 par de caras del cuerpo cruzadas por encima del reposo: 14 de 96 fotogramas en reposo y 2 de 48 en avance. No lo eliminé.
+5. **Alas.** Se tocan entre sí a partir de −50° (arriba) y, en el héroe, a partir de +85° (abajo, 5 pares). El batido cabe, con 10° y 15° de margen.
+6. **Pesos automáticos.** Siguen sin servir: con el ala a 80°, 1 129 aristas del cuerpo fuera de ±25 % y 4,6 % menos de volumen; 365 vértices del cuerpo con más de 4 influencias.
+7. **Ventosas.** Los aros van rígidos: su distancia a la piel cambia hasta 0,0038 u con ±12° por hueso (0,012 u con pesos automáticos).
+
+### Límites de la V2
+
+- Los GLB V2 no se han abierto en el visor ni han pasado por el validador de Khronos.
+- No volví a ejecutar el canal de la V1 (`01_rig.py`) tras tocar `rig_comun.py` y `rig_anim.py`. Los cambios conservan los valores por defecto de la V1, y la lámina 14 abre el `.blend` de la V1 con el código nuevo sin error.
+- Los ciclos se ajustaron hasta dar 0 choques de ala en los dos niveles; los factores (60 %, 50 %, 20 %, 15 %) son criterio propio, no una medida.
+- La pose de modelado más abierta sigue sin decidir (lo dice el traspaso de ES-0019); si cambia, hay que repetir recorridos y ciclos.

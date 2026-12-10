@@ -53,8 +53,10 @@ def limpiar():
             bloque.remove(x)
 
 
-def importar(ruta):
-    """Importa el GLB, identifica las piezas por nombre, las suelda y les da nombres estables."""
+def importar(ruta, normales=False):
+    """Importa el GLB, identifica las piezas por nombre, las suelda y les da nombres estables.
+
+    normales=True conserva las normales personalizadas del GLB (la V2 las trae fundidas en la unión ala-cuerpo)."""
     limpiar()
     bpy.ops.import_scene.gltf(filepath=ruta)
     piezas, cuenta = {}, {}
@@ -62,7 +64,7 @@ def importar(ruta):
         if ob.type != "MESH":
             continue
         for k in PIEZAS:
-            if ("_" + k + "_") in ob.name or ob.name.endswith("_" + k):
+            if ob.name == k or ("_" + k + "_") in ob.name or ob.name.endswith("_" + k):
                 piezas[k] = ob
     if "cuerpo" not in piezas:
         raise SystemExit("El GLB no trae una pieza con «cuerpo» en el nombre")
@@ -74,9 +76,10 @@ def importar(ruta):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
         bm.to_mesh(me)
         bm.free()
-        if "custom_normal" in me.attributes:
-            me.attributes.remove(me.attributes["custom_normal"])
-        me.shade_smooth()
+        if not normales:
+            if "custom_normal" in me.attributes:
+                me.attributes.remove(me.attributes["custom_normal"])
+            me.shade_smooth()
         ob.name = me.name = "colibri_" + k
         cuenta[k] = dict(vertices_glb=n0, vertices_soldados=len(me.vertices),
                          triangulos=sum(len(p.vertices) - 2 for p in me.polygons))
@@ -125,7 +128,7 @@ def geodesica(V, E, origen):
     return np.array(d)
 
 
-def linea_media(V, d, n=72):
+def linea_media(V, d, n=72, plano=True):
     """Centroides de bandas de igual distancia geodésica a la punta del tentáculo.
 
     Devuelve los puntos, su distancia geodésica media y su longitud de arco acumulada.
@@ -141,7 +144,8 @@ def linea_media(V, d, n=72):
     dm.append(float(d.max()))
     c = np.array(c)
     c[1:-1] = 0.25 * c[:-2] + 0.5 * c[1:-1] + 0.25 * c[2:]
-    c[:, 1] = 0.0                                   # el cuerpo es simétrico: la línea media vive en el plano y=0
+    if plano:
+        c[:, 1] = 0.0                               # cuerpo simétrico (V1): la línea media vive en el plano y=0
     s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
     return c, np.array(dm), s
 
@@ -249,11 +253,13 @@ def crear_esqueleto(G):
 def ejes(G, arm):
     """Por hueso: d (dirección) y h (perpendicular a d dentro del plano de perfil: girar sobre h mueve hacia ±Y)."""
     G["ejes"] = {}
+    eje = G.get("cfg", {}).get("eje_aleteo")        # V2: las alas baten alrededor del eje del pivote, no de h
     for b in arm.data.bones:
         d = (b.tail_local - b.head_local).normalized()
         h = Vector(Y).cross(d)
         h = h.normalized() if h.length > 1e-6 else Vector((1, 0, 0))
-        G["ejes"][b.name] = dict(d=tuple(d), h=tuple(h), largo=b.length, cabeza=tuple(b.head_local))
+        f = tuple(eje) if (eje and b.name.startswith("ala")) else tuple(h)
+        G["ejes"][b.name] = dict(d=tuple(d), h=tuple(h), f=f, largo=b.length, cabeza=tuple(b.head_local))
 
 
 # ---------- pesos ----------
@@ -579,8 +585,8 @@ class Medidor:
 def pose_alas(G, grados):
     """Las dos alas abiertas «grados» respecto al reposo, solo desde el hombro (negativo las cierra)."""
     e = G["ejes"]
-    return {"ala_izq_hombro": dict(rot=[(e["ala_izq_hombro"]["h"], rad(-grados))]),
-            "ala_der_hombro": dict(rot=[(e["ala_der_hombro"]["h"], rad(grados))])}
+    return {"ala_izq_hombro": dict(rot=[(e["ala_izq_hombro"]["f"], rad(-grados))]),
+            "ala_der_hombro": dict(rot=[(e["ala_der_hombro"]["f"], rad(grados))])}
 
 
 def pose_tentaculo(G, grados, lateral=False):
