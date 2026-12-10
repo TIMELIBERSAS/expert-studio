@@ -1,0 +1,5 @@
+# Validador de Khronos 2.0.0-dev.3.10 sobre los GLB de la V2 (lo ejecutó el orquestador, 2026-12-09)
+colibri_v2_heroe {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":6,"triangulos":29696,"vertices":17151,"drawCalls":4}
+colibri_v2_movil {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":6,"triangulos":6864,"vertices":4387,"drawCalls":4}
+colibri_v2_lejano {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":6,"triangulos":1680,"vertices":1084,"drawCalls":4}
+colibri_v2_heroe_cristal {"validador":"2.0.0-dev.3.10","errores":0,"advertencias":0,"info":2,"triangulos":26626,"vertices":15599,"drawCalls":2}
