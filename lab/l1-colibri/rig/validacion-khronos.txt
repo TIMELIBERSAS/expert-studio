@@ -1,3 +1,5 @@
 # Validador de Khronos 2.0.0-dev.3.10 (lo ejecutó el orquestador, 2026-12-09)
 colibri_rig_heroe.glb {"errores":0,"advertencias":5,"info":4,"triangulos":15800,"vertices":8209,"drawCalls":5}
 colibri_rig_movil.glb {"errores":0,"advertencias":5,"info":4,"triangulos":5896,"vertices":3137,"drawCalls":5}
+colibri_v2_rig_heroe.glb {"errores":0,"advertencias":3,"info":4,"triangulos":29690,"vertices":17151,"drawCalls":4}
+colibri_v2_rig_movil.glb {"errores":0,"advertencias":3,"info":4,"triangulos":6862,"vertices":4387,"drawCalls":4}
