@@ -1,0 +1,137 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:47:11.213Z",
+ "categoria": "sin pantalla, software",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab",
+  "pagina": "l2-relaciones/index.html?estudio=profundidad&t=4",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab/l2-relaciones/capturas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0.5
+  ],
+  "espera_ms": 400,
+  "etiqueta": "profundidad",
+  "gpu": false,
+  "medir": false,
+  "movimiento_reducido": false,
+  "medicion_ms": null
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "fabricante": "Google Inc. (Google)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 8192
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    39.34,
+    38.08,
+    24.24
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    39.66,
+    38.18,
+    24.42
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 1,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 3,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-relaciones/index.html?estudio=profundidad&t=4",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "profundidad-escritorio-p050.png",
+     "bytes": 160928,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 5503,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "fabricante": "Google Inc. (Google)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 8192
+   },
+   "duracion_ms": 7233,
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:41323/l2-relaciones/index.html?estudio=profundidad&t=4)",
+     "rendering: [.WebGL-0x2cbc001dc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:41323/l2-relaciones/index.html?estudio=profundidad&t=4)",
+     "rendering: [.WebGL-0x2cbc001dc400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:41323/l2-relaciones/index.html?estudio=profundidad&t=4)"
+    ]
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio 2 · relaciones</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../l1-colibri/visor/node_modules/three/build/three.module.js"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: dark; --fondo: #05070c; --texto: #dfe6f5; --tenue: #94a1bb; --linea: #1c2333; --foco: #9cc0ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); overflow: hidden;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #lienzo { position: fixed; inset: 0; }
+  #lienzo canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .capa { position: fixed; left: 0; right: 0; padding: 12px 16px; pointer-events: none; }
+  .capa > * { pointer-events: auto; }
+  .arriba { top: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .arriba h1 { font-size: 13px; font-weight: 600; margin: 0; letter-spacing: 0.02em; }
+  nav { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  nav a { color: var(--tenue); text-decoration: none; padding: 6px 0; }
+  nav a[aria-current="page"] { color: var(--texto); border-bottom: 1px solid var(--foco); }
+  nav a:hover { color: var(--texto); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .abajo { bottom: 0; display: grid; gap: 6px; max-width: 760px; }
+  #leyenda { margin: 0; color: var(--tenue); font-size: 12.5px; }
+  .mando { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .mando label { color: var(--tenue); }
+  .mando input[type=range] { flex: 1 1 180px; min-width: 120px; height: 28px; accent-color: #5f84e8; }
+  .mando output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: var(--texto); background: #0d1220; border: 1px solid var(--linea); border-radius: 6px;
+    padding: 6px 12px; min-height: 32px; cursor: pointer; }
+  button[disabled] { color: var(--tenue); cursor: default; }
+  #medidas { margin: 0; color: var(--tenue); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .rotulo { position: fixed; left: 0; top: 0; color: var(--tenue); font-size: 12px; letter-spacing: 0.04em;
+    pointer-events: none; white-space: nowrap; will-change: transform; }
+  #aviso { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+  #aviso[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="lienzo" role="img" aria-label="Escena tridimensional oscura: filamentos azules y partículas tenues unen volúmenes suspendidos."></div>
+
+<header class="capa arriba">
+  <h1>Laboratorio 2 · relaciones</h1>
+  <nav id="estudios" aria-label="Estudios"></nav>
+</header>
+
+<div id="rotulos" aria-hidden="true"></div>
+
+<footer class="capa abajo">
+  <p id="leyenda"></p>
+  <div class="mando">
+    <label for="c-progreso">Progreso</label>
+    <input id="c-progreso" type="range" min="0" max="1" step="0.001" value="0">
+    <output id="o-progreso" for="c-progreso">0,00</output>
+    <button type="button" id="b-pausa" aria-pressed="false">Pausar</button>
+  </div>
+  <p id="medidas" role="status"></p>
+</footer>
+
+<p id="aviso" hidden></p>
+<noscript><p style="padding:24px">Sin JavaScript no hay escena. Es un estudio de laboratorio; no hay contenido que perder.</p></noscript>
+
+<script type="module" src="principal.js"></script>
+</body>
+</html>
