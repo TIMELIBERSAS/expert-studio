@@ -1,0 +1,342 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:50:23.137Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0030-l2-mundo-operis/lab",
+  "pagina": "l2-mundos/operis/index.html?ui=0&calidad=bajo",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0030-l2-mundo-operis/lab/l2-mundos/operis/medidas",
+  "perfiles": [
+   "movil"
+  ],
+  "pasos": [
+   0.5,
+   1
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "reducido",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": true,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    40.98,
+    40.24,
+    27.59
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    37.37,
+    39.5,
+    27.55
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 2,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l2-mundos/operis/index.html?ui=0&calidad=bajo",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "reducido-movil-p050.png",
+     "bytes": 756251,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 180,
+      "cuadros_por_segundo": 59.67,
+      "cuadro_ms": {
+       "media": 16.76,
+       "p95": 16.8,
+       "max": 33.3
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0030",
+      "vista": "mundo",
+      "calidad": "bajo",
+      "progreso": 0.5,
+      "movimiento_reducido": true,
+      "relacion_de_pixeles": 1.5,
+      "lienzo_px": [
+       585,
+       1266
+      ],
+      "antialias": false,
+      "dibujado": {
+       "triangulos": 13954,
+       "puntos": 580,
+       "lineas": 0,
+       "llamadas": 4
+      },
+      "memoria_gpu": {
+       "geometrias": 4,
+       "texturas": 0
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 2.11,
+       "p95": 6.4
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "bajo",
+       "filamentos": 64,
+       "muestras_por_filamento": 110,
+       "triangulos": 13954,
+       "vertices": 14084,
+       "puntos": 580,
+       "llamadas_de_dibujo": 4,
+       "texturas": 0,
+       "semilla": 30
+      },
+      "anclajes": [
+       {
+        "id": "origen",
+        "posicion": [
+         -9.4,
+         0.3,
+         0
+        ]
+       },
+       {
+        "id": "suspension",
+        "posicion": [
+         7.4,
+         -0.399,
+         2.323
+        ]
+       },
+       {
+        "id": "salida-alta",
+        "posicion": [
+         9.3,
+         3.926,
+         0.973
+        ]
+       },
+       {
+        "id": "salida-baja",
+        "posicion": [
+         9.3,
+         -3.388,
+         -1.265
+        ]
+       },
+       {
+        "id": "fin",
+        "posicion": [
+         9.3,
+         0,
+         0
+        ]
+       }
+      ],
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal, no el tiempo de GPU."
+     },
+     "carga_del_sistema": [
+      39.84,
+      40.02,
+      27.65
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "reducido-movil-p100.png",
+     "bytes": 1078464,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 178,
+      "cuadros_por_segundo": 59.34,
+      "cuadro_ms": {
+       "media": 16.85,
+       "p95": 16.7,
+       "max": 33.3
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0030",
+      "vista": "mundo",
+      "calidad": "bajo",
+      "progreso": 1,
+      "movimiento_reducido": true,
+      "relacion_de_pixeles": 1.5,
+      "lienzo_px": [
+       585,
+       1266
+      ],
+      "antialias": false,
+      "dibujado": {
+       "triangulos": 13954,
+       "puntos": 580,
+       "lineas": 0,
+       "llamadas": 4
+      },
+      "memoria_gpu": {
+       "geometrias": 4,
+       "texturas": 0
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 1.32,
+       "p95": 3.9
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "bajo",
+       "filamentos": 64,
+       "muestras_por_filamento": 110,
+       "triangulos": 13954,
+       "vertices": 14084,
+       "puntos": 580,
+       "llamadas_de_dibujo": 4,
+       "texturas": 0,
+       "semilla": 30
+      },
+      "anclajes": [
+       {
+        "id": "origen",
+        "posicion": [
+         -9.4,
+         0.3,
+         0
+        ]
+       },
+       {
+        "id": "suspension",
+        "posicion": [
+         7.4,
+         -0.399,
+         2.323
+        ]
+       },
+       {
+        "id": "salida-alta",
+        "posicion": [
+         9.3,
+         3.926,
+         0.973
+        ]
+       },
+       {
+        "id": "salida-baja",
+        "posicion": [
+         9.3,
+         -3.388,
+         -1.265
+        ]
+       },
+       {
+        "id": "fin",
+        "posicion": [
+         9.3,
+         0,
+         0
+        ]
+       }
+      ],
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal, no el tiempo de GPU."
+     },
+     "carga_del_sistema": [
+      37.37,
+      39.5,
+      27.55
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 2879,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 14042,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

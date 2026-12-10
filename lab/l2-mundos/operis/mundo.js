@@ -11,9 +11,10 @@
 export const SEMILLA = 30;
 
 const NIVELES = {
-  alto: { columnas: 42, muestras: 220, motas: 1400 },
-  medio: { columnas: 28, muestras: 160, motas: 700 },
-  bajo: { columnas: 16, muestras: 110, motas: 260 },
+  // Con menos filamentos hay menos luz: cada nivel compensa con brillo y con un grosor mínimo mayor.
+  alto: { columnas: 42, muestras: 220, motas: 1400, brillo: 1.0, pxMin: 1.6 },
+  medio: { columnas: 28, muestras: 160, motas: 700, brillo: 1.15, pxMin: 1.7 },
+  bajo: { columnas: 16, muestras: 110, motas: 260, brillo: 1.45, pxMin: 2.0 },
 };
 
 // ───────────────────────────── gramática del espacio ─────────────────────────────
@@ -379,7 +380,7 @@ export function crearMundo({ THREE, calidad = 'alto', movimientoReducido } = {})
     uRevelado: { value: 1 },
     uDetalle: { value: 1 },
     uNiebla: { value: 0 },
-    uBrillo: { value: 1 },
+    uBrillo: { value: nivel.brillo },
   };
   const material = (vertexShader, fragmentShader, propios) => {
     const m = new THREE.ShaderMaterial({
@@ -441,7 +442,7 @@ export function crearMundo({ THREE, calidad = 'alto', movimientoReducido } = {})
   liberables.push(geoFil);
   const mallaFil = new THREE.Mesh(geoFil, material(VERT_FILAMENTO, FRAG_FILAMENTO, {
     uAncho: { value: 0.014 },
-    uPx: { value: new THREE.Vector2(1.6, 4.5) },
+    uPx: { value: new THREE.Vector2(nivel.pxMin, 4.5) },
   }));
   mallaFil.name = 'filamentos';
   mallaFil.renderOrder = 1;

@@ -10,6 +10,11 @@
 //   window.__irA(p)           lleva la página al paso p (0…1); puede devolver una promesa
 //   window.__medidas          objeto JSON libre que se copia al informe (con --medir)
 //
+// Qué escribe: solo PNG y JSON en --salida, que debe estar DENTRO de --raiz (si no, código 2).
+// Además crea un perfil temporal del navegador en el directorio temporal del sistema
+// (capturar-chromium-*), a propósito fuera del repositorio para que nunca se versione; se borra
+// al terminar, también si falla o llega una señal.
+//
 // IMPORTANTE: nada de lo que mide este guion es un equipo real ni un móvil real.
 
 import { spawn } from 'node:child_process';
@@ -20,6 +25,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 const CHROMIUM = '/usr/bin/chromium';
+// --con-pantalla: Google Chrome con ventana visible en la sesión gráfica de este equipo (perfil temporal).
+const CHROME_CON_PANTALLA = '/usr/bin/google-chrome';
 const TOPE_LISTO_MS = 20000;
 const MEDICION_MS = 3000;
 const NOTA_EQUIPO = 'Nada de lo que mide este guion es un equipo real ni un móvil real';
@@ -66,6 +73,7 @@ Opciones:
   --medir                       mide 3 s por paso con requestAnimationFrame y lee window.__medidas
   --movimiento-reducido         emula prefers-reduced-motion: reduce
   --chromium-arg=--bandera      bandera extra para Chromium (repetible)
+  --con-pantalla                Google Chrome con ventana visible en este equipo (única categoría «equipo real», y solo el perfil escritorio)
   --sin-sandbox                 lanza Chromium con --no-sandbox
   --help, -h                    muestra esta ayuda y sale
 
@@ -78,7 +86,7 @@ Código de salida: 0 bien · 1 errores de consola, excepciones o peticiones exte
 ${NOTA_EQUIPO}.`;
 
 const CON_VALOR = ['raiz', 'pagina', 'salida', 'perfiles', 'pasos', 'espera-ms', 'etiqueta'];
-const SIN_VALOR = ['gpu', 'medir', 'movimiento-reducido', 'sin-sandbox', 'help'];
+const SIN_VALOR = ['con-pantalla', 'gpu', 'medir', 'movimiento-reducido', 'sin-sandbox', 'help'];
 
 /** Una opción desconocida o sin su valor es un error: nunca se lanza una captura por un despiste. */
 function validarArgumentos() {
@@ -200,7 +208,7 @@ const limpiezas = new Set();
 async function lanzarChromium() {
   const perfil = await fs.mkdtemp(path.join(os.tmpdir(), 'capturar-chromium-'));
   const argumentos = [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`,
+    ...(tiene('con-pantalla') ? ['--window-size=1500,1000', '--window-position=40,40'] : ['--headless=new']), '--remote-debugging-port=0', `--user-data-dir=${perfil}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync',
     '--disable-background-networking', '--disable-component-update', '--disable-default-apps',
     '--no-pings', '--mute-audio', '--hide-scrollbars',
@@ -212,7 +220,7 @@ async function lanzarChromium() {
     ...args.filter((a) => a.startsWith('--chromium-arg=')).map((a) => a.slice('--chromium-arg='.length)),
     'about:blank',
   ];
-  const proceso = spawn(CHROMIUM, argumentos, { stdio: ['ignore', 'ignore', 'pipe'] });
+  const proceso = spawn(tiene('con-pantalla') ? CHROME_CON_PANTALLA : CHROMIUM, argumentos, { stdio: ['ignore', 'ignore', 'pipe'] });
   const salio = new Promise((r) => {
     proceso.once('exit', r);
     proceso.once('error', r); // el binario no existe o no se pudo lanzar
@@ -469,6 +477,15 @@ async function principal() {
   if (!infoRaiz?.isDirectory()) { console.error(`--raiz no es una carpeta: ${opciones.raiz}`); process.exitCode = 2; return; }
   const ficheroPagina = path.join(opciones.raiz, decodeURIComponent(opciones.pagina.split(/[?#]/)[0]) || 'index.html');
   if (!(await fs.stat(ficheroPagina).catch(() => null))) { console.error(`--pagina no existe dentro de la raíz: ${ficheroPagina}`); process.exitCode = 2; return; }
+  {
+    // La salida no puede caer fuera de la raíz servida: se compara la ruta real del ancestro existente.
+    const raizReal = await fs.realpath(opciones.raiz);
+    let anc = opciones.salida;
+    for (;;) { try { await fs.access(anc); break; } catch { const sup = path.dirname(anc); if (sup === anc) break; anc = sup; } }
+    const real = path.join(await fs.realpath(anc), path.relative(anc, opciones.salida));
+    const rel = path.relative(raizReal, real);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) { console.error(`--salida debe estar dentro de --raiz (${raizReal}): ${opciones.salida}`); process.exit(2); }
+  }
   await fs.mkdir(opciones.salida, { recursive: true });
 
   const cargaInicial = carga();
@@ -498,8 +515,8 @@ async function principal() {
   const informe = {
     herramienta: 'capturar.mjs',
     fecha: new Date().toISOString(),
-    categoria: webgl?.renderizador ? (software ? 'sin pantalla, software' : 'sin pantalla, GPU física') : 'sin pantalla, renderizador WebGL desconocido',
-    equipo_real: false,
+    categoria: tiene('con-pantalla') ? (software ? 'con pantalla, software' : 'con pantalla, GPU física (escritorio real; el perfil movil sigue siendo emulación)') : (webgl?.renderizador ? (software ? 'sin pantalla, software' : 'sin pantalla, GPU física') : 'sin pantalla, renderizador WebGL desconocido'),
+    equipo_real: tiene('con-pantalla') && !software ? 'solo el perfil escritorio, en este equipo' : false,
     nota: NOTA_EQUIPO,
     notas: [
       'Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.',
