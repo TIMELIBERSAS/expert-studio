@@ -8,7 +8,7 @@ Escritor: `modeling-artist` (Claude Fable 5.2). 2026-12-09. Rama `feat/ES-0019-l
 |---|---|---|
 | 1. Raíz del ala áspera (mancha en el visor) | **Causa:** la raíz enterrada se plegaba a 0,5 u bajo la piel del cuerpo; quedaban 239 y 237 caras por ala casi apoyadas en la piel (78 y 79 con la normal al revés) y 2 y 1 caras de área nula: dos superficies casi coincidentes que se pelean en pantalla con cualquier material. **Ahora** el ala atraviesa la piel sin plegarse y se ensancha en un acuerdo antes de entrar; queda 1 cara casi paralela por ala y 0 nulas | Corregido en la malla y en las láminas 03 y 04. **No lo he visto en el visor web** |
 | 2. Hombro y cuello se deforman peor que en la V1 | Hombro rehecho: raíz delgada, filas densas en la zona que se dobla, bisagra a lo largo de la cuerda de la raíz y en el centro de esa zona. Cuello: la malla no cambia; se proponen dos articulaciones | Hombro: mejora medida, no llega a cero a 80°. **Cuello: no resuelto** |
-| 3. Cristal «cerrado» que no lo era | Reproducida la medida de lookdev (15 abiertas, 7 de no variedad al soldar). El cristal se suelda y triangula antes de exportar | Cerrado si se importa y se suelda entre 0,000001 y 0,0001; ver condiciones abajo |
+| 3. Cristal «cerrado» que no lo era | Reproducida la medida de lookdev (15 abiertas, 7 de no variedad al soldar). El cristal se suelda y triangula antes de exportar | Cerrado al importar y soldar a 0,000001, 0,00001 y 0,0001 (las tres distancias ensayadas); ver condiciones abajo |
 | 4. Muescas sin demostrar | Lámina 12 nueva, V1 y V2 de cerca con luz rasante | Hecho |
 | 5 a 9. Documento | Corregido aquí y en `presupuestos-v2.md` | Hecho |
 
@@ -104,7 +104,7 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-modelado --
 
 | Pedido | Estado |
 |---|---|
-| lookdev: cada pieza cerrada | 0 abiertas y 0 de no variedad en Blender; y 0 y 0 importando el GLB y soldando entre 0,000001 y 0,0001. Sin soldar, ningún GLB es cerrado (costuras de UV y normales) |
+| lookdev: cada pieza cerrada | 0 abiertas y 0 de no variedad en Blender; y 0 y 0 importando el GLB y soldando a 0,000001, 0,00001 y 0,0001 (tres valores ensayados). Sin soldar, ningún GLB es cerrado (costuras de UV y normales) |
 | lookdev: sin caras internas a través de vidrio | Solo en `colibri_v2_heroe_cristal.glb` (un volumen, no animable). En el héroe la raíz del ala sigue dentro del cuerpo |
 | lookdev: material propio en el tentáculo | Ranura `mat_tentaculo` |
 | visor: mancha clara en la raíz del ala | Causa corregida; **falta verla en el visor** |
