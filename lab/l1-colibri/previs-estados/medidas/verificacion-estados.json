@@ -1,0 +1,729 @@
+{
+ "id": "ES-0022",
+ "glb": {
+  "peor_camara": {
+   "pos": 7.290444010214962e-05,
+   "dir": 0.0014927098720820145,
+   "lente": 4.8382568358817934e-05
+  },
+  "animaciones": [
+   {
+    "nombre": "Scene",
+    "canales": 144
+   }
+  ],
+  "nodos": 50,
+  "mallas": 23,
+  "bytes": 1037064
+ },
+ "tolerancias": {
+  "posicion_m": 0.002,
+  "direccion_grados": 0.02,
+  "lente_grados": 0.01,
+  "caja": 0.01,
+  "centro": 0.03,
+  "margen": 0.96
+ },
+ "comprobaciones": [
+  {
+   "seccion": "A",
+   "comprobacion": "cabecera",
+   "bien": true,
+   "detalle": "glTF 2, 1037064 bytes"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "cámaras",
+   "bien": true,
+   "detalle": "2 cámaras: ['CAM_estados_H', 'CAM_estados_V']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "proporción y campo de CAM_estados_H",
+   "bien": true,
+   "detalle": "aspectRatio 1.7778 (previsto 1.7778); yfov 22.8952° (fotograma 0: 22.8952°)"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "proporción y campo de CAM_estados_V",
+   "bien": true,
+   "detalle": "aspectRatio 0.5625 (previsto 0.5625); yfov 39.5978° (fotograma 0: 39.5978°)"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "animaciones",
+   "bien": true,
+   "detalle": "1 animación(es): ['Scene (144 canales)']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "nodos animados",
+   "bien": true,
+   "detalle": "48 nodos con canal, incluidos los 17 pedidos"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "duración y muestreo",
+   "bien": true,
+   "detalle": "385 muestras, de 0.0000 a 16.0000 s"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "piel",
+   "bien": true,
+   "detalle": "1 piel(es), [10] huesos, mallas: ['colibri_cuerpo', 'colibri_ventosas']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "marcadores",
+   "bien": true,
+   "detalle": "9 marcadores con su fotograma en extras"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "cámara del GLB en los fotogramas clave",
+   "bien": true,
+   "detalle": "peor desvío: posición 0.0001 m (tol 0.002), dirección 0.0015° (tol 0.02), lente 0.0000° (tol 0.01)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "reimportación",
+   "bien": true,
+   "detalle": "mallas del colibrí: ['colibri_ala_der', 'colibri_ala_izq', 'colibri_cola', 'colibri_cuerpo', 'colibri_ventosas']"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 inicio (f 0)",
+   "bien": true,
+   "detalle": "centro (-0.300, -0.040) previsto (-0.30, -0.04); alto 0.430 previsto 0.35-0.62; borde 0.542; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 decisivo (f 84)",
+   "bien": true,
+   "detalle": "centro (-0.330, -0.000) previsto (-0.33, 0.00); alto 0.541 previsto 0.35-0.62; borde 0.636; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 final (f 119)",
+   "bien": true,
+   "detalle": "centro (-0.330, -0.000) previsto (-0.33, 0.00); alto 0.551 previsto 0.35-0.62; borde 0.633; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 inicio (f 120)",
+   "bien": true,
+   "detalle": "centro (-0.330, 0.000) previsto (-0.33, 0.00); alto 0.551 previsto 0.22-0.62; borde 0.633; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 decisivo (f 157)",
+   "bien": true,
+   "detalle": "centro (-0.280, -0.100) previsto (-0.28, -0.10); alto 0.472 previsto 0.22-0.62; borde 0.702; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 final (f 203)",
+   "bien": true,
+   "detalle": "centro (-0.220, -0.140) previsto (-0.22, -0.14); alto 0.345 previsto 0.22-0.62; borde 0.653; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 inicio (f 204): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 8.9 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 inicio (f 204)",
+   "bien": true,
+   "detalle": "centro (-0.220, -0.140) previsto (-0.22, -0.14); alto 0.372 previsto 0.22-0.60; borde 0.653; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 decisivo (f 276): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 7.1 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 decisivo (f 276)",
+   "bien": true,
+   "detalle": "centro (-0.250, -0.020) previsto (-0.25, -0.02); alto 0.297 previsto 0.22-0.60; borde 0.519; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 final (f 384): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 10.6 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 final (f 384)",
+   "bien": true,
+   "detalle": "centro (-0.380, -0.120) previsto (-0.38, -0.12); alto 0.460 previsto 0.22-0.60; borde 0.645; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 inicio (f 0)",
+   "bien": true,
+   "detalle": "centro (-0.000, -0.120) previsto (0.00, -0.12); alto 0.297 previsto 0.22-0.45; borde 0.515; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 decisivo (f 84)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.383 previsto 0.22-0.45; borde 0.711; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 final (f 119)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.382 previsto 0.22-0.45; borde 0.683; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 inicio (f 120)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.382 previsto 0.12-0.45; borde 0.683; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 decisivo (f 157)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.200) previsto (-0.04, -0.20); alto 0.259 previsto 0.12-0.45; borde 0.568; dif. con la construcción 0.0001"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 final (f 203)",
+   "bien": true,
+   "detalle": "centro (-0.160, -0.239) previsto (-0.16, -0.24); alto 0.161 previsto 0.12-0.45; borde 0.529; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 inicio (f 204): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 6.5 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 inicio (f 204)",
+   "bien": true,
+   "detalle": "centro (-0.160, -0.240) previsto (-0.16, -0.24); alto 0.185 previsto 0.12-0.40; borde 0.531; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 decisivo (f 276): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 6.7 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 decisivo (f 276)",
+   "bien": true,
+   "detalle": "centro (-0.160, -0.260) previsto (-0.16, -0.26); alto 0.167 previsto 0.12-0.40; borde 0.619; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 final (f 384): tamaño",
+   "bien": true,
+   "detalle": "la caja del colibrí ocupa 9.5 % del encuadre (mínimo 6 %)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 final (f 384)",
+   "bien": true,
+   "detalle": "centro (-0.280, -0.360) previsto (-0.28, -0.36); alto 0.251 previsto 0.12-0.40; borde 0.721; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E1, fotogramas 0-119",
+   "bien": true,
+   "detalle": "alto 0.430-0.551 (previsto 0.35-0.62); borde máximo 0.638 en f 93 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E2, fotogramas 120-203",
+   "bien": true,
+   "detalle": "alto 0.337-0.569 (previsto 0.22-0.62); borde máximo 0.713 en f 159 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E3, fotogramas 204-384",
+   "bien": true,
+   "detalle": "alto 0.288-0.495 (previsto 0.22-0.60); borde máximo 0.653 en f 204 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E3: la cámara viaja",
+   "bien": true,
+   "detalle": "cámara 11.94 m, colibrí 9.96 m; distancia entre ambos 4.0-4.3 m; acimut -28° a -24°"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9: el mundo 2 asoma antes del final y acaba entero",
+   "bien": true,
+   "detalle": "asoma en f 127, entero desde f 149; caja final [-0.0325, 0.346, -0.224, 0.5826]"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9: el mundo 2 nunca queda cortado en E3",
+   "bien": true,
+   "detalle": "cortado por un borde en 22 fotogramas (f 127 a f 148); en E3: []"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E1, fotogramas 0-119",
+   "bien": true,
+   "detalle": "alto 0.297-0.383 (previsto 0.22-0.45); borde máximo 0.712 en f 82 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E2, fotogramas 120-203",
+   "bien": true,
+   "detalle": "alto 0.158-0.382 (previsto 0.12-0.45); borde máximo 0.683 en f 120 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E3, fotogramas 204-384",
+   "bien": true,
+   "detalle": "alto 0.154-0.269 (previsto 0.12-0.40); borde máximo 0.752 en f 379 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E3: la cámara viaja",
+   "bien": true,
+   "detalle": "cámara 11.17 m, colibrí 9.96 m; distancia entre ambos 3.6-4.0 m; acimut -33° a -24°"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16: el mundo 2 asoma antes del final y acaba entero",
+   "bien": true,
+   "detalle": "asoma en f 180, entero desde f 197; caja final [0.0354, 0.6441, -0.3069, 0.1009]"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16: el mundo 2 nunca queda cortado en E3",
+   "bien": true,
+   "detalle": "cortado por un borde en 17 fotogramas (f 180 a f 196); en E3: []"
+  }
+ ],
+ "fotogramas_clave": [
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "inicio",
+   "fotograma": 0,
+   "caja": {
+    "xmin": -0.5421,
+    "xmax": -0.0823,
+    "ymin": -0.4674,
+    "ymax": 0.3928
+   },
+   "alto": 0.4301,
+   "area": 0.0989,
+   "ancho": 0.2299,
+   "centro": [
+    -0.3,
+    -0.04
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5421,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "decisivo",
+   "fotograma": 84,
+   "caja": {
+    "xmin": -0.636,
+    "xmax": -0.0434,
+    "ymin": -0.5461,
+    "ymax": 0.5352
+   },
+   "alto": 0.5407,
+   "area": 0.1602,
+   "ancho": 0.2963,
+   "centro": [
+    -0.33,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 2e-05,
+   "borde": 0.636,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "final",
+   "fotograma": 119,
+   "caja": {
+    "xmin": -0.6332,
+    "xmax": -0.0356,
+    "ymin": -0.5351,
+    "ymax": 0.5666
+   },
+   "alto": 0.5509,
+   "area": 0.1646,
+   "ancho": 0.2988,
+   "centro": [
+    -0.33,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.6332,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "inicio",
+   "fotograma": 120,
+   "caja": {
+    "xmin": -0.6332,
+    "xmax": -0.0357,
+    "ymin": -0.5357,
+    "ymax": 0.5666
+   },
+   "alto": 0.5511,
+   "area": 0.1646,
+   "ancho": 0.2987,
+   "centro": [
+    -0.33,
+    0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 3e-05,
+   "borde": 0.6332,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "decisivo",
+   "fotograma": 157,
+   "caja": {
+    "xmin": -0.6316,
+    "xmax": -0.0207,
+    "ymin": -0.7016,
+    "ymax": 0.243
+   },
+   "alto": 0.4723,
+   "area": 0.1443,
+   "ancho": 0.3054,
+   "centro": [
+    -0.28,
+    -0.1
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.7016,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "final",
+   "fotograma": 203,
+   "caja": {
+    "xmin": -0.4626,
+    "xmax": 0.0321,
+    "ymin": -0.6532,
+    "ymax": 0.036
+   },
+   "alto": 0.3446,
+   "area": 0.0853,
+   "ancho": 0.2474,
+   "centro": [
+    -0.2201,
+    -0.14
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6532,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "inicio",
+   "fotograma": 204,
+   "caja": {
+    "xmin": -0.489,
+    "xmax": -0.0088,
+    "ymin": -0.6527,
+    "ymax": 0.0911
+   },
+   "alto": 0.3719,
+   "area": 0.0893,
+   "ancho": 0.2401,
+   "centro": [
+    -0.22,
+    -0.14
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 3e-05,
+   "borde": 0.6527,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "decisivo",
+   "fotograma": 276,
+   "caja": {
+    "xmin": -0.5192,
+    "xmax": -0.0436,
+    "ymin": -0.4793,
+    "ymax": 0.1156
+   },
+   "alto": 0.2974,
+   "area": 0.0707,
+   "ancho": 0.2378,
+   "centro": [
+    -0.25,
+    -0.02
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5192,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "final",
+   "fotograma": 384,
+   "caja": {
+    "xmin": -0.6446,
+    "xmax": -0.1825,
+    "ymin": -0.6026,
+    "ymax": 0.3177
+   },
+   "alto": 0.4602,
+   "area": 0.1063,
+   "ancho": 0.231,
+   "centro": [
+    -0.38,
+    -0.12
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6446,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "inicio",
+   "fotograma": 0,
+   "caja": {
+    "xmin": -0.5154,
+    "xmax": 0.4832,
+    "ymin": -0.4165,
+    "ymax": 0.1775
+   },
+   "alto": 0.297,
+   "area": 0.1483,
+   "ancho": 0.4993,
+   "centro": [
+    -0.0,
+    -0.12
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5154,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "decisivo",
+   "fotograma": 84,
+   "caja": {
+    "xmin": -0.7113,
+    "xmax": 0.6043,
+    "ymin": -0.539,
+    "ymax": 0.2275
+   },
+   "alto": 0.3832,
+   "area": 0.2521,
+   "ancho": 0.6578,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.7113,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "final",
+   "fotograma": 119,
+   "caja": {
+    "xmin": -0.6833,
+    "xmax": 0.6033,
+    "ymin": -0.5221,
+    "ymax": 0.2416
+   },
+   "alto": 0.3819,
+   "area": 0.2457,
+   "ancho": 0.6433,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 3e-05,
+   "borde": 0.6833,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "inicio",
+   "fotograma": 120,
+   "caja": {
+    "xmin": -0.6831,
+    "xmax": 0.603,
+    "ymin": -0.5225,
+    "ymax": 0.2416
+   },
+   "alto": 0.3821,
+   "area": 0.2457,
+   "ancho": 0.6431,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6831,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "decisivo",
+   "fotograma": 157,
+   "caja": {
+    "xmin": -0.5682,
+    "xmax": 0.4358,
+    "ymin": -0.5124,
+    "ymax": 0.0051
+   },
+   "alto": 0.2587,
+   "area": 0.1299,
+   "ancho": 0.502,
+   "centro": [
+    -0.04,
+    -0.2
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5682,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "final",
+   "fotograma": 203,
+   "caja": {
+    "xmin": -0.5293,
+    "xmax": 0.1783,
+    "ymin": -0.4738,
+    "ymax": -0.1509
+   },
+   "alto": 0.1614,
+   "area": 0.0571,
+   "ancho": 0.3538,
+   "centro": [
+    -0.1598,
+    -0.2394
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5293,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "inicio",
+   "fotograma": 204,
+   "caja": {
+    "xmin": -0.5312,
+    "xmax": 0.1681,
+    "ymin": -0.4745,
+    "ymax": -0.104
+   },
+   "alto": 0.1853,
+   "area": 0.0648,
+   "ancho": 0.3497,
+   "centro": [
+    -0.16,
+    -0.24
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5312,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "decisivo",
+   "fotograma": 276,
+   "caja": {
+    "xmin": -0.6194,
+    "xmax": 0.1837,
+    "ymin": -0.5173,
+    "ymax": -0.1827
+   },
+   "alto": 0.1673,
+   "area": 0.0672,
+   "ancho": 0.4016,
+   "centro": [
+    -0.16,
+    -0.26
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6194,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "final",
+   "fotograma": 384,
+   "caja": {
+    "xmin": -0.7208,
+    "xmax": 0.0379,
+    "ymin": -0.6303,
+    "ymax": -0.1292
+   },
+   "alto": 0.2506,
+   "area": 0.0951,
+   "ancho": 0.3794,
+   "centro": [
+    -0.28,
+    -0.36
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.7208,
+   "bien": true
+  }
+ ],
+ "bien": 47,
+ "fallos": 0
+}

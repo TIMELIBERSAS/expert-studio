@@ -1,0 +1,2 @@
+# Validador de Khronos sobre estados.glb de la ronda 4 (1037064 bytes; lo ejecutó el orquestador, 2026-12-09)
+{"validador":"2.0.0-dev.3.10","errores":0,"advertencias":2,"info":26,"triangulos":16294,"vertices":9053,"drawCalls":23}

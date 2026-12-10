@@ -1,0 +1,25 @@
+{
+ "id": "ES-0022",
+ "fps": 24,
+ "fotogramas": 385,
+ "duracion_s": 16.0,
+ "nota": "bytes leídos del archivo al terminar el montaje de cualquiera de los dos formatos; si la escena cambia hay que volver a montar los dos",
+ "animaticas": {
+  "16x9": {
+   "archivo": "estados-16x9.mp4",
+   "bytes": 718202,
+   "resolucion": [
+    640,
+    360
+   ]
+  },
+  "9x16": {
+   "archivo": "estados-9x16.mp4",
+   "bytes": 650863,
+   "resolucion": [
+    360,
+    640
+   ]
+  }
+ }
+}
