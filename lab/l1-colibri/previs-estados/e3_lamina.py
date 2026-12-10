@@ -3,7 +3,8 @@
     blender -b -t 4 --factory-startup --offline-mode --python-exit-code 1 -P /work/previs/e3_lamina.py
 
 No necesita estados.blend: dibuja desde estados_comun.py. Escribe /work/out/claves/trayectoria.png (640 x 632).
-Planta: el colibrí sale hacia arriba (+X) y vira a su derecha; la horizontal es -Y. Alzado: misma horizontal.
+Planta: el colibrí sale hacia arriba (+X) y vira a su izquierda (+Y, a la izquierda de la lámina); la horizontal
+es -Y. Alzado: misma horizontal. En gris, el mundo 1, los umbrales e hitos del trayecto y el mundo 2.
 """
 import os
 import sys
@@ -19,7 +20,7 @@ import estados_comun as C  # noqa: E402
 SALIDA = "/work/out/claves"
 ANCHO, ALTO_PLANTA, ALTO_ALZADO, SEP = 640, 470, 160, 2
 ESCALA = 30.0                                  # unidades de escena a lo ancho de la lámina
-CENTRO_PLANTA = (5.6, -11.2)                   # (x, y) de escena en el centro de la planta
+CENTRO_PLANTA = (6.6, 7.5)                 # (x, y) de escena en el centro de la planta
 FONDO = (0.93, 0.93, 0.92)
 AZUL = (0.10, 0.24, 0.85, 1)
 TINTA = (0.12, 0.12, 0.13, 1)
@@ -142,22 +143,21 @@ def principal():
     def en_alzado(texto, y, z, color=TINTA, tam=0.62):
         rotulo(texto, (-30.0, y, z), M_ALZADO, color, solo_alzado, tam)
 
-    en_planta("PLANTA", 15.5, 3.2, TINTA, 0.8)
-    en_planta("colibri", 14.4, 3.2, AZUL)
-    en_planta("camara 16:9", 13.5, 3.2, TINTA)
-    en_planta("camara 9:16", 12.6, 3.2, OCRE)
-    en_planta("cubo = camara en cada hito; linea fina = mira al colibri", 11.7, 3.2, TINTA, 0.48)
-    en_planta("mundo 1", -1.9, 1.3, TINTA, 0.55)
-    en_planta("E1 reposo f0-120", 1.0, 2.9, AZUL, 0.5)
-    fin = C.colibri(C.F_FIN)["pos"]
-    m2 = [c for n, c, *_ in C.mundos() if n == "MUNDO2_fondo"][0]
-    en_planta("mundo 2", m2[0] - 2.6, m2[1] + 3.0, TINTA, 0.55)
-    for f, texto in ((157, "E2 f157"), (204, "E3 f204"), (276, "f276"), (336, "f336"), (384, "f384 fin")):
-        b = C.colibri(f)["pos"]
-        en_planta(texto, b[0] + 0.5, b[1] + 0.2, AZUL, 0.5)
-    en_alzado("ALZADO (misma horizontal)", 3.2, 6.3, TINTA, 0.8)
-    en_alzado("suelo", 3.2, 0.15, TINTA, 0.5)
-    suelo = tubo("suelo", [(0, 4, 0), (0, -27, 0)], 0.02, TINTA, solo_alzado)
+    en_planta("PLANTA", -2.2, 4.4, TINTA, 0.8)
+    en_planta("colibri", -3.2, 4.4, AZUL)
+    en_planta("camara 16:9", -3.2, 0.6, TINTA)
+    en_planta("camara 9:16", -3.2, -3.2, OCRE)
+    en_planta("cubo = camara en cada hito; linea fina = mira al colibri", 15.6, 22.0, TINTA, 0.48)
+    en_planta("gris = mundo 1, umbrales e hitos del trayecto, mundo 2", 14.8, 22.0, TINTA, 0.48)
+    en_planta("mundo 1", -1.1, 2.6, TINTA, 0.55)
+    m2 = [c for n, c, *_ in C.mundos() if n == "MUNDO2_base"][0]
+    en_planta("mundo 2", m2[0] + 2.4, m2[1] + 1.6, TINTA, 0.55)
+    for f, texto in ((204, "E3 f204"), (276, "f276"), (336, "f336"), (384, "f384 fin")):
+        k = C.camara("16x9", f)["pos"]
+        en_planta(texto, k[0] - 0.2, k[1] - 0.5, TINTA, 0.5)
+    en_alzado("ALZADO (misma horizontal)", 22.0, 6.3, TINTA, 0.8)
+    en_alzado("suelo", 22.0, 0.15, TINTA, 0.5)
+    suelo = tubo("suelo", [(0, 22.5, 0), (0, -7.5, 0)], 0.02, TINTA, solo_alzado)
     suelo.location = (-29.0, 0, 0)
 
     cam_p = camara_orto("planta", (CENTRO_PLANTA[0], CENTRO_PLANTA[1], 60.0), M_PLANTA, ESCALA)

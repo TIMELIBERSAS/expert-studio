@@ -29,7 +29,8 @@ SALIDA = "/work/out"
 N_SECC = 120
 AZUL = (0.12, 0.27, 0.88, 1.0)
 GRIS_1 = (0.24, 0.24, 0.25, 1.0)
-GRIS_2 = (0.06, 0.06, 0.068, 1.0)
+GRIS_2 = (0.15, 0.15, 0.165, 1.0)
+GRIS_TRAMO = (0.115, 0.118, 0.128, 1.0)
 GRIS_SUELO = (0.075, 0.078, 0.085, 1.0)
 
 
@@ -281,22 +282,43 @@ def medir(esc, mallas, camaras, raiz):
                 previsto=dict(sx=round(k["sx"], 4), sy=round(k["sy"], 4), alto=list(C.ALTO_PREVISTO[fm][est])),
                 caja_medida={a: round(b, 4) for a, b in cj.items()},
                 alto_medido=round((cj["ymax"] - cj["ymin"]) / 2, 4),
-                ancho_medido=round((cj["xmax"] - cj["xmin"]) / 2, 4)))
+                ancho_medido=round((cj["xmax"] - cj["xmin"]) / 2, 4),
+                area_medida=round((cj["ymax"] - cj["ymin"]) * (cj["xmax"] - cj["xmin"]) / 4, 4),
+                acimut_grados=round(k["beta"], 2), distancia_m=round(k["d"], 3)))
         por_estado = {}
         for e in C.ESTADOS:
             fs = [f for f in range(C.F_FIN + 1) if C.estado_de(f) == e["id"]]
             altos = [(cajas[f]["ymax"] - cajas[f]["ymin"]) / 2 for f in fs]
             borde = [max(abs(cajas[f][a]) for a in ("xmin", "xmax", "ymin", "ymax")) for f in fs]
+            areas = [(cajas[f]["ymax"] - cajas[f]["ymin"]) * (cajas[f]["xmax"] - cajas[f]["xmin"]) / 4 for f in fs]
             por_estado[e["id"]] = dict(fotogramas=[fs[0], fs[-1]], alto_min=round(min(altos), 4),
-                                       alto_max=round(max(altos), 4), borde_max=round(max(borde), 4),
+                                       alto_max=round(max(altos), 4), area_min=round(min(areas), 4),
+                                       area_max=round(max(areas), 4), fotograma_area_min=fs[int(np.argmin(areas))],
+                                       borde_max=round(max(borde), 4),
                                        fotograma_borde_max=fs[int(np.argmax(borde))])
+        largo = lambda pts: float(sum(C.v_norma(C.v_resta(b, a)) for a, b in zip(pts, pts[1:])))
+        e3 = range(C.ESTADOS[2]["inicio"], C.F_FIN + 1)
+        m2 = [C.mundo2_en_cuadro(fm, f) for f in range(C.F_FIN + 1)]
+        viaje = dict(
+            recorrido_colibri_E3_m=round(largo([C.colibri(f)["pos"] for f in e3]), 3),
+            recorrido_camara_E3_m=round(largo([C.camara(fm, f)["pos"] for f in e3]), 3),
+            distancia_al_colibri_E3_m=[round(min(C.camara(fm, f)["d"] for f in e3), 3),
+                                       round(max(C.camara(fm, f)["d"] for f in e3), 3)],
+            acimut_E3_grados=[round(min(C.camara(fm, f)["beta"] for f in e3), 2),
+                              round(max(C.camara(fm, f)["beta"] for f in e3), 2)],
+            mundo2_primer_fotograma_en_cuadro=next((f for f, m in enumerate(m2) if m["asoma"]), None),
+            mundo2_primer_fotograma_entero=next((f for f, m in enumerate(m2) if m["entero"]), None),
+            mundo2_caja_final=[round(v, 4) for v in m2[-1]["caja"]] if m2[-1]["caja"] else None,
+            mundo2_entero_al_final=bool(m2[-1]["entero"]),
+            nota="recorridos, distancia y acimut: derivados de estados_comun; mundo 2: proyección de las esquinas "
+                 "de sus cajas, sin oclusión")
         muestras = dict(
             posicion=[r3(C.camara(fm, f)["pos"]) for f in range(C.F_FIN + 1)],
             objetivo=[r3(C.camara(fm, f)["objetivo"]) for f in range(C.F_FIN + 1)],
             campo_vertical_grados=[round(math.degrees(C.camara(fm, f)["campo_v"]), 3) for f in range(C.F_FIN + 1)])
         informe[fm] = dict(camara=cam.name, lente="LENTE_" + C.FORMATOS[fm]["sufijo"],
                            resolucion_video=list(C.FORMATOS[fm]["video"]), claves=claves,
-                           por_estado=por_estado, por_fotograma=muestras)
+                           por_estado=por_estado, viaje_E3=viaje, por_fotograma=muestras)
     return informe
 
 
@@ -365,7 +387,8 @@ def principal():
     origen_en(piezas["cola"], C.RAIZ_COLA, raiz)
 
     for nombre, centro, medidas, giro, forma in C.mundos():
-        volumen(nombre, centro, medidas, giro, forma, GRIS_1 if nombre.startswith("MUNDO1") else GRIS_2)
+        color = GRIS_1 if nombre.startswith("MUNDO1") else GRIS_TRAMO if nombre.startswith("TRAMO") else GRIS_2
+        volumen(nombre, centro, medidas, giro, forma, color)
     bpy.ops.mesh.primitive_plane_add(size=120.0, location=(5, -4, 0))
     bpy.context.active_object.name = "SUELO"
     bpy.context.active_object.color = GRIS_SUELO
@@ -422,8 +445,10 @@ def principal():
     print("CONSTRUIDO: %d objetos, glb %d bytes" % (len(bpy.data.objects), os.path.getsize(os.path.join(SALIDA, "estados.glb"))))
     for fm in informe:
         for e, d in informe[fm]["por_estado"].items():
-            print("MEDIDA %s %s alto %.3f-%.3f borde_max %.3f (f %d)" % (fm, e, d["alto_min"], d["alto_max"],
-                                                                         d["borde_max"], d["fotograma_borde_max"]))
+            print("MEDIDA %s %s alto %.3f-%.3f área %.3f-%.3f borde_max %.3f (f %d)"
+                  % (fm, e, d["alto_min"], d["alto_max"], d["area_min"], d["area_max"], d["borde_max"],
+                     d["fotograma_borde_max"]))
+        print("VIAJE %s %s" % (fm, {k: v for k, v in informe[fm]["viaje_E3"].items() if k != "nota"}))
 
 
 principal()

@@ -213,9 +213,13 @@ def seccion_b(datos):
             desvio = max(abs(cx - k["previsto"]["sx"]), abs(cy - k["previsto"]["sy"]))
             borde = max(abs(v) for v in cj.values())
             lo, hi = k["previsto"]["alto"]
+            area = (cj["ymax"] - cj["ymin"]) * (cj["xmax"] - cj["xmin"]) / 4
             bien = dif <= TOL_CAJA and desvio <= C.TOL_CENTRO and lo <= alto <= hi and borde <= C.MARGEN
+            if k["estado"] == "E3":
+                anotar("B", "%s E3 %s (f %d): tamaño" % (fm, k["momento"], k["fotograma"]), area >= C.AREA_MIN_E3,
+                       "la caja del colibrí ocupa %.1f %% del encuadre (mínimo %.0f %%)" % (100 * area, 100 * C.AREA_MIN_E3))
             filas.append(dict(formato=fm, estado=k["estado"], momento=k["momento"], fotograma=k["fotograma"],
-                              caja={a: round(b, 4) for a, b in cj.items()}, alto=round(alto, 4),
+                              caja={a: round(b, 4) for a, b in cj.items()}, alto=round(alto, 4), area=round(area, 4),
                               ancho=round((cj["xmax"] - cj["xmin"]) / 2, 4), centro=[round(float(cx), 4), round(float(cy), 4)],
                               desvio_centro=round(float(desvio), 4), diferencia_con_construccion=round(dif, 5),
                               borde=round(borde, 4), bien=bool(bien)))
@@ -235,6 +239,16 @@ def seccion_c(datos):
             anotar("C", "%s %s, fotogramas %d-%d" % (fm, est, d["fotogramas"][0], d["fotogramas"][1]), bien,
                    "alto %.3f-%.3f (previsto %.2f-%.2f); borde máximo %.3f en f %d (margen %.2f)"
                    % (d["alto_min"], d["alto_max"], lo, hi, d["borde_max"], d["fotograma_borde_max"], C.MARGEN))
+        v = inf["viaje_E3"]
+        anotar("C", "%s E3: la cámara viaja" % fm, v["recorrido_camara_E3_m"] >= 0.8 * v["recorrido_colibri_E3_m"],
+               "cámara %.2f m, colibrí %.2f m; distancia entre ambos %.1f-%.1f m; acimut %.0f° a %.0f°"
+               % (v["recorrido_camara_E3_m"], v["recorrido_colibri_E3_m"], v["distancia_al_colibri_E3_m"][0],
+                  v["distancia_al_colibri_E3_m"][1], v["acimut_E3_grados"][0], v["acimut_E3_grados"][1]))
+        anotar("C", "%s: el mundo 2 asoma antes del final y acaba entero" % fm,
+               v["mundo2_primer_fotograma_en_cuadro"] is not None
+               and v["mundo2_primer_fotograma_en_cuadro"] <= C.MUNDO2_ASOMA_ANTES_DE and v["mundo2_entero_al_final"],
+               "asoma en f %s, entero desde f %s; caja final %s"
+               % (v["mundo2_primer_fotograma_en_cuadro"], v["mundo2_primer_fotograma_entero"], v["mundo2_caja_final"]))
 
 
 def principal():

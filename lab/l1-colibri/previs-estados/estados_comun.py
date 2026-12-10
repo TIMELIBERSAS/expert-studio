@@ -79,16 +79,16 @@ def v_unit(a):
 
 ORIGEN = (0.0, 0.0, 1.6)         # reposo: suspendido sobre el pedestal del mundo 1
 S_CLAVES = [(150, 0.0), (204, 0.45), (252, 2.1), (336, 8.4), (384, 10.4)]   # distancia recorrida
-S_RECTA, S_TOTAL, GIRO_TOTAL = 0.8, 10.4, math.radians(72.0)               # gira a su derecha
-Z_CLAVES = [(0, 1.6), (120, 1.6), (150, 1.53), (156, 1.55), (170, 1.80), (204, 2.05), (276, 2.45), (384, 2.2)]
+S_RECTA, S_TOTAL, GIRO_TOTAL = 0.8, 10.4, math.radians(30.0)               # gira a su izquierda, hacia el mundo 2
+Z_CLAVES = [(0, 1.6), (120, 1.6), (150, 1.53), (156, 1.55), (170, 1.80), (204, 2.05), (276, 2.25), (384, 2.1)]
 CABECEO = [(0, 0), (120, 0), (150, -7), (160, 12), (204, 6), (260, -6), (384, -3)]       # grados, + pico arriba
-ALABEO = [(0, 0), (204, 0), (252, 14), (330, 13), (384, 3)]                              # grados, + inclina a su derecha
+ALABEO = [(0, 0), (204, 0), (252, -8), (330, -7), (384, -2)]                         # grados, + inclina a su derecha
 RESPIRA_T = 72                   # fotogramas por respiración (3 s)
 RESPIRA_Z, RESPIRA_CABECEO, RESPIRA_ALA = 0.010, 0.8, 1.5     # vaivén (m), cabeceo y alas (grados) de la respiración
 
 
 def _rumbo_en(s):
-    return -GIRO_TOTAL * suave((s - S_RECTA) / (S_TOTAL - S_RECTA))
+    return GIRO_TOTAL * suave((s - S_RECTA) / (S_TOTAL - S_RECTA))
 
 
 def _tabla():
@@ -161,7 +161,7 @@ def cola(f):
 
 # ---------- cabeza (hueso) ----------
 
-CABEZA_GIRA = [(0, 3), (56, 3), (96, -7), (124, -4), (150, 0), (204, 0), (250, -9), (330, -8), (384, -2)]  # + a su izquierda
+CABEZA_GIRA = [(0, 3), (56, 3), (96, -7), (124, -4), (150, 0), (204, 0), (250, 6), (330, 5), (384, 2)]  # + a su izquierda
 CABEZA_BAJA = [(0, 0), (120, 0), (150, 6), (162, -5), (204, 0), (384, 0)]
 
 
@@ -212,25 +212,76 @@ def tentaculo(f):
 
 # ---------- escenario neutro ----------
 
+MUNDO2_DESVIO, MUNDO2_DISTANCIA = math.radians(44.0), 15.0   # desde el final del recorrido: a la izquierda del rumbo
+UMBRALES_S = (1.6, 3.6, 5.6, 7.6, 9.6, 11.6, 13.6)           # franjas en el suelo que cruzan el recorrido y su prolongación
+# Hitos bajos y cercanos al recorrido (en pantalla quedan por debajo del colibrí): s, a la izquierda, lado, alto
+HITOS = ((2.6, 3.2, 0.7, 0.20), (4.6, 3.2, 0.8, 0.25), (6.6, 3.2, 0.9, 0.30), (8.6, 3.2, 1.0, 0.35),
+         (10.6, 3.2, 1.0, 0.40))
+
+
+def _a_la_izquierda(s, lat, z):
+    """Punto a `lat` metros a la izquierda del recorrido en s; más allá del final, sigue recto."""
+    x, y = planta(s)
+    th = _rumbo_en(s)
+    mas = max(0.0, s - S_TOTAL)
+    x, y = x + math.cos(th) * mas, y + math.sin(th) * mas
+    return (x - math.sin(th) * lat, y + math.cos(th) * lat, z), th
+
+
 def mundos():
-    """Volúmenes neutros: (nombre, centro, medidas, giro en Z en radianes, forma)."""
-    fin = colibri(F_FIN)
-    h = (math.cos(fin["rumbo"]), math.sin(fin["rumbo"]))
-    r = (h[1], -h[0])            # a la derecha del rumbo
+    """Volúmenes neutros: (nombre, centro, medidas, giro en Z en radianes, forma).
 
-    def en2(av, lat, z):
-        return (fin["pos"][0] + h[0] * av + r[0] * lat, fin["pos"][1] + h[1] * av + r[1] * lat, z)
-
-    g = fin["rumbo"]
-    return [
+    MUNDO1: de donde sale. TRAMO: referencias del trayecto, al lado izquierdo (el que ve la cámara detrás del
+    colibrí): umbrales en el suelo e hitos que crecen hacia el destino. MUNDO2: conjunto compacto al que vira.
+    """
+    out = [
         ("MUNDO1_pedestal", (0, 0, 0.5), (0.30, 0.30, 1.0), 0.0, "cilindro"),
         ("MUNDO1_peana", (0, 0, 0.06), (1.5, 1.5, 0.12), 0.0, "cilindro"),
-        # mundo 2: un paso entre dos muros escalonados, en el rumbo final del colibrí
-        ("MUNDO2_muro_izq", en2(11.0, -1.6, 2.3), (3.2, 0.7, 4.6), g, "caja"),
-        ("MUNDO2_muro_der", en2(11.8, 1.8, 1.6), (4.4, 0.9, 3.2), g, "caja"),
-        ("MUNDO2_fondo", en2(17.5, -0.4, 3.2), (0.8, 5.0, 6.4), g, "caja"),
-        ("MUNDO2_escalon", en2(9.6, 2.8, 0.35), (2.0, 2.0, 0.7), g, "caja"),
     ]
+    for i, s in enumerate(UMBRALES_S):
+        c, th = _a_la_izquierda(s, 4.0, 0.03)
+        out.append(("TRAMO_umbral_%d" % i, c, (0.5, 9.0, 0.06), th, "caja"))
+    for i, (s, lat, lado, alto) in enumerate(HITOS):
+        c, th = _a_la_izquierda(s, lat, alto / 2)
+        out.append(("TRAMO_hito_%d" % i, c, (lado, lado, alto), th, "caja"))
+    fin = colibri(F_FIN)
+    g = fin["rumbo"] + MUNDO2_DESVIO
+    u, v = (math.cos(g), math.sin(g)), (-math.sin(g), math.cos(g))
+
+    def en2(av, lat, z):
+        d = MUNDO2_DISTANCIA + av
+        return (fin["pos"][0] + u[0] * d + v[0] * lat, fin["pos"][1] + u[1] * d + v[1] * lat, z)
+
+    out += [
+        ("MUNDO2_base", en2(0.0, 0.0, 0.15), (3.0, 3.0, 0.3), g, "caja"),
+        ("MUNDO2_torre", en2(0.4, -0.5, 1.8), (1.0, 1.3, 3.6), g, "caja"),
+        ("MUNDO2_cuerpo", en2(-0.4, 0.7, 1.2), (0.9, 1.2, 2.4), g, "caja"),
+    ]
+    return out
+
+
+def esquinas(vol):
+    """Las ocho esquinas de un volumen de mundos()."""
+    _, c, m, g, _ = vol
+    co, si = math.cos(g), math.sin(g)
+    pts = []
+    for sx in (-0.5, 0.5):
+        for sy in (-0.5, 0.5):
+            for sz in (-0.5, 0.5):
+                lx, ly = sx * m[0], sy * m[1]
+                pts.append((c[0] + co * lx - si * ly, c[1] + si * lx + co * ly, c[2] + sz * m[2]))
+    return pts
+
+
+def mundo2_en_cuadro(formato, f):
+    """Caja en pantalla del mundo 2 y si asoma (alguna esquina dentro) o cabe entero (todas dentro)."""
+    cam = camara(formato, f)
+    ps = [proyectar(cam, p) for v in mundos() if v[0].startswith("MUNDO2") for p in esquinas(v)]
+    if any(p is None for p in ps):
+        return dict(asoma=False, entero=False, caja=None)
+    dentro = [abs(x) <= 1 and abs(y) <= 1 for x, y in ps]
+    xs, ys = [p[0] for p in ps], [p[1] for p in ps]
+    return dict(asoma=any(dentro), entero=all(dentro), caja=(min(xs), max(xs), min(ys), max(ys)))
 
 
 # ---------- cámaras ----------
@@ -242,28 +293,31 @@ CAM = {
         dict(f=0, beta=30, eps=4, d=5.2, mm=50, sx=-0.30, sy=-0.04),
         dict(f=84, beta=0, eps=2, d=4.3, mm=50, sx=-0.33, sy=0.0),
         dict(f=120, beta=-8, eps=3, d=4.2, mm=50, sx=-0.33, sy=0.0),
-        dict(f=157, beta=-22, eps=12, d=4.2, mm=50, sx=-0.28, sy=-0.06),
-        dict(f=204, beta=-38, eps=16, d=5.0, mm=45, sx=-0.22, sy=-0.10),
-        dict(f=276, beta=-26, eps=10, d=5.0, mm=40, sx=-0.20, sy=0.0),
-        dict(f=336, beta=-38, eps=8, d=5.6, mm=35, sx=-0.32, sy=-0.08),
-        dict(f=384, beta=-48, eps=6, d=6.4, mm=35, sx=-0.44, sy=-0.14),
+        dict(f=157, beta=-18, eps=10, d=4.2, mm=50, sx=-0.28, sy=-0.06),
+        dict(f=204, beta=-28, eps=12, d=4.3, mm=45, sx=-0.22, sy=-0.08),
+        dict(f=276, beta=-24, eps=9, d=4.0, mm=40, sx=-0.25, sy=-0.02),
+        dict(f=336, beta=-26, eps=8, d=4.0, mm=40, sx=-0.32, sy=-0.06),
+        dict(f=384, beta=-28, eps=7, d=4.2, mm=40, sx=-0.38, sy=-0.12),
     ],
     "9x16": [
         dict(f=0, beta=30, eps=4, d=4.2, mm=50, sx=0.0, sy=-0.12),
         dict(f=84, beta=0, eps=2, d=3.4, mm=50, sx=-0.04, sy=-0.15),
         dict(f=120, beta=-8, eps=3, d=3.4, mm=50, sx=-0.04, sy=-0.15),
-        dict(f=157, beta=-24, eps=14, d=3.9, mm=45, sx=-0.04, sy=-0.20),
-        dict(f=204, beta=-42, eps=24, d=4.4, mm=35, sx=-0.08, sy=-0.26),
-        dict(f=276, beta=-46, eps=18, d=5.0, mm=35, sx=-0.08, sy=-0.22),
-        dict(f=336, beta=-60, eps=18, d=5.4, mm=35, sx=-0.10, sy=-0.28),
-        dict(f=384, beta=-72, eps=15, d=5.6, mm=32, sx=-0.12, sy=-0.36),
+        dict(f=157, beta=-20, eps=12, d=3.9, mm=45, sx=-0.04, sy=-0.20),
+        dict(f=204, beta=-22, eps=16, d=4.0, mm=35, sx=-0.12, sy=-0.24),
+        dict(f=276, beta=-27, eps=13, d=3.6, mm=35, sx=-0.16, sy=-0.26),
+        dict(f=336, beta=-31, eps=12, d=3.6, mm=35, sx=-0.22, sy=-0.30),
+        dict(f=384, beta=-33, eps=11, d=3.8, mm=35, sx=-0.28, sy=-0.36),
     ],
 }
 # Alto previsto del colibrí (fracción del alto del encuadre) por estado y formato: objetivo de diseño.
 ALTO_PREVISTO = {
-    "16x9": {"E1": (0.35, 0.62), "E2": (0.22, 0.62), "E3": (0.06, 0.40)},
-    "9x16": {"E1": (0.22, 0.45), "E2": (0.12, 0.45), "E3": (0.03, 0.30)},
+    "16x9": {"E1": (0.35, 0.62), "E2": (0.22, 0.62), "E3": (0.22, 0.60)},
+    "9x16": {"E1": (0.22, 0.45), "E2": (0.12, 0.45), "E3": (0.12, 0.40)},
 }
+AREA_MIN_E3 = 0.06               # la caja del colibrí ocupa al menos el 6 % del encuadre en los fotogramas clave de E3
+BETA_MAX_ATRAS = 35.0            # la cámara no pasa de 35° por detrás del perfil: nunca la espalda
+MUNDO2_ASOMA_ANTES_DE = 300      # el mundo 2 ya debe verse en este fotograma
 MARGEN = 0.96                    # la caja del colibrí debe caber en el 96 % central en todo fotograma
 TOL_CENTRO = 0.03                # desvío admitido del punto de referencia respecto de (sx, sy)
 
@@ -374,7 +428,13 @@ def parametros():
                     despliegue_en_reposo_max_grados=r(max(abs(a) for a in abre[:121]), 2),
                     barrido_max_grados=r(max(barre), 1)),
         cola=dict(sube_max_grados=r(max(sube), 1)),
-        recorrido=dict(longitud_m=S_TOTAL, giro_a_su_derecha_grados=r(math.degrees(GIRO_TOTAL), 1),
-                       alabeo_max_grados=r(max(ala), 1), altura_reposo_m=z[0],
+        recorrido=dict(longitud_m=S_TOTAL, giro_a_su_izquierda_grados=r(math.degrees(GIRO_TOTAL), 1),
+                       alabeo_max_grados=r(max(abs(a) for a in ala), 1), altura_reposo_m=z[0],
                        altura_max_m=r(max(z)), altura_final_m=r(z[-1])),
-        camaras=cams, alto_previsto=ALTO_PREVISTO, margen=MARGEN, tolerancia_centro=TOL_CENTRO)
+        escenario=dict(mundo2_desvio_del_rumbo_final_grados=r(math.degrees(MUNDO2_DESVIO), 1),
+                       mundo2_distancia_al_final_m=MUNDO2_DISTANCIA, umbrales=len(UMBRALES_S), hitos=len(HITOS),
+                       alto_de_los_hitos_m=[h[3] for h in HITOS],
+                       volumenes=[dict(nombre=v[0], centro=[r(c) for c in v[1]], medidas=list(v[2]),
+                                       giro_grados=r(math.degrees(v[3]), 1), forma=v[4]) for v in mundos()]),
+        camaras=cams, alto_previsto=ALTO_PREVISTO, area_min_E3=AREA_MIN_E3, beta_max_atras_grados=BETA_MAX_ATRAS,
+        mundo2_asoma_antes_de_fotograma=MUNDO2_ASOMA_ANTES_DE, margen=MARGEN, tolerancia_centro=TOL_CENTRO)
