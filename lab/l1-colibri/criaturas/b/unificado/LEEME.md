@@ -72,3 +72,7 @@ Cifras de la pose de reposo tras la ronda 2 (salida del script): 1.692 plumas de
 
 ## Procedencia
 Todo generado por script en la jaula; sin descargas ni dependencias nuevas. El código de A se importa, no se copia. Las láminas del fundador se usaron como objetivo, a través de `objetivo-artistico-2026-12-10.md`.
+
+## Nota del orquestador sobre las imágenes del repositorio
+
+Las láminas `unificado-*.png` que citan los apartados anteriores son las de la jaula (`salida/`). En esta carpeta del repositorio están las mismas siete en JPEG (`unificado-*.jpg`, 0,31 MB en total) para respetar el tope de 2 MB.
