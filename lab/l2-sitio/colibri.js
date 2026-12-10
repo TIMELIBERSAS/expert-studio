@@ -46,7 +46,7 @@ function liberar(objeto) {
  * actualizar(dt, estado), asentar(volar), liberar() }.
  * estado = { pos, rumbo, cabeceo, alabeo, volar, rapidez, animar, t }.
  */
-export async function crearColibri({ manifiesto, nivel }) {
+export async function crearColibri({ manifiesto, nivel, material = null }) {
   const M = manifiesto.colibri;
   const base = new URL(M.base, import.meta.url).href;
   const archivo = M.archivos[nivel] ?? M.archivos.alto;
@@ -71,6 +71,20 @@ export async function crearColibri({ manifiesto, nivel }) {
     const g = o.geometry;
     triangulos += (g.index ? g.index.count : g.attributes.position.count) / 3;
   });
+
+  // Material enchufable (ES-0026): si el manifiesto nombra un módulo con vestir(), viste encima de
+  // lo anterior. Si falla, se queda el material del manifiesto. Sin probar: ver TRASPASO.md.
+  let traje = null;
+  const enchufe = material === 'es-0026' ? M.material.enchufe_es_0026
+    : M.material.modulo ? { ...M.material.enchufe_es_0026, modulo: M.material.modulo } : null;
+  if (enchufe?.modulo) {
+    try {
+      const { vestir } = await import(new URL(enchufe.modulo, import.meta.url).href);
+      traje = vestir(gltf.scene, enchufe.apariencia ?? 'n', enchufe.opciones?.[nivel] ?? {});
+    } catch (error) {
+      console.warn(`No se pudo vestir el colibrí con ${enchufe.modulo}; sigue el material del manifiesto.`, error);
+    }
+  }
 
   // grupo (posición y rumbo del camino) → actitud (cabeceo, alabeo, vaivén) → modelo centrado.
   const grupo = new THREE.Group();
@@ -143,7 +157,9 @@ export async function crearColibri({ manifiesto, nivel }) {
     get fase() { return fase; },
     actualizar,
     asentar,
+    material: traje ? `es-0026:${traje.clave ?? ''}` : 'manifiesto',
     liberar() {
+      traje?.liberar();
       mezclador.stopAllAction();
       mezclador.uncacheRoot(gltf.scene);
       liberar(gltf.scene);

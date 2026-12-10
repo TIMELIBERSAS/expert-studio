@@ -9,6 +9,8 @@ const config = {
   calidad: ['alto', 'medio', 'bajo'].includes(q.get('calidad')) ? q.get('calidad') : null,
   estatico: q.get('estatico') === '1',
   reducido: q.get('reducido') === '1',
+  luz: q.get('luz'), // clave de «luz.opciones» en escena.json (p. ej. es-0026)
+  material: q.get('material') === 'es-0026' ? 'es-0026' : null,
 };
 
 const raiz = document.documentElement;
@@ -126,7 +128,7 @@ function ponerEstatico(codigo, motivo) {
     img.src = `${carpeta}/${perfil}-p${String(Math.round((i / ULTIMO) * 100)).padStart(3, '0')}.png`;
   }
   estado.textContent = motivo;
-  window.__medidas = { encargo: 'ES-0027', modo: 'estatico', motivo: codigo, pintura };
+  window.__medidas = { encargo: 'ES-0035', modo: 'estatico', motivo: codigo, pintura };
   window.__irA = async (p) => {
     planos[Math.round(p * ULTIMO)].scrollIntoView({ behavior: 'instant', block: 'start' });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

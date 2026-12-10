@@ -157,7 +157,7 @@ h1, h2 {
 .pelicula .plano-apertura { opacity: 1; }
 .pelicula .texto { align-self: center; margin-top: 6vh; }
 .pelicula .plano-mundo { justify-content: flex-end; }
-.pelicula .plano-mundo .texto { width: min(31rem, 30vw); margin-right: 5vw; }
+.pelicula .plano-mundo .texto { width: min(26rem, 26vw); margin-right: 6vw; }
 .pelicula .plano-partida .texto { align-self: flex-end; margin-bottom: 14vh; }
 .pelicula .plano-cierre .texto { align-self: flex-end; margin-bottom: 14vh; }
 
