@@ -1,0 +1,84 @@
+{
+ "nota": "Manifiesto único de lo que depende del modelo, del material y de la luz (ES-0027). Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz y el material de ES-0026, «luz.modulo». El material no se enchufa por módulo: se cambian los valores de «colibri.material». Colores en RGB lineal, como en el JSON de un GLB.",
+ "colibri": {
+  "base": "../l1-colibri/visor/modelos/",
+  "archivos": {
+   "alto": "colibri_v2_rig_heroe.glb",
+   "medio": "colibri_v2_rig_movil.glb",
+   "bajo": "colibri_v2_rig_movil.glb"
+  },
+  "escala": 1,
+  "ejes": "+X hacia el pico, +Y arriba, +Z costado derecho (rig.md, contrato de entrada, ya convertido por el exportador)",
+  "clips": {
+   "reposo": "reposo",
+   "aleteo": "aleteo",
+   "desplazamiento": "avance"
+  },
+  "aleteo": {
+   "nota": "El clip dura 0,333 s (3 Hz). Escala de tiempo: al despegar, en vuelo y el añadido máximo por rapidez del viaje. A 60 cuadros por segundo se lee hasta 10 Hz (rig.md).",
+   "escala_despegue": 0.67,
+   "escala_vuelo": 1.33,
+   "escala_extra_por_rapidez": 1.1
+  },
+  "despegue_s": 1.5,
+  "pose_fija": {
+   "nota": "Movimiento reducido: instante de cada clip en el que se congela la pose (fracción de su duración).",
+   "aleteo": 0.3,
+   "desplazamiento": 0.25,
+   "reposo": 0
+  },
+  "material": {
+   "nombre": "N reconstruido sobre el rig (provisional)",
+   "procedencia": "Valores copiados de colibri_v2_heroe_navegador.glb según lab/l1-colibri/renders/lookdev-v2/portabilidad-v2.json (laca-honda, ala-falsa, nucleo-vivo). El GLB con rig no trae la malla del núcleo: el tentáculo se aproxima con el color y la emisión del núcleo bajo una capa transparente, sin transmisión. Es juicio propio, no el material N completo.",
+   "asignacion": [
+    { "malla_contiene": "ala", "material": "alas" },
+    { "material_glb": "mat_tentaculo", "material": "tentaculo" },
+    { "material": "cuerpo" }
+   ],
+   "materiales": {
+    "cuerpo": {
+     "color": [0.004805789794772863, 0.02309788018465042, 0.21758562326431274],
+     "emision": [0.0006264164903815872, 0.004228279794120493, 0.04051006703428772],
+     "rugosidad": 0.46,
+     "metal": 0.4,
+     "capa": 1,
+     "rugosidad_capa": 0.06,
+     "dos_caras": true
+    },
+    "alas": {
+     "color": [0.0053858766332268715, 0.04009078070521355, 0.38558319211006165],
+     "emision": [0.0007258599461795398, 0.007141348261952063, 0.06930965268664835],
+     "rugosidad": 0.35,
+     "metal": 0.2,
+     "capa": 1,
+     "rugosidad_capa": 0.08,
+     "dos_caras": true
+    },
+    "tentaculo": {
+     "color": [0.005551615729928017, 0.04494589567184448, 0.43358251452445984],
+     "emision": [0.0010585, 0.0104145, 0.1010766],
+     "rugosidad": 0.3,
+     "metal": 0,
+     "capa": 1,
+     "rugosidad_capa": 0.04,
+     "dos_caras": true
+    }
+   }
+  }
+ },
+ "luz": {
+  "modulo": "./luz.js",
+  "nota": "Contrato: el módulo exporta crearLuz({ THREE, renderer, escena, ajustes }) → { actualizar(camara, objetivo), liberar() }. «ajustes» es este objeto.",
+  "tono": "agx",
+  "exposicion": 1.15,
+  "intensidad_entorno": 1,
+  "sigue_a_la_camara": true,
+  "fondo": "#04060a"
+ },
+ "mundos": [
+  { "id": "gastro", "modulo": "./mundos/marcador-gastro.js" },
+  { "id": "travel", "modulo": "./mundos/marcador-travel.js" },
+  { "id": "operis", "modulo": "./mundos/marcador-operis.js" }
+ ],
+ "relaciones": { "modulo": "./relaciones.js" }
+}
