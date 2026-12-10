@@ -562,7 +562,11 @@ export function crearRelaciones({
   }
 
   // Estela: anillo de muestras de la posición del colibrí, tomadas a paso fijo.
-  const estela = { indice: -1, tMuestra: -Infinity, tPrevio: null, previa: new THREE.Vector3(), nacidas: new Array(Math.max(1, NE)).fill(-Infinity) };
+  const estela = {
+    indice: -1, tMuestra: -Infinity, tPrevio: null, previa: new THREE.Vector3(),
+    nacidas: new Array(Math.max(1, NE)).fill(-Infinity),
+    empujes: Array.from({ length: Math.max(1, NE) }, () => new THREE.Vector3()),
+  };
   const vel = new THREE.Vector3();
   function actualizarEstela(t, ave) {
     if (NE === 0) return;
@@ -576,10 +580,10 @@ export function crearRelaciones({
         const dt = Math.max(1e-3, t - estela.tPrevio);
         vel.subVectors(ave, estela.previa).divideScalar(dt);
         const rapidez = vel.length();
-        if (rapidez > 1e-4) vel.multiplyScalar((Math.min(rapidez, 4) / 4) * param.fuerzaEstela / rapidez);
+        if (rapidez > 1e-4) vel.multiplyScalar(Math.min(rapidez, 4) / 4 / rapidez); // dirección × rapidez relativa (tope 4 u/s)
         estela.indice = (estela.indice + 1) % NE;
         U.uEstela.value[estela.indice].set(ave.x, ave.y, ave.z, 0);
-        U.uEstelaVel.value[estela.indice].copy(vel);
+        estela.empujes[estela.indice].copy(vel);
         estela.nacidas[estela.indice] = t;
         estela.tMuestra = t;
         estela.previa.copy(ave);
@@ -595,6 +599,7 @@ export function crearRelaciones({
       const edad = t - estela.nacidas[i];
       // Entra suave y llega a cero justo antes de ser sustituida: sin saltos.
       U.uEstela.value[i].w = Number.isFinite(edad) ? suave(0, PASO_ESTELA, edad) * (1 - suave(vida - PASO_ESTELA, vida, edad)) : 0;
+      U.uEstelaVel.value[i].copy(estela.empujes[i]).multiplyScalar(param.fuerzaEstela);
     }
   }
 

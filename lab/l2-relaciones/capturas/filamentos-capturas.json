@@ -1,0 +1,163 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:46:46.875Z",
+ "categoria": "sin pantalla, software",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab",
+  "pagina": "l2-relaciones/index.html?estudio=filamentos&t=4",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab/l2-relaciones/capturas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0.3,
+   0.6,
+   0.9
+  ],
+  "espera_ms": 400,
+  "etiqueta": "filamentos",
+  "gpu": false,
+  "medir": false,
+  "movimiento_reducido": false,
+  "medicion_ms": null
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "fabricante": "Google Inc. (Google)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 8192
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    39.01,
+    37.9,
+    23.81
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    39.21,
+    37.99,
+    23.99
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 3,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 5,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-relaciones/index.html?estudio=filamentos&t=4",
+   "capturas": [
+    {
+     "paso": 0.3,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "filamentos-escritorio-p030.png",
+     "bytes": 70887,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.6,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "filamentos-escritorio-p060.png",
+     "bytes": 78697,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.9,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "filamentos-escritorio-p090.png",
+     "bytes": 60375,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 3411,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "fabricante": "Google Inc. (Google)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 8192
+   },
+   "duracion_ms": 6221,
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:33877/l2-relaciones/index.html?estudio=filamentos&t=4)",
+     "rendering: [.WebGL-0xb64001dd000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33877/l2-relaciones/index.html?estudio=filamentos&t=4)",
+     "rendering: [.WebGL-0xb64001dd000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33877/l2-relaciones/index.html?estudio=filamentos&t=4)",
+     "rendering: [.WebGL-0xb64001dd000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33877/l2-relaciones/index.html?estudio=filamentos&t=4)",
+     "rendering: [.WebGL-0xb64001dd000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:33877/l2-relaciones/index.html?estudio=filamentos&t=4)"
+    ]
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
