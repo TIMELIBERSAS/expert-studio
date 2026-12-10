@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T12:46:27.915Z",
+ "fecha": "2026-12-10T13:04:12.886Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -64,17 +64,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    18.86,
-    24.16,
-    29.55
+    8.86,
+    9.4,
+    16.52
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    22.54,
-    24.64,
-    29.47
+    16.39,
+    11.21,
+    16.86
    ],
    "nucleos_logicos": 16
   },
@@ -108,17 +108,17 @@
       "metodo": "__irA"
      },
      "fichero": "barrido-escritorio-p050.png",
-     "bytes": 428392,
+     "bytes": 877809,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2967,
-      "cuadros": 146,
-      "cuadros_por_segundo": 49.21,
+      "duracion_ms": 3000,
+      "cuadros": 179,
+      "cuadros_por_segundo": 59.67,
       "cuadro_ms": {
-       "media": 20.32,
-       "p95": 33.4,
-       "max": 116.6
+       "media": 16.76,
+       "p95": 16.7,
+       "max": 33.4
       }
      },
      "medidas_de_la_pagina": {
@@ -134,107 +134,107 @@
        {
         "nivel": "heroe",
         "material": "pelicula",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
+        "escamas": 560,
+        "triangulos_por_escama": 96,
         "triangulos_primaria": 432,
         "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
+        "triangulos": 54704,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 4.08,
+        "ms_por_cuadro_forzado": 4.302,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.9,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 2.27,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.02,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 1.18,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "iridiscencia",
+        "escamas": 560,
+        "triangulos_por_escama": 96,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 54704,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 6.35,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.91,
+          "capas_max": 9,
+          "fragmentos_por_pixel_de_pantalla": 2.28,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.01,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 1.17,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "plano",
+        "escamas": 560,
+        "triangulos_por_escama": 96,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 54704,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 3.363,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.91,
+          "capas_max": 9,
+          "fragmentos_por_pixel_de_pantalla": 2.29,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.01,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 1.17,
+          "pantalla_cubierta": 0.58,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "pelicula",
+        "escamas": 560,
+        "triangulos_por_escama": 12,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 7268,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 4.11,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 3.58,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.65,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 2.08,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.96,
-          "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.36,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         }
-        }
-       },
-       {
-        "nivel": "heroe",
-        "material": "iridiscencia",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
-        "triangulos_primaria": 432,
-        "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
-        "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 5.107,
-        "sobredibujado": {
-         "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 3.6,
-          "capas_max": 9,
-          "fragmentos_por_pixel_de_pantalla": 0.65,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         },
-         "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.96,
-          "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.36,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         }
-        }
-       },
-       {
-        "nivel": "heroe",
-        "material": "plano",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
-        "triangulos_primaria": 432,
-        "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
-        "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 4.013,
-        "sobredibujado": {
-         "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 3.61,
-          "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.65,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         },
-         "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.96,
-          "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.36,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         }
-        }
-       },
-       {
-        "nivel": "medio",
-        "material": "pelicula",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
-        "triangulos_primaria": 36,
-        "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
-        "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 2.698,
-        "sobredibujado": {
-         "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.92,
-          "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 0.53,
-          "pantalla_cubierta": 0.18,
-          "saturado": false
-         },
-         "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.84,
+          "capas_medias_por_pixel_cubierto": 1.98,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.34,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 1.15,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          }
         }
@@ -242,26 +242,26 @@
        {
         "nivel": "medio",
         "material": "iridiscencia",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
+        "escamas": 560,
+        "triangulos_por_escama": 12,
         "triangulos_primaria": 36,
         "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
+        "triangulos": 7268,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 3.623,
+        "ms_por_cuadro_forzado": 4.927,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.93,
+          "capas_medias_por_pixel_cubierto": 3.55,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.54,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 2.06,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.85,
+          "capas_medias_por_pixel_cubierto": 1.98,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.34,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 1.15,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          }
         }
@@ -269,26 +269,26 @@
        {
         "nivel": "medio",
         "material": "plano",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
+        "escamas": 560,
+        "triangulos_por_escama": 12,
         "triangulos_primaria": 36,
         "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
+        "triangulos": 7268,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 2.007,
+        "ms_por_cuadro_forzado": 2.727,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.9,
+          "capas_medias_por_pixel_cubierto": 3.57,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.53,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 2.07,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.84,
+          "capas_medias_por_pixel_cubierto": 1.99,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.34,
-          "pantalla_cubierta": 0.18,
+          "fragmentos_por_pixel_de_pantalla": 1.15,
+          "pantalla_cubierta": 0.58,
           "saturado": false
          }
         }
@@ -302,20 +302,20 @@
         "llamadas_de_dibujo": 2,
         "triangulos": 2050,
         "texturas_propias_bytes": 12582912,
-        "ms_por_cuadro_forzado": 1.358,
+        "ms_por_cuadro_forzado": 1.74,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.68,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "fragmentos_por_pixel_de_pantalla": 0.67,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          }
         }
@@ -329,20 +329,20 @@
         "llamadas_de_dibujo": 2,
         "triangulos": 2050,
         "texturas_propias_bytes": 12582912,
-        "ms_por_cuadro_forzado": 3.61,
+        "ms_por_cuadro_forzado": 3.177,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.68,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "fragmentos_por_pixel_de_pantalla": 0.67,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          }
         }
@@ -356,20 +356,20 @@
         "llamadas_de_dibujo": 2,
         "triangulos": 2050,
         "texturas_propias_bytes": 12582912,
-        "ms_por_cuadro_forzado": 1.702,
+        "ms_por_cuadro_forzado": 2.005,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.68,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.23,
-          "pantalla_cubierta": 0.23,
+          "fragmentos_por_pixel_de_pantalla": 0.67,
+          "pantalla_cubierta": 0.67,
           "saturado": false
          }
         }
@@ -383,20 +383,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 6.13,
+        "ms_por_cuadro_forzado": 9.05,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.02,
+          "capas_medias_por_pixel_cubierto": 5.57,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.41,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 4.85,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.02,
+          "capas_medias_por_pixel_cubierto": 5.57,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.41,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 4.85,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          }
         }
@@ -410,20 +410,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 14.96,
+        "ms_por_cuadro_forzado": 21.177,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.4,
+          "capas_medias_por_pixel_cubierto": 5.78,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.67,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 5.03,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.4,
+          "capas_medias_por_pixel_cubierto": 5.78,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.67,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 5.03,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          }
         }
@@ -437,20 +437,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 8.557,
+        "ms_por_cuadro_forzado": 9.267,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_medias_por_pixel_cubierto": 5.68,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.61,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 4.94,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_medias_por_pixel_cubierto": 5.68,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.61,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 4.94,
+          "pantalla_cubierta": 0.87,
           "saturado": false
          }
         }
@@ -458,15 +458,15 @@
       ]
      },
      "carga_del_sistema": [
-      23.81,
-      24.97,
-      29.71
+      12.75,
+      10.23,
+      16.67
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 13465,
+   "listo_ms": 8205,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -476,7 +476,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 19902,
+   "duracion_ms": 14508,
    "consola": {
     "errores": [],
     "avisos": []
@@ -502,17 +502,17 @@
       "metodo": "__irA"
      },
      "fichero": "barrido-movil-p050.png",
-     "bytes": 646353,
+     "bytes": 764055,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
       "duracion_ms": 2983,
-      "cuadros": 161,
-      "cuadros_por_segundo": 53.97,
+      "cuadros": 177,
+      "cuadros_por_segundo": 59.33,
       "cuadro_ms": {
-       "media": 18.53,
-       "p95": 33.3,
-       "max": 66.7
+       "media": 16.85,
+       "p95": 16.7,
+       "max": 33.4
       }
      },
      "medidas_de_la_pagina": {
@@ -528,26 +528,26 @@
        {
         "nivel": "heroe",
         "material": "pelicula",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
+        "escamas": 560,
+        "triangulos_por_escama": 96,
         "triangulos_primaria": 432,
         "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
+        "triangulos": 54704,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 6.852,
+        "ms_por_cuadro_forzado": 2.033,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 3.5,
+          "capas_medias_por_pixel_cubierto": 3.77,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.53,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.78,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.9,
+          "capas_medias_por_pixel_cubierto": 1.98,
           "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.29,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.41,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -555,26 +555,26 @@
        {
         "nivel": "heroe",
         "material": "iridiscencia",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
+        "escamas": 560,
+        "triangulos_por_escama": 96,
         "triangulos_primaria": 432,
         "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
+        "triangulos": 54704,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 7.63,
+        "ms_por_cuadro_forzado": 3.018,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 3.52,
-          "capas_max": 9,
-          "fragmentos_por_pixel_de_pantalla": 0.53,
-          "pantalla_cubierta": 0.15,
+          "capas_medias_por_pixel_cubierto": 3.78,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.78,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.91,
+          "capas_medias_por_pixel_cubierto": 1.96,
           "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.29,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.41,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -582,26 +582,26 @@
        {
         "nivel": "heroe",
         "material": "plano",
-        "escamas": 2728,
-        "triangulos_por_escama": 40,
+        "escamas": 560,
+        "triangulos_por_escama": 96,
         "triangulos_primaria": 432,
         "llamadas_de_dibujo": 3,
-        "triangulos": 110064,
+        "triangulos": 54704,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 4.908,
+        "ms_por_cuadro_forzado": 2.292,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 3.54,
-          "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.54,
-          "pantalla_cubierta": 0.15,
+          "capas_medias_por_pixel_cubierto": 3.79,
+          "capas_max": 9,
+          "fragmentos_por_pixel_de_pantalla": 0.79,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.91,
+          "capas_medias_por_pixel_cubierto": 1.96,
           "capas_max": 5,
-          "fragmentos_por_pixel_de_pantalla": 0.29,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.41,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -609,26 +609,26 @@
        {
         "nivel": "medio",
         "material": "pelicula",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
+        "escamas": 560,
+        "triangulos_por_escama": 12,
         "triangulos_primaria": 36,
         "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
+        "triangulos": 7268,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 3.18,
+        "ms_por_cuadro_forzado": 1.69,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.85,
-          "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 0.44,
-          "pantalla_cubierta": 0.15,
+          "capas_medias_por_pixel_cubierto": 3.48,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.72,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.8,
+          "capas_medias_por_pixel_cubierto": 1.94,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.28,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.4,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -636,26 +636,26 @@
        {
         "nivel": "medio",
         "material": "iridiscencia",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
+        "escamas": 560,
+        "triangulos_por_escama": 12,
         "triangulos_primaria": 36,
         "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
+        "triangulos": 7268,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 3.177,
+        "ms_por_cuadro_forzado": 2.532,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.88,
+          "capas_medias_por_pixel_cubierto": 3.44,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.44,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.71,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.81,
+          "capas_medias_por_pixel_cubierto": 1.94,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.28,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.4,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -663,26 +663,26 @@
        {
         "nivel": "medio",
         "material": "plano",
-        "escamas": 936,
-        "triangulos_por_escama": 8,
+        "escamas": 560,
+        "triangulos_por_escama": 12,
         "triangulos_primaria": 36,
         "llamadas_de_dibujo": 3,
-        "triangulos": 8036,
+        "triangulos": 7268,
         "texturas_propias_bytes": 4194304,
-        "ms_por_cuadro_forzado": 2.418,
+        "ms_por_cuadro_forzado": 1.555,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 2.83,
+          "capas_medias_por_pixel_cubierto": 3.47,
           "capas_max": 8,
-          "fragmentos_por_pixel_de_pantalla": 0.43,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.72,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1.8,
+          "capas_medias_por_pixel_cubierto": 1.95,
           "capas_max": 4,
-          "fragmentos_por_pixel_de_pantalla": 0.28,
-          "pantalla_cubierta": 0.15,
+          "fragmentos_por_pixel_de_pantalla": 0.4,
+          "pantalla_cubierta": 0.21,
           "saturado": false
          }
         }
@@ -696,20 +696,20 @@
         "llamadas_de_dibujo": 2,
         "triangulos": 2050,
         "texturas_propias_bytes": 12582912,
-        "ms_por_cuadro_forzado": 1.385,
+        "ms_por_cuadro_forzado": 0.985,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          }
         }
@@ -726,17 +726,17 @@
         "ms_por_cuadro_forzado": 2.038,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          }
         }
@@ -750,20 +750,20 @@
         "llamadas_de_dibujo": 2,
         "triangulos": 2050,
         "texturas_propias_bytes": 12582912,
-        "ms_por_cuadro_forzado": 1.15,
+        "ms_por_cuadro_forzado": 2.04,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 1,
-          "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "capas_medias_por_pixel_cubierto": 1.01,
+          "capas_max": 2,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
           "capas_medias_por_pixel_cubierto": 1,
           "capas_max": 1,
-          "fragmentos_por_pixel_de_pantalla": 0.21,
-          "pantalla_cubierta": 0.21,
+          "fragmentos_por_pixel_de_pantalla": 0.24,
+          "pantalla_cubierta": 0.24,
           "saturado": false
          }
         }
@@ -777,20 +777,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 6.935,
+        "ms_por_cuadro_forzado": 6.73,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_medias_por_pixel_cubierto": 5.2,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.6,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.44,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_medias_por_pixel_cubierto": 5.2,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.6,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.44,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          }
         }
@@ -804,20 +804,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 16.585,
+        "ms_por_cuadro_forzado": 11.518,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.71,
+          "capas_medias_por_pixel_cubierto": 5.4,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.87,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.53,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.71,
+          "capas_medias_por_pixel_cubierto": 5.4,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.87,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.53,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          }
         }
@@ -831,20 +831,20 @@
         "llamadas_de_dibujo": 1,
         "triangulos": 16,
         "texturas_propias_bytes": 262144,
-        "ms_por_cuadro_forzado": 8.093,
+        "ms_por_cuadro_forzado": 7.95,
         "sobredibujado": {
          "sin_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.62,
+          "capas_medias_por_pixel_cubierto": 5.3,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.81,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.49,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          },
          "con_prueba_de_profundidad": {
-          "capas_medias_por_pixel_cubierto": 5.62,
+          "capas_medias_por_pixel_cubierto": 5.3,
           "capas_max": 7,
-          "fragmentos_por_pixel_de_pantalla": 3.81,
-          "pantalla_cubierta": 0.68,
+          "fragmentos_por_pixel_de_pantalla": 2.49,
+          "pantalla_cubierta": 0.47,
           "saturado": false
          }
         }
@@ -852,15 +852,15 @@
       ]
      },
      "carga_del_sistema": [
-      22.54,
-      24.64,
-      29.47
+      16.39,
+      11.21,
+      16.86
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 16865,
+   "listo_ms": 8937,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -870,7 +870,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 22460,
+   "duracion_ms": 15037,
    "consola": {
     "errores": [],
     "avisos": []

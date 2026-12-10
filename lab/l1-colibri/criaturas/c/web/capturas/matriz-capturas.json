@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T12:45:14.645Z",
+ "fecha": "2026-12-10T13:03:30.844Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -65,17 +65,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    16.78,
-    24.76,
-    29.98
+    9.05,
+    9.49,
+    16.7
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    17.25,
-    24.6,
-    29.87
+    8.46,
+    9.35,
+    16.58
    ],
    "nucleos_logicos": 16
   },
@@ -109,7 +109,7 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p015.png",
-     "bytes": 200594,
+     "bytes": 925281,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
@@ -120,7 +120,7 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p050.png",
-     "bytes": 268748,
+     "bytes": 1055667,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
@@ -131,14 +131,14 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p085.png",
-     "bytes": 226711,
+     "bytes": 972613,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 4129,
+   "listo_ms": 1383,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -148,7 +148,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 9838,
+   "duracion_ms": 9744,
    "consola": {
     "errores": [],
     "avisos": []

@@ -12,10 +12,11 @@
 
 ## Estado
 
-- Las capturas y medidas versionadas son de la versión `83da96e`. Después se agrandaron las escamas (20 filas en
-  vez de 44), se acercó la cámara, se redujo el giro a ±35° y se añadió al sombreado propio un satinado débil con
-  filo en el borde de cada pluma. **Esos cambios no se han visto en navegador.**
-- `viabilidad.md` es provisional hasta repetir el barrido.
+- Capturas de la matriz y barrido de medidas: versión `5879041`, 0 errores y 0 avisos de consola.
+- `medidas/khr-capturas.json` (prueba de grosores) es de la versión `83da96e`, con escamas pequeñas; no se repitió.
+- Defectos conocidos: el parche queda cortado por la izquierda en las celdas de la matriz; el nivel modesto se lee
+  como bandas; el filo lila de las escamas es demasiado claro. El modo de una sola vista y la pila no se han
+  mirado en captura, solo medido.
 
 ## Comandos (los ejecuta el orquestador; desde la raíz del worktree)
 
