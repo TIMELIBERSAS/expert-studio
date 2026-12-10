@@ -330,12 +330,16 @@ export async function iniciar(ctx) {
     camara.lookAt(mira);
 
     // Mundos: se montan al acercarse su tramo; solo se actualiza y se dibuja el que toca.
-    for (const id of S.camino.orden) {
+    for (const [i, id] of S.camino.orden.entries()) {
       const hace_falta = E.montar[id] || E.visibles[id];
       if (hace_falta) asegurarMundo(id);
       let e = S.mundos.get(id);
-      // El relevo (nivel anterior) se suelta cuando su sustituto está listo o cuando ya no hace falta.
-      if (S.relevos?.has(id) && (e?.estado === 'listo' || !hace_falta)) soltarRelevo(id);
+      // El relevo (nivel anterior) se suelta cuando su sustituto está listo o, sin esperarlo, en cuanto
+      // deja de verse (ni el mundo con su cúpula ni su filamento): un relevo existe solo para no
+      // vaciar el plano, así que fuera de cuadro no se guarda aunque el sustituto no llegue nunca.
+      const R = E.relaciones.paradas[i];
+      const seVe = E.visibles[id] || (R.crece > 0.001 && R.retira < 0.999);
+      if (S.relevos?.has(id) && (e?.estado === 'listo' || !seVe)) soltarRelevo(id);
       if (e?.estado !== 'listo') e = S.relevos?.get(id)?.e;
       if (!e) continue;
       e.visible = E.visibles[id];
@@ -369,6 +373,11 @@ export async function iniciar(ctx) {
       if (cierre.grupo.visible) {
         for (let i = 0; i < c.length; i++) extraCierre.crecimientos[i] = c[i];
         cierre.actualizar(S.t, (c[0] + c[1] + c[2]) / 3, extraCierre);
+      } else if (cierre === S.relevoCierre) {
+        // El haz de cierre conservado ya no se ve (el visitante retrocedió): se libera ahora. Su
+        // sustituto se creará si el avance vuelve a pedir los tres mundos.
+        soltarHaz(S.relevoCierre);
+        S.relevoCierre = null;
       }
     }
     S.luz.actualizar(camara, E.ave, E.rumbo);

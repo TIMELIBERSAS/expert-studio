@@ -57,6 +57,16 @@ Ronda 1 de revisión:
   nace con el primer relevo, la lista de ensayo solo con `?descenso=`, y sin `?universo=` no se
   crean objetos de paleta ni de ajustes al montar relaciones.
 
+Ronda 2 de revisión:
+
+- **Relevo que deja de verse.** Con descensos durante el cierre, si el visitante retrocedía antes
+  de que se montaran los tres sustitutos, el haz de cierre conservado quedaba invisible y sin
+  liberar (su sustituto no se crea mientras el avance no vuelva a pedir los tres mundos). Ahora
+  un relevo se libera en cuanto deja de verse, sin esperar al sustituto. Vale igual para los
+  mundos: el relevo de un mundo (con su cúpula y su filamento de parada) se suelta cuando ni el
+  mundo ni su filamento están en cuadro; antes esperaba a que el mundo dejara de estar pedido, y
+  si el sustituto fallaba al montarse se quedaba para siempre.
+
 Para ejercitarlo hay un parámetro de ensayo: `?descenso=0.45,0.65` baja un nivel al pasar por
 cada avance (queda anotado en `__medidas.calidad.descensos` con motivo «ensayo»).
 
@@ -79,7 +89,16 @@ CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.45,0.65" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0.4,0.5,0.7,1 --espera-ms 900 --etiqueta descenso-lamina --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.45,0.46" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0.4,0.5,1 --espera-ms 900 --etiqueta descenso-doble --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?calidad=alto&descenso=0.95,0.96" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.8,1 --espera-ms 900 --etiqueta descenso-cierre --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.95,0.96" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 1,0.5,1 --espera-ms 900 --etiqueta descenso-retroceso --gpu --medir
 ```
+
+`descenso-retroceso` va al cierre, baja dos niveles, retrocede a p 0,5 y vuelve (el guion
+respeta el orden de `--pasos`; el segundo p 1 sobrescribe el PNG del primero, el JSON guarda los
+tres). Comprueba que retroceder y volver tras los descensos no da errores y que `geometrias` en
+`renderer_info` no crece entre el primer p 1 y el último. **No reproduce el caso exacto de la
+ronda 2**: `__irA` espera a que terminen los montajes antes de devolver el control, así que el
+guion nunca retrocede con los sustitutos a medio montar. Eso solo se ejercita a mano:
+desplazar hasta el final con `?descenso=0.95,0.96` y subir enseguida.
 
 Qué mirar: 0 errores y 0 peticiones externas en todas; en las de `descenso`, dos entradas en
 `descensos`, nivel final `bajo`, y en p 0,5 Gastro y Travel en cuadro (no un plano vacío). En
