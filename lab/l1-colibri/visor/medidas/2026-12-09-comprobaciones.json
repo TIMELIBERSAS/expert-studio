@@ -1,0 +1,301 @@
+{
+ "encargo": "ES-0021",
+ "fecha": "2026-12-10T03:51:26.733Z",
+ "que_es": "Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.",
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "pruebas": [
+  {
+   "nombre": "estatico-pedido",
+   "ok": true,
+   "detalle": {
+    "modo": "estatico",
+    "motivo": "pedido",
+    "figura_visible": true,
+    "imagen_cargada": true,
+    "ancho_natural": 1280,
+    "texto_alternativo": 220,
+    "lienzos": 0,
+    "three_importado": false,
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "movimiento-reducido",
+   "ok": true,
+   "detalle": {
+    "giro_en_prueba": false,
+    "estado": {
+     "azimut": 0.34906585039886584,
+     "polar": 1.5108681716736887,
+     "distancia": 2.5633865499792226,
+     "giro_modelo": 0,
+     "memoria_gpu": {
+      "geometrias": 4,
+      "texturas": 2
+     },
+     "giro_automatico": false,
+     "movimiento_reducido": true,
+     "calidad": "bajo",
+     "modelo": "colibri_B_lejano.glb",
+     "material": "laca",
+     "foco": ""
+    },
+    "casilla_desactivada": true,
+    "nota": "Tu sistema pide menos movimiento: no hay giro automático, solo la pose fija.",
+    "consola": {
+     "errores": [],
+     "avisos": [
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:45725/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0x3ffc00960800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:45725/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0x3ffc00960800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:45725/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0x3ffc00960800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:45725/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0x3ffc00960800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:45725/index.html?auto=1&calidad=bajo)"
+     ]
+    }
+   }
+  },
+  {
+   "nombre": "teclado",
+   "ok": true,
+   "detalle": {
+    "tabuladores_hasta_el_lienzo": 1,
+    "foco": {
+     "enfocado": true,
+     "foco_visible": true,
+     "contorno": "solid 2px rgb(156, 192, 255)",
+     "etiqueta": "Visor 3D del colibrí",
+     "descripcion": 181
+    },
+    "azimut": [
+     0.34906585039886584,
+     0.24434609527920603,
+     0.34906585039886584
+    ],
+    "polar": [
+     1.5108681716736887,
+     1.406148416554029
+    ],
+    "distancia": [
+     2.563386549979222,
+     2.2290317825906287,
+     2.5633865499792226
+    ],
+    "consola": {
+     "errores": [],
+     "avisos": [
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:45725/index.html?calidad=bajo)"
+     ]
+    }
+   }
+  },
+  {
+   "nombre": "glb-sin-recursos-externos",
+   "ok": true,
+   "detalle": {
+    "casos": [
+     {
+      "caso": "autocontenido",
+      "debe_aceptarse": true,
+      "aceptado": true,
+      "triangulos": 1,
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-data",
+      "debe_aceptarse": true,
+      "aceptado": true,
+      "triangulos": 1,
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-http-externa",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: imagen 0 apunta a un recurso externo (http://recurso-externo.invalid/textura.png)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "bufer-https-externo",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: búfer 1 apunta a un recurso externo (https://recurso-externo.invalid/datos.bin)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "bufer-relativo",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: búfer 1 apunta a un recurso externo (../medir.mjs)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-relativa",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: imagen 0 apunta a un recurso externo (otra-carpeta/textura.png)",
+      "urls_bloqueadas": []
+     }
+    ],
+    "peticiones_fuera_de_127_0_0_1": [],
+    "consola": {
+     "errores": [],
+     "avisos": [
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:45725/index.html?calidad=bajo)"
+     ]
+    }
+   }
+  },
+  {
+   "nombre": "cambio-de-modelo-libera-recursos",
+   "ok": true,
+   "detalle": {
+    "cuentas": [
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_B_heroe_normal.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_rig_heroe.glb",
+      "cargado": true,
+      "geometrias": 5,
+      "texturas": 3
+     },
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_B_heroe_normal.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_rig_heroe.glb",
+      "cargado": true,
+      "geometrias": 5,
+      "texturas": 3
+     },
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     }
+    ],
+    "nota": "renderer.info.memory: geometrías y texturas vivas en la GPU según Three.js; no es memoria en bytes.",
+    "consola": {
+     "errores": [],
+     "avisos": [
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:45725/index.html?calidad=bajo)"
+     ]
+    }
+   }
+  },
+  {
+   "nombre": "primera-pintura-antes-del-3d",
+   "ok": true,
+   "detalle": {
+    "first_contentful_paint_ms": 168,
+    "importacion_3d_inicio_ms": 171.1,
+    "nota": "La importación de Three.js empieza después de la primera pintura con contenido."
+   }
+  },
+  {
+   "nombre": "sin-webgl",
+   "ok": true,
+   "detalle": {
+    "modo": "estatico",
+    "motivo": "sin-webgl",
+    "figura_visible": true,
+    "imagen_cargada": true,
+    "ancho_natural": 1280,
+    "texto_alternativo": 220,
+    "lienzos": 0,
+    "three_importado": false,
+    "consola": {
+     "errores": [],
+     "avisos": []
+    },
+    "como": "Chromium con --disable-3d-apis"
+   }
+  },
+  {
+   "nombre": "servidor-sin-enlaces-hacia-fuera",
+   "ok": true,
+   "detalle": {
+    "codigos_http": {
+     "enlace_hacia_fuera": 403,
+     "archivo_normal": 200,
+     "puntos_codificados": 404,
+     "inexistente": 404
+    },
+    "destino_del_enlace": "../renders/malla-apariencia/heroes-medidas-16x9.json"
+   }
+  },
+  {
+   "nombre": "chromium-se-limpia-si-falla",
+   "ok": true,
+   "detalle": {
+    "fallo": "fallo simulado tras conectar",
+    "pid": 89013,
+    "proceso_terminado": true,
+    "perfil_borrado": true,
+    "proceso_sigue_vivo": false
+   }
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    13.29,
+    15.07,
+    18.63
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    19.19,
+    16.46,
+    18.93
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}

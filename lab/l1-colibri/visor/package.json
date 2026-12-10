@@ -1,0 +1,8 @@
+{
+  "name": "expert-studio-l1-visor",
+  "private": true,
+  "description": "Visor experimental aislado del Laboratorio 1. Three.js fijado y servido en local. Instalar con `npm ci --ignore-scripts`.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": { "three": "0.187.0" }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio 1 · visor experimental del colibrí</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="visor.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="cabecera">
+  <h1>Laboratorio 1 · visor del colibrí</h1>
+  <p>Exploración aislada. No es el sitio ni el colibrí definitivo.</p>
+</header>
+
+<main class="marco">
+  <section class="escena" aria-label="Vista del colibrí">
+    <div id="lienzo-marco" class="lienzo-marco"></div>
+    <figure id="estatico" class="estatico" hidden>
+      <img id="estatico-img" width="1280" height="720" decoding="async"
+           alt="Colibrí en vuelo visto de tres cuartos, de laca azul tinta muy oscura sobre fondo casi negro. Las alas, levantadas hacia atrás, reflejan franjas de luz fría; el vientre y la cola se prolongan en un único tentáculo curvo.">
+      <figcaption id="estatico-motivo"></figcaption>
+    </figure>
+    <p id="estado" class="estado" role="status" aria-live="polite">Preparando el visor…</p>
+    <p id="ayuda-lienzo" class="oculto-visual">Con el foco en el visor: flechas para orbitar, más y menos para acercar o alejar, Inicio para volver a la vista inicial. Las mismas acciones están en los botones del apartado Vista.</p>
+  </section>
+
+  <aside id="panel" class="panel" aria-label="Controles y medidas">
+    <details open>
+      <summary>Modelo</summary>
+      <label for="c-modelo">Archivo GLB</label>
+      <select id="c-modelo"></select>
+      <p id="modelo-nota" class="nota"></p>
+    </details>
+
+    <details open>
+      <summary>Material</summary>
+      <label for="c-material">Mostrar</label>
+      <select id="c-material">
+        <option value="auto">Automático (el del GLB si trae apariencia)</option>
+        <option value="glb">El que trae el GLB</option>
+        <option value="laca">Reconstruido · laca azul tinta</option>
+        <option value="cristal">Reconstruido · cristal azul profundo</option>
+        <option value="hibrido">Reconstruido · híbrido (laca con profundidad)</option>
+      </select>
+      <p id="material-nota" class="nota"></p>
+      <div id="material-ajustes" class="ajustes"></div>
+      <h3>Valores leídos</h3>
+      <div id="material-tablas" class="tabla-marco" tabindex="0" role="group" aria-label="Valores de los materiales"></div>
+    </details>
+
+    <details open>
+      <summary>Luz y color</summary>
+      <label for="c-entorno">Entorno (generado en local)</label>
+      <select id="c-entorno">
+        <option value="estudio">Estudio propio (paneles del esquema de Blender)</option>
+        <option value="sala">Sala (RoomEnvironment)</option>
+      </select>
+      <label for="c-tono">Mapeo de tonos</label>
+      <select id="c-tono">
+        <option value="ninguno">Ninguno</option>
+        <option value="aces">ACES Filmic</option>
+        <option value="agx">AgX</option>
+        <option value="neutral">Neutral (Khronos)</option>
+      </select>
+      <label for="c-exposicion">Exposición <output id="o-exposicion"></output></label>
+      <input id="c-exposicion" type="range" min="0.1" max="4" step="0.05">
+      <label for="c-luz">Intensidad del entorno <output id="o-luz"></output></label>
+      <input id="c-luz" type="range" min="0" max="4" step="0.05">
+      <label class="casilla"><input id="c-fondo" type="checkbox"> Entorno visible de fondo (desenfocado)</label>
+      <p class="nota">Salida sRGB. El fondo liso no pasa por el mapeo de tonos.</p>
+    </details>
+
+    <details open>
+      <summary>Calidad</summary>
+      <label for="c-calidad">Nivel</label>
+      <select id="c-calidad">
+        <option value="auto">Automático (por capacidad, con descenso)</option>
+        <option value="alto">Alto</option>
+        <option value="medio">Medio</option>
+        <option value="bajo">Bajo</option>
+      </select>
+      <p id="calidad-nota" class="nota"></p>
+    </details>
+
+    <details open>
+      <summary>Vista</summary>
+      <div class="botones" role="group" aria-label="Orbitar y acercar">
+        <button type="button" data-vista="izq" aria-label="Girar a la izquierda">←</button>
+        <button type="button" data-vista="der" aria-label="Girar a la derecha">→</button>
+        <button type="button" data-vista="arriba" aria-label="Girar hacia arriba">↑</button>
+        <button type="button" data-vista="abajo" aria-label="Girar hacia abajo">↓</button>
+        <button type="button" data-vista="acercar" aria-label="Acercar">+</button>
+        <button type="button" data-vista="alejar" aria-label="Alejar">−</button>
+      </div>
+      <div class="botones">
+        <button type="button" data-vista="inicio">Vista inicial</button>
+        <button type="button" data-vista="heroe">Cámara héroe de Blender</button>
+      </div>
+      <div id="pelicula-caja" hidden>
+        <label for="c-clip">Animación del GLB</label>
+        <select id="c-clip"></select>
+        <label for="c-avance">Avance <output id="o-avance"></output></label>
+        <input id="c-avance" type="range" min="0" max="1" step="0.001" value="0">
+        <p class="nota">Animación horneada en el GLB. No se reproduce sola: avanza con este deslizador. Si el GLB trae cámara, se usa esa y las flechas izquierda y derecha recorren la película.</p>
+      </div>
+      <label class="casilla"><input id="c-giro" type="checkbox"> Giro automático</label>
+      <p id="giro-nota" class="nota"></p>
+    </details>
+
+    <details open>
+      <summary>Medidas</summary>
+      <p id="aviso-software" class="aviso" hidden></p>
+      <dl id="medidas-lista" class="medidas"></dl>
+      <div class="botones">
+        <button type="button" id="b-prueba">Ejecutar prueba</button>
+        <button type="button" id="b-copiar">Copiar medidas</button>
+      </div>
+      <p id="copiar-estado" class="nota" role="status" aria-live="polite"></p>
+      <label for="medidas-json">JSON de la última medición</label>
+      <textarea id="medidas-json" readonly rows="6" spellcheck="false"></textarea>
+    </details>
+  </aside>
+</main>
+
+<noscript>
+  <p class="estado">Sin JavaScript no hay visor 3D. Imagen fija del colibrí:</p>
+  <img src="estatico/colibri.png" width="1280" height="720" style="max-width:100%;height:auto"
+       alt="Colibrí en vuelo visto de tres cuartos, de laca azul tinta muy oscura sobre fondo casi negro, con un único tentáculo curvo por cola.">
+</noscript>
+
+<script type="module" src="principal.js"></script>
+</body>
+</html>

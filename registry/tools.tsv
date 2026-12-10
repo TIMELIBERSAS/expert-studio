@@ -6,4 +6,4 @@ gltf-validator	https://github.com/KhronosGroup/glTF-Validator	audited_pinned	2.0
 blender-mcp-lab	https://projects.blender.org/lab/blender_mcp	not_authorized	-	pending_verification	not_started	-	ejecuta codigo sin protecciones; no instalar
 mcp-for-blender	https://github.com/ahujasid/blender-mcp	not_authorized	-	GPL-3.0	not_started	-	socket sin autenticacion; no instalar
 lil-gui	https://github.com/georgealways/lil-gui	candidate	pending_pin	pending_verification	pending	lab	panel de ajuste artistico
-three	https://threejs.org	candidate	pending_pin	MIT	pending	lab	fijar version y servir local
+three	https://threejs.org	audited_pinned	0.187.0	MIT	audited_2026-12-09	lab/l1-colibri/visor, servido en local	sin dependencias ni scripts de instalacion; npm install --ignore-scripts; 0 vulnerabilidades en npm audit 2026-12-09; integridad en package-lock.json; incluye el decodificador Draco (wasm) en examples/jsm/libs/draco; no se usa CDN

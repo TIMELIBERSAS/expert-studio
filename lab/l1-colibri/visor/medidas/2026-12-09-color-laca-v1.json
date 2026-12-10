@@ -1,0 +1,207 @@
+{
+ "encargo": "ES-0021",
+ "fecha": "2026-12-10T03:01:20.844Z",
+ "que_es": "Plano héroe 16:9 a 640×360 con la cámara de Blender, medido con las definiciones de malla_comun.medir. Compara estadísticas de la imagen, no píxel a píxel.",
+ "categoria": "c-software",
+ "explicacion": "c · sin pantalla / software: WebGL por software (SwiftShader o llvmpipe). No representa un equipo real.",
+ "nota_color": "Aunque el dibujado sea por software, los valores de imagen dependen del sombreador, no de la velocidad; aun así no se han contrastado con una GPU real.",
+ "webgl": {
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "proveedor": "Google Inc. (Google)",
+  "sin_enmascarar": true,
+  "textura_max": 8192,
+  "software": true
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "referencia_blender": {
+  "archivo": "lab/l1-colibri/renders/malla-apariencia/heroes-medidas-16x9.json",
+  "clave": "laca+azul",
+  "objeto_fundido_pct": 30.2,
+  "lima_pct": 0,
+  "encuadre_vacio_pct": 88.8,
+  "contraste_borde_pct": 79,
+  "delta_L_borde": 0.344,
+  "desviacion_L_interior": 0.253,
+  "L_media_objeto": 0.208,
+  "nota": "Cycles, 32 muestras, vista AgX; ventosas en azul vivo (aquí todo el colibrí lleva un único material)."
+ },
+ "filas": [
+  {
+   "clave": "estudio:ninguno",
+   "material": "glb",
+   "entorno": "estudio",
+   "mapeo_de_tonos": "ninguno",
+   "exposicion": 1,
+   "intensidad_entorno": 1,
+   "imagen": {
+    "ancho": 640,
+    "alto": 360,
+    "encuadre_vacio_pct": 88.6,
+    "L_media_objeto": 0.227,
+    "objeto_fundido_pct": 33.9,
+    "color_medio_objeto": [
+     0.214,
+     0.225,
+     0.287
+    ],
+    "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03."
+   },
+   "diferencia_con_blender": {
+    "L_media_objeto": 0.019,
+    "objeto_fundido_pct": 3.7,
+    "encuadre_vacio_pct": -0.2
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=ninguno)",
+     "rendering: [.WebGL-0x3ec008a0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=ninguno)",
+     "rendering: [.WebGL-0x3ec008a0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=ninguno)",
+     "rendering: [.WebGL-0x3ec008a0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=ninguno)",
+     "rendering: [.WebGL-0x3ec008a0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=ninguno)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "clave": "estudio:aces",
+   "material": "glb",
+   "entorno": "estudio",
+   "mapeo_de_tonos": "aces",
+   "exposicion": 1,
+   "intensidad_entorno": 1,
+   "imagen": {
+    "ancho": 640,
+    "alto": 360,
+    "encuadre_vacio_pct": 88.6,
+    "L_media_objeto": 0.192,
+    "objeto_fundido_pct": 10.3,
+    "color_medio_objeto": [
+     0.181,
+     0.191,
+     0.242
+    ],
+    "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03."
+   },
+   "diferencia_con_blender": {
+    "L_media_objeto": -0.016,
+    "objeto_fundido_pct": -19.9,
+    "encuadre_vacio_pct": -0.2
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=aces)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "clave": "estudio:agx",
+   "material": "glb",
+   "entorno": "estudio",
+   "mapeo_de_tonos": "agx",
+   "exposicion": 1,
+   "intensidad_entorno": 1,
+   "imagen": {
+    "ancho": 640,
+    "alto": 360,
+    "encuadre_vacio_pct": 88.6,
+    "L_media_objeto": 0.212,
+    "objeto_fundido_pct": 16.2,
+    "color_medio_objeto": [
+     0.193,
+     0.212,
+     0.273
+    ],
+    "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03."
+   },
+   "diferencia_con_blender": {
+    "L_media_objeto": 0.004,
+    "objeto_fundido_pct": -14,
+    "encuadre_vacio_pct": -0.2
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=agx)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "clave": "estudio:neutral",
+   "material": "glb",
+   "entorno": "estudio",
+   "mapeo_de_tonos": "neutral",
+   "exposicion": 1,
+   "intensidad_entorno": 1,
+   "imagen": {
+    "ancho": 640,
+    "alto": 360,
+    "encuadre_vacio_pct": 88.6,
+    "L_media_objeto": 0.17,
+    "objeto_fundido_pct": 12.5,
+    "color_medio_objeto": [
+     0.15,
+     0.168,
+     0.255
+    ],
+    "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03."
+   },
+   "diferencia_con_blender": {
+    "L_media_objeto": -0.038,
+    "objeto_fundido_pct": -17.7,
+    "encuadre_vacio_pct": -0.2
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:33925/index.html?modelo=colibri_B_heroe_laca-v1&material=glb&calidad=alto&vista=heroe&panel=0&imagen=1&entorno=estudio&tono=neutral)"
+    ]
+   },
+   "captura": null
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    24.84,
+    28.71,
+    36.07
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    28.29,
+    29.21,
+    35.97
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}
