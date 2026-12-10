@@ -45,15 +45,17 @@ CIAN = (0.02, 0.46, 0.92)
 
 def parametros(estado="reposo"):
     p = dict(ca.pose(ca.c1(), ALIAS.get(estado, estado)))
-    p.update(ojo_r=0.0120, ojo_hundido=0.60)
+    p.update(ojo_r=0.0100, ojo_hundido=0.62, cuenca=0.0045, ojo_t=0.934, ojo_th=0.41)
     # frente que baja hacia el pico en vez de una bola con una varilla: el final de la cabeza se afila más despacio
     # cabeza de colibrí, no esfera: cuello lleno (sin escalón), cráneo alargado hacia la nuca, mejilla, y una
     # frente que desciende en rampa hasta la base ancha del pico. Columnas: t, semiancho, dorsal, ventral.
     base = [(t, w * (1.06 if t == 0.66 else 1), a * (1.06 if t == 0.66 else 1), b * (1.06 if t == 0.66 else 1))
             for t, w, a, b in p["perfil"] if t < 0.70]
-    cabeza = [(0.74, 0.0520, 0.0480, 0.0500), (0.80, 0.0530, 0.0525, 0.0490), (0.86, 0.0535, 0.0550, 0.0480),
-              (0.90, 0.0505, 0.0525, 0.0450), (0.94, 0.0415, 0.0420, 0.0375), (0.97, 0.0300, 0.0300, 0.0270),
-              (0.99, 0.0172, 0.0180, 0.0150), (1.00, 0.0104, 0.0112, 0.0090)]
+    # de frente: cráneo más estrecho que alto y mejillas en cuña hacia el pico (solo cambia el semiancho;
+    # dorsal y ventral, que dibujan el perfil, quedan como estaban)
+    cabeza = [(0.74, 0.0505, 0.0480, 0.0500), (0.80, 0.0482, 0.0525, 0.0490), (0.86, 0.0440, 0.0550, 0.0480),
+              (0.90, 0.0392, 0.0525, 0.0450), (0.94, 0.0308, 0.0420, 0.0375), (0.97, 0.0218, 0.0300, 0.0270),
+              (0.99, 0.0140, 0.0180, 0.0150), (1.00, 0.0100, 0.0112, 0.0090)]
     p["perfil"] = base + cabeza
     p["morro"] = 0.018      # el cráneo se alarga hacia delante: frente y pico en una línea continua
     return p
@@ -71,6 +73,21 @@ class Cuerpo(cc.Cuerpo):
             pts.append((pts[-1][0] + l * math.cos(rad(a)), pts[-1][1] + l * math.sin(rad(a))))
         self.J = np.array(pts)
         self.J = self.J - cc.spline(self.TK, self.J, 0.45)[0]
+        # cuenca suave de cada ojo: la piel y las plumas se hunden alrededor, el ojo no queda saltón
+        self.cuencas = []
+        if p.get("cuenca"):
+            c = self.c(p["ojo_t"])[0]
+            eje = np.array([c[0], 0, c[1]])
+            for s in (1, -1):
+                E = cc.Cuerpo.punto(self, p["ojo_t"], s * p["ojo_th"] * PI)[0]
+                self.cuencas.append((E, cc.unit(E - eje)))
+
+    def punto(self, t, th, infla=0.0):
+        P = super().punto(t, th, infla)
+        for E, N in self.cuencas:
+            g = np.exp(-np.sum((P - E) ** 2, -1) / (2.0 * self.p["ojo_r"]) ** 2)
+            P = P - N[None] * (self.p["cuenca"] * g)[:, None]
+        return P
 
 
 # ------------------------------------------------------------------ pico y patas
@@ -84,7 +101,7 @@ def _eje_pico(cu, p, u):
     base = np.array([c1[0], 0, c1[1]]) - d * 0.018
     u = np.atleast_1d(np.asarray(u, float))
     eje = base[None] + d[None] * (u[:, None] * (L + 0.018)) - n[None] * (p["pico_dec"] * L * u[:, None] ** 2)
-    r = p["pico_r"] * (1 - u) ** 0.75 + 0.0011 + 0.0050 * np.exp(-(u / 0.19) ** 2)
+    r = p["pico_r"] * (1 - u) ** 0.75 + 0.0011 + 0.0036 * np.exp(-(u / 0.19) ** 2)
     return eje, r, d, n
 
 
@@ -92,9 +109,19 @@ def pico(cu, p, A):
     """Pico largo y fino que nace de la cara: base ensanchada y hundida en la cabeza, dos ramas."""
     u = np.linspace(0, 1, 28)
     eje, r, d, n = _eje_pico(cu, p, u)
-    for sg, kl, kv, off in ((1, 1.0, 0.64, 0.40), (-1, 0.84, 0.50, 0.52)):
+    for sg, kl, kv, off in ((1, 0.84, 0.64, 0.40), (-1, 0.72, 0.50, 0.52)):   # de frente, más fino que alto
         V, F = cc._tubo(eje + sg * n[None] * (off * r)[:, None], r * kl, r * kv, lados=12)
         A["pico"].add(V, F, np.repeat(u, 12), 0.5, 0.5)
+    # manguito de piel emplumada: envuelve la base del pico y muere sobre él a grosor cero, sin labio ni escalón
+    u = np.linspace(0.0, 0.30, 12)
+    eje, r, d, n = _eje_pico(cu, p, u)
+    f = _manguito(u)
+    V, F = cc._tubo(eje, r * 0.84 * f, r * 1.04 * f, lados=16)
+    A["manguito"].add(V, F, np.repeat(u, 16), 0.5, 0.5)
+
+
+def _manguito(u):
+    return 1.0 + 0.13 * np.clip(1 - np.asarray(u, float) / 0.30, 0, 1) ** 1.5
 
 
 def frente_pico(cu, p, rng):
@@ -102,20 +129,22 @@ def frente_pico(cu, p, rng):
     con, gor = [], []
     Yv = np.array([0.0, 1.0, 0.0])
     for fi, (u0, L) in enumerate(((0.088, 0.0090), (0.106, 0.0082), (0.124, 0.0072), (0.142, 0.0062),
-                                  (0.160, 0.0052), (0.178, 0.0044), (0.194, 0.0038))):
+                                  (0.160, 0.0054), (0.178, 0.0048), (0.196, 0.0042), (0.214, 0.0037),
+                                  (0.232, 0.0032), (0.250, 0.0028))):
         eje, r, d, n = _eje_pico(cu, p, u0)
-        nn = 15 - fi
+        nn = max(8, 15 - fi)
         for i in range(nn):
             ph = 2 * PI * (i + 0.5 * (fi % 2)) / nn
             rd_ = Yv * math.cos(ph) + n * math.sin(ph)
             if abs(math.cos(ph)) > 0.86 and fi > 1:
                 continue                              # la comisura queda limpia
-            if fi >= 4 and math.sin(ph) < 0.35:
+            if fi >= 7 and math.sin(ph) < 0.35:
                 continue                              # solo la frente avanza sobre el culmen
-            incl = rad(9)
+            incl = rad(4)                             # a ras del manguito: el pico nace sin collar
             X = -d * math.cos(incl) + rd_ * math.sin(incl)
             Z = rd_ * math.cos(incl) + d * math.sin(incl)
-            O = eje[0] + rd_ * r[0] * 0.98
+            ra = r[0] * float(_manguito(u0)) * math.hypot(0.84 * math.cos(ph), 1.04 * math.sin(ph))
+            O = eje[0] + rd_ * ra
             Lk = L * (0.9 + 0.2 * rng.random())
             if math.sin(ph) < -0.25:
                 gor.append((O, X, Z, Lk, Lk * 0.9, 0, rng.random(), 0.7))
@@ -137,9 +166,10 @@ def ojos(cu, p, A):
                   for i in range(nu) for j in range(nv)])
     c, T, U = cu.marco(p["ojo_t"])
     eje = np.array([c[0, 0], 0, c[0, 1]])
+    Tv = np.array([T[0, 0], 0, T[0, 1]])
     for s in (1, -1):
         P = cu.punto(p["ojo_t"], s * p["ojo_th"] * PI)[0]
-        N = cc.unit(P - eje)
+        N = cc.unit(cc.unit(P - eje) + 0.32 * Tv)     # la órbita mira algo hacia delante
         O = P - N * r * p["ojo_hundido"]
         cen.append(O)
         nor.append(N)
@@ -195,10 +225,10 @@ def patas(cu, p, A):
 
 def _ancho_gorguera(t):
     """Semiancho angular (desde la línea ventral) de la zona cian: babero, garganta y mejilla."""
-    f = (t - 0.69) / (0.985 - 0.69)
+    f = (t - 0.62) / (0.985 - 0.62)                  # baja hasta el pecho alto: de frente se lee como babero
     if f <= 0 or f >= 1:
         return 0.0
-    return PI * float(np.interp(f, [0, 0.22, 0.55, 0.82, 1.0], [0.16, 0.40, 0.57, 0.54, 0.42]))
+    return PI * float(np.interp(f, [0, 0.14, 0.36, 0.63, 0.86, 1.0], [0.08, 0.26, 0.42, 0.57, 0.54, 0.42]))
 
 
 def filas_cuerpo(cu, p, ojos_c, rng, plumon=True):
@@ -598,6 +628,7 @@ def construir(estado="reposo", material="optico", nombre="colibri", semilla=3, p
     cu = Cuerpo(p)
     A = {t: cc.Acum() for t in cc.TRACTOS}
     A["patas"] = cc.Acum()
+    A["manguito"] = cc.Acum()
     raiz = bpy.data.objects.new(nombre, None)
     bpy.context.scene.collection.objects.link(raiz)
     piel = cu.malla()
@@ -614,7 +645,8 @@ def construir(estado="reposo", material="optico", nombre="colibri", semilla=3, p
     cc.cola(cu, p, Ac, rng)
     patas(cu, p, A)
     info = {}
-    for ac, nom, mk in ((A["patas"], "patas", "patas"), (Ac["vuelo"], "cola", "vuelo")):
+    for ac, nom, mk in ((A["patas"], "patas", "patas"), (Ac["vuelo"], "cola", "vuelo"),
+                        (A["manguito"], "manguito", "cuerpo")):
         ob = ac.objeto(f"{nombre}-{nom}")
         ob.data.materials.append(mats[mk])
         objs.append(ob)
@@ -644,6 +676,7 @@ def construir(estado="reposo", material="optico", nombre="colibri", semilla=3, p
         bpy.data.objects.remove(mo)
         bpy.data.meshes.remove(me)
     info["filas_cuerpo"] = nfilas
+    raiz["ojos"] = [float(x) for O, N in zip(oc, on) for x in (*O, *N)]    # centros y normales, para brillo_ojos
     for o in objs:
         o.parent = raiz
     return raiz, info
@@ -661,6 +694,10 @@ VISTAS = {
     "perfil": dict(estado="reposo", rx=0, rz=0, k=1.10, el=0, lente=85, alto=0.55, expo=0.6),
     "trasera": dict(estado="reposo", rx=0, rz=146, k=1.10, el=8, lente=85, alto=0.5, expo=0.6),
     "cabeza": dict(estado="reposo", rx=0, rz=-38, sobre=(0.87, 0.40, 0.085, -0.025), el=3, lente=110, alto=0.35, dof=11),
+    "frente": dict(estado="reposo", rx=0, rz=-90, sobre=(0.80, 0.30, 0.0, 0.0), el=7, lente=110, alto=0.35, expo=0.28,
+                   borde=8, frente=26),
+    "trescuartos_frontal": dict(estado="reposo", rx=0, rz=-55, sobre=(0.86, 0.36, 0.03, -0.02), el=4, lente=110,
+                                alto=0.35, expo=0.28, borde=45, frente=16),
     "materiales": dict(estado="reposo", rx=0, rz=-36, sobre=(0.66, 0.30, -0.045, -0.03), el=3, lente=110, alto=0.40),
     "abajo": dict(estado="reposo", rx=0, rz=-34, sobre=(0.50, 0.42, 0.0, 0.0), el=-38, lente=110, alto=-0.5),
 }
@@ -695,7 +732,7 @@ def escena(res, muestras):
     return sc
 
 
-def luces(cen, alto, borde=75.0, principal=44.0, raiz=None, cam=None, mira=None, filo=1.0):
+def luces(cen, alto, borde=75.0, principal=44.0, raiz=None, cam=None, mira=None, filo=1.0, frente=0.0):
     """Luz de la lámina: principal lateral neutra, contraluz rosado, relleno frío. Con `raiz`, además, luces
     enlazadas SOLO a alas y cola (light linking): filo rosado desde atrás y un toque frío para la cola, que
     no tocan cuerpo ni coronilla. Con `cam`, un punto pequeño junto a la cámara, visible solo en reflejos:
@@ -729,12 +766,46 @@ def luces(cen, alto, borde=75.0, principal=44.0, raiz=None, cam=None, mira=None,
         solo[1].light_linking.receiver_collection = colc
         solo[2].light_linking.receiver_collection = colc
         ls += solo
+    if frente:
+        # de cara a la cámara: luz suave frontal alta (rostro) y relleno bajo (garganta y babero)
+        ls.append(cc.area("frente", c + np.array([-0.35, -1.7, 0.75]) * k, c, frente * k * k, 1.1 * k, (0.50, 0.66, 1.0)))
+        ls.append(cc.area("babero", c + np.array([0.05, -1.2, -1.3]) * k, c, 1.1 * frente * k * k, 1.2 * k,
+                          (0.62, 0.82, 1.0)))
     if cam is not None:
-        pc = np.array(cam.location)
-        o = cc.area("ojo", pc + np.array([-0.30, 0.0, 0.34]), mira if mira is not None else c, 10, 0.05, (1.0, 0.98, 0.95))
-        o.visible_diffuse = False
-        ls.append(o)
+        ls += brillo_ojos(raiz, cam, mira if mira is not None else c)
     return ls
+
+
+def brillo_ojos(raiz, cam, mira):
+    """Punto de luz nítido en cada ojo visible, sea cual sea el encuadre: una luz pequeña por ojo, colocada
+    donde la esfera la refleja hacia la cámara y enlazada solo a los ojos (ni ilumina ni sombrea lo demás)."""
+    from mathutils import Vector
+    pc = np.array(cam.location)
+    ojos_ob = [o for o in raiz.children_recursive if o.name.split("-")[-1] in ("ojo", "cornea")] if raiz else []
+    datos = list(raiz.get("ojos", [])) if raiz is not None else []
+    if not ojos_ob or not datos:
+        o = cc.area("ojo", pc + np.array([-0.30, 0.0, 0.34]), mira, 10, 0.05, (1.0, 0.98, 0.95))
+        o.visible_diffuse = False
+        return [o]
+    col = bpy.data.collections.new("solo_ojos")
+    for o in ojos_ob:
+        col.objects.link(o)
+    R = raiz.rotation_euler.to_matrix()
+    out = []
+    for i in range(0, len(datos), 6):
+        O = np.array(R @ Vector(datos[i:i + 3]))
+        N = np.array(R @ Vector(datos[i + 3:i + 6]))
+        Vc = cc.unit(pc - O)
+        if float(N.dot(Vc)) < -0.15:
+            continue                                  # ojo del lado oculto
+        H = cc.unit(N + 0.95 * Vc + np.array([0.0, 0.0, 0.30]))      # punto del ojo, alto y hacia la cámara
+        Ld = 2 * float(H.dot(Vc)) * H - Vc
+        o = cc.area(f"ojo_{i // 6}", O + Ld * 1.5, O, 10, 0.05, (1.0, 0.98, 0.95))
+        o.visible_diffuse = False
+        o.light_linking.receiver_collection = col
+        o.light_linking.blocker_collection = col
+        out.append(o)
+    return out
 
 
 def desenfoque(obturador=2.0):
@@ -777,7 +848,8 @@ def fotografiar(vista, material="optico", res=(640, 480), muestras=64, out=None,
         cam.data.dof.use_dof = True
         cam.data.dof.focus_distance = d + prof - 0.05
         cam.data.dof.aperture_fstop = V["dof"]
-    luces(cen, V["alto"], raiz=raiz, cam=cam, mira=m, filo=V.get("filo", 1.0))
+    luces(cen, V["alto"], borde=V.get("borde", 75.0), raiz=raiz, cam=cam, mira=m, filo=V.get("filo", 1.0),
+          frente=V.get("frente", 0.0))
     bpy.context.scene.view_settings.exposure = V.get("expo", 0.0)
     if rotulo:
         cc.rotulo(cam, ca.ROTULO_MAT[material], alto=0.075)

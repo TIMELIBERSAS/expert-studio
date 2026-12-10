@@ -49,7 +49,18 @@ Cifras de la pose de reposo tras la ronda 2 (salida del script): 1.692 plumas de
 - **Láminas rehechas** con la cabeza y la luz nuevas: las cinco de `salida/`. `unificado-vistas.png` pasa a cuatro celdas de 314 px (frontal, dorsal, perfil y tres cuartos trasero) con más exposición.
 - Cifras de reposo (salida del script): 1.868 plumas de contorno, 1.032 de garganta, 126 de plumón; 300.208 triángulos de plumaje del cuerpo.
 
+## Ronda 4 — la cabeza de frente
+- **Cráneo en cuña.** Solo cambia el semiancho de la cabeza (0,044 en la sien frente a 0,103 de alto total): de frente es más estrecho que alto y las mejillas se afinan hacia el pico. Las columnas dorsal y ventral, que dibujan el perfil, no se tocaron.
+- **Base del pico.** Un manguito de piel (`colibri-manguito`) envuelve la base y muere sobre el pico a grosor cero; encima van diez filas de plumas diminutas a ras. El pico es además un 16 % más fino de lado. Ya no hay labio ni hueco.
+- **Ojos.** Radio 0,0100 (antes 0,0120), en una cuenca suave que hunde piel y plumas alrededor (`Cuerpo.punto`), un poco más adelante y con la órbita girada hacia delante. `brillo_ojos()` pone una luz pequeña por ojo, enlazada solo a los ojos.
+- **Babero.** La zona cian baja hasta el pecho alto (t = 0,62).
+- **Vistas nuevas:** `vista=frente` y `vista=trescuartos_frontal` (35° respecto al eje frontal), con una luz frontal azulada y un relleno bajo propios (`frente=` en `VISTAS`).
+- Cifras de reposo (salida del script): 1.731 plumas de contorno, 974 de garganta, 126 de plumón.
+
 ## Lo que no funcionó o queda flojo
+- **De frente puro la garganta sale cobalto, no cian**: el cian solo aparece donde la pluma mira a la cámara, así que el babero se lee en el pecho y en la mejilla, no bajo el pico.
+- **De frente puro la coronilla se agrisa** (el material óptico pierde color al sesgo) y solo un ojo muestra punto de luz; en el tres cuartos frontal y en el perfil sí se ve.
+- **El pliegue entre garganta y pecho** se lee de frente como un collar oscuro.
 - **En vuelo el ala cercana casi desaparece**: el desenfoque la deja en un velo azul muy tenue; la lejana se lee mejor. Con menos amplitud se lee más ala y menos movimiento.
 - **En vuelo la cola va cerrada** (pose de A): se lee como una varilla.
 - **En el perfil de la lámina de vistas** el borde de la cola sale casi blanco: el filo rosado le da de lleno en ese ángulo.
