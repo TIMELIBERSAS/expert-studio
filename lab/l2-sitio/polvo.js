@@ -15,7 +15,7 @@ function azar(semilla) {
 
 const CANTIDAD = { alto: 1400, medio: 800, bajo: 320 };
 
-export function crearPolvo({ THREE, camino, calidad, relacionPixeles }) {
+export function crearPolvo({ THREE, camino, calidad, relacionPixeles, color = 0x8ea2d6, opacidad = 0.5 }) {
   const n = CANTIDAD[calidad] ?? CANTIDAD.medio;
   const r = azar(27);
   const posiciones = new Float32Array(n * 3);
@@ -34,8 +34,8 @@ export function crearPolvo({ THREE, camino, calidad, relacionPixeles }) {
   const geometria = new THREE.BufferGeometry();
   geometria.setAttribute('position', new THREE.BufferAttribute(posiciones, 3));
   const material = new THREE.PointsMaterial({
-    color: 0x8ea2d6, size: 1.5 * relacionPixeles, sizeAttenuation: false,
-    transparent: true, opacity: 0.5, depthWrite: false, fog: true,
+    color, size: 1.5 * relacionPixeles, sizeAttenuation: false,
+    transparent: true, opacity: opacidad, depthWrite: false, fog: true,
   });
   const grupo = new THREE.Points(geometria, material);
   grupo.name = 'polvo';
