@@ -1,0 +1,17 @@
+{
+ "iridiscente-A": {
+  "delta_L_medio": 0.086,
+  "L_media_completo": 0.228,
+  "L_media_barato": 0.179
+ },
+ "iridiscente-B": {
+  "delta_L_medio": 0.166,
+  "L_media_completo": 0.185,
+  "L_media_barato": 0.184
+ },
+ "vidrio-A": {
+  "delta_L_medio": 0.133,
+  "L_media_completo": 0.21,
+  "L_media_barato": 0.119
+ }
+}

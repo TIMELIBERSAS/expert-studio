@@ -1,0 +1,30 @@
+{
+ "contraluz": {
+  "contraste_borde_pct": 61.5,
+  "delta_L_borde": 0.235,
+  "desviacion_L_interior": 0.231,
+  "encuadre_vacio_pct": 87.5,
+  "lima_pct": 0.11
+ },
+ "lateral": {
+  "contraste_borde_pct": 32.4,
+  "delta_L_borde": 0.081,
+  "desviacion_L_interior": 0.176,
+  "encuadre_vacio_pct": 87.5,
+  "lima_pct": 0.28
+ },
+ "cenital": {
+  "contraste_borde_pct": 67.3,
+  "delta_L_borde": 0.185,
+  "desviacion_L_interior": 0.27,
+  "encuadre_vacio_pct": 87.5,
+  "lima_pct": 0.0
+ },
+ "entorno": {
+  "contraste_borde_pct": 43.9,
+  "delta_L_borde": 0.162,
+  "desviacion_L_interior": 0.214,
+  "encuadre_vacio_pct": 87.5,
+  "lima_pct": 0.37
+ }
+}
