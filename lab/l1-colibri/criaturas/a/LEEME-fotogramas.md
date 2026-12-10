@@ -16,7 +16,7 @@ El ave entra por una sola llamada, `universo.ave()`. Hoy carga el modelo unifica
 | `f03-vida-640.png` | Primer plano: el ave vuelve la cabeza hacia cámara, garganta cian, una cúpula ámbar desenfocada detrás. |
 | `f02-revelacion-640.png` | Silueta a contraluz sobre una cinta violeta, con filo cálido. |
 | `f05-ecosistema-640.png` | Plano general: el ave en primer término y tres cúpulas en profundidad unidas por filamentos. |
-| `f04-movimiento-640.png` | El ave parte hacia una cúpula, alas en abanico de batida. |
+| `f04-movimiento-640.png` | El ave parte hacia una cúpula, alas fundidas por desenfoque de movimiento. |
 
 Los originales (1280×720; f03 y f04 a 960×540) quedan en la jaula con el mismo nombre sin `-640`.
 
@@ -26,14 +26,20 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-concepto --
 ```
 Lo mismo con `f02`, `f05`, `f04`; `universo` da la escena sin ave; `prueba` la saca a 480×270. Después, `-P /work/criaturas/a/u9_hoja.py` sin argumentos.
 
+## Ronda 2 (qué cambió)
+- **Vía sobria de f02 para todos**: cada fotograma elige sus cintas (`universo=dict(cintas={índice: fuerza})`); una dominante y, como mucho, una tenue. Una sola línea por unión entre cúpulas.
+- **Interiores**: sin textura de ladrillo. Volúmenes oscuros y limpios (losas en voladizo y pórtico, láminas esbeltas, terrazas) y la luz ámbar sale por rendijas y bandas emisoras.
+- **Atmósfera**: velo por distancia sobre el cristal y la base de cada cúpula (`velar`), además de la atenuación de la emisión. Cúpulas a 10, 20 y 38 unidades de cámara en f05.
+- **Alas**: reciben solo una fracción de la luz (enlace de luces), para que no se enciendan en blanco.
+- **f03** usa `colibri.luces` de criatura-b (punto de luz del ojo); **f04** usa su vuelo con desenfoque de movimiento real.
+
 ## Lo que no funcionó o queda flojo
-- **Resolución y muestras recortadas** por el tope de 600 s: 24 muestras con reducción de ruido; f03 y f04 a 960×540. Hay zonas algo lavadas por el filtro.
-- **Sin atmósfera real.** La profundidad es un truco: la emisión se atenúa con la distancia. Las cúpulas lejanas no se velan, solo se ven más pequeñas.
-- **Interiores de las cúpulas esquemáticos**: bloques con ventanas por textura de ladrillo. De lejos funcionan; en f04, de cerca, se leen como maqueta.
-- **f05 sigue cargado**: la cinta superior y los haces de filamentos compiten con las cúpulas. Es el que más riesgo tiene de leerse como ilustración.
-- **f03**: el ave mira a tres cuartos, no del todo a cámara; el ojo tiene brillo pero es pequeño en el cuadro. El fondo violeta ocupa demasiado.
-- **f02**: el ala lejana queda iluminada, no en silueta pura; el filo es más blanco que cálido en las alas.
-- **f04**: la batida son copias semitransparentes del ala, no desenfoque de movimiento; no hay estela. El borde de otra cúpula se cuela a la izquierda.
+- **Resolución y muestras recortadas** por el tope de 600 s: 24–32 muestras con reducción de ruido; f03 y f04 a 960×540.
+- **La atmósfera sigue siendo un truco de sombreador**, no un volumen: vela las cúpulas, pero no hay rayos ni halos de luz en el aire.
+- **f03**: la cabeza de cerca es una esfera con el pico como varilla; el punto de luz del ojo es un reflejo blando, no un punto nítido. El tramo de cinta casi no se ve: el fondo quedó negro con la cúpula.
+- **f02**: el ala cercana, en silueta sobre negro, casi se pierde; el filo sale rosado en cuerpo y ala lejana, pero casi blanco en cola y coronilla.
+- **f04**: el barrido de las alas es pálido y poco denso; la cola se quema en una raya blanca. No hay estela.
+- **f05**: el ave queda oscura; se reconoce por contorno, pero el filo rosado apenas asoma.
 - El resplandor y la viñeta se aplican después, sobre el PNG, no en el render.
 
 ## Procedencia

@@ -24,12 +24,15 @@ NOCHE = (0.0016, 0.0030, 0.0125)
 AZUL, VIOLETA, LILA = (0.05, 0.22, 1.0), (0.42, 0.12, 1.0), (0.75, 0.45, 1.0)
 AMBAR, CALIDO = (1.0, 0.50, 0.14), (1.0, 0.72, 0.40)
 NIEBLA = 46.0     # distancia a la que la emisión cae a 1/e
+VELO = 30.0       # lo mismo para el velo de atmósfera sobre las cúpulas (superficies iluminadas)
+BRUMA = (0.006, 0.008, 0.034)
 
-# cúpulas: centro, radio, tipo de interior
+# cúpulas: centro, radio, tipo de interior. Tamaño real parecido y distancias muy separadas:
+# la escala en cuadro la da la profundidad.
 CUPULAS = [
-    dict(nombre="a", c=(3.5, 5.5, -0.75), R=1.6, tipo="pabellon", semilla=11),
-    dict(nombre="b", c=(-0.4, 13.0, 0.55), R=1.7, tipo="torres", semilla=23),
-    dict(nombre="c", c=(-8.0, 27.0, 5.0), R=1.9, tipo="terrazas", semilla=37),
+    dict(nombre="a", c=(3.5, 6.5, -0.9), R=1.9, tipo="pabellon", semilla=11),
+    dict(nombre="b", c=(-0.6, 17.0, 1.2), R=1.7, tipo="torres", semilla=23),
+    dict(nombre="c", c=(-7.0, 34.0, 6.5), R=1.8, tipo="terrazas", semilla=37),
 ]
 # cintas: puntos de control, ancho, vueltas de torsión, fuerza, colores, semilla
 CINTAS = [
@@ -59,13 +62,17 @@ def ave(estado="reposo", material="optico", modelo="unificado"):
         if "/work/criaturas/b/unificado" not in sys.path:
             sys.path.insert(0, "/work/criaturas/b/unificado")
         import colibri
-        raiz, cuenta = colibri.construir(estado={"desplazamiento": "vuelo"}.get(estado, estado), material=material)
-        p = colibri.parametros(estado)
+        est = {"desplazamiento": "vuelo"}.get(estado, estado)
+        raiz, cuenta = colibri.construir(estado=est, material=material)
+        if est == "vuelo":
+            colibri.desenfoque()        # las alas son objetos animados: desenfoque de movimiento real
+        p = colibri.parametros(est)
+        cu = getattr(colibri, "Cuerpo", cc.Cuerpo)(p)
     else:
         p = ca.pose(ca.BASE[1](), estado)
         raiz, cuenta = cc.construir(p, ca.mats_natural(material), "ave")
+        cu = cc.Cuerpo(p)
     print("AVE", modelo, estado, cuenta)
-    cu = cc.Cuerpo(p)
     return raiz, (lambda t: tuple(float(x) for x in cu.c(t)[0]))
 
 
@@ -293,70 +300,81 @@ def casquete(R, corte, grosor=0.018, n_lat=44, n_lon=80):
 
 # ------------------------------------------------------------------ cúpulas
 
-def mat_muro(R):
-    """Piedra cálida con ventanas encendidas en ámbar (solo en caras verticales)."""
-    m, nt, out = cc._nuevo("muro")
-    tc = nodo(nt, "ShaderNodeTexCoord")
-    sep = nodo(nt, "ShaderNodeSeparateXYZ", {0: tc.outputs["Object"]})
-    vec = nodo(nt, "ShaderNodeCombineXYZ", {0: _mat(nt, "ADD", sep.outputs[0], sep.outputs[1]), 1: sep.outputs[2]})
-    br = nodo(nt, "ShaderNodeTexBrick", {"Vector": vec.outputs[0], "Color1": (1.0, 0.33, 0.05, 1),
-                                         "Color2": (0.05, 0.016, 0.003, 1), "Mortar": (0, 0, 0, 1),
-                                         "Scale": 11.0 / R, "Mortar Size": 0.035, "Bias": -0.25,
-                                         "Brick Width": 0.42, "Row Height": 0.30})
-    geo = nodo(nt, "ShaderNodeNewGeometry")
-    nz = nodo(nt, "ShaderNodeSeparateXYZ", {0: geo.outputs["Normal"]})
-    vert = _mat(nt, "LESS_THAN", _mat(nt, "ABSOLUTE", nz.outputs[2]), 0.5)
-    b = cc._principled(nt, **{"Base Color": (0.24, 0.115, 0.045, 1), "Roughness": 0.55})
-    nt.links.new(br.outputs["Color"], b.inputs["Emission Color"])
-    nt.links.new(_mat(nt, "MULTIPLY", vert, 2.2), b.inputs["Emission Strength"])
-    nt.links.new(b.outputs[0], out.inputs["Surface"])
+def velar(m, largo=VELO, color=BRUMA):
+    """Atmósfera sobre una superficie iluminada: de cara a cámara se funde con la bruma según la distancia.
+    Aplicado al cristal y a la base de una cúpula, vela la cúpula entera (lo de dentro se ve a través)."""
+    nt = m.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    src = out.inputs["Surface"].links[0].from_socket
+    lp = nodo(nt, "ShaderNodeLightPath")
+    f = _mat(nt, "MULTIPLY", _mat(nt, "SUBTRACT", 1.0, _niebla(nt, largo)), lp.outputs["Is Camera Ray"])
+    em = nodo(nt, "ShaderNodeEmission", {"Color": (*color, 1), "Strength": 1.0})
+    mx = nodo(nt, "ShaderNodeMixShader", {0: f, 1: src, 2: em.outputs[0]})
+    nt.links.new(mx.outputs[0], out.inputs["Surface"])
     return m
 
 
 def _interior(tipo, R, zf, rf, rng):
-    """Arquitectura dentro de la cúpula, en coordenadas locales. Devuelve (muros, vegetación)."""
-    mu, ve = Malla(), Malla()
+    """Arquitectura dentro de la cúpula, en coordenadas locales: volúmenes limpios y oscuros (planos,
+    pórticos, terrazas) y la luz ámbar que sale de dentro por rendijas. Devuelve (muros, luz, vegetación)."""
+    mu, lz, ve = Malla(), Malla(), Malla()
 
     def tope(rho):     # altura libre sobre el suelo a distancia rho del eje
         return math.sqrt(max((0.90 * R) ** 2 - rho ** 2, 0.0)) - zf
 
-    if tipo == "torres":
-        for _ in range(13):
-            a, rho = rng.uniform(0, 2 * np.pi), rf * 0.58 * math.sqrt(rng.uniform(0.02, 1))
-            s = R * rng.uniform(0.055, 0.105)
-            h = min(R * rng.uniform(0.35, 1.5) * (1.15 - rho / rf), tope(rho + 1.5 * s))
-            mu.add(prisma(rho * math.cos(a), rho * math.sin(a), zf, 1, 1, h, 4, rng.uniform(0, 0.5), s, s))
-    elif tipo == "pabellon":
+    def caja(x, y, z0, sx, sy, h, g=0.0):
+        return prisma(x, y, z0, 1, 1, h, 4, g, sx, sy)
+
+    if tipo == "torres":       # cinco láminas esbeltas; una rendija vertical de luz por cara
+        g = 0.3
+        mu.add(prisma(0, 0, zf, rf * 0.62, rf * 0.62, 0.025 * R, 48))
+        for k in range(5):
+            a, rho = 2.4 * k + rng.uniform(-0.3, 0.3), rf * (0.10 + 0.11 * k)
+            s = R * (0.085 - 0.008 * k)
+            h = min(R * (1.45 - 0.22 * k), tope(rho + 1.5 * s))
+            x, y = rho * math.cos(a), rho * math.sin(a)
+            mu.add(caja(x, y, zf, s, s, h, g))
+            lz.add(caja(x, y, zf + 0.08 * h, s * 1.012, s * 0.09, 0.86 * h, g))
+            lz.add(caja(x, y, zf + 0.08 * h, s * 0.09, s * 1.012, 0.86 * h, g))
+    elif tipo == "pabellon":   # tres losas en voladizo; bajo cada una, muro ciego y una banda de luz
         g = 0.5
-        for i in range(4):
-            z = zf + i * 0.20 * R
-            L, W = rf * (0.70 - 0.10 * i), rf * (0.30 - 0.03 * i)
-            dx = rf * 0.10 * (i % 2 * 2 - 1)
-            mu.add(prisma(dx - 0.1 * rf, 0, z + 0.12 * R, 1, 1, 0.08 * R, 4, g, L, W))
-            for sx in (-0.8, -0.27, 0.27, 0.8):
-                for sy in (-0.8, 0.8):
-                    x, y = dx - 0.1 * rf + sx * L, sy * W
-                    mu.add(prisma(x * math.cos(g) - y * math.sin(g), x * math.sin(g) + y * math.cos(g), z,
-                                  0.012 * R, 0.012 * R, 0.12 * R, 8))
-        x, y = 0.48 * rf, -0.30 * rf
-        mu.add(prisma(x, y, zf, 1, 1, tope(0.70 * rf), 4, g, 0.07 * R, 0.07 * R))
-    else:  # terrazas
+        cg, sg = math.cos(g), math.sin(g)
+
+        def rot(x, y):
+            return x * cg - y * sg, x * sg + y * cg
+
+        mu.add(caja(0, 0, zf, rf * 0.74, rf * 0.42, 0.03 * R, g))
+        z = zf + 0.03 * R
+        for i in range(3):
+            L, W = rf * (0.60 - 0.09 * i), rf * (0.30 - 0.04 * i)
+            ox, oy = rot(rf * 0.12 * (1 if i % 2 else -1) - 0.08 * rf, 0.06 * rf)
+            mu.add(caja(ox, oy, z, L * 0.80, W * 0.70, 0.11 * R, g))
+            lz.add(caja(ox, oy, z + 0.11 * R, L * 0.78, W * 0.68, 0.035 * R, g))
+            mu.add(caja(ox, oy, z + 0.145 * R, L, W, 0.03 * R, g))
+            z += 0.175 * R
+        for k in range(6):     # pórtico delante: seis marcos finos sobre una línea de luz en el suelo
+            x = (-0.5 + k / 5) * 1.1 * rf * 0.60
+            for yy in (-0.50 * rf, -0.36 * rf):
+                mu.add(prisma(*rot(x, yy), zf + 0.03 * R, 0.010 * R, 0.010 * R, 0.20 * R, 8))
+            mu.add(caja(*rot(x, -0.43 * rf), zf + 0.23 * R, 0.012 * R, 0.085 * rf, 0.015 * R, g))
+        lz.add(caja(*rot(0, -0.43 * rf), zf + 0.03 * R, rf * 0.36, 0.012 * rf, 0.006 * R, g))
+        x, y = rot(0.56 * rf, 0.10 * rf)   # lámina alta con una sola rendija
+        h = tope(0.70 * rf)
+        mu.add(caja(x, y, zf, 0.022 * R, 0.13 * R, h, g))
+        lz.add(caja(x, y, zf + 0.12 * h, 0.024 * R, 0.014 * R, 0.76 * h, g))
+    else:                      # terrazas: discos escalonados; entre disco y disco, un anillo de luz
         z = zf
-        for r in (0.66, 0.52, 0.38, 0.25):
-            mu.add(prisma(0, 0, z, rf * r, rf * r, 0.17 * R, 40))
-            z += 0.17 * R
-            for k in range(int(26 * r)):
-                a = k * 2 * np.pi / int(26 * r)
-                mu.add(prisma(rf * (r - 0.03) * math.cos(a), rf * (r - 0.03) * math.sin(a), z, 0.011 * R, 0.011 * R,
-                              0.08 * R, 6))
-            mu.add(prisma(0, 0, z + 0.08 * R, rf * r, rf * r, 0.02 * R, 40))
-            z += 0.10 * R
-        mu.add(prisma(0, 0, z, rf * 0.05, 0.0, min(0.45 * R, 0.9 * R - z), 12))
-    for _ in range(9):     # cipreses bajos en el borde
-        a, rho = rng.uniform(0, 2 * np.pi), rf * rng.uniform(0.70, 0.86)
-        h = R * rng.uniform(0.14, 0.26)
-        ve.add(prisma(rho * math.cos(a), rho * math.sin(a), zf, h * 0.20, 0.0, min(h, tope(rho) * 0.9), 10))
-    return mu, ve
+        for r in (0.66, 0.50, 0.34, 0.20):
+            mu.add(prisma(0, 0, z, rf * r * 0.86, rf * r * 0.86, 0.10 * R, 48))
+            lz.add(prisma(0, 0, z + 0.10 * R, rf * r * 0.84, rf * r * 0.84, 0.03 * R, 48))
+            mu.add(prisma(0, 0, z + 0.13 * R, rf * r, rf * r, 0.025 * R, 48))
+            z += 0.155 * R
+        mu.add(prisma(0, 0, z, 0.012 * R, 0.004 * R, min(0.40 * R, 0.88 * R - z), 8))
+    for _ in range(4):         # unos pocos cipreses en el borde
+        a, rho = rng.uniform(0, 2 * np.pi), rf * rng.uniform(0.72, 0.86)
+        h = R * rng.uniform(0.14, 0.24)
+        ve.add(prisma(rho * math.cos(a), rho * math.sin(a), zf, h * 0.18, 0.0, min(h, tope(rho) * 0.9), 10))
+    return mu, lz, ve
 
 
 def cupula(d, corte=0.42):
@@ -369,7 +387,7 @@ def cupula(d, corte=0.42):
     vidrio = cc.mat_simple("vidrio", **{"Base Color": (0.90, 0.95, 1.0, 1), "Roughness": 0.015, "IOR": 1.45,
                                         "Transmission Weight": 1.0})
     V, F = casquete(R, corte)
-    _obj("vidrio", V, F, vidrio, liso=True, padre=raiz)
+    _obj("vidrio", V, F, velar(vidrio), liso=True, padre=raiz)
     # filo frío del cristal: sin entorno que reflejar, la burbuja no se leería
     V2, F2 = casquete(R * 1.004, corte * 0.996, grosor=0.001)
     _fuera_de_luz(_obj("filo", V2, F2, mat_halo("filo-vidrio", (0.35, 0.55, 1.0), 0.40, p=7.0, rasante=True),
@@ -378,18 +396,21 @@ def cupula(d, corte=0.42):
     b = Malla()
     b.add(prisma(0, 0, zf - 0.07 * R, rf * 1.07, rf * 1.07, 0.07 * R, 64))
     b.add(prisma(0, 0, zf - 0.07 * R - 0.34 * R, rf * 0.10, rf * 1.0, 0.34 * R, 64))
-    b.objeto("base", metal, raiz)
-    suelo = cc.mat_simple("suelo", **{"Base Color": (0.20, 0.13, 0.075, 1), "Roughness": 0.7})
+    b.objeto("base", velar(metal), raiz)
+    suelo = cc.mat_simple("suelo", **{"Base Color": (0.10, 0.065, 0.040, 1), "Roughness": 0.6})
     s = Malla()
     s.add(prisma(0, 0, zf - 0.005 * R, rf * 0.985, rf * 0.985, 0.012 * R, 64))
     s.objeto("suelo", suelo, raiz)
-    mu, ve = _interior(d["tipo"], R, zf, rf, rng)
-    mu.objeto("muros", mat_muro(R), raiz)
-    ve.objeto("verde", cc.mat_simple("verde", **{"Base Color": (0.035, 0.075, 0.030, 1), "Roughness": 0.8}), raiz)
+    mu, lz, ve = _interior(d["tipo"], R, zf, rf, rng)
+    mu.objeto("muros", cc.mat_simple("muro", **{"Base Color": (0.085, 0.060, 0.045, 1), "Roughness": 0.5}), raiz)
+    luz = cc.mat_simple("luz-interior", **{"Base Color": (0, 0, 0, 1), "Emission Color": (1.0, 0.36, 0.06, 1),
+                                           "Emission Strength": 4.0})
+    lz.objeto("luz", luz, raiz)
+    ve.objeto("verde", cc.mat_simple("verde", **{"Base Color": (0.030, 0.060, 0.028, 1), "Roughness": 0.8}), raiz)
     a = np.linspace(0, 2 * np.pi, 96, endpoint=False)
     filamento(np.stack([rf * 1.075 * np.cos(a), rf * 1.075 * np.sin(a), np.full_like(a, zf - 0.02 * R)], -1),
-              0.010 * R, mat_luz("aro", CALIDO, 9.0), ciclico=True, padre=raiz)
-    for k, (x, y, z, w) in enumerate([(0.55, 0.30, 0.30, 2.2), (-0.50, -0.45, 0.22, 1.8), (0.0, 0.0, 1.15, 0.9)]):
+              0.010 * R, mat_luz("aro", CALIDO, 5.0), ciclico=True, padre=raiz)
+    for k, (x, y, z, w) in enumerate([(0.62, 0.38, 0.16, 1.7), (-0.55, -0.50, 0.16, 1.5), (0.0, 0.0, 1.15, 0.5)]):
         ld = bpy.data.lights.new("interior", "POINT")
         ld.energy = w * R * R
         ld.color = AMBAR if k < 2 else CALIDO
@@ -412,10 +433,13 @@ def cupula(d, corte=0.42):
 
 # ------------------------------------------------------------------ la escena completa
 
-def construir(semilla=7):
+def construir(semilla=7, cintas=None, hebras=1, libres=2, sueltos=8, estrellas=50):
+    """La escena. cintas: {índice de CINTAS: factor de fuerza}; None las pone todas (recargado: mejor una
+    dominante y una tenue). hebras: líneas por unión entre cúpulas. libres: filamentos sueltos."""
     rng = np.random.default_rng(semilla)
-    for d in CINTAS:
-        cinta(d)
+    for i, d in enumerate(CINTAS):
+        if cintas is None or i in cintas:
+            cinta(dict(d, fuerza=d["fuerza"] * (1.0 if cintas is None else cintas[i])))
     for d in CUPULAS:
         cupula(d)
     # filamentos entre cúpulas: haces de tres hebras con distinta comba
@@ -425,14 +449,14 @@ def construir(semilla=7):
     for i, j in ((0, 1), (1, 2), (0, 2)):
         a, b = CUPULAS[i]["ancla"], CUPULAS[j]["ancla"]
         L = np.linalg.norm(b - a)
-        for k in range(3):
+        for k in range(hebras):
             lat = np.array([rng.uniform(-1, 1), rng.uniform(-0.3, 0.3), 0]) * 0.05 * L
             P = a + (b - a) * s + (np.array([0, 0, -1.0]) * (0.05 + 0.04 * k) * L + lat) * np.sin(np.pi * s)
-            filamento(P, 0.008 if k == 0 else 0.004, hilo if k == 0 else fino)
+            filamento(P, 0.007 if k == 0 else 0.004, hilo if k == 0 else fino)
             if k == 0:
-                perlas += [P[int(q)] for q in rng.uniform(8, 82, 5)]
+                perlas += [P[int(q)] for q in rng.uniform(8, 82, 3)]
     # filamentos libres que cruzan el espacio
-    for _ in range(11):
+    for _ in range(libres):
         o = np.array([rng.uniform(-18, 18), rng.uniform(4, 34), rng.uniform(-7, 9)])
         dvec = np.array([rng.uniform(-1, 1), rng.uniform(-0.5, 0.5), rng.uniform(-0.25, 0.25)])
         dvec = dvec / np.linalg.norm(dvec) * rng.uniform(10, 26)
@@ -441,12 +465,13 @@ def construir(semilla=7):
         filamento(P, rng.uniform(0.003, 0.006), fino)
         perlas += [P[int(q)] for q in rng.uniform(5, 75, 2)]
     # destellos cálidos: sobre los filamentos y sueltos
-    P = np.array(perlas + [(rng.uniform(-15, 15), rng.uniform(2.5, 32), rng.uniform(-6, 8)) for _ in range(22)])
+    P = np.array(perlas + [(rng.uniform(-15, 15), rng.uniform(2.5, 32), rng.uniform(-6, 8)) for _ in range(sueltos)])
     puntos("destellos", P, rng.uniform(0.008, 0.020, len(P)) * (1 + P[:, 1] / 22),
            mat_luz("destello", (1.0, 0.42, 0.10), 22.0))
     # estrellas frías, lejos
-    E = np.stack([rng.uniform(-70, 70, 110), rng.uniform(45, 90, 110), rng.uniform(-40, 45, 110)], -1)
-    puntos("estrellas", E, rng.uniform(0.012, 0.035, 110), mat_luz("estrella", (0.55, 0.68, 1.0), 4.0, niebla=200))
+    n = estrellas
+    E = np.stack([rng.uniform(-70, 70, n), rng.uniform(45, 90, n), rng.uniform(-40, 45, n)], -1)
+    puntos("estrellas", E, rng.uniform(0.012, 0.035, n), mat_luz("estrella", (0.55, 0.68, 1.0), 4.0, niebla=200))
     # masas de atmósfera: resplandores muy tenues detrás
     for c, r, col, f in [((-4, 34, 4), 17, AZUL, 0.020), ((14, 40, 10), 20, VIOLETA, 0.016),
                          ((-18, 30, -6), 13, VIOLETA, 0.012)]:
