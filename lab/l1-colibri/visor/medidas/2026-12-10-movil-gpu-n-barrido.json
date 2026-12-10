@@ -1,0 +1,645 @@
+{
+ "encargo": "ES-0026",
+ "fecha": "2026-12-10T11:51:44.612Z",
+ "perfil": "movil",
+ "perfil_detalle": {
+  "ancho": 390,
+  "alto": 844,
+  "dpr": 3,
+  "movil": true,
+  "cpu": 4,
+  "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, CPU ralentizada ×4"
+ },
+ "categoria": "b-emulacion-sobre-gpu-fisica-sin-pantalla",
+ "explicacion": "b · emulación: perfil móvil emulado en Chromium de escritorio (tamaño, relación de píxeles y CPU ×4); la GPU no se emula. No es rendimiento móvil real. Además: sin pantalla con GPU física, equipo cargado: Chromium sin pantalla dibujando con la GPU de este equipo mientras otros procesos ocupan la CPU (ver carga_del_sistema). No es la categoría (a) «equipo real»: no hay pantalla, ni sesión de usuario, ni refresco real.",
+ "webgl": {
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "proveedor": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "textura_max": 16384,
+  "software": false
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "notas": [
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; render_cpu_ms es el coste de render() en el hilo principal.",
+  "La calidad va forzada con ?calidad= y el modelo con ?modelo=, así que no hay descenso automático en estas ejecuciones."
+ ],
+ "ejecuciones": [
+  {
+   "modelo": "auto",
+   "calidad": "alto",
+   "material": "n",
+   "url": "/index.html?calidad=alto&material=n&auto=1&entorno=experiencia&barrido=1",
+   "carga_del_sistema": [
+    26.47,
+    35.73,
+    27.28
+   ],
+   "termino": true,
+   "duracion_ms": 35767,
+   "medidas": {
+    "encargo": "ES-0026",
+    "modo": "3d",
+    "tomado": "2026-12-10T11:51:43.418Z",
+    "url": "?calidad=alto&material=n&auto=1&entorno=experiencia&barrido=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+     "proveedor": "Google Inc. (AMD)",
+     "sin_enmascarar": true,
+     "textura_max": 16384,
+     "software": false
+    },
+    "advertencia": null,
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 532,
+      "first-contentful-paint": 832,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 1359.9,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_v2r2_heroe.glb",
+     "modelo_forzado": false,
+     "material_pedido": "n",
+     "material": "n",
+     "apariencia": {
+      "clave": "n",
+      "transmision": "barata",
+      "capa": true,
+      "materiales": [
+       "n-cuerpo",
+       "n-tentaculo",
+       "n-alas"
+      ],
+      "nucleos_generados": 0,
+      "nucleo_ms": 0,
+      "vertices_de_union": 49
+     },
+     "camara": {
+      "azimut_grados": null,
+      "elevacion_grados": 4,
+      "distancia": 1
+     },
+     "entorno": "experiencia",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "alto",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Alto",
+      "dpr": 2,
+      "nivel_modelo": "heroe",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 1,
+      "apariencia": {
+       "transmision": "barata",
+       "capa": true
+      }
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 2,
+      "nombre": "mat_colibri",
+      "extensiones": [],
+      "color": "#e7e7e7",
+      "color_lineal": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "doubleSided": true
+     },
+     {
+      "materiales": 2,
+      "nombre": "mat_tentaculo",
+      "extensiones": [],
+      "color": "#e7e7e7",
+      "color_lineal": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "n-cuerpo",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0b1d5c",
+      "roughness": 0.4,
+      "metalness": 0.45,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     },
+     {
+      "nombre": "n-tentaculo",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0b1d5c",
+      "roughness": 0.4,
+      "metalness": 0.45,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     },
+     {
+      "nombre": "n-alas",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0c2168",
+      "roughness": 0.36,
+      "metalness": 0.35,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.1,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 780,
+     "alto_px": 1046,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 2,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 4,
+     "triangulos": 29696,
+     "geometrias": 4,
+     "texturas": 2,
+     "programas": 2
+    },
+    "memoria_js": {
+     "usado_mb": 10.68,
+     "total_mb": 15.99,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 695.6,
+    "carga": {
+     "archivo": "colibri_v2r2_heroe.glb",
+     "bytes": 732328,
+     "descarga_ms": 339.6,
+     "analisis_ms": 61.8,
+     "primer_render_cpu_ms": 277.2,
+     "primer_cuadro_desde_carga_ms": 1126.8,
+     "primer_cuadro_desde_navegacion_ms": 34565.9,
+     "transferido_bytes": 732628,
+     "triangulos": 29696,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_v2r2_heroe.glb",
+     "bytes": 732328,
+     "descarga_ms": 99.2,
+     "analisis_ms": 207.2,
+     "primer_render_cpu_ms": 246.5,
+     "primer_cuadro_desde_carga_ms": 963.5,
+     "primer_cuadro_desde_navegacion_ms": 4208.1,
+     "transferido_bytes": 732628,
+     "triangulos": 29696,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "alto",
+     "modelo": "colibri_v2r2_heroe.glb",
+     "material": "n",
+     "apariencia": {
+      "clave": "n",
+      "transmision": "barata",
+      "capa": true,
+      "materiales": [
+       "n-cuerpo",
+       "n-tentaculo",
+       "n-alas"
+      ],
+      "nucleos_generados": 0,
+      "nucleo_ms": 0,
+      "vertices_de_union": 49
+     },
+     "giro": true,
+     "cuadros_medidos": 180,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": true,
+     "duracion_ms": 3723.1,
+     "cuadros_por_segundo": 57.8,
+     "cuadro_ms": {
+      "n": 180,
+      "media": 17.31,
+      "p50": 16.7,
+      "p95": 16.8,
+      "min": 16.5,
+      "max": 50.1
+     },
+     "render_cpu_ms": {
+      "n": 180,
+      "media": 3.42,
+      "p50": 3,
+      "p95": 7.6,
+      "min": 0.4,
+      "max": 10.5
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 4,
+      "triangulos": 29696,
+      "geometrias": 4,
+      "texturas": 2,
+      "programas": 2
+     },
+     "lienzo": {
+      "ancho_px": 780,
+      "alto_px": 1046,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 2,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 10.64,
+      "total_mb": 14.79,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": [],
+    "barrido": [
+     {
+      "nombre": "Alto + transmisión real",
+      "calidad": "alto",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "material": "n",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 1867.9,
+       "vertices_de_union": 49
+      },
+      "giro": true,
+      "cuadros_medidos": 180,
+      "cuadros_previstos": 180,
+      "cuadros_de_calentamiento": 30,
+      "ventana_completa": true,
+      "duracion_ms": 5186.3,
+      "cuadros_por_segundo": 39.3,
+      "cuadro_ms": {
+       "n": 180,
+       "media": 25.46,
+       "p50": 16.7,
+       "p95": 50.1,
+       "min": 16.6,
+       "max": 133.3
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 10.96,
+       "p50": 9.8,
+       "p95": 23.5,
+       "min": 1,
+       "max": 41.5
+      },
+      "pelicula": null,
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 67296,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 780,
+       "alto_px": 1046,
+       "ancho_css": 390,
+       "alto_css": 523,
+       "relacion_pixeles_usada": 2,
+       "relacion_pixeles_dispositivo": 3,
+       "antialias": true
+      },
+      "memoria_js": {
+       "usado_mb": 11.04,
+       "total_mb": 16.09,
+       "limite_mb": 4192,
+       "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+      },
+      "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+     },
+     {
+      "nombre": "Alto",
+      "calidad": "alto",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "material": "n",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "giro": true,
+      "cuadros_medidos": 180,
+      "cuadros_previstos": 180,
+      "cuadros_de_calentamiento": 30,
+      "ventana_completa": true,
+      "duracion_ms": 4065.8,
+      "cuadros_por_segundo": 50.7,
+      "cuadro_ms": {
+       "n": 180,
+       "media": 19.72,
+       "p50": 16.7,
+       "p95": 33.3,
+       "min": 16.6,
+       "max": 116.7
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 3.58,
+       "p50": 2.8,
+       "p95": 8.6,
+       "min": 0.3,
+       "max": 17.3
+      },
+      "pelicula": null,
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 780,
+       "alto_px": 1046,
+       "ancho_css": 390,
+       "alto_css": 523,
+       "relacion_pixeles_usada": 2,
+       "relacion_pixeles_dispositivo": 3,
+       "antialias": true
+      },
+      "memoria_js": {
+       "usado_mb": 12.22,
+       "total_mb": 16.1,
+       "limite_mb": 4192,
+       "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+      },
+      "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+     },
+     {
+      "nombre": "Medio",
+      "calidad": "medio",
+      "modelo": "colibri_v2_movil.glb",
+      "material": "n",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 25
+      },
+      "giro": true,
+      "cuadros_medidos": 180,
+      "cuadros_previstos": 180,
+      "cuadros_de_calentamiento": 30,
+      "ventana_completa": true,
+      "duracion_ms": 5676.7,
+      "cuadros_por_segundo": 37.8,
+      "cuadro_ms": {
+       "n": 180,
+       "media": 26.48,
+       "p50": 16.7,
+       "p95": 66.6,
+       "min": 16.6,
+       "max": 150
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 6.21,
+       "p50": 5,
+       "p95": 21.3,
+       "min": 0.4,
+       "max": 33.5
+      },
+      "pelicula": null,
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 6864,
+       "geometrias": 4,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 784,
+       "ancho_css": 390,
+       "alto_css": 523,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3,
+       "antialias": true
+      },
+      "memoria_js": {
+       "usado_mb": 14.31,
+       "total_mb": 19.63,
+       "limite_mb": 4192,
+       "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+      },
+      "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+     },
+     {
+      "nombre": "Bajo",
+      "calidad": "bajo",
+      "modelo": "colibri_v2_lejano.glb",
+      "material": "n",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": false,
+       "materiales": [
+        "n-cuerpo-sin-capa",
+        "n-tentaculo-sin-capa",
+        "n-alas-sin-capa"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 13
+      },
+      "giro": true,
+      "cuadros_medidos": 180,
+      "cuadros_previstos": 180,
+      "cuadros_de_calentamiento": 30,
+      "ventana_completa": true,
+      "duracion_ms": 4066.9,
+      "cuadros_por_segundo": 52.2,
+      "cuadro_ms": {
+       "n": 180,
+       "media": 19.17,
+       "p50": 16.7,
+       "p95": 16.8,
+       "min": 16.6,
+       "max": 100
+      },
+      "render_cpu_ms": {
+       "n": 180,
+       "media": 4.35,
+       "p50": 4.1,
+       "p95": 8.2,
+       "min": 0.4,
+       "max": 19.8
+      },
+      "pelicula": null,
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 1680,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 390,
+       "alto_px": 523,
+       "ancho_css": 390,
+       "alto_css": 523,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 3,
+       "antialias": false
+      },
+      "memoria_js": {
+       "usado_mb": 13.38,
+       "total_mb": 18.05,
+       "limite_mb": 4192,
+       "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+      },
+      "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/movil-gpu-n-barrido-auto-alto-n.png",
+    "bytes": 67021,
+    "ancho": 390,
+    "alto": 844
+   }
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    32.22,
+    37.87,
+    27.57
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    26.47,
+    35.73,
+    27.28
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}

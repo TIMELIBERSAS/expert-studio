@@ -18,6 +18,7 @@
 // (categoría c) y, en el perfil «movil», además emulación (categoría b).
 
 import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -58,13 +59,18 @@ Modos (uno; sin modo se mide la matriz modelo × calidad × perfil):
   --estatico     captura estatico/colibri.png
   --color        compara el plano héroe con el render de Blender
   --comprobar    alternativa estática, movimiento reducido, teclado, GLB externos, servidor, limpieza
+  --laminas a,b|todas   captura las láminas comparativas de laminas.js y mide la imagen de cada celda
+                        (--param gris=1 las saca en escala de grises)
+  --servir       sirve el visor en 127.0.0.1:8137 (--puerto n) y guarda en medidas/ lo que envíe con
+                 ?enviar=1; no abre navegador: es para medir en un equipo real
+  --inspeccionar nombre   imprime nodos, mallas y materiales de un GLB de modelos/
   --help, -h     muestra esta ayuda y sale
 
 Opciones de la matriz:
-  --modelos a,b            nombres de GLB sin extensión
+  --modelos a,b            nombres de GLB sin extensión; «auto» deja que el visor elija según nivel y material
   --calidades alto,medio,bajo
   --perfiles escritorio,movil
-  --materiales auto,glb,laca,cristal,hibrido
+  --materiales auto,glb,n,laca,nucleo,laca-v1,cristal,hibrido
   --capturas naturales|todas|ninguna
   --etiqueta texto         sufijo de los archivos de salida
 
@@ -81,8 +87,8 @@ Generales:
 
 Nada de lo que mide este guion es un equipo real.`;
 
-const CON_VALOR = ['modelos', 'calidades', 'perfiles', 'materiales', 'capturas', 'etiqueta', 'modelo', 'entornos', 'tonos', 'capturar', 'param'];
-const SIN_VALOR = ['manifiesto', 'estatico', 'color', 'comprobar', 'help', 'gpu', 'borrador', 'sin-sandbox'];
+const CON_VALOR = ['inspeccionar', 'laminas', 'puerto', 'modelos', 'calidades', 'perfiles', 'materiales', 'capturas', 'etiqueta', 'modelo', 'entornos', 'tonos', 'capturar', 'param'];
+const SIN_VALOR = ['manifiesto', 'estatico', 'color', 'comprobar', 'servir', 'help', 'gpu', 'borrador', 'sin-sandbox'];
 
 /** Una opción desconocida o sin su valor es un error: nunca se lanza una medición por un despiste. */
 function validarArgumentos() {
@@ -99,7 +105,7 @@ function validarArgumentos() {
     }
     errores.push(`opción desconocida: ${a}`);
   }
-  const modos = ['manifiesto', 'estatico', 'color', 'comprobar'].filter(tiene);
+  const modos = ['manifiesto', 'inspeccionar', 'laminas', 'servir', 'estatico', 'color', 'comprobar'].filter(tiene);
   if (modos.length > 1) errores.push(`solo un modo a la vez (recibidos: ${modos.map((m) => `--${m}`).join(', ')})`);
   return errores;
 }
@@ -175,14 +181,73 @@ async function generarManifiesto() {
   for (const x of modelos) console.log(`  ${x.archivo}  ${x.bytes} bytes  ${x.triangulos} tri  [${x.extensiones.join(', ')}]`);
 }
 
+/** Imprime nodos, mallas, materiales y animaciones de un GLB de modelos/ (no abre el navegador). */
+async function inspeccionar(nombre) {
+  const { json, bytes } = await leerJsonDeGlb(path.join(RAIZ, 'modelos', `${nombre.replace(/\.glb$/, '')}.glb`));
+  const acc = json.accessors ?? [];
+  console.log(`${nombre}: ${bytes} bytes · extensiones [${(json.extensionsUsed ?? []).join(', ')}]`);
+  for (const [i, n] of (json.nodes ?? []).entries()) {
+    console.log(`nodo ${i} «${n.name}» malla=${n.mesh ?? '—'} piel=${n.skin ?? '—'} hijos=[${(n.children ?? []).join(',')}] t=${JSON.stringify(n.translation ?? null)} r=${JSON.stringify(n.rotation ?? null)} s=${JSON.stringify(n.scale ?? null)}`);
+  }
+  for (const [i, m] of (json.meshes ?? []).entries()) {
+    for (const p of m.primitives) {
+      const pos = acc[p.attributes.POSITION];
+      console.log(`malla ${i} «${m.name}» material=${json.materials?.[p.material]?.name ?? p.material} vértices=${pos.count} tri=${(p.indices !== undefined ? acc[p.indices].count : pos.count) / 3} atributos=[${Object.keys(p.attributes).join(',')}] min=${JSON.stringify(pos.min)} max=${JSON.stringify(pos.max)}`);
+    }
+  }
+  for (const [i, m] of (json.materials ?? []).entries()) console.log(`material ${i} ${JSON.stringify(m)}`);
+  console.log(`animaciones: ${(json.animations ?? []).map((a) => a.name).join(', ') || 'ninguna'}`);
+}
+
 // ───────────────────────────── servidor ─────────────────────────────
 
-async function levantarServidor() {
+/**
+ * Recibe un resultado enviado por el visor (?enviar=1) y lo guarda en medidas/. Solo en --servir.
+ * Exige JSON y el mismo origen: otra página abierta en el navegador no puede escribir aquí.
+ */
+async function recibirResultado(pet, res, puerto) {
+  const responder = (codigo, datos) => res.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(datos));
+  const origen = pet.headers.origin;
+  if (origen !== `http://127.0.0.1:${puerto}` && origen !== `http://localhost:${puerto}`) return responder(403, { error: 'origen no admitido' });
+  if (!/^application\/json\b/.test(pet.headers['content-type'] ?? '')) return responder(415, { error: 'se espera application/json' });
+  const trozos = [];
+  let total = 0;
+  for await (const trozo of pet) {
+    total += trozo.length;
+    if (total > 2 * 1024 * 1024) return responder(413, { error: 'demasiado grande' });
+    trozos.push(trozo);
+  }
+  let datos;
+  try { datos = JSON.parse(Buffer.concat(trozos).toString('utf8')); } catch { return responder(400, { error: 'JSON no válido' }); }
+  if (datos?.modo !== '3d' || typeof datos.webgl !== 'object') return responder(400, { error: 'no parece un resultado del visor' });
+  const d = new Date();
+  const dos = (n) => String(n).padStart(2, '0');
+  // Nombre único (hora con milésimas + sufijo aleatorio) y escritura exclusiva: dos envíos
+  // simultáneos nunca se pisan; si el archivo existiera, falla en vez de reemplazarlo.
+  const nombre = `${hoy()}-recibido-${dos(d.getHours())}${dos(d.getMinutes())}${dos(d.getSeconds())}-${String(d.getMilliseconds()).padStart(3, '0')}-${randomBytes(3).toString('hex')}.json`;
+  const fichero = path.join(SALIDA, 'medidas', nombre);
+  await fs.mkdir(path.dirname(fichero), { recursive: true });
+  await fs.writeFile(fichero, `${JSON.stringify({
+    que_es: 'Resultado enviado por el visor a `medir.mjs --servir`. La categoría (equipo real o no) la decide quien midió: mirar webgl.renderizador y navegador.agente.',
+    recibido: d.toISOString(),
+    recibido_de: pet.socket.remoteAddress,
+    ...datos,
+  }, null, 1)}\n`, { flag: 'wx' });
+  console.log(`recibido ${path.relative(process.cwd(), fichero)} · ${datos.webgl?.renderizador} · ${datos.prueba?.cuadros_por_segundo ?? '—'} c/s · calidad ${datos.calidad?.nivel}`);
+  for (const f of datos.barrido ?? []) console.log(`  ${f.nombre}: ${f.cuadros_por_segundo} c/s · cuadro ${f.cuadro_ms?.media} ms (p95 ${f.cuadro_ms?.p95})`);
+  return responder(200, { archivo: `medidas/${nombre}` });
+}
+
+async function levantarServidor({ puerto = 0, recibir = false } = {}) {
   // Se compara siempre la ruta REAL (enlaces simbólicos resueltos) con la carpeta real del visor:
   // un enlace dentro de la carpeta que apunte fuera se rechaza igual que un «..».
   const raizReal = await fs.realpath(RAIZ);
   const servidor = http.createServer(async (pet, res) => {
     try {
+      if (recibir && pet.method === 'POST' && new URL(pet.url, 'http://127.0.0.1').pathname === '/resultado') {
+        await recibirResultado(pet, res, servidor.address().port);
+        return;
+      }
       if (pet.method !== 'GET' && pet.method !== 'HEAD') { res.writeHead(405).end(); return; }
       let ruta = decodeURIComponent(new URL(pet.url, 'http://127.0.0.1').pathname);
       if (ruta.endsWith('/')) ruta += 'index.html';
@@ -206,7 +271,7 @@ async function levantarServidor() {
   });
   return new Promise((resolver, rechazar) => {
     servidor.once('error', rechazar);
-    servidor.listen(0, '127.0.0.1', () => resolver({
+    servidor.listen(puerto, '127.0.0.1', () => resolver({
       origen: `http://127.0.0.1:${servidor.address().port}`,
       cerrar: () => new Promise((r) => { servidor.closeAllConnections?.(); servidor.close(() => r()); }),
     }));
@@ -472,20 +537,22 @@ async function medirMatriz() {
       if (!perfil) throw new Error(`perfil desconocido: ${nombrePerfil}`);
       const ejecuciones = [];
       for (const modelo of modelos) for (const calidad of calidades) for (const material of materiales) {
-        const natural = nivelDe(modelo) === NIVEL_NATURAL[calidad];
+        // «auto» como modelo: no se fuerza y el visor elige el que corresponde al nivel y al material.
+        const natural = modelo === 'auto' || nivelDe(modelo) === NIVEL_NATURAL[calidad];
         const conCaptura = capturas === 'todas' || (capturas === 'naturales' && natural);
         const nombre = [nombrePerfil, etiqueta, modelo.replace(/^colibri_/, ''), calidad, material === 'auto' ? '' : material].filter(Boolean).join('-');
-        const r = await ejecutar(cdp, perfil, direccion(origen, { modelo, calidad, material, auto: 1 }), {
+        const r = await ejecutar(cdp, perfil, direccion(origen, { ...(modelo === 'auto' ? {} : { modelo }), calidad, material, auto: 1 }), {
           captura: conCaptura ? path.join(SALIDA, 'capturas', `${nombre}.png`) : null,
         });
         const p = r.medidas?.prueba;
-        console.log(`${nombrePerfil} ${modelo} ${calidad} ${material}: ${r.termino ? `${p?.cuadros_por_segundo} c/s, cuadro ${p?.cuadro_ms.media} ms (p95 ${p?.cuadro_ms.p95}), render ${p?.render_cpu_ms.media} ms` : 'NO TERMINÓ'} · consola ${r.consola.errores.length} errores, ${r.consola.avisos.length} avisos${r.captura ? ` · ${r.captura.fichero} ${r.captura.ancho}×${r.captura.alto} ${r.captura.bytes} B` : ''}`);
+        for (const f of r.medidas?.barrido ?? []) console.log(`  barrido · ${f.nombre}: ${f.modelo} · ${f.cuadros_por_segundo} c/s, cuadro ${f.cuadro_ms.media} ms (p95 ${f.cuadro_ms.p95}), render ${f.render_cpu_ms.media} ms, ${f.renderer_info.triangulos} tri, ${f.renderer_info.llamadas_de_dibujo} llamadas`);
+        console.log(`${nombrePerfil} ${r.medidas?.configuracion?.modelo ?? modelo} ${calidad} ${material}: ${r.termino ? `${p?.cuadros_por_segundo} c/s, cuadro ${p?.cuadro_ms.media} ms (p95 ${p?.cuadro_ms.p95}), render ${p?.render_cpu_ms.media} ms` : 'NO TERMINÓ'} · consola ${r.consola.errores.length} errores, ${r.consola.avisos.length} avisos${r.captura ? ` · ${r.captura.fichero} ${r.captura.ancho}×${r.captura.alto} ${r.captura.bytes} B` : ''}`);
         if (!r.termino || r.consola.errores.length) fallos++;
         ejecuciones.push({ modelo, calidad, material, ...r });
       }
       const webgl = ejecuciones.find((e) => e.medidas)?.medidas.webgl ?? null;
       await escribirJson(`${hoy()}-${nombrePerfil}${etiqueta ? `-${etiqueta}` : ''}.json`, {
-        encargo: 'ES-0021',
+        encargo: 'ES-0026',
         fecha: new Date().toISOString(),
         perfil: nombrePerfil,
         perfil_detalle: perfil,
@@ -504,10 +571,68 @@ async function medirMatriz() {
   if (fallos) { console.error(`${fallos} ejecuciones con errores de consola o sin terminar`); process.exitCode = 1; }
 }
 
+/** Láminas comparativas: abre lamina.html?id=…, espera a todas las celdas, captura y guarda sus medidas de imagen. */
+async function capturarLaminas() {
+  const { LAMINAS } = await import('./laminas.js');
+  const pedidas = valor('laminas', 'todas');
+  const ids = pedidas === 'todas' ? Object.keys(LAMINAS) : pedidas.split(',').map((s) => s.trim()).filter(Boolean);
+  const etiqueta = valor('etiqueta', '');
+  const gris = PARAMETROS_EXTRA.gris === '1';
+  const resultados = [];
+  let fallos = 0;
+  let webgl = null;
+  await conNavegador(async ({ origen, cdp, info }) => {
+    for (const id of ids) {
+      const L = LAMINAS[id];
+      if (!L) throw new Error(`lámina desconocida: ${id} (hay: ${Object.keys(LAMINAS).join(', ')})`);
+      const perfil = { ancho: L.ancho, alto: L.alto, dpr: 1, movil: false, cpu: 1 };
+      const nombre = ['lamina', id, gris ? 'gris' : '', etiqueta].filter(Boolean).join('-');
+      const q = new URLSearchParams({ id, ...PARAMETROS_EXTRA });
+      const r = await ejecutar(cdp, perfil, `${origen}/lamina.html?${q}`, { captura: path.join(SALIDA, 'capturas', `${nombre}.png`), topeMs: 300000 });
+      webgl ??= r.medidas?.celdas?.[0]?.webgl ?? null;
+      const errores = [...r.consola.errores, ...(r.medidas?.celdas ?? []).flatMap((c) => c.errores)];
+      if (!r.termino || errores.length) fallos++;
+      console.log(`${id}: ${r.termino ? 'ok' : 'NO TERMINÓ'} · ${r.captura?.fichero} ${r.captura?.ancho}×${r.captura?.alto} ${r.captura?.bytes} B · consola ${r.consola.errores.length} errores, ${r.consola.avisos.length} avisos`);
+      for (const c of r.medidas?.celdas ?? []) {
+        const im = c.imagen;
+        console.log(`  ${c.rotulo}: ${c.modelo} · ${c.calidad} · L ${im?.L_media_objeto} (p05 ${im?.L_p05_objeto}, p95 ${im?.L_p95_objeto}) · fundido ${im?.objeto_fundido_pct} % · quemado ${im?.objeto_quemado_pct} % · croma ${im?.croma_media_objeto} (p95 ${im?.croma_p95_objeto}) · ocupa ${im ? (100 - im.encuadre_vacio_pct).toFixed(1) : '—'} % · ${c.renderer_info?.triangulos} tri, ${c.renderer_info?.llamadas_de_dibujo} llamadas${c.errores.length ? ` · ERRORES ${c.errores.join(' | ')}` : ''}`);
+      }
+      if (errores.length) console.error(errores.join('\n'));
+      resultados.push({ id, ...r });
+    }
+    await escribirJson(`${hoy()}-laminas${gris ? '-gris' : ''}${etiqueta ? `-${etiqueta}` : ''}.json`, {
+      encargo: 'ES-0026',
+      fecha: new Date().toISOString(),
+      que_es: 'Láminas comparativas: cada celda es el visor en un iframe. Las cifras de «imagen» miden la celda tal como se dibuja (luma, fundido, quemado y croma del colibrí); no hay medida de cuadros.',
+      ...categoria({ movil: false }, { software: /swiftshader|llvmpipe/i.test(webgl ?? '') }),
+      webgl,
+      navegador: info,
+      laminas: resultados,
+    });
+  });
+  if (fallos) { console.error(`${fallos} láminas con errores o sin terminar`); process.exitCode = 1; }
+}
+
+/**
+ * Servidor para la medición en un equipo real: sirve el visor en 127.0.0.1:8137 (o --puerto) y
+ * guarda en medidas/ lo que el visor envíe con ?enviar=1. No abre ningún navegador. Ctrl+C para salir.
+ */
+async function servir() {
+  const puerto = Number(valor('puerto', '8137'));
+  const servidor = await levantarServidor({ puerto, recibir: true });
+  console.log(`Visor en ${servidor.origen}/ (solo 127.0.0.1; no es visible desde la red).`);
+  console.log(`Medición real: ${servidor.origen}/?auto=1&barrido=1&enviar=1&entorno=experiencia&material=n`);
+  console.log(`Teléfono Android por USB: adb reverse tcp:${puerto} tcp:${puerto} y abrir esa misma dirección en el Chrome del teléfono.`);
+  console.log('Los resultados recibidos se escriben en medidas/. Ctrl+C para terminar.');
+  await new Promise((resolver) => { process.once('SIGINT', resolver); process.once('SIGTERM', resolver); });
+  await servidor.cerrar();
+}
+
 async function capturarEstatico() {
   await conNavegador(async ({ origen, cdp }) => {
     const perfil = { ancho: 1280, alto: 720, dpr: 1, movil: false, cpu: 1 };
-    const destino = path.join(SALIDA, 'estatico', 'colibri.png');
+    // Con --etiqueta n se escribe estatico/colibri-n.png (la imagen fija de la N); los --param mandan sobre los de abajo.
+    const destino = path.join(SALIDA, 'estatico', `colibri${valor('etiqueta', '') ? `-${valor('etiqueta', '')}` : ''}.png`);
     const r = await ejecutar(cdp, perfil, direccion(origen, { modelo: 'colibri_B_heroe_laca', calidad: 'alto', vista: 'heroe', panel: 0 }), { captura: destino });
     console.log(`estático: ${r.captura.fichero} ${r.captura.ancho}×${r.captura.alto} ${r.captura.bytes} B · WebGL ${r.medidas?.webgl?.renderizador} · consola ${r.consola.errores.length} errores`);
     if (r.consola.errores.length) { console.error(r.consola.errores.join('\n')); process.exitCode = 1; }
@@ -691,6 +816,39 @@ async function comprobar() {
       cuentas.every((c) => c.cargado) && [0, 1, 2].every((i) => igual(cuentas[i], cuentas[i + 3])) && igual(cuentas[0], cuentas[6]) && !p.consola.errores.length,
       { cuentas, nota: 'renderer.info.memory: geometrías y texturas vivas en la GPU según Three.js; no es memoria en bytes.', consola: p.consola });
 
+    // 3d · los trajes por piezas (ES-0026) devuelven lo que crean: alternar N con transmisión real
+    //      (materiales parcheados, atributo aHondo y núcleo generado) y laca deja los mismos contadores.
+    {
+      const t = await abrirPagina(cdp, escritorio);
+      await t.ir(direccion(origen, { modelo: 'colibri_v2r2_heroe', material: 'n', transmision: 'real', entorno: 'experiencia', calidad: 'alto' }));
+      await t.esperar('window.__listo === true');
+      const vueltas = [];
+      for (const material of ['n', 'laca', 'n', 'laca', 'n']) {
+        await t.evaluar(`(() => { const s = document.getElementById('c-material'); s.value = ${JSON.stringify(material)}; s.dispatchEvent(new Event('change')); })()`);
+        await t.esperar(`window.__estado().material === ${JSON.stringify(material)}`, 30000);
+        await pausa(400);
+        vueltas.push({ material, ...(await t.evaluar('window.__estado().memoria_gpu')), ...(await t.evaluar('(() => { const m = (window.__publicar(), window.__medidas); return { apariencia: m.configuracion.apariencia, programas: m.renderer_info.programas }; })()')) });
+      }
+      const [n1, l1, n2, l2, n3] = vueltas;
+      anotar('trajes-liberan-recursos',
+        igual(n1, n2) && igual(n2, n3) && igual(l1, l2) && n1.geometrias === l1.geometrias + 1
+        && n1.apariencia.nucleos_generados === 1 && n1.apariencia.vertices_de_union > 0 && !t.consola.errores.length,
+        { vueltas, nota: 'Con transmisión real la N añade una geometría (el núcleo generado) que desaparece al cambiar de traje.', consola: t.consola });
+      await t.cerrar();
+    }
+
+    // 3e · imagen fija de la N: con ?estatico=1&material=n se muestra estatico/colibri-n.png, sin cargar Three.js
+    {
+      const t = await abrirPagina(cdp, escritorio);
+      await t.ir(direccion(origen, { estatico: 1, material: 'n', entorno: 'experiencia' }));
+      await t.esperar('window.__listo === true', 20000);
+      await t.esperar(`document.getElementById('estatico-img').complete`, 10000);
+      const f = await t.evaluar(leerEstatico);
+      const src = await t.evaluar(`document.getElementById('estatico-img').getAttribute('src')`);
+      anotar('estatico-de-la-n', f.modo === 'estatico' && f.figura_visible && f.imagen_cargada && src === 'estatico/colibri-n.png' && f.texto_alternativo > 20 && f.lienzos === 0 && !f.three_importado && !t.consola.errores.length, { ...f, src, consola: t.consola });
+      await t.cerrar();
+    }
+
     // 4 · el 3D no retrasa la primera pintura (misma página)
     e = await p.evaluar('window.__medidas.pagina');
     const fcp = e.pintura['first-contentful-paint'];
@@ -733,6 +891,43 @@ async function comprobar() {
     }
   }
 
+  // 6b · el servidor de medición real (--servir) solo guarda JSON del visor enviado desde su propio origen
+  {
+    const servidor = await levantarServidor({ recibir: true });
+    const normal = await levantarServidor();
+    const enviar = (origenServidor, cabeceras, cuerpo) => new Promise((resolver, rechazar) => {
+      const pet = http.request(`${origenServidor}/resultado`, { method: 'POST', headers: cabeceras }, (res) => {
+        let texto = '';
+        res.on('data', (d) => { texto += d; });
+        res.on('end', () => { let datos = null; try { datos = JSON.parse(texto); } catch { /* sin cuerpo JSON */ } resolver({ codigo: res.statusCode, datos }); });
+      });
+      pet.on('error', rechazar);
+      pet.end(cuerpo);
+    });
+    const valido = JSON.stringify({ modo: '3d', webgl: { renderizador: 'prueba de --comprobar' }, calidad: { nivel: 'bajo' } });
+    const json = { 'Content-Type': 'application/json' };
+    let guardado = null;
+    try {
+      const bueno = await enviar(servidor.origen, { ...json, Origin: servidor.origen }, valido);
+      guardado = bueno.datos?.archivo ? path.join(SALIDA, bueno.datos.archivo) : null;
+      const r = {
+        mismo_origen: bueno.codigo,
+        archivo_escrito: guardado ? Boolean(await fs.stat(guardado).catch(() => null)) : false,
+        otro_origen: (await enviar(servidor.origen, { ...json, Origin: 'http://otra-pagina.invalid' }, valido)).codigo,
+        sin_origen: (await enviar(servidor.origen, json, valido)).codigo,
+        texto_plano: (await enviar(servidor.origen, { 'Content-Type': 'text/plain', Origin: servidor.origen }, valido)).codigo,
+        json_ajeno: (await enviar(servidor.origen, { ...json, Origin: servidor.origen }, '{"hola":1}')).codigo,
+        servidor_normal: (await enviar(normal.origen, { ...json, Origin: normal.origen }, valido)).codigo,
+      };
+      anotar('servidor-de-medicion-real', r.mismo_origen === 200 && r.archivo_escrito && r.otro_origen === 403 && r.sin_origen === 403
+        && r.texto_plano === 415 && r.json_ajeno === 400 && r.servidor_normal === 405, { codigos_http: r, nota: 'El archivo de prueba se borra al terminar.' });
+    } finally {
+      if (guardado) await fs.rm(guardado, { force: true });
+      await servidor.cerrar();
+      await normal.cerrar();
+    }
+  }
+
   // 7 · un fallo justo después de conectar no deja ni proceso ni perfil temporal
   {
     let limpieza = null;
@@ -751,7 +946,7 @@ async function comprobar() {
   }
 
   await escribirJson(`${hoy()}-comprobaciones.json`, {
-    encargo: 'ES-0021',
+    encargo: 'ES-0021 y ES-0026',
     fecha: new Date().toISOString(),
     que_es: 'Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.',
     navegador: info,
@@ -770,6 +965,9 @@ if (tiene('help') || args.includes('-h')) {
   process.exitCode = 2;
 } else try {
   if (tiene('manifiesto')) await generarManifiesto();
+  else if (tiene('inspeccionar')) await inspeccionar(valor('inspeccionar', ''));
+  else if (tiene('laminas')) await capturarLaminas();
+  else if (tiene('servir')) await servir();
   else if (tiene('estatico')) await capturarEstatico();
   else if (tiene('color')) await compararColor();
   else if (tiene('comprobar')) await comprobar();

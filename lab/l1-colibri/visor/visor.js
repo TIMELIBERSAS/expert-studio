@@ -3,19 +3,30 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { AJUSTES, BLENDER_LACA, RECETAS, crearMaterial, leerMaterial, leerMaterialesGLB, sustitutoOpaco, traeApariencia } from './materiales.js';
+import { AJUSTES, APARIENCIAS, BLENDER_LACA, RECETAS, crearMaterial, leerMaterial, leerMaterialesGLB, sustitutoOpaco, traeApariencia, vestir } from './materiales.js';
 import { crearEntorno } from './entorno.js';
+import { montarLuzExperiencia } from './luz-experiencia.js';
 import { exigirAutocontenido, soloMismoOrigen } from './glb-seguro.js';
 import { estadisticas, medirImagen, memoriaJS, redondear } from './medicion.js';
 
 const FONDO = '#0e1013';
 
-/** Niveles de calidad: qué cambia cada uno. */
+/**
+ * Niveles de calidad: qué cambia cada uno. `apariencia` vale para los trajes por piezas (n, laca,
+ * nucleo): qué transmisión usan y si llevan capa transparente (MeshPhysicalMaterial) o el estándar.
+ */
 export const NIVELES = {
-  alto: { rotulo: 'Alto', dpr: 2, nivel_modelo: 'heroe', antialias: true, transmision: true, escala_transmision: 1 },
-  medio: { rotulo: 'Medio', dpr: 1.5, nivel_modelo: 'movil', antialias: true, transmision: true, escala_transmision: 0.5 },
-  bajo: { rotulo: 'Bajo', dpr: 1, nivel_modelo: 'lejano', antialias: false, transmision: false, escala_transmision: 0.5 },
+  alto: { rotulo: 'Alto', dpr: 2, nivel_modelo: 'heroe', antialias: true, transmision: true, escala_transmision: 1, apariencia: { transmision: 'barata', capa: true } },
+  medio: { rotulo: 'Medio', dpr: 1.5, nivel_modelo: 'movil', antialias: true, transmision: true, escala_transmision: 0.5, apariencia: { transmision: 'barata', capa: true } },
+  bajo: { rotulo: 'Bajo', dpr: 1, nivel_modelo: 'lejano', antialias: false, transmision: false, escala_transmision: 0.5, apariencia: { transmision: 'barata', capa: false } },
 };
+/** Barrido de la medición real: cada fila fuerza un nivel (y, si se indica, la transmisión). */
+const BARRIDO = [
+  { nombre: 'Alto + transmisión real', nivel: 'alto', transmision: 'real' },
+  { nombre: 'Alto', nivel: 'alto', transmision: 'barata' },
+  { nombre: 'Medio', nivel: 'medio', transmision: 'barata' },
+  { nombre: 'Bajo', nivel: 'bajo', transmision: 'barata' },
+];
 const ORDEN = ['alto', 'medio', 'bajo'];
 /** Si la media del tiempo de cuadro pasa de este umbral (≈ 40 cuadros por segundo) se baja un nivel. Juicio propio. */
 const UMBRAL_MS = 25;
@@ -30,6 +41,9 @@ const TONOS = {
 };
 const FAMILIA_AUTOMATICA = 'B';
 const VARIANTE_AUTOMATICA = 'laca';
+/** Los trajes por piezas van sobre la malla V2: la segunda pasada (r2) donde exista y, si no, la primera. */
+const FAMILIAS_DE_TRAJE = ['v2r2', 'v2'];
+const esTraje = (clave) => Object.hasOwn(APARIENCIAS, clave);
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 1) => (Number.isFinite(x) ? x.toLocaleString('es', { maximumFractionDigits: d }) : '—');
@@ -51,7 +65,8 @@ const E = {
   modelo: null,
   modeloForzado: null,
   fichaCarga: 0,
-  material: { pedido: 'auto', resuelto: null, reconstruido: null, sustitutos: new Map(), valores: structuredClone(RECETAS) },
+  material: { pedido: 'auto', resuelto: null, reconstruido: null, traje: null, sustitutos: new Map(), valores: structuredClone(RECETAS) },
+  barriendo: false,
   calidad: { nivel: 'alto', forzada: false, motivo: '', descensos: [] },
   vista: 'inicio',
   encuadrado: false,
@@ -73,8 +88,14 @@ const decir = (texto) => { $('estado').textContent = texto; };
 // ───────────────────────────── Modelos ─────────────────────────────
 
 function modeloParaNivel(nivel) {
-  const lista = E.manifiesto.modelos.filter((m) => m.familia === FAMILIA_AUTOMATICA && !m.draco);
   const orden = [nivel, ...['heroe', 'movil', 'lejano'].filter((n) => n !== nivel)];
+  if (esTraje(E.material.pedido)) {
+    for (const n of orden) for (const familia of FAMILIAS_DE_TRAJE) {
+      const elegido = E.manifiesto.modelos.find((m) => m.familia === familia && m.nivel === n && !m.variante && !m.draco);
+      if (elegido) return elegido;
+    }
+  }
+  const lista = E.manifiesto.modelos.filter((m) => m.familia === FAMILIA_AUTOMATICA && !m.draco);
   for (const n of orden) {
     const delNivel = lista.filter((m) => m.nivel === n);
     const elegido = delNivel.find((m) => m.variante === VARIANTE_AUTOMATICA) ?? delNivel.find((m) => !m.variante);
@@ -184,6 +205,8 @@ function retirarModelo() {
     E.pelicula.mezclador.uncacheRoot(E.modelo.gltf.scene);
   }
   E.pelicula = null;
+  E.material.traje?.liberar();
+  E.material.traje = null;
   E.material.reconstruido?.dispose();
   E.material.reconstruido = null;
   for (const s of E.material.sustitutos.values()) s.dispose();
@@ -255,13 +278,19 @@ function aplicarMaterial() {
   if (!E.modelo) return;
   const M = E.material;
   let resuelto = M.pedido;
-  if (resuelto === 'auto') resuelto = traeApariencia(E.modelo.json) ? 'glb' : 'laca';
+  if (resuelto === 'auto') resuelto = traeApariencia(E.modelo.json) ? 'glb' : 'laca-v1';
+  M.traje?.liberar(); // devuelve los materiales originales a las mallas
+  M.traje = null;
   M.reconstruido?.dispose();
   M.reconstruido = null;
   for (const s of M.sustitutos.values()) s.dispose();
   M.sustitutos.clear();
   const conTransmision = NIVELES[E.calidad.nivel].transmision;
-  if (resuelto === 'glb') {
+  if (esTraje(resuelto)) {
+    const A = NIVELES[E.calidad.nivel].apariencia;
+    for (const [malla, original] of E.modelo.originales) malla.material = original; // vestir() lee los nombres originales
+    M.traje = vestir(E.modelo.gltf.scene, resuelto, { transmision: E.cfg.transmision ?? A.transmision, capa: E.cfg.capa ?? A.capa });
+  } else if (resuelto === 'glb') {
     for (const [malla, original] of E.modelo.originales) {
       let material = original;
       if (!conTransmision && original.transmission > 0) {
@@ -281,6 +310,7 @@ function aplicarMaterial() {
 
 /** Materiales distintos que hay ahora mismo en pantalla, en orden de aparición. */
 const materialesActuales = () => {
+  if (E.material.traje) return E.material.traje.materiales;
   const vistos = new Set();
   for (const malla of E.modelo?.originales.keys() ?? []) for (const m of [].concat(malla.material)) vistos.add(m);
   return [...vistos];
@@ -292,7 +322,14 @@ function aplicarLuz() {
   const c = E.cfg;
   if (!E.entorno || E.entorno.clave !== c.entorno) {
     E.entorno?.liberar();
-    E.entorno = crearEntorno(E.renderer, c.entorno);
+    if (c.entorno === 'experiencia') {
+      // La misma función que importará el prototipo del sitio; el visor conserva sus propios controles de tono.
+      const luz = montarLuzExperiencia(E.renderer, E.escena, { intensidad: c.luz, giro: THREE.MathUtils.degToRad(c.giro_luz), fondo: false, tono: false });
+      E.entorno = { clave: 'experiencia', textura: luz.entorno, fondo: luz.fondo, liberar: luz.liberar };
+    } else {
+      E.escena.environmentRotation.set(0, 0, 0);
+      E.entorno = { ...crearEntorno(E.renderer, c.entorno), fondo: FONDO };
+    }
   }
   E.escena.environment = E.entorno.textura;
   E.escena.environmentIntensity = c.luz;
@@ -301,8 +338,9 @@ function aplicarLuz() {
     E.escena.backgroundBlurriness = 0.35;
     E.escena.backgroundIntensity = c.luz;
   } else {
-    E.escena.background = new THREE.Color(FONDO);
+    E.escena.background = new THREE.Color(E.entorno.fondo);
   }
+  $('lienzo-marco').style.background = E.entorno.fondo;
   E.renderer.toneMapping = TONOS[c.tono];
   E.renderer.toneMappingExposure = c.exposicion;
   reiniciarVigia();
@@ -359,9 +397,17 @@ function encuadrar(vista) {
     E.camara.fov = 30;
     const vertical = THREE.MathUtils.degToRad(30);
     const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * aspecto);
-    distancia = (esfera.radius / Math.sin(Math.min(vertical, horizontal) / 2)) * 1.02;
+    distancia = (esfera.radius / Math.sin(Math.min(vertical, horizontal) / 2)) * 1.02 * E.cfg.distancia;
     E.objetivo.copy(esfera.center);
-    E.camara.position.copy(DIRECCION_HEROE.hacia).normalize().multiplyScalar(distancia).add(E.objetivo);
+    E.objetivo.y += E.cfg.objetivo_y; // para acercarse a una pieza (p. ej. el tentáculo)
+    const hacia =DIRECCION_HEROE.hacia.clone().normalize();
+    if (E.cfg.azimut !== null) {
+      // Azimut 0° = cámara lateral (+Z), 90° = de frente al pico (+X), 270° = por detrás.
+      const a = THREE.MathUtils.degToRad(E.cfg.azimut);
+      const h = THREE.MathUtils.degToRad(E.cfg.elevacion);
+      hacia.set(Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h));
+    }
+    E.camara.position.copy(hacia).multiplyScalar(distancia).add(E.objetivo);
   }
   E.camara.near = distancia / 100;
   E.camara.far = distancia * 100;
@@ -520,7 +566,7 @@ async function bajarCalidad(media, origen) {
 
 /** Vigilancia en uso normal: dos ventanas seguidas por encima del umbral bajan un nivel. */
 function vigilar(dt) {
-  if (E.calidad.forzada || E.cfg.auto || dt > VIGILANCIA.pausa_ms) return;
+  if (E.calidad.forzada || E.cfg.auto || E.barriendo || dt > VIGILANCIA.pausa_ms) return;
   const V = E.vigia;
   if (++V.n <= VIGILANCIA.descartar) return;
   V.suma += dt;
@@ -601,6 +647,7 @@ function pasoPrueba(P, dt, cpu) {
     calidad: E.calidad.nivel,
     modelo: E.modelo.entrada.archivo,
     material: E.material.resuelto,
+    apariencia: infoTraje(),
     giro: P.giro,
     cuadros_medidos: P.dts.length,
     cuadros_previstos: PRUEBA.cuadros,
@@ -628,6 +675,17 @@ function pasoPrueba(P, dt, cpu) {
   });
 }
 
+function infoTraje() {
+  const T = E.material.traje;
+  return T ? {
+    clave: T.clave, transmision: T.transmision, capa: T.capa, materiales: T.materiales.map((m) => m.name),
+    nucleos_generados: T.nucleos.length, nucleo_ms: T.nucleo_ms, vertices_de_union: T.vertices_de_union,
+  } : null;
+}
+
+/** Color del fondo que hay ahora detrás del colibrí (para medir la imagen). */
+const fondoActual = () => E.entorno?.fondo ?? FONDO;
+
 const unaPrueba = () => new Promise((resolver) => {
   E.prueba = {
     i: 0, dts: [], cpu: [], mezclador: [], inicio: performance.now(), giro: !E.reducido,
@@ -642,7 +700,7 @@ async function ejecutarPrueba() {
   pruebaEnCurso = true;
   $('b-prueba').disabled = true;
   try {
-    if (E.cfg.imagen) E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), FONDO);
+    if (E.cfg.imagen) E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), fondoActual());
     const pruebas = [];
     for (;;) {
       decir(`Midiendo · calidad ${NIVELES[E.calidad.nivel].rotulo.toLowerCase()}…`);
@@ -658,16 +716,106 @@ async function ejecutarPrueba() {
     publicar();
     $('medidas-json').value = JSON.stringify(window.__medidas, null, 1);
     pintarMedidas();
+    pintarResultado();
   } finally {
     pruebaEnCurso = false;
     $('b-prueba').disabled = false;
   }
 }
 
+/**
+ * Barrido: mide cada fila de BARRIDO con el nivel forzado, una detrás de otra, y deja la calidad
+ * como estaba. Es lo que se quiere de un equipo real: qué cuesta cada nivel en ese equipo.
+ */
+async function ejecutarBarrido() {
+  if (pruebaEnCurso) return;
+  pruebaEnCurso = true;
+  E.barriendo = true;
+  $('b-prueba').disabled = true;
+  $('b-barrido').disabled = true;
+  const previo = { calidad: { ...E.calidad }, transmision: E.cfg.transmision };
+  try {
+    const filas = [];
+    for (const fila of BARRIDO) {
+      if (fila.transmision === 'real' && !esTraje(E.material.pedido)) continue;
+      decir(`Barrido · ${fila.nombre}…`);
+      E.cfg.transmision = fila.transmision;
+      await aplicarCalidad(fila.nivel);
+      await new Promise(requestAnimationFrame);
+      filas.push({ nombre: fila.nombre, ...(await unaPrueba()) });
+      E.medidas.barrido = filas;
+      publicar();
+      pintarResultado();
+    }
+  } finally {
+    E.cfg.transmision = previo.transmision;
+    Object.assign(E.calidad, previo.calidad);
+    await aplicarCalidad(E.calidad.nivel);
+    E.barriendo = false;
+    pruebaEnCurso = false;
+    $('b-prueba').disabled = false;
+    $('b-barrido').disabled = false;
+    decir(`${E.modelo.entrada.archivo} · calidad ${NIVELES[E.calidad.nivel].rotulo.toLowerCase()} · barrido medido`);
+    publicar();
+    $('medidas-json').value = JSON.stringify(window.__medidas, null, 1);
+    pintarResultado();
+  }
+}
+
+/** Tarjeta de resultado: lo mínimo para leerlo en la pantalla de un teléfono y copiarlo. */
+function pintarResultado() {
+  const caja = $('resultado');
+  const p = E.medidas.prueba;
+  if (!E.cfg.tarjeta || (!p && !E.medidas.barrido)) return;
+  const w = E.ctx.webgl;
+  const filas = [['Equipo (WebGL)', w.renderizador]];
+  if (p) {
+    filas.push(['Calidad', `${NIVELES[p.calidad].rotulo}${E.calidad.forzada ? ' (forzada)' : ''}${E.calidad.descensos.length ? ` tras ${E.calidad.descensos.length} descenso(s)` : ''}`]);
+    filas.push(['Cuadros por segundo', fmt(p.cuadros_por_segundo)]);
+    filas.push(['Cuadro', `${fmt(p.cuadro_ms.media)} ms de media · ${fmt(p.cuadro_ms.p95)} ms p95`]);
+    filas.push(['Lienzo', `${p.lienzo.ancho_px} × ${p.lienzo.alto_px} px (×${fmt(p.lienzo.relacion_pixeles_usada, 2)})`]);
+    filas.push(['Modelo', `${p.modelo} · ${fmt(p.renderer_info.triangulos, 0)} tri`]);
+    if (p.apariencia) filas.push(['Material', `${p.apariencia.clave} · transmisión ${p.apariencia.transmision} · ${p.apariencia.capa ? 'con' : 'sin'} capa`]);
+    if (!p.ventana_completa) filas.push(['Aviso', 'La prueba se cortó por tiempo: ventana incompleta']);
+  }
+  if (w.software) filas.push(['Aviso', 'Dibujado por software: no vale como equipo real']);
+  $('resultado-lista').replaceChildren(...filas.flatMap(([rotulo, valor]) => {
+    const dt = document.createElement('dt');
+    dt.textContent = rotulo;
+    const dd = document.createElement('dd');
+    dd.textContent = valor;
+    return [dt, dd];
+  }));
+  const tabla = $('resultado-barrido');
+  const b = E.medidas.barrido;
+  tabla.hidden = !b?.length;
+  if (b?.length) {
+    const cuerpo = document.createElement('tbody');
+    for (const f of b) cuerpo.append(filaDeTabla([[f.nombre], [fmt(f.cuadros_por_segundo)], [`${fmt(f.cuadro_ms.media)} / ${fmt(f.cuadro_ms.p95)}`], [fmt(f.render_cpu_ms.media, 2)]]));
+    const cabeza = document.createElement('thead');
+    cabeza.append(filaDeTabla([['Nivel'], ['c/s'], ['Cuadro ms (media / p95)'], ['render() ms']], 'th'));
+    tabla.replaceChildren(cabeza, cuerpo);
+  }
+  caja.hidden = false;
+}
+
+/** Envía las medidas al servidor de medición (solo con ?enviar=1 y `medir.mjs --servir`). */
+async function enviarMedidas() {
+  publicar();
+  const estado = $('resultado-estado');
+  try {
+    const r = await fetch('resultado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.__medidas) });
+    const datos = await r.json().catch(() => ({}));
+    estado.textContent = r.ok ? `Guardado en el equipo: ${datos.archivo}` : `El servidor no guardó el resultado (HTTP ${r.status}). Usa «Copiar resultado».`;
+  } catch {
+    estado.textContent = 'No se pudo enviar el resultado. Usa «Copiar resultado».';
+  }
+}
+
 function publicar() {
   const c = E.cfg;
   window.__medidas = JSON.parse(JSON.stringify({
-    encargo: 'ES-0021',
+    encargo: 'ES-0026',
     modo: '3d',
     tomado: new Date().toISOString(),
     url: location.search,
@@ -694,6 +842,8 @@ function publicar() {
       modelo_forzado: Boolean(E.modeloForzado),
       material_pedido: E.material.pedido,
       material: E.material.resuelto,
+      apariencia: infoTraje(),
+      camara: { azimut_grados: c.azimut, elevacion_grados: c.elevacion, distancia: c.distancia },
       entorno: c.entorno,
       mapeo_de_tonos: c.tono,
       exposicion: c.exposicion,
@@ -805,7 +955,9 @@ function pintarMaterial() {
   const actuales = materialesActuales().map(leerMaterial);
   const tablas = [];
   let hayBlender = false;
-  if (M.resuelto === 'glb') {
+  if (M.traje) {
+    for (const actual of actuales) tablas.push(tablaDeMaterial(null, actual, false));
+  } else if (M.resuelto === 'glb') {
     // Cada material en pantalla se empareja por nombre con el del JSON (el sustituto opaco conserva el nombre con sufijo).
     for (const actual of actuales) {
       const glb = delGlb.find((g) => g.nombre === actual.nombre.replace(/-opaco$/, ''));
@@ -814,13 +966,18 @@ function pintarMaterial() {
       tablas.push(tablaDeMaterial(glb, actual, conBlender));
     }
   } else {
-    hayBlender = M.resuelto === 'laca';
+    hayBlender = M.resuelto === 'laca-v1';
     tablas.push(tablaDeMaterial(null, actuales[0], hayBlender));
   }
   $('material-tablas').replaceChildren(...tablas);
 
   $('c-material').value = M.pedido;
   const notas = [];
+  if (M.traje) {
+    const T = M.traje;
+    notas.push(`${APARIENCIAS[T.clave].rotulo}: un material por pieza. Transmisión ${T.transmision === 'real' ? `real (piel de cristal y ${T.nucleos.length} núcleo generado en ${fmt(T.nucleo_ms)} ms)` : 'sustituida (sin pase extra)'}; ${T.capa ? 'con' : 'sin'} capa transparente.`);
+    if (T.vertices_de_union !== null) notas.push(T.vertices_de_union ? `Unión cuerpo–tentáculo fundida sobre ${T.vertices_de_union} vértices compartidos.` : 'El tentáculo no comparte vértices con el cuerpo: la unión queda como corte.');
+  }
   if (M.pedido === 'auto') notas.push(M.resuelto === 'glb' ? 'El GLB trae apariencia propia: se muestra tal cual.' : 'El GLB solo trae el gris del modelado: se muestra la laca reconstruida.');
   if (M.resuelto === 'glb' && delGlb.length > 1) notas.push(`El GLB tiene ${delGlb.length} materiales: una tabla por cada uno en uso.`);
   if (actuales.some((a) => a.sustituto_opaco)) notas.push('La calidad actual apaga la transmisión: se muestra un sustituto opaco.');
@@ -832,7 +989,7 @@ function pintarMaterial() {
 function pintarAjustes() {
   const caja = $('material-ajustes');
   const clave = E.material.resuelto;
-  if (clave === 'glb') { caja.replaceChildren(); caja.dataset.clave = ''; return; }
+  if (clave === 'glb' || esTraje(clave)) { caja.replaceChildren(); caja.dataset.clave = ''; return; }
   if (caja.dataset.clave === clave) return; // los controles ya son los de este material
   caja.dataset.clave = clave;
   caja.replaceChildren();
@@ -907,18 +1064,20 @@ function pintarMedidas() {
   }));
 }
 
-async function copiarMedidas() {
+async function copiarMedidas(evento) {
   publicar();
   const texto = JSON.stringify(window.__medidas, null, 1);
   const area = $('medidas-json');
   area.value = texto;
+  const estado = evento?.currentTarget?.id === 'b-copiar-resultado' ? $('resultado-estado') : $('copiar-estado');
   try {
     await navigator.clipboard.writeText(texto);
-    $('copiar-estado').textContent = 'Medidas copiadas al portapapeles.';
+    estado.textContent = `Medidas copiadas al portapapeles (${fmt(texto.length / 1024, 1)} kB de JSON).`;
   } catch {
+    area.closest('details').open = true;
     area.focus();
     area.select();
-    $('copiar-estado').textContent = 'No se pudo copiar automáticamente: el JSON está seleccionado abajo; cópialo con Ctrl+C.';
+    estado.textContent = 'No se pudo copiar automáticamente: el JSON está seleccionado en «Medidas»; cópialo a mano.';
   }
 }
 
@@ -939,7 +1098,8 @@ function prepararInterfaz() {
   });
 
   $('c-material').value = c.material;
-  $('c-material').addEventListener('change', (e) => { E.material.pedido = e.target.value; aplicarMaterial(); });
+  // El material puede cambiar de malla (los trajes van sobre la V2), así que pasa por aplicarCalidad.
+  $('c-material').addEventListener('change', (e) => { E.material.pedido = e.target.value; aplicarCalidad(E.calidad.nivel).catch(alFallar); });
 
   const enlazar = (id, clave, leer, salida) => {
     const el = $(id);
@@ -985,6 +1145,9 @@ function prepararInterfaz() {
   $('c-clip').addEventListener('change', (e) => elegirClip(e.target.value));
   $('b-prueba').addEventListener('click', () => ejecutarPrueba().catch(alFallar));
   $('b-copiar').addEventListener('click', copiarMedidas);
+  $('b-copiar-resultado').addEventListener('click', copiarMedidas);
+  $('b-barrido').addEventListener('click', () => ejecutarBarrido().catch(alFallar));
+  $('b-cerrar-resultado').addEventListener('click', () => { $('resultado').hidden = true; });
 
   if (E.ctx.webgl.software) {
     const aviso = $('aviso-software');
@@ -1039,6 +1202,7 @@ export async function iniciar(cfg, ctx) {
   pintarMedidas();
   publicar();
 
+  window.__publicar = publicar; // para la comprobación automática: refresca window.__medidas
   window.__estado = () => ({
     azimut: E.controles.getAzimuthalAngle(),
     polar: E.controles.getPolarAngle(),
@@ -1056,9 +1220,12 @@ export async function iniciar(cfg, ctx) {
   requestAnimationFrame(cuadro);
   if (cfg.auto) {
     await ejecutarPrueba();
+    if (cfg.barrido) await ejecutarBarrido();
+    if (cfg.enviar) await enviarMedidas();
   } else if (cfg.imagen) {
     // Solo la medida de la imagen (comparación de color), sin la prueba de cuadros.
-    E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), FONDO);
+    await new Promise(requestAnimationFrame);
+    E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), fondoActual());
     publicar();
   }
   window.__listo = true;
