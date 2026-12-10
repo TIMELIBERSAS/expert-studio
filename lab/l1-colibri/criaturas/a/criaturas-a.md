@@ -6,9 +6,12 @@ esto es solo su pie. Sin tentáculo ni apéndices, independiente del isotipo, si
 | Entregable | Imagen | Qué enseña |
 |---|---|---|
 | 1 · Hoja de personaje | `personaje-640.png` | Un mismo modelo: frontal y dorsal con alas extendidas, tres cuartos, perfil, primer plano de cabeza. Fondo azul noche, contraluz rosado. |
-| 1 · Teselas | `n-trescuartos.png`, `n-cabeza.png`, `n-dorsal.png` | Las tres vistas que mejor se sostienen solas, a 640×480. |
+| 1 · Teselas (solo en la jaula, no versionadas) | `n-trescuartos.png`, `n-cabeza.png`, `n-dorsal.png` | Las tres vistas que mejor se sostienen solas, a 640×480. Están dentro de la hoja de personaje. |
 | 2 · Estudio anatómico | `anatomia-640.png` | Esqueleto simplificado del ala sobre la silueta dorsal (húmero 5 %, radio-cúbito 6 %, mano 27 %, primarias más allá del hueso 62 % de la envergadura de un ala), reparto del largo (cola 31 %, tronco 27 %, cabeza y cuello 19 %, pico 23 %) y tractos por color. |
 | 4 · Materiales | `materiales-640.png` | Laca azul tinta, cristal contenido, plumaje óptico de iridiscencia tenue y satinado técnico, mismo modelo, misma luz y misma paleta. |
+
+Versionadas en esta carpeta: `personaje-640.png`, `anatomia-640.png` y `materiales-640.png` (las copia
+el orquestador desde la jaula). Las teselas sueltas se quedan en la jaula por el tope de peso.
 
 Las proporciones son las del modelo (`anatomia.json`, escrito por el script): decisiones de diseño
 orientadas por la investigación, no medidas de un espécimen.

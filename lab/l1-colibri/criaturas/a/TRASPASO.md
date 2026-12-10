@@ -21,20 +21,25 @@ Desde la raíz del repositorio, una ejecución cada vez. Prefijo común:
 | 11 | `b9_hoja.py -- materiales` | `materiales.png`, `materiales-640.png` |
 | 12 | `b2_anatomia.py` (sin argumentos tras `--`) | `anatomia.png`, `anatomia-640.png`, `anatomia.json` |
 
-Los guiones deben estar en `criaturas/a/` de la jaula (allí están los originales). Tiempos medidos:
-20–60 s por vista, unos 15 s el estudio anatómico, 3 s cada hoja.
+Los guiones deben estar en `criaturas/a/` de la jaula (allí están los originales). Sin medición de
+tiempos: en mi ejecución, con el equipo compartido con otros renders, cada vista tardó del orden de
+medio minuto a un minuto y las hojas unos segundos. No hay registro de esas ejecuciones en la rama.
 
-## Imágenes que copiar (jaula `criaturas/a/salida/` → `lab/l1-colibri/criaturas/a/`)
-`personaje-640.png`, `anatomia-640.png`, `materiales-640.png`, `n-trescuartos.png`, `n-cabeza.png`,
-`n-dorsal.png`. Seis archivos; el mayor pesa unos 360 KB y juntos quedan por debajo de 2 MB.
-`materiales-640.png` mide 640×400 y `anatomia-640.png` 640×240.
+## Imágenes
+- **Para versionar** (jaula `criaturas/a/salida/` → `lab/l1-colibri/criaturas/a/`): `personaje-640.png`
+  (640×346), `anatomia-640.png` (640×240) y `materiales-640.png` (640×400). Las copia el orquestador;
+  hasta que lo haga no están en la rama.
+- **Solo en la jaula**: las teselas `n-trescuartos.png`, `n-cabeza.png`, `n-dorsal.png` y el resto de
+  `n-*.png` (640×480). No se versionan: con los cinco fotogramas de ES-0037 la rama pasaría del tope
+  de 2 MiB de imágenes. Se regeneran con las órdenes 1–5 de la tabla.
 
 ## Límites
 - Escultura de concepto: sin UV, sin rig, sin presupuesto de triángulos; no es malla de producción.
 - Las proporciones de `anatomia.json` son del modelo, no de un ave medida.
-- No hay pruebas automáticas; la verificación fue mirar cada imagen. Las doce órdenes de la tabla y
-  `a3_plano.py -- 2 plumaje` terminaron sin error con el código que aquí se versiona; `a1`, `a2` y `a4`
-  no se volvieron a ejecutar después de los últimos cambios del módulo común.
+- No hay pruebas automáticas ni registros de ejecución en la rama; la verificación fue mirar cada
+  imagen. Lo que sigue es lo que observé al ejecutar, no algo comprobable desde aquí: las doce órdenes
+  de la tabla y `a3_plano.py -- 2 plumaje` terminaron sin error con el código que aquí se versiona;
+  `a1`, `a2` y `a4` no se volvieron a ejecutar después de los últimos cambios del módulo común.
 - Las imágenes `c1-*` de la fase anterior ya no se reproducen igual (el concepto 1 cambió).
 
 ## Procedencia

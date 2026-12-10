@@ -107,8 +107,12 @@ if foco and F.get("fstop"):
 
 # luces del ave
 luces = []
-if con_ave and "luz_b" in F:
-    import colibri          # ya en sys.path por universo.ave
+if con_ave and "luz_b" in F and modelo == "doble":
+    # el doble (ES-0032) no usa nada de criatura-b: mismas potencias con las luces propias
+    B = F["luz_b"]
+    F["luz"] = dict(principal=B["principal"], borde=B["borde"], relleno=9, alto=B["alto"], alas=B.get("alas"))
+if con_ave and "luz_b" in F and modelo == "unificado":
+    import colibri          # su ruta la añadió universo.ave al cargar el modelo unificado
     B = F["luz_b"]
     luces = colibri.luces(c_luz, B["alto"], borde=B["borde"], principal=B["principal"], raiz=raiz, cam=cam, mira=m,
                           filo=B["filo"], frente=B.get("frente", 0.0))
@@ -119,7 +123,7 @@ elif con_ave:
     for pos, w, tam, col in F.get("extra", []):
         p = tuple(c_luz[i] + pos[i] * 1.3 for i in range(3))
         luces.append(cc.area("extra", p, c_luz, w * 1.69, tam * 1.3, col))
-fr_alas = F.get("luz_b", F.get("luz", {})).get("alas")
+fr_alas = (F.get("luz") or F.get("luz_b") or {}).get("alas")
 if con_ave and fr_alas is not None:
     # las alas son translúcidas y claras por debajo: con la luz entera se encienden en blanco. Reciben solo una
     # fracción (enlace de luces): quedan en silueta con un resto de color; el filo fuerte va a cuerpo y cola.

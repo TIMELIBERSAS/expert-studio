@@ -7,7 +7,14 @@ Entregable 6 del objetivo artístico. Escena y ave propios, Blender 5.1.2, Cycle
 - `u1_fotograma.py`: un fotograma por ejecución. Cada uno es una fila de la tabla `F`: dónde se rueda, pose y giro del ave, encuadre, lente, diafragma y luz.
 - `u9_hoja.py`: reducciones a 640 px y la hoja.
 
-El ave entra por una sola llamada, `universo.ave()`. Hoy carga el modelo unificado de ES-0036 desde `/work/criaturas/b/unificado` (solo lectura, sin copiar la malla). Si criatura-b lo pule, basta repetir los renders. Con el argumento `doble` se usa el modelo de ES-0032.
+El ave entra por una sola llamada, `universo.ave()`, que importa el módulo `colibri` de ES-0036 (sin copiar la malla).
+
+## De qué depende regenerar
+- **El módulo `colibri.py` no está en esta rama.** Está en la rama `feat/ES-0036-l1-colibri-unificado`, commit `488c05d`, ruta `lab/l1-colibri/criaturas/b/unificado/colibri.py` (su último cambio es `a1c7c93`, ronda 4 de ES-0036).
+- Hay que copiar ese archivo a `criaturas/b/unificado/colibri.py` de la jaula (`/work/criaturas/b/unificado/` visto desde dentro). `universo.ave()` lo importa de ahí.
+- Los cinco PNG entregados se hicieron con ese estado: el orquestador comparó el `colibri.py` de la jaula con el de `488c05d` y son iguales. Con otra revisión del módulo las imágenes cambian.
+- `colibri.py` importa a su vez `criatura_comun.py` y `conceptos_a.py` de `/work/criaturas/a/`, que sí están en esta rama.
+- Con el argumento `doble` se usa el modelo de ES-0032 y no se toca nada de criatura-b (ni el modelo ni sus luces); la salida lleva `-doble` en el nombre.
 
 ## Imágenes (jaula `criaturas/a/salida/`; las copia el orquestador a esta carpeta)
 | Archivo | Qué muestra |
