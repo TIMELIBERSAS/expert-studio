@@ -9,16 +9,18 @@
 | `lookdev-v2.md` | Qué se ve, defectos, tabla de portabilidad, autoevaluación |
 | `v2_comun.py` | Materiales, repartos, luces, zonas, medidas, lectura de GLB. Importa `comun.py` (ES-0016) y `malla_comun.py` (ES-0018) |
 | `v0_sonda.py`, `v3_exportar_glb.py` … `v9_resumen.py` | Un guion por punto del encargo |
-| `../../renders/lookdev-v2/*.png` | Doce imágenes: diez láminas y dos planos héroe a tamaño completo |
-| `../../renders/lookdev-v2/*.json` | Medidas (lista en `lookdev-v2.md`) |
+| `../../renders/lookdev-v2/*.png` | Primera parte: doce imágenes (diez láminas y dos planos héroe). Segunda parte: seis láminas |
+| `../../renders/lookdev-v2/*.json` | Medidas |
 
-Los PNG y JSON los copia el orquestador desde la jaula (lista al final). Mis commits traen guiones y documentos.
+Los PNG y JSON los copia el orquestador desde la jaula; la lista exacta está en «Archivos por copiar», al final. Mis commits traen guiones y documentos.
+
+**Límite de imágenes.** El encargo fijaba un máximo de 12 PNG. El orquestador lo amplió el 2026-12-09 para la segunda parte: 12 de la primera más 6 de la segunda, 18 PNG en total, por debajo de 2 MB en conjunto. Es una ampliación dada por el orquestador, no una decisión mía.
 
 No se versionan y quedan en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/glb/`: ocho GLB (`colibri_B_heroe_<material>.glb` y `colibri_B_movil_<material>.glb` con `<material>` = `laca`, `cristal`, `hibrido-alas`, `hibrido-nucleo`) y `prueba-extensiones.glb`.
 
 ## Cómo regenerar
 
-**Preparación (la hace el orquestador).** La jaula `~/.cache/expert-studio/jaulas/l1-lookdev/` debe tener en la raíz `comun.py` y `malla_comun.py`, en `malla/` las mallas de modelado (`colibri_B_heroe.glb`, `colibri_B_movil.glb`) y en `v2/` los ocho `.py` de esta carpeta. Los guiones crean `v2/out/`, `v2/out/glb/` y `v2/tmp/`.
+**Preparación (la hace el orquestador).** La jaula `~/.cache/expert-studio/jaulas/l1-lookdev/` debe tener en la raíz `comun.py` y `malla_comun.py`, en `malla/` las mallas de modelado (`colibri_B_heroe.glb`, `colibri_B_movil.glb`) y en `v2/` los nueve `.py` de la primera parte: `v2_comun.py`, `v0_sonda.py`, `v3_exportar_glb.py`, `v4_comparativa.py`, `v5_luz_y_reflejos.py`, `v6_escalas.py`, `v7_giro.py`, `v8_riesgos.py` y `v9_resumen.py`. Los guiones crean `v2/out/`, `v2/out/glb/` y `v2/tmp/`.
 
 Desde la raíz del repositorio, en zsh, un comando cada vez y en este orden. Los ejecuté así, tal cual, con código de salida 0.
 
@@ -84,7 +86,7 @@ Ver el final de `lookdev-v2.md`.
 
 ## Sobre la malla V2 (segunda parte)
 
-Malla en `malla-v2/` de la jaula (`colibri_v2_heroe.glb`, `colibri_v2_heroe_cristal.glb`, `colibri_v2_movil.glb`). Guiones `w_comun.py` y `w0` a `w3`, que van en `v2/` junto a `v2_comun.py`. Escriben en `v2/out-mallav2/`. Ejecutados así, con código de salida 0:
+Malla en `malla-v2/` de la jaula (`colibri_v2_heroe.glb`, `colibri_v2_heroe_cristal.glb`, `colibri_v2_movil.glb`). Además de los nueve de la primera parte, en `v2/` van los seis `.py` de la segunda: `w_comun.py`, `w0_sonda_v2.py`, `w1_exportar_glb.py`, `w2_heroes.py`, `w3_giro.py` y `w4_cristal_absorcion.py`. Escriben en `v2/out-mallav2/`. Ejecutados así, con código de salida 0:
 
 ```zsh
 # 11. sonda-v2.json (cierre, ranuras de material, UV)
@@ -101,17 +103,41 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- 
 
 # 15. Lámina 13 y giro-v2-navegador.json
 tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w3_giro.py -- navegador
+
+# 16. cristal-absorcion-v2.json (cristal B con absorción 0,065 y 0,025; no escribe láminas)
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w4_cristal_absorcion.py
 ```
 
-Entrega: seis láminas (`11` a `16`) y cinco JSON, que copia el orquestador a `../../renders/lookdev-v2/`; once GLB que no se versionan, en `v2/out-mallav2/glb/` (`colibri_v2_heroe_<material>.glb` y `colibri_v2_movil_<material>.glb`, con `<material>` = `laca`, `hibrido-alas`, `hibrido-nucleo`, `hibrido-tentaculo`, `navegador`, más `colibri_v2_heroe_cristal.glb`).
+Entrega: seis láminas (`11` a `16`) y seis JSON, que copia el orquestador a `../../renders/lookdev-v2/`; once GLB que no se versionan, en `v2/out-mallav2/glb/` (`colibri_v2_heroe_<material>.glb` y `colibri_v2_movil_<material>.glb`, con `<material>` = `laca`, `hibrido-alas`, `hibrido-nucleo`, `hibrido-tentaculo`, `navegador`, más `colibri_v2_heroe_cristal.glb`).
 
 Qué falta:
 
-- **Abrir en el visor los GLB `navegador`, `hibrido-nucleo` y `laca` sobre la V2.** La propuesta N está razonada, no vista en tiempo real.
+- **N en el visor:** el orquestador abrió `navegador` y `laca` en el visor de ES-0021 (una vista de perfil, escritorio). N se lee azul y el tentáculo se distingue, pero hay un corte recto donde empieza el material del tentáculo y una mancha clara en la raíz del ala, que también sale en la laca. Detalle en `lookdev-v2.md`. Falta giro, móvil y medida.
+- **El volumen de frente y de espalda sigue sin resolver** (lámina 13): estrechos, difíciles de reconocer, con brillos duros. La mejora de ocupación no lo demuestra.
 - Cristal B en móvil: el volumen único solo llegó en héroe.
 - El volumen único tiene 15 aristas abiertas y 7 de no variedad después de soldar: avisar a `modeling-artist`.
 - Escalas, reflejos y riesgos no se repitieron sobre la V2; tampoco el validador de Khronos.
 - La prueba «sin luz detrás» es un sustituto en Cycles, no una medida en navegador.
+
+## Archivos por copiar
+
+Los copia el orquestador. Los guiones ya están versionados en esta carpeta; para regenerar van de aquí a `~/.cache/expert-studio/jaulas/l1-lookdev/v2/` (los quince `.py` nombrados arriba).
+
+**Primera parte.** Origen `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/`, destino `lab/l1-colibri/renders/lookdev-v2/`:
+
+| Tipo | Archivos |
+|---|---|
+| PNG (12) | `01-abc-16x9.png`, `02-abc-9x16-color.png`, `03-abc-9x16-gris.png`, `04-hibridos-16x9.png`, `05-reflejos.png`, `06-luz-antes-despues.png`, `07-escalas-16x9.png`, `08-escalas-9x16.png`, `09-giro-hibrido-alas.png`, `10-riesgos.png`, `heroe-16x9-hibrido-alas.png`, `heroe-9x16-hibrido-alas.png` |
+| JSON (11) | `sonda.json`, `portabilidad.json`, `heroes-16x9.json`, `heroes-9x16.json`, `luz-medidas.json`, `reflejos-medidas.json`, `escalas-16x9.json`, `escalas-9x16.json`, `giro-hibrido-alas.json`, `riesgos-medidas.json`, `resumen-medidas.json` |
+
+**Segunda parte.** Origen `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/`, mismo destino:
+
+| Tipo | Archivos |
+|---|---|
+| PNG (6) | `11-v2-heroes-16x9.png`, `12-v2-heroes-9x16.png`, `13-v2-giro-navegador.png`, `14-v2-sin-fondo.png`, `15-v2-malla-antes-despues.png`, `16-v2-heroes-16x9-gris.png` |
+| JSON (6) | `sonda-v2.json`, `portabilidad-v2.json`, `heroes-v2-16x9.json`, `heroes-v2-9x16.json`, `giro-v2-navegador.json`, `cristal-absorcion-v2.json` |
+
+**No se copian al repositorio** (quedan en la jaula): los 9 GLB de `v2/out/glb/` (ocho más `prueba-extensiones.glb`), los 11 GLB de `v2/out-mallav2/glb/`, los demás `heroe-*.png` a tamaño completo y todo `v2/tmp/`.
 
 ## Procedencia
 

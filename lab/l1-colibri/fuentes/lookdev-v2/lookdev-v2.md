@@ -170,7 +170,7 @@ Mostraría **C1** como candidato y mantendría **A** como base segura. C1 conser
 
 ## Sobre la malla V2 (segunda parte)
 
-Mismos materiales, cámara y luces, ahora sobre `colibri_v2_heroe.glb` (cuerpo con el tentáculo como segunda ranura de material, alas aparte) y `colibri_v2_heroe_cristal.glb` (volumen único). Láminas 11 a 16; medidas en `heroes-v2-16x9.json`, `heroes-v2-9x16.json`, `giro-v2-navegador.json`, `portabilidad-v2.json` y `sonda-v2.json`. Guiones `w*.py`.
+Mismos materiales, cámara y luces, ahora sobre `colibri_v2_heroe.glb` (cuerpo con el tentáculo como segunda ranura de material, alas aparte) y `colibri_v2_heroe_cristal.glb` (volumen único). Láminas 11 a 16; medidas en `heroes-v2-16x9.json`, `heroes-v2-9x16.json`, `giro-v2-navegador.json`, `portabilidad-v2.json`, `sonda-v2.json` y `cristal-absorcion-v2.json`. Guiones `w*.py`.
 
 **Lo que vio el visor (ES-0021) cambia la lectura de la primera parte:** sobre fondo oscuro el cristal entero y las alas de cristal salen negros en tiempo real, y solo el híbrido de núcleo se lee. Mis renders de Cycles no lo anticipaban porque ponen paneles de luz detrás del colibrí, y el cristal los refracta.
 
@@ -205,7 +205,7 @@ C3 es el que faltaba: cuerpo y alas de laca, tentáculo de cristal. N es la prop
 
 En 9:16 el fundido total es A 7,9 %, B 7,2 %, C1 11,1 %, C2 6,3 %, C3 8,9 %, N 0,9 %.
 
-- **B sobre el volumen único.** Ya no se ven piezas dentro de piezas, pero el cuerpo sigue cerrándose en negro y las alas quedan casi incoloras. Un solo material no sirve a la vez a un ala delgada y a un cuerpo grueso: con la distancia de absorción de la primera parte (0,065) todo salía blanco (croma media 0,08) y con 0,025, que es la que queda, el cuerpo es negro. Haría falta una textura de espesor o dos materiales.
+- **B sobre el volumen único.** Ya no se ven piezas dentro de piezas, pero el cuerpo sigue cerrándose en negro y las alas quedan casi incoloras. Un solo material no sirve a la vez a un ala delgada y a un cuerpo grueso: con la distancia de absorción de la primera parte (0,065) todo sale casi blanco (croma media 0,081) y con 0,025, que es la que queda, el cuerpo es negro (croma media 0,138). Las dos medidas están en `cristal-absorcion-v2.json`, que escribe `w4_cristal_absorcion.py`. Haría falta una textura de espesor o dos materiales.
 - **Cuidado con el «fundido» de B sin luz detrás (5,9 %):** el indicador no cuenta lo que es más oscuro que el fondo. La luma media del objeto (0,06) es la del fondo (0,06) y el borde cae al 36,7 %: en la lámina 14 es una silueta negra con filos, como en la captura del visor.
 - **C3 · Tentáculo translúcido.** Con luz detrás el tentáculo sale a rayas blancas y negras y se lee peor que en laca (5,0 % frente a 1,3 %). Sin luz detrás se queda negro (luma 0,07). Es el caso que el visor ya mostró en las alas. No lo recomiendo.
 - **C1 y C2 sin luz detrás:** las alas de cristal se quedan negras (luma 0,05).
@@ -232,6 +232,31 @@ Lo que le veo en contra:
 
 La elegí para el giro por ser la de mejores medidas; es juicio propio. Con la malla V2 el frente ocupa el 5,9 % del encuadre y la espalda el 8,7 % (sobre la V1, con la misma cámara, 4,4 % y 6,1 %); el perfil, el 14,9 %. El fundido no pasa del 4,1 % en ninguna vista (espalda).
 
+**Defecto pendiente: el giro no demuestra el volumen que pide el fundador.**
+
+- **Frente y espalda siguen estrechos.** De frente el colibrí ocupa menos de la mitad que de perfil y lo que se ve es un huso con dos alas en V: cuesta reconocer el organismo. De espalda pasa lo mismo.
+- **El frente tiene brillos duros:** manchas blancas en la cabeza y el pecho que rompen la forma en vez de modelarla.
+- **La mejora es solo numérica.** Pasar del 4,4 % al 5,9 % de encuadre dice que hay algo más de superficie, no que haya cuerpo. Ninguna medida de esta entrega valora el volumen ni el reconocimiento.
+- La luz está pensada para el perfil derecho y el material no lo arregla: es un problema de forma y de luz, y sigue abierto.
+
+### N y la laca en el visor web (nota del orquestador, 2026-12-09)
+
+El orquestador abrió `colibri_v2_heroe_navegador.glb` y `colibri_v2_heroe_laca.glb` en el visor de ES-0021 (Chromium sin pantalla, GPU física). Capturas en el worktree de ES-0021, `lab/l1-colibri/visor/borrador/capturas/escritorio-v2-orquestador-*.png`. No las hice yo; las miré.
+
+Lo que coincide con lo que esperaba:
+
+- **N se lee azul sobre el fondo oscuro** y más clara que la laca, que queda casi negra con filos.
+- **El tentáculo se distingue:** el núcleo se ve a través de la piel.
+- Las alas de cristal de C2 y el cristal entero salen negros, como en la primera ronda del visor.
+
+Lo que no esperaba:
+
+- **Un corte recto donde empieza el material del tentáculo.** En Cycles la luz se mezcla dentro del volumen y la frontera se suaviza; en tiempo real el cambio de material es una línea. Haría falta una transición (textura de transmisión, o llevar la frontera a un pliegue de la forma).
+- **Una mancha clara y ruidosa en la raíz del ala.** Está también en la captura de la laca, del híbrido de núcleo y del cristal: no es de N. Apunta a la malla (ala y cuerpo solapados en esa zona) o a sus normales; no lo aislé.
+- El tentáculo sale moteado, más claro y más plano que en Cycles. La emisión del núcleo (0,35) pesa más de lo que calculé.
+
+Sigue siendo una única vista de perfil en un equipo: no hay giro, ni móvil, ni medida.
+
 ### GLB sobre la malla V2 (`portabilidad-v2.json`)
 
 Once archivos en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/glb/`, con la jerarquía recibida (pivotes de las alas incluidos) y la geometría sin tocar.
@@ -255,13 +280,15 @@ Once archivos en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/glb/`,
 
 Mi puntuación, 1–4, sobre las láminas 11, 14 y 16: A 3 y 3; B 2 y 2; C1 3 y 3; C2 3 y 3; C3 2 y 2; N 3 y 3. Ninguna llega a 4.
 
+**El 3 de N vale solo para el perfil.** En el giro (lámina 13) frente y espalda no pasan de 2 en ninguno de los dos criterios: estrechos, difíciles de reconocer y con brillos duros. Y en el visor aparecen un corte recto en el tentáculo y una mancha en la raíz del ala. N es la que mejor mide, no una propuesta resuelta.
+
 Con lo que vio el visor cambio la recomendación de la primera parte: **C1 deja de ser mi candidato**, porque sus alas se apagan sobre fondo oscuro. Mostraría **N** y **C2** en el visor, con **A** como base segura. Dejaría fuera B y C3 mientras el fondo sea oscuro y liso.
 
 ## Qué decide el fundador
 
 Tras la segunda parte, la primera pregunta pasa a ser: **¿se acepta que el colibrí lleve algo de luz propia (N) para sobrevivir al fondo oscuro, o el azul debe salir solo de la luz de la escena (A, C2)?** Y la segunda: **¿el fondo será siempre oscuro y liso?** Si hubiera algo detrás del colibrí, el cristal volvería a ser opción.
 
-1. **Dirección de material:** laca sola (A), híbrido por piezas (C1), híbrido con núcleo (C2) o seguir con el cristal entero (B) cuando exista la malla V2.
+1. **Dirección de material:** laca sola (A), híbrido por piezas (C1), híbrido con núcleo (C2) híbrido con luz propia (N) o seguir con el cristal entero (B).
 2. **Cuánta claridad en las alas:** en C1 son lo más luminoso del encuadre. ¿Protagonistas, o subordinadas al cuerpo?
 3. **Tamaño máximo del protagonista:** al 30 % del encuadre el ave no cabe entera. ¿Se acepta el recorte en planos cercanos o el máximo es menor?
 4. **Lima en el entorno:** como luz baja no aporta (mide 0,000 % y empeora la lectura). ¿Se explora en un objeto secundario o se aparca?
