@@ -10,9 +10,10 @@ import { VERTICE, FRAGMENTO } from './pelicula.js';
 
 const q = new URLSearchParams(location.search);
 const NIVELES = {
-  heroe: { filas: 44, esc: [6, 5], prim: [28, 9] },
-  medio: { filas: 26, esc: [3, 3], prim: [10, 3] },
-  modesto: { filas: 44, prim: [2, 2] },
+  // escamas grandes en pantalla: deben leerse una a una, como las de una garganta en primer plano
+  heroe: { filas: 20, esc: [9, 7], prim: [28, 9] },
+  medio: { filas: 20, esc: [4, 3], prim: [10, 3] },
+  modesto: { filas: 20, prim: [2, 2] },
   pila: {},
 };
 const MATERIALES = ['pelicula', 'iridiscencia', 'plano'];
@@ -328,13 +329,13 @@ function conjunto(nivel, tipo, grosorKhr = GROSOR_KHR) {
       parche.add(e, new THREE.Mesh(geometriaBase(16, 0.992, 1.0, 0.97), NUCLEO));
       escamas = e.count; tri = e.geometry.index.count / 3;
     }
-    parche.position.set(-0.62, 0.05, 0);
-    parche.scale.setScalar(0.78);
+    parche.position.set(-0.36, 0.0, 0);
+    parche.scale.setScalar(1.1);
     const [nu, nv] = NIVELES[nivel].prim;
     const primaria = new THREE.Mesh(geometriaPrimaria(nu, nv), material(tipo, nu === 2 ? 'primaria-tarjeta' : 'primaria', grosorKhr));
     primaria.scale.setScalar(1.75);
-    primaria.position.set(1.05, -0.86, 0.1);
-    primaria.rotation.set(0.1, -0.35, THREE.MathUtils.degToRad(104));
+    primaria.position.set(1.0, -0.88, 0.3);
+    primaria.rotation.set(0.05, -0.12, THREE.MathUtils.degToRad(100));
     g.add(parche, primaria);
     g.userData = { escamas, triangulos_por_escama: tri, triangulos_primaria: primaria.geometry.index.count / 3, texturas_bytes: texturas };
   }
@@ -344,8 +345,8 @@ function conjunto(nivel, tipo, grosorKhr = GROSOR_KHR) {
   return g;
 }
 const solo = (g) => { for (const o of cache.values()) o.visible = o === g; };
-const encuadrar = (aspecto) => { camara.aspect = aspecto; camara.position.set(0, 0, aspecto < 1.2 ? 7.6 : 4.5); camara.updateProjectionMatrix(); };
-const girar = (g, p) => { const a = THREE.MathUtils.degToRad(-50 + 100 * p); g.rotation.set(g.userData.fija ? 0 : 0.1, g.userData.fija ? a * 0.35 : a, 0); };
+const encuadrar = (aspecto) => { camara.aspect = aspecto; camara.position.set(0, 0, Math.max(4.7 / aspecto, 3.7)); // la muestra (2,5 × 1,9) llena el encuadre camara.updateProjectionMatrix(); };
+const girar = (g, p) => { const a = THREE.MathUtils.degToRad(-35 + 70 * p); g.rotation.set(g.userData.fija ? 0 : 0.1, g.userData.fija ? a * 0.35 : a, 0); };
 
 // ───────────────────────── medidas ─────────────────────────
 // Sobredibujado: la misma escena con un material plano aditivo (8/255 por fragmento) en un destino aparte; capas = valor/8.
@@ -443,7 +444,7 @@ if (VISTA === 'barrido') {
 }
 
 let fase = 0.5, anterior = performance.now(), claveMedida = '', medida = null;
-// El ángulo va por tiempo; ?p o __irA lo fijan (0 → −50°, 1 → +50°) para comparar la dependencia del ángulo.
+// El ángulo va por tiempo; ?p o __irA lo fijan (0 → −35°, 1 → +35°) para comparar la dependencia del ángulo.
 window.__irA = (p) => { estado.p = Math.min(1, Math.max(0, Number(p) || 0)); };
 
 function cuadro(ahora) {

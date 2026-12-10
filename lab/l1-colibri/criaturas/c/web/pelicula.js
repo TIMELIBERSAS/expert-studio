@@ -100,6 +100,9 @@ void main() {
   vec3 V = normalize(cameraPosition - vPosW);
   float d = uGrosor * (1.0 + (azar - 0.5) * 0.10);
   float punta = uPunta * smoothstep(0.5, 1.0, avance);
+  // Para que cada pluma se lea aunque no destelle: satinado ultramar ancho y débil, y un filo en su borde libre.
+  float filo = smoothstep(0.72, 1.0, max(abs(lado) * 2.0, avance));
+  vec3 saten = mix(vec3(0.03, 0.09, 0.42), vec3(0.20, 0.10, 0.42), punta) * (0.55 + 0.9 * filo);
   vec3 col = vec3(0.0);
   for (int i = 0; i < 2; i++) {
     vec3 L = normalize(uLuzDir[i]);
@@ -111,6 +114,7 @@ void main() {
     float D = 1.0 / (3.14159 * 0.10 * 0.26 * pow(hx * hx + hy * hy + hn * hn, 2.0));
     vec3 F = pelicula(max(dot(V, H), 0.0), d);
     F = mix(F, dot(F, vec3(0.2, 0.3, 0.5)) * vec3(1.25, 0.62, 1.5), punta); // puntas a violeta y lila
+    col += uLuzCol[i] * saten * nl * pow(max(dot(N, H), 0.0), 10.0);
     col += uLuzCol[i] * (uBase * nl * 0.318 + F * D * nlf * 0.25 / max(0.3, max(dot(N, V), 0.0) + nlf) * step(0.0, hn));
   }
   col *= mix(0.25, 1.0, smoothstep(0.0, 0.6, avance)); // la raíz queda bajo la pluma de encima

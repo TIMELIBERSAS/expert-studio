@@ -18,7 +18,7 @@ y abrir `http://127.0.0.1:8141/l1-colibri/criaturas/c/web/`.
 | `?vista=matriz` | los tres niveles con los dos sombreados en una sola imagen |
 | `?vista=khr` | `iridescence` a seis grosores de película (150–500 nm) |
 | `?vista=barrido` | mide las doce configuraciones y las deja en `window.__medidas` |
-| `?p=0…1` | fija el ángulo (−50° a +50°); sin él gira por tiempo, y se detiene con movimiento reducido |
+| `?p=0…1` | fija el ángulo (−35° a +35°); sin él gira por tiempo, y se detiene con movimiento reducido |
 | `?grosor=`, `?grosor_khr=`, `?pila=` | nm de la película propia, nm de `iridescence`, número de tarjetas |
 
 ## Qué hay en la muestra

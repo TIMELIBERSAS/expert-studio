@@ -1,0 +1,882 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T12:46:27.915Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab",
+  "pagina": "l1-colibri/criaturas/c/web/index.html?vista=barrido",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab/l1-colibri/criaturas/c/web/medidas",
+  "perfiles": [
+   "escritorio",
+   "movil"
+  ],
+  "pasos": [
+   0.5
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "barrido",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    18.86,
+    24.16,
+    29.55
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    22.54,
+    24.64,
+    29.47
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 2,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l1-colibri/criaturas/c/web/index.html?vista=barrido",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "barrido-escritorio-p050.png",
+     "bytes": 428392,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2967,
+      "cuadros": 146,
+      "cuadros_por_segundo": 49.21,
+      "cuadro_ms": {
+       "media": 20.32,
+       "p95": 33.4,
+       "max": 116.6
+      }
+     },
+     "medidas_de_la_pagina": {
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "three": "187",
+      "nota": "llamadas y triángulos salen de renderer.info de un cuadro; ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real",
+      "pila_tarjetas": 8,
+      "barrido": [
+       {
+        "nivel": "heroe",
+        "material": "pelicula",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 4.08,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.58,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.65,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.96,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.36,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "iridiscencia",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 5.107,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.6,
+          "capas_max": 9,
+          "fragmentos_por_pixel_de_pantalla": 0.65,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.96,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.36,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "plano",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 4.013,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.61,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.65,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.96,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.36,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "pelicula",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 2.698,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.92,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 0.53,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.84,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.34,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "iridiscencia",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 3.623,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.93,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.54,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.85,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.34,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "plano",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 2.007,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.9,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.53,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.84,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.34,
+          "pantalla_cubierta": 0.18,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "pelicula",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 1.358,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "iridiscencia",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 3.61,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "plano",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 1.702,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.23,
+          "pantalla_cubierta": 0.23,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "pelicula",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 6.13,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.02,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.41,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.02,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.41,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "iridiscencia",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 14.96,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.4,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.67,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.4,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.67,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "plano",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 8.557,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.61,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.61,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       }
+      ]
+     },
+     "carga_del_sistema": [
+      23.81,
+      24.97,
+      29.71
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 13465,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 19902,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  },
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l1-colibri/criaturas/c/web/index.html?vista=barrido",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "barrido-movil-p050.png",
+     "bytes": 646353,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 161,
+      "cuadros_por_segundo": 53.97,
+      "cuadro_ms": {
+       "media": 18.53,
+       "p95": 33.3,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "three": "187",
+      "nota": "llamadas y triángulos salen de renderer.info de un cuadro; ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real",
+      "pila_tarjetas": 8,
+      "barrido": [
+       {
+        "nivel": "heroe",
+        "material": "pelicula",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 6.852,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.5,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.53,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.9,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.29,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "iridiscencia",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 7.63,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.52,
+          "capas_max": 9,
+          "fragmentos_por_pixel_de_pantalla": 0.53,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.91,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.29,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "heroe",
+        "material": "plano",
+        "escamas": 2728,
+        "triangulos_por_escama": 40,
+        "triangulos_primaria": 432,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 110064,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 4.908,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 3.54,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.54,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.91,
+          "capas_max": 5,
+          "fragmentos_por_pixel_de_pantalla": 0.29,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "pelicula",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 3.18,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.85,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 0.44,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.8,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.28,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "iridiscencia",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 3.177,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.88,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.44,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.81,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.28,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "medio",
+        "material": "plano",
+        "escamas": 936,
+        "triangulos_por_escama": 8,
+        "triangulos_primaria": 36,
+        "llamadas_de_dibujo": 3,
+        "triangulos": 8036,
+        "texturas_propias_bytes": 4194304,
+        "ms_por_cuadro_forzado": 2.418,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 2.83,
+          "capas_max": 8,
+          "fragmentos_por_pixel_de_pantalla": 0.43,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1.8,
+          "capas_max": 4,
+          "fragmentos_por_pixel_de_pantalla": 0.28,
+          "pantalla_cubierta": 0.15,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "pelicula",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 1.385,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "iridiscencia",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 2.038,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "modesto",
+        "material": "plano",
+        "escamas": 0,
+        "triangulos_por_escama": 0,
+        "triangulos_primaria": 2,
+        "llamadas_de_dibujo": 2,
+        "triangulos": 2050,
+        "texturas_propias_bytes": 12582912,
+        "ms_por_cuadro_forzado": 1.15,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 1,
+          "capas_max": 1,
+          "fragmentos_por_pixel_de_pantalla": 0.21,
+          "pantalla_cubierta": 0.21,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "pelicula",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 6.935,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.6,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.31,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.6,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "iridiscencia",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 16.585,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.71,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.87,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.71,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.87,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       },
+       {
+        "nivel": "pila",
+        "material": "plano",
+        "escamas": 8,
+        "triangulos_por_escama": 2,
+        "triangulos_primaria": 0,
+        "llamadas_de_dibujo": 1,
+        "triangulos": 16,
+        "texturas_propias_bytes": 262144,
+        "ms_por_cuadro_forzado": 8.093,
+        "sobredibujado": {
+         "sin_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.62,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.81,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         },
+         "con_prueba_de_profundidad": {
+          "capas_medias_por_pixel_cubierto": 5.62,
+          "capas_max": 7,
+          "fragmentos_por_pixel_de_pantalla": 3.81,
+          "pantalla_cubierta": 0.68,
+          "saturado": false
+         }
+        }
+       }
+      ]
+     },
+     "carga_del_sistema": [
+      22.54,
+      24.64,
+      29.47
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 16865,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 22460,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

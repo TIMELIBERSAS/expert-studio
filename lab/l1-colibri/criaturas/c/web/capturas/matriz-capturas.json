@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T12:38:51.980Z",
+ "fecha": "2026-12-10T12:45:14.645Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -12,7 +12,7 @@
  ],
  "opciones": {
   "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab",
-  "pagina": "l1-colibri/criaturas/c/web/index.html?vista=matriz&three=/l1-colibri/visor/node_modules/three/",
+  "pagina": "l1-colibri/criaturas/c/web/index.html?vista=matriz",
   "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab/l1-colibri/criaturas/c/web/capturas",
   "perfiles": [
    "escritorio"
@@ -65,17 +65,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    34.57,
-    32.09,
-    33.15
+    16.78,
+    24.76,
+    29.98
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    38.66,
-    33.37,
-    33.55
+    17.25,
+    24.6,
+    29.87
    ],
    "nucleos_logicos": 16
   },
@@ -83,7 +83,7 @@
  },
  "resumen": {
   "capturas": 3,
-  "errores_de_consola_y_excepciones": 1,
+  "errores_de_consola_y_excepciones": 0,
   "avisos_de_consola": 0,
   "peticiones_externas": 0,
   "perfiles_sin_listo": [],
@@ -101,7 +101,7 @@
     "cpu": 1,
     "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
    },
-   "url": "/l1-colibri/criaturas/c/web/index.html?vista=matriz&three=/l1-colibri/visor/node_modules/three/",
+   "url": "/l1-colibri/criaturas/c/web/index.html?vista=matriz",
    "capturas": [
     {
      "paso": 0.15,
@@ -109,10 +109,10 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p015.png",
-     "bytes": 572790,
+     "bytes": 200594,
      "ancho": 1440,
      "alto": 900,
-     "errores_nuevos": 1
+     "errores_nuevos": 0
     },
     {
      "paso": 0.5,
@@ -120,7 +120,7 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p050.png",
-     "bytes": 739560,
+     "bytes": 268748,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
@@ -131,14 +131,14 @@
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p085.png",
-     "bytes": 556225,
+     "bytes": 226711,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 11504,
+   "listo_ms": 4129,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -148,11 +148,9 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 22236,
+   "duracion_ms": 9838,
    "consola": {
-    "errores": [
-     "network: Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:46317/favicon.ico)"
-    ],
+    "errores": [],
     "avisos": []
    },
    "excepciones": [],
