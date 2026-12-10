@@ -21,6 +21,12 @@ with bpy.data.libraries.load("/work/out/colibri_l1.blend") as (de, a):
 for c in a.collections:
     c.name = "V1"
     esc.collection.children.link(c)
+# la V2 de la ronda 1 (antes de rehacer la raíz del ala), para las láminas de antes/después
+with bpy.data.libraries.load("/work/v2/out/colibri_v2-r1.blend") as (de, a):
+    a.collections = [c for c in de.collections if c == "V2_heroe"]
+for c in a.collections:
+    c.name = "R1"
+    esc.collection.children.link(c)
 pedir = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 FONDO = np.array([0.93, 0.93, 0.94])
 OSCURO = np.array([0.02, 0.022, 0.03])
@@ -276,18 +282,17 @@ def L_frente():
 
 def L_union():
     kw = dict(modo="cycles", fondo=OSCURO, mat="laca", amb="rasante", escala=0.42, centro=(0.02, 0, 0.0))
-    f = lambda c, az, el, luz: toma(c, az, el, 319, 319, luz=luz, **kw)
-    guardar("03-union-ala-rasante-v1-v2", mosaico([[f("V1", 20, 25, (82, -60, 2.2)), f(H, 20, 25, (82, -60, 2.2))],
-                                                   [f("V1", 150, 30, (80, 160, 2.2)), f(H, 150, 30, (80, 160, 2.2))]], color=0.3))
+    f = lambda c, az, el, luz: toma(c, az, el, 212, 212, luz=luz, **kw)
+    guardar("03-union-ala-rasante-v1-r1-r2",
+            mosaico([[f(c, 20, 25, (82, -60, 2.2)) for c in ("V1", "R1", H)],
+                     [f(c, 150, 30, (80, 160, 2.2)) for c in ("V1", "R1", H)]], color=0.3))
 
 
 def L_cebra():
     kw = dict(modo="cycles", fondo=OSCURO, mat="espejo", amb="cebra", luz=None, muestras=32)
-    a = toma(H, 20, 15, 319, 319, escala=1.05, **kw)
-    b = toma("V1", 20, 15, 319, 319, escala=1.05, **kw)
-    c = toma(H, 200, 20, 319, 319, escala=0.6, centro=(0.02, 0, -0.08), **kw)
-    d = toma(H, 300, 10, 319, 319, escala=0.6, centro=(0.05, 0, -0.05), **kw)
-    guardar("04-cebra-espejo", mosaico([[b, a], [c, d]], color=0.3))
+    arriba = [toma(c, 20, 15, 212, 212, escala=1.05, **kw) for c in ("V1", "R1", H)]
+    abajo = [toma(c, 200, 20, 319, 319, escala=0.6, centro=(0.02, 0, -0.08), **kw) for c in ("R1", H)]
+    guardar("04-cebra-espejo", mosaico([arriba, abajo], color=0.3))
 
 
 def L_alambre():
@@ -355,15 +360,17 @@ def L_uv():
     guardar("11-uv", mosaico([[lien, d]]))
 
 
-def L_niveles():
-    f = lambda c, g: toma(c, 25, 12, 212, 212, modo="alambre", grosor=g)
-    g = lambda c: toma(c, 25, 12, 212, 212)
-    guardar("12-niveles", mosaico([[f(H, 0.0006), f("V2_movil", 0.0012), f("V2_lejano", 0.002)],
-                                   [g(H), g("V2_movil"), g("V2_lejano")]]))
+def L_muescas():
+    """Las muescas entre plumas, de cerca y con luz rasante: V1 a la izquierda, V2 a la derecha.
+    Arriba, la cara exterior del ala derecha; abajo, el fondo de las muescas más cerca y con la luz desde atrás."""
+    kw = dict(modo="cycles", fondo=OSCURO, mat="laca", amb="rasante")
+    a = [toma(c, 0, -8, 319, 319, escala=0.36, centro=(-0.11, -0.12, 0.06), luz=(76, 65, 2.6), **kw) for c in ("V1", H)]
+    b = [toma(c, 345, 5, 319, 319, escala=0.2, centro=(-0.075, -0.12, 0.01), luz=(80, -70, 2.6), **kw) for c in ("V1", H)]
+    guardar("12-muescas-v1-v2", mosaico([a, b], color=0.3))
 
 
 LAMINAS = dict(silueta=L_silueta, giro=L_giro, frente=L_frente, union=L_union, cebra=L_cebra, alambre=L_alambre,
-               ventosas=L_ventosas, heroe=L_heroe, aleteo=L_aleteo, flexion=L_flexion, uv=L_uv, niveles=L_niveles)
+               ventosas=L_ventosas, heroe=L_heroe, aleteo=L_aleteo, flexion=L_flexion, uv=L_uv, muescas=L_muescas)
 for k in (pedir or LAMINAS):
     LAMINAS[k]()
 if os.path.exists(OUT + "/_tmp.png"):

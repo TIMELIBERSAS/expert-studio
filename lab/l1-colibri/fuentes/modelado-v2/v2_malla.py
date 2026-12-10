@@ -35,15 +35,23 @@ PLUMA_INT = [((174.5, 323.5), (192.5, 323)), ((166.5, 338), (185, 337.5)), ((158
 PUNTA_INT = (130.5, 404)
 LAT_COLA, LAT_EXT, LAT_INT = -10.0, -44.0, 22.0
 # Alas
-DIEDRO = 30.0                   # apertura de reposo respecto al plano medio (grados)
+DIEDRO = 28.0                   # apertura de reposo respecto al plano medio (grados)
 ABANICO = 12.0                 # diferencia de apertura entre la pluma de ataque y la de salida (grados)
-Y_IN = 3.0                    # la raíz del ala queda enterrada a esta profundidad
-NS_ALA, M_ALA = (3, 7), 2
-H_RAIZ, H_PLUMA = 9.0, 4.0
+Y_IN = 16.0                   # separación lateral de la raíz del ala: sale por el hombro, no por el espinazo
+# filas del ala como fracción del tramo de raíz y del tramo de pluma: densas donde el ala sale del cuerpo y se dobla
+FR_RAIZ = [0.0, 0.27, 0.42, 0.57, 0.76, 1.0]
+FR_PLUMA = [0.0, 0.22, 0.45, 0.68, 0.87, 1.0]
+TAU = FR_RAIZ + [1.0 + f for f in FR_PLUMA[1:]]
+M_ALA = 2
+H_RAIZ, H_PLUMA = 3.8, 4.0      # raíz delgada: una lente gruesa no puede doblarse sin aplastar su cara interior
 HOMBRO = M1.HOMBRO
 DS = (M1.PUNTA_ALA - HOMBRO) / np.linalg.norm(M1.PUNTA_ALA - HOMBRO)
-S_PIVOTE = 16.0                 # el pivote del aleteo, medido a lo largo de la envergadura
-POSE0 = dict(aleteo=0.0, curva=0.0, lado=0.0, cabeceo=0.0, giro=0.0)
+CUERDA = np.array([-DS[1], DS[0]])     # dirección de la bisagra del ala: la cuerda de la raíz, en el plano de perfil
+S0_ALA, L_ALA = 22.0, 48.0      # zona que se dobla al batir, a lo largo de la envergadura: de S0 a S0 + L
+S_BIS, ETA_BIS = 46.0, 3.0      # la bisagra va en el centro de esa zona, 3 u por debajo de la hoja
+# cuello en dos articulaciones (cuello y cabeza), hacia la garganta: (estación, fracción desde el vientre)
+ART_CUELLO, ART_CABEZA = (12.4, 0.45), (9.0, 0.4)
+POSE0 = dict(aleteo=0.0, curva=0.0, lado=0.0, cabeceo=0.0, cabeza=0.0, giro=0.0, lineal=0.0)
 
 
 def ss(x):
@@ -217,12 +225,21 @@ def jaula_cuerpo(D, E):
             n = np.array([math.cos(f) * u[0] / nu ** 2, math.cos(f) * u[1] / nu ** 2, math.sin(f) / W])
             anc.append(dict(p=p, n=n / np.linalg.norm(n), r=max(float(r), 3.0) * 0.95, t=i, lado=lado))
     cu = lambda i: (lambda a, b: ((a + b) / 2, (a - b) / 2))(*E.ab(i))
-    return J, dict(anclas=anc, lat_t=lat_t, cu=cu)
+    return J, dict(anclas=anc, lat_t=lat_t, cu=cu, art_cuello=articulacion(E, ART_CUELLO),
+                   art_cabeza=articulacion(E, ART_CABEZA))
+
+
+def muestrear(P, fr):
+    """Puntos de la polilínea P a las fracciones fr de su longitud."""
+    P = np.asarray(P, float)
+    L = np.r_[0.0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    t = np.asarray(fr, float) * L[-1]
+    return np.c_[np.interp(t, L, P[:, 0]), np.interp(t, L, P[:, 1])]
 
 
 def jaula_ala(D, lado):
     """Ala como lente cerrada: dos hojas (arriba, abajo) que comparten el borde. lado=+1 izquierda (+lat)."""
-    ns, m = NS_ALA, M_ALA
+    m = M_ALA
     idx, V, info, F = {}, [], [], []
 
     def vid(p, i, c):
@@ -234,8 +251,8 @@ def jaula_ala(D, lado):
         return idx[k]
 
     for q, (A, B) in enumerate(M1.tiras_ala(D)):
-        a = np.vstack([G.remuestrear(s, n)[(1 if i else 0):] for i, (s, n) in enumerate(zip(A, ns))])
-        b = np.vstack([G.remuestrear(s, n)[(1 if i else 0):] for i, (s, n) in enumerate(zip(B, ns))])
+        a = np.vstack([muestrear(A[0], FR_RAIZ), muestrear(A[1], FR_PLUMA)[1:]])
+        b = np.vstack([muestrear(B[0], FR_RAIZ), muestrear(B[1], FR_PLUMA)[1:]])
         g = [[vid(a[i] + (b[i] - a[i]) * j / m, i, (q + j / m) / 3.0) for j in range(m + 1)] for i in range(len(a))]
         for i in range(len(a) - 1):
             for j in range(m):
@@ -251,13 +268,12 @@ def jaula_ala(D, lado):
     for (x, y), n in cuenta.items():
         if n == 1:
             borde[[x, y]] = True
-    fila, c = info[:, 0], info[:, 1]
-    nr, nt = ns[0], ns[0] + ns[1]
+    tau, c = np.array(TAU)[info[:, 0].astype(int)], info[:, 1]     # tau: 0..1 raíz, 1..2 pluma
     perfil = np.sqrt(np.clip(c, 0, 1)) * (1 - c) / 0.385           # borde de ataque grueso, salida fina
     costura = (np.abs(c * 3 - np.round(c * 3)) < 1e-6) & ~borde              # líneas compartidas entre plumas
-    perfil = np.where(costura, perfil * np.clip(1 - fila / nr, 0, 1) ** 0.7, perfil)   # membrana hacia la muesca
-    g = ss((fila - (nr - 1)) / 2.0)
-    conic = 1 - 0.55 * fila / nt
+    perfil = np.where(costura, perfil * np.clip(1 - tau, 0, 1) ** 0.7, perfil)   # membrana hacia la muesca
+    g = ss((tau - 0.67) / 0.67)
+    conic = 1 - 0.55 * tau / 2.0
     h = np.where(borde, 0.0, ((1 - g) * H_RAIZ * perfil + g * H_PLUMA) * conic)
     s = np.clip((V - HOMBRO) @ DS, 0, None)
     # abanico: la pluma de ataque abre más que la de salida, para que de frente no sea una sola línea
@@ -282,33 +298,71 @@ def jaula_ala(D, lado):
     return J
 
 
+def bisagra(lado, s=None):
+    """Bisagra del aleteo: (punto, dirección) en coordenadas de jaula. Es paralela a la cuerda de la raíz, va en
+    el centro de la zona que se dobla y por debajo de la hoja (hacia donde baja el ala)."""
+    s = S_BIS if s is None else s
+    tg = math.tan(math.radians(DIEDRO))
+    cs = 1 / math.sqrt(1 + tg * tg)
+    p = HOMBRO + s * DS - ETA_BIS * tg * cs * DS
+    lat = Y_IN + tg * s + 0.0002 * s ** 2 + ETA_BIS * cs
+    return np.array([p[0], p[1], lado * lat]), np.array([CUERDA[0], CUERDA[1], 0.0])
+
+
 def pivote_ala(lado):
-    p = HOMBRO + S_PIVOTE * DS
-    return np.array([p[0], p[1], lado * (Y_IN + 6.0 + math.tan(math.radians(DIEDRO)) * S_PIVOTE)])
+    return bisagra(lado)[0]
+
+
+def envergadura_s(X):
+    """Distancia de cada punto (coordenadas de jaula) a la línea de raíz, a lo largo del ala."""
+    return np.clip((np.asarray(X, float)[:, :2] - HOMBRO) @ DS, 0, None)
 
 
 def peso_aleteo(s):
-    """Peso de prueba del ala: 0 en la raíz (se queda con el cuerpo), 1 desde 34 unidades de envergadura."""
-    return ss((np.asarray(s, float) - 6.0) / 28.0)
+    """Peso de prueba del ala: 0 hasta S0 (se queda con el cuerpo), 1 desde S0 + L; la bisagra queda en el medio."""
+    return ss((np.asarray(s, float) - S0_ALA) / L_ALA)
+
+
+def mezclar(X, R, w, pose):
+    """lineal=1: mezcla lineal de posiciones, como la piel de un hueso en glTF. lineal=0 no pasa por aquí."""
+    return X + np.asarray(w, float)[:, None] * (R - X)
 
 
 def posar_ala(X, w, lado, pose):
-    """Aleteo: giro alrededor del eje longitudinal (+X de escena) en el pivote; positivo = ala hacia abajo."""
-    return rotar(np.array(X, float), pivote_ala(lado), (1, 0, 0), -lado * math.radians(pose["aleteo"]) * np.asarray(w))
+    """Aleteo: giro alrededor de la bisagra; positivo = ala hacia abajo. Con lineal=1 se mezcla como un hueso
+    (giro completo por el peso); con lineal=0 cada punto gira su fracción del ángulo (cadena ideal de huesos)."""
+    X, w = np.array(X, float), np.asarray(w, float)
+    piv, eje = bisagra(lado)
+    ang = -lado * math.radians(pose["aleteo"])
+    if pose.get("lineal"):
+        return mezclar(X, rotar(X, piv, eje, np.full(len(X), ang)), w, pose)
+    return rotar(X, piv, eje, ang * w)
 
 
 def peso_cuello(parte, t):
-    """Peso de prueba de la cabeza: 1 hasta la estación 8, 0 desde la 14 (parte 0 = tronco)."""
-    return np.where(np.asarray(parte) == 0, 1 - ss((np.asarray(t, float) - 8.0) / 6.0), 0.0)
+    """Peso de prueba del cuello (arrastra la cabeza): 1 hasta la estación 9,4 y 0 desde la 16,5."""
+    return np.where(np.asarray(parte) == 0, 1 - ss((np.asarray(t, float) - 9.4) / 7.1), 0.0)
+
+
+def peso_cabeza(parte, t):
+    """Peso de prueba de la cabeza: 1 hasta la estación 5,2 y 0 desde la 12,4."""
+    return np.where(np.asarray(parte) == 0, 1 - ss((np.asarray(t, float) - 5.2) / 7.2), 0.0)
+
+
+def articulacion(E, art):
+    a, b = E.ab(art[0])
+    p = b + art[1] * (a - b)
+    return np.array([p[0], p[1], 0.0])
 
 
 ARTIC = EST_TENT[1:-2]
 
 
-def posar_puntos(X, wc, tt, dat, pose):
-    """Deforma puntos del cuerpo con pesos: wc = peso del cuello; tt = estación a lo largo del tentáculo
-    (20 o menos = no pertenece al tentáculo). Cadena de articulaciones del tentáculo, de la punta a la base."""
+def posar_puntos(X, wc, tt, dat, pose, wh=None):
+    """Deforma puntos del cuerpo con pesos: wc = peso del cuello, wh = peso de la cabeza; tt = estación a lo largo
+    del tentáculo (20 o menos = no pertenece). Cadena de articulaciones del tentáculo, de la punta a la base."""
     X, wc, tt = np.array(X, float), np.asarray(wc, float), np.asarray(tt, float)
+    wh = np.zeros(len(X)) if wh is None else np.asarray(wh, float)
     g = np.array([0.5 + (q - 20) / 20.0 for q in ARTIC])
     g = g / g.sum()
     for q, gq in list(zip(ARTIC, g))[::-1]:
@@ -317,9 +371,17 @@ def posar_puntos(X, wc, tt, dat, pose):
         w = ss((tt - (q - 0.75)) / 1.5)
         X = rotar(X, piv, (0, 0, 1), math.radians(pose["curva"]) * gq * w)
         X = rotar(X, piv, (u[0], u[1], 0), math.radians(pose["lado"]) * gq * w)
-    c, _ = dat["cu"](11.5)
-    X = rotar(X, (c[0], c[1], 0), (0, 0, 1), math.radians(pose["cabeceo"]) * wc)
-    return rotar(X, (c[0], c[1], 0), (0, 1, 0), math.radians(pose["giro"]) * wc)
+    # cabeza y después cuello (el cuello arrastra la cabeza); cabeceo y cabeza giran en el plano de perfil
+    for art, w, ang, eje in ((dat["art_cabeza"], wh, pose["cabeza"], (0, 0, 1)),
+                             (dat["art_cuello"], wc, pose["cabeceo"], (0, 0, 1)),
+                             (dat["art_cuello"], wc, pose["giro"], (0, 1, 0))):
+        if not ang:
+            continue
+        if pose.get("lineal"):
+            X = mezclar(X, rotar(X, art, eje, np.full(len(X), math.radians(ang))), w, pose)
+        else:
+            X = rotar(X, art, eje, math.radians(ang) * w)
+    return X
 
 
 def a3(X):

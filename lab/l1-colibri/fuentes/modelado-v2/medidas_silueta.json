@@ -15,17 +15,17 @@
  },
  "V2_heroe": {
   "contorno_exterior": {
-   "iou": 0.9476,
-   "falta": 0.0337,
-   "sobra": 0.0197
+   "iou": 0.9453,
+   "falta": 0.036,
+   "sobra": 0.0198
   },
   "isotipo_completo": {
-   "iou": 0.9157,
-   "falta": 0.0338,
-   "sobra": 0.0551
+   "iou": 0.9134,
+   "falta": 0.0362,
+   "sobra": 0.0553
   },
   "contorno_exterior_64px": {
-   "iou": 0.9426
+   "iou": 0.9437
   }
  }
 }
