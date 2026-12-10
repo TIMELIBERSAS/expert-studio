@@ -54,7 +54,7 @@ No tengo `cp`. El orquestador copia:
 - `~/.cache/expert-studio/jaulas/l1-rig/out/laminas/*.png` → `lab/l1-colibri/rig/laminas/`
 - `~/.cache/expert-studio/jaulas/l1-rig/out/medidas_rig.json` → `lab/l1-colibri/rig/medidas_rig.json`
 
-Hasta que se copie, el JSON de medidas no está versionado: `rig.md` cita sus cifras, pero el archivo vive solo en la jaula.
+El orquestador copió láminas y `medidas_rig.json` el 2026-12-09 y pasó los dos GLB por el validador de Khronos (`validacion-khronos.txt`).
 
 ## Para el visor (ES-0021)
 
