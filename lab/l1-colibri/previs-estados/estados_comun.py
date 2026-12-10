@@ -274,14 +274,29 @@ def esquinas(vol):
 
 
 def mundo2_en_cuadro(formato, f):
-    """Caja en pantalla del mundo 2 y si asoma (alguna esquina dentro) o cabe entero (todas dentro)."""
+    """Caja en pantalla del mundo 2 y su estado: asoma (alguna esquina dentro), entero (todas dentro) o
+    fuera (la caja no toca el encuadre). Ni entero ni fuera = cortado por un borde."""
     cam = camara(formato, f)
     ps = [proyectar(cam, p) for v in mundos() if v[0].startswith("MUNDO2") for p in esquinas(v)]
+    if all(p is None for p in ps):
+        return dict(asoma=False, entero=False, fuera=True, caja=None)
     if any(p is None for p in ps):
-        return dict(asoma=False, entero=False, caja=None)
+        return dict(asoma=False, entero=False, fuera=False, caja=None)
     dentro = [abs(x) <= 1 and abs(y) <= 1 for x, y in ps]
     xs, ys = [p[0] for p in ps], [p[1] for p in ps]
-    return dict(asoma=any(dentro), entero=all(dentro), caja=(min(xs), max(xs), min(ys), max(ys)))
+    caja = (min(xs), max(xs), min(ys), max(ys))
+    fuera = caja[0] > 1 or caja[1] < -1 or caja[2] > 1 or caja[3] < -1
+    return dict(asoma=any(dentro), entero=all(dentro), fuera=fuera, caja=caja)
+
+
+def mundo2_cortado(formato):
+    """Fotogramas en que el mundo 2 está cortado por un borde del encuadre (ni fuera ni entero)."""
+    out = []
+    for f in range(F_FIN + 1):
+        m = mundo2_en_cuadro(formato, f)
+        if not (m["fuera"] or m["entero"]):
+            out.append(f)
+    return out
 
 
 # ---------- cámaras ----------
@@ -292,9 +307,9 @@ CAM = {
     "16x9": [
         dict(f=0, beta=30, eps=4, d=5.2, mm=50, sx=-0.30, sy=-0.04),
         dict(f=84, beta=0, eps=2, d=4.3, mm=50, sx=-0.33, sy=0.0),
-        dict(f=120, beta=-8, eps=3, d=4.2, mm=50, sx=-0.33, sy=0.0),
-        dict(f=157, beta=-18, eps=10, d=4.2, mm=50, sx=-0.28, sy=-0.06),
-        dict(f=204, beta=-28, eps=12, d=4.3, mm=45, sx=-0.22, sy=-0.08),
+        dict(f=120, beta=-2, eps=3, d=4.2, mm=50, sx=-0.33, sy=0.0),
+        dict(f=157, beta=-18, eps=7, d=4.2, mm=50, sx=-0.28, sy=-0.10),
+        dict(f=204, beta=-28, eps=8, d=4.3, mm=45, sx=-0.22, sy=-0.14),
         dict(f=276, beta=-24, eps=9, d=4.0, mm=40, sx=-0.25, sy=-0.02),
         dict(f=336, beta=-26, eps=8, d=4.0, mm=40, sx=-0.32, sy=-0.06),
         dict(f=384, beta=-28, eps=7, d=4.2, mm=40, sx=-0.38, sy=-0.12),
@@ -302,9 +317,9 @@ CAM = {
     "9x16": [
         dict(f=0, beta=30, eps=4, d=4.2, mm=50, sx=0.0, sy=-0.12),
         dict(f=84, beta=0, eps=2, d=3.4, mm=50, sx=-0.04, sy=-0.15),
-        dict(f=120, beta=-8, eps=3, d=3.4, mm=50, sx=-0.04, sy=-0.15),
-        dict(f=157, beta=-20, eps=12, d=3.9, mm=45, sx=-0.04, sy=-0.20),
-        dict(f=204, beta=-22, eps=16, d=4.0, mm=35, sx=-0.12, sy=-0.24),
+        dict(f=120, beta=-4, eps=3, d=3.4, mm=50, sx=-0.04, sy=-0.15),
+        dict(f=157, beta=-8, eps=12, d=3.9, mm=45, sx=-0.04, sy=-0.20),
+        dict(f=204, beta=-24, eps=16, d=4.0, mm=35, sx=-0.16, sy=-0.24),
         dict(f=276, beta=-27, eps=13, d=3.6, mm=35, sx=-0.16, sy=-0.26),
         dict(f=336, beta=-31, eps=12, d=3.6, mm=35, sx=-0.22, sy=-0.30),
         dict(f=384, beta=-33, eps=11, d=3.8, mm=35, sx=-0.28, sy=-0.36),

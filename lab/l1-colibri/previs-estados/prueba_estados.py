@@ -135,6 +135,21 @@ class Camaras(unittest.TestCase):
             self.assertLess((x1 - x0) * (y1 - y0) / 4, 0.12, "%s: el mundo 2 ocupa demasiado" % fm)
             self.assertGreater(x0, C.camara(fm, C.F_FIN)["sx"], "%s: el mundo 2 debe quedar delante del colibrí" % fm)
 
+    def test_el_mundo_2_nunca_cortado_en_E3(self):
+        """En TODOS los fotogramas de E3, en ambos formatos, el mundo 2 está o fuera de cuadro o entero."""
+        for fm in C.FORMATOS:
+            malos = [f for f in C.mundo2_cortado(fm) if f >= C.ESTADOS[2]["inicio"]]
+            self.assertEqual(malos, [], "%s: cortado en %s" % (fm, malos))
+
+    def test_la_entrada_del_mundo_2_es_un_solo_tramo_breve(self):
+        """Antes de E3 el mundo 2 entra una sola vez; el tramo en que un borde lo corta no pasa de 1 s."""
+        for fm in C.FORMATOS:
+            malos = C.mundo2_cortado(fm)
+            if malos:
+                self.assertEqual(malos, list(range(malos[0], malos[-1] + 1)),
+                                 "%s: %d fotogramas de f%d a f%d, con huecos" % (fm, len(malos), malos[0], malos[-1]))
+                self.assertLessEqual(len(malos), C.FPS, "%s: cortado de f%d a f%d" % (fm, malos[0], malos[-1]))
+
     def test_el_mundo_2_no_se_monta_sobre_el_colibri(self):
         """En todo E3 el mundo 2 queda a la derecha del colibrí, separado de su punto de referencia."""
         for fm in C.FORMATOS:

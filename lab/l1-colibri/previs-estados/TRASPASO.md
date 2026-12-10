@@ -1,6 +1,6 @@
 # TRASPASO · previs de estados · ES-0022 (L1 colibrí)
 
-Escritor: `cinematic-designer` (Claude Fable 5.2). Fecha: 2026-12-09, ronda 3 tras la segunda revisión de Codex (PR #19). Rama `feat/ES-0022-l1-colibri-previs-estados`. Parte de main en `40bb1b9` (ES-0018, PR #17); usa la malla V1 de ES-0015 (PR #14). **Exploración: nada es dirección definitiva.**
+Escritor: `cinematic-designer` (Claude Fable 5.2). Fecha: 2026-12-09, ronda 4 tras la tercera revisión de Codex (PR #19). Rama `feat/ES-0022-l1-colibri-previs-estados`. Parte de main en `40bb1b9` (ES-0018, PR #17); usa la malla V1 de ES-0015 (PR #14). **Exploración: nada es dirección definitiva.**
 
 ## Qué se entrega
 
@@ -9,19 +9,20 @@ Escritor: `cinematic-designer` (Claude Fable 5.2). Fecha: 2026-12-09, ronda 3 tr
 | Documento | `lab/l1-colibri/previs-estados/estados.md` |
 | Scripts | `estados_comun.py` (fuente única, sin Blender), `e1_construir.py`, `e2_animatica.py`, `e3_lamina.py`, `e4_verificar.py`, `e5_necesidades.py`, `prueba_estados.py` |
 | Láminas (8 PNG ≤ 640 px; las copia el orquestador) | `laminas/`: `hoja-E1-16x9.png`, `hoja-E2-16x9.png`, `hoja-E3-16x9.png`, `hoja-E1-9x16.png`, `hoja-E2-9x16.png`, `hoja-E3-9x16.png`, `trayectoria.png`, `necesidades.png` |
-| Medidas (4 JSON; los copia el orquestador) | `medidas/`: `parametros-estados.json` (valores de diseño), `camaras-estados.json`, `verificacion-estados.json`, `necesidades-estados.json` |
-| Animáticas (no se versionan) | `~/.cache/expert-studio/jaulas/l1-previs/out/estados-16x9.mp4` (640×360, 714 947 bytes) y `estados-9x16.mp4` (360×640, 656 453 bytes); 385 fotogramas, 24 fps, 16 s, Workbench |
-| GLB y .blend (no se versionan) | `~/.cache/expert-studio/jaulas/l1-previs/out/estados.glb` (1 037 064 bytes) y `estados.blend` |
+| Medidas (5 JSON; los copia el orquestador) | `medidas/`: `parametros-estados.json` (valores de diseño), `camaras-estados.json`, `verificacion-estados.json`, `necesidades-estados.json`, `animaticas-estados.json` |
+| Animáticas (no se versionan) | `~/.cache/expert-studio/jaulas/l1-previs/out/estados-16x9.mp4` (640×360, 718 202 bytes) y `estados-9x16.mp4` (360×640, 650 863 bytes); 385 fotogramas, 24 fps, 16 s, Workbench. Tamaños: `animaticas-estados.json` → `animaticas.<formato>.bytes`, que escribe `e2_animatica.py` al montar |
+| GLB y .blend (no se versionan) | `~/.cache/expert-studio/jaulas/l1-previs/out/estados.glb` (1 037 064 bytes: `verificacion-estados.json`, comprobación «cabecera») y `estados.blend` |
 
 Origen de cada archivo por copiar: `~/.cache/expert-studio/jaulas/l1-previs/out/claves/<nombre>.png` → `laminas/`; `~/.cache/expert-studio/jaulas/l1-previs/out/<nombre>.json` → `medidas/`.
 
-### Cambió en la ronda 3 (hay que volver a copiar todo)
+### Cambió en la ronda 4 (qué volver a copiar)
 
-El estado 3 y el escenario son nuevos, así que **cambian los ocho PNG, los cuatro JSON, los dos mp4 y el GLB**.
+Cambiaron las dos cámaras entre f 84 y f 276 (para que el mundo 2 no quede cortado ni en E1 ni en E3). El colibrí y el escenario no cambiaron.
 
-- `out/claves/hoja-E1-16x9.png`, `hoja-E2-16x9.png`, `hoja-E3-16x9.png`, `hoja-E1-9x16.png`, `hoja-E2-9x16.png`, `hoja-E3-9x16.png`, `trayectoria.png`, `necesidades.png` → `laminas/`.
-- `out/parametros-estados.json`, `out/camaras-estados.json`, `out/verificacion-estados.json`, `out/necesidades-estados.json` → `medidas/`.
-- `out/estados.glb`: regenerado. **`medidas/validacion-khronos.txt` corresponde a un GLB anterior**: hay que volver a pasar el validador.
+- `out/claves/hoja-E1-16x9.png`, `hoja-E2-16x9.png`, `hoja-E3-16x9.png`, `hoja-E1-9x16.png`, `hoja-E2-9x16.png`, `hoja-E3-9x16.png`, `trayectoria.png` → `laminas/`.
+- `out/parametros-estados.json`, `out/camaras-estados.json`, `out/verificacion-estados.json`, `out/animaticas-estados.json` (nuevo) → `medidas/`.
+- No cambian `necesidades.png` ni `necesidades-estados.json` (no dependen de las cámaras; no volví a ejecutar `e5_necesidades.py`).
+- `out/estados.glb` y los dos mp4: regenerados. **`medidas/validacion-khronos.txt` corresponde a un GLB anterior**: hay que volver a pasar el validador.
 
 ## Interfaz provisional de `estados.glb`
 
@@ -49,7 +50,7 @@ cp lab/l1-colibri/previs-estados/estados_comun.py lab/l1-colibri/previs-estados/
 
 Las restricciones de herramientas de `L2-comun.md` (sin `mkdir`, `cp` ni comandos compuestos) aplican a los especialistas mientras ejecutan un encargo; no a quien regenera después. El orquestador confirma esa lectura. Por esa restricción yo no ejecuté el paso 0: escribí cada script dos veces (jaula y repositorio) y comprobé con `git diff --no-index` que las copias son idénticas.
 
-**Paso 1 · pruebas sin Blender** (18 pruebas, «OK»):
+**Paso 1 · pruebas sin Blender** (20 pruebas, «OK»):
 
 ```zsh
 python3 -m unittest discover -s lab/l1-colibri/previs-estados -p "prueba_*.py"
@@ -61,7 +62,7 @@ python3 -m unittest discover -s lab/l1-colibri/previs-estados -p "prueba_*.py"
 tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-previs -- blender -b -t 4 --factory-startup --offline-mode --python-exit-code 1 -P /work/previs/e1_construir.py
 ```
 
-**Paso 3 · verificar** (termina en «VERIFICACIÓN: 45 bien, 0 fallos»):
+**Paso 3 · verificar** (termina en «VERIFICACIÓN: 47 bien, 0 fallos»):
 
 ```zsh
 tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-previs -- blender -b -t 4 --factory-startup --offline-mode --python-exit-code 1 -P /work/previs/e4_verificar.py
@@ -103,8 +104,9 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-previs -- b
 
 Qué está probado de estos comandos:
 
-- Los pasos 1 a 6 los ejecuté tal cual en la ronda 3, con código 0, sobre la escena final.
-- En la ronda 3 las dos animáticas terminaron en la primera pasada («ANIMÁTICA»). En la ronda 1, con la CPU más cargada, el 16:9 necesitó una repetición: por eso la regla es repetir hasta «ANIMÁTICA». La pasada se detiene sola a los 470 s.
+- Los pasos 1 a 5 y la lámina de trayectoria los ejecuté tal cual en la ronda 4, con código 0, sobre la escena final. `e5_necesidades.py` lo ejecuté por última vez en la ronda 3, antes del cambio de cámaras, que no le afecta.
+- Cada montaje reescribe `animaticas-estados.json` con el tamaño de los dos mp4 que haya en disco: si cambia la escena hay que montar los dos formatos para que el archivo sea coherente (así se hizo).
+- En las rondas 3 y 4 las dos animáticas terminaron en la primera pasada («ANIMÁTICA»). En la ronda 1, con la CPU más cargada, el 16:9 necesitó una repetición: por eso la regla es repetir hasta «ANIMÁTICA». La pasada se detiene sola a los 470 s.
 - El paso 0 no lo ejecuté yo (ver arriba).
 - No comprobado: que una segunda ejecución dé los mismos bytes.
 - La copia de `prueba_estados.py` que quedó en la jaula es de la ronda 1 y no se usa; la vigente es la del repositorio.
@@ -119,7 +121,7 @@ Qué está probado de estos comandos:
 - Rig mínimo: pesos por cercanía a la línea media, sin pintar. No es el rig de ES-0023 y no debe heredarse.
 - Aleteo estilizado a 4 batidos/s: valor de diseño, sin fuente verificada sobre la frecuencia real de un colibrí.
 - Workbench sin sombras ni luz diseñada: la jerarquía está puesta con grises de objeto.
-- En 16:9 el mundo 2 asoma cortado por el borde derecho entre f 99 y f 143 (final de E1 e inicio de E2).
+- El mundo 2 entra durante E2 y, mientras entra, un borde lo corta: f 127–148 en 16:9 y f 180–196 en 9:16. Fuera de esos tramos está o fuera de cuadro o entero; en E1 y en E3, cortado en 0 fotogramas. Medido con las esquinas de sus cajas, sin oclusión.
 
 ## Qué decide el fundador
 
@@ -127,10 +129,10 @@ Las tres preguntas de `estados.md`: dónde reposa; si el colibrí sigue vivo al 
 
 ## Siguiente responsable
 
-- **Orquestador:** copiar los archivos de «Cambió en la ronda 3»; volver a pasar el validador de Khronos a `estados.glb`; ver los dos mp4.
+- **Orquestador:** copiar los archivos de «Cambió en la ronda 4»; volver a pasar el validador de Khronos a `estados.glb`; ver los dos mp4.
 - **`technical-artist` (ES-0023):** rig formal con cuello, hombro y raíz de ala; reutilizar `estados_comun.py` como guion de tiempos, no los pesos.
 - **Modelado V2:** grosor del ala vista de canto; espalda.
-- **`cinematic-designer` (siguiente ronda):** retrasar la entrada del mundo 2 en 16:9 hasta que quepa entero; reforzar el fotograma decisivo de E3; quitar peso al pedestal en vertical; revisar en movimiento si los hitos rozan la silueta.
+- **`cinematic-designer` (siguiente ronda):** ver en movimiento si la entrada del mundo 2 compite con el despegue; reforzar el fotograma decisivo de E3; quitar peso al pedestal en vertical; revisar en movimiento si los hitos rozan la silueta.
 
 ## Procedencia
 

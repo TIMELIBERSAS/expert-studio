@@ -249,6 +249,10 @@ def seccion_c(datos):
                and v["mundo2_primer_fotograma_en_cuadro"] <= C.MUNDO2_ASOMA_ANTES_DE and v["mundo2_entero_al_final"],
                "asoma en f %s, entero desde f %s; caja final %s"
                % (v["mundo2_primer_fotograma_en_cuadro"], v["mundo2_primer_fotograma_entero"], v["mundo2_caja_final"]))
+        ct = v["mundo2_fotogramas_cortado"]
+        anotar("C", "%s: el mundo 2 nunca queda cortado en E3" % fm, not v["mundo2_fotogramas_cortado_en_E3"],
+               "cortado por un borde en %d fotogramas%s; en E3: %s"
+               % (len(ct), " (f %d a f %d)" % (ct[0], ct[-1]) if ct else "", v["mundo2_fotogramas_cortado_en_E3"]))
 
 
 def principal():

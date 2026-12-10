@@ -310,6 +310,8 @@ def medir(esc, mallas, camaras, raiz):
             mundo2_primer_fotograma_entero=next((f for f, m in enumerate(m2) if m["entero"]), None),
             mundo2_caja_final=[round(v, 4) for v in m2[-1]["caja"]] if m2[-1]["caja"] else None,
             mundo2_entero_al_final=bool(m2[-1]["entero"]),
+            mundo2_fotogramas_cortado=C.mundo2_cortado(fm),
+            mundo2_fotogramas_cortado_en_E3=[f for f in C.mundo2_cortado(fm) if f >= C.ESTADOS[2]["inicio"]],
             nota="recorridos, distancia y acimut: derivados de estados_comun; mundo 2: proyección de las esquinas "
                  "de sus cajas, sin oclusión")
         muestras = dict(

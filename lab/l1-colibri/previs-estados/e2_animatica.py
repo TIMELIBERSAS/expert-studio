@@ -13,6 +13,7 @@ anteriores (obligatorio si cambió la escena).
 """
 import argparse
 import glob
+import json
 import os
 import sys
 import time
@@ -178,6 +179,21 @@ def montar(esc, formato, carpeta):
     if not (os.path.isfile(destino) and os.path.getsize(destino) > 0):
         raise RuntimeError("no se generó %s" % destino)
     print("ANIMÁTICA: %s (%d bytes, %d fotogramas a %d fps)" % (destino, os.path.getsize(destino), C.F_FIN + 1, C.FPS))
+    anotar_animaticas()
+
+
+def anotar_animaticas():
+    """Vuelca a animaticas-estados.json el tamaño de cada mp4 que haya en /work/out (leído del disco)."""
+    datos = dict(id="ES-0022", fps=C.FPS, fotogramas=C.F_FIN + 1, duracion_s=C.F_FIN / C.FPS,
+                 nota="bytes leídos del archivo al terminar el montaje de cualquiera de los dos formatos; "
+                      "si la escena cambia hay que volver a montar los dos", animaticas={})
+    for fm, d in C.FORMATOS.items():
+        ruta = os.path.join(SALIDA, "estados-%s.mp4" % fm)
+        if os.path.isfile(ruta):
+            datos["animaticas"][fm] = dict(archivo=os.path.basename(ruta), bytes=os.path.getsize(ruta),
+                                           resolucion=list(d["video"]))
+    with open(os.path.join(SALIDA, "animaticas-estados.json"), "w", encoding="utf-8") as fh:
+        json.dump(datos, fh, ensure_ascii=False, indent=1)
 
 
 def principal():
