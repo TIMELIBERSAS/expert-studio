@@ -1,0 +1,40 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07142c;color:#e8f0ff;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+#escena{position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#lienzo,#video{position:absolute;inset:0;width:100%;height:100%;display:block}
+#video{object-fit:cover}
+/* viñeta barata: la hace el compositor, no el sombreador */
+#escena::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 105% at 52% 46%,transparent 55%,rgba(2,7,20,.55) 100%)}
+
+#modos{position:fixed;z-index:3;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(8,20,46,.62);border:1px solid rgba(150,185,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #a3e655;outline-offset:2px}
+#modos button{min-height:44px;padding:0 18px;border-radius:999px;white-space:nowrap;color:#b9c9ea}
+#modos button b{font-weight:600;opacity:.55;margin-right:4px}
+#modos button[aria-selected=true]{background:rgba(120,165,255,.2);color:#fff}
+
+#pie{position:fixed;z-index:3;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#pie>*{pointer-events:auto}
+.botones{display:flex;gap:8px}
+.botones button{min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;color:#a9bbe0}
+.botones button[aria-pressed=true],.botones button[aria-expanded=true]{color:#fff;background:rgba(120,165,255,.16)}
+#nota{order:-1;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(122px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 24px));padding:14px 16px;border-radius:16px;background:rgba(7,18,42,.86);border:1px solid rgba(150,185,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#nota p+p{margin-top:8px}
+#nota-falta{color:#ffd9a0}
+.menor{font-size:12px;color:#8fa3cc}
+
+#referencia{position:absolute;inset:0;pointer-events:none;z-index:1}
+#referencia .marco{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 var(--corte,50%))}
+#referencia img{position:absolute;max-width:none;height:auto}
+#referencia .barra{position:absolute;top:0;bottom:0;left:var(--corte,50%);width:44px;margin-left:-22px;cursor:ew-resize;pointer-events:auto;touch-action:none}
+#referencia .barra::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:rgba(255,255,255,.75)}
+#referencia .barra i{position:absolute;top:50%;left:8px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.rotulo{position:absolute;top:calc(12px + env(safe-area-inset-top));padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(7,18,42,.75)}
+.rotulo.izq{right:calc(100% - var(--corte,50%) + 10px)}
+.rotulo.der{left:calc(var(--corte,50%) + 10px)}
+
+#cargando{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);color:#a9bbe0}
+#medidor{position:fixed;z-index:4;left:8px;top:calc(8px + env(safe-area-inset-top));padding:4px 8px;border-radius:6px;font-size:12px;background:rgba(0,0,0,.6)}
+.limpio #modos,.limpio #pie,.limpio #cargando,.limpio .rotulo{display:none!important}
+.limpio #escena::after{display:block}
