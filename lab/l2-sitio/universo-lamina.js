@@ -237,6 +237,7 @@ export function crearAmbiente({ THREE, camino, calidad, ajustes = {}, relacionPi
       new THREE.ShaderMaterial({
         ...comun,
         side: THREE.DoubleSide,
+        forceSinglePass: true, // aditiva: una pasada da lo mismo que las dos que three haría por defecto
         vertexShader: VERT_CINTA,
         fragmentShader: FRAG_CINTA,
         uniforms: {
@@ -372,6 +373,10 @@ export function crearCupula({ THREE, calidad, ajustes = {} }) {
     vertexShader: VERT_CUPULA,
     fragmentShader: FRAG_CUPULA,
     side: degradada ? THREE.FrontSide : THREE.DoubleSide,
+    // Three dibuja lo transparente de doble cara en dos pasadas (caras traseras y luego delanteras)
+    // para que se mezclen en orden. Aquí la mezcla es aditiva, que no depende del orden, y el
+    // sombreador ya distingue la cara con gl_FrontFacing: una sola pasada da la misma imagen.
+    forceSinglePass: true,
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -392,7 +397,7 @@ export function crearCupula({ THREE, calidad, ajustes = {} }) {
       return {
         radio,
         triangulos: geometria.index.count / 3,
-        llamadas: 1,
+        llamadas: 1, // una sola pasada también con doble cara (forceSinglePass)
         capas_de_cristal: degradada ? 1 : 2,
         reflejo: !degradada,
         refraccion: false,

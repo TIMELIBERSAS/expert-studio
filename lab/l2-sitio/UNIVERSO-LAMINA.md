@@ -40,6 +40,23 @@ corregidos:
    cuadros lentos, y un cambio de formato durante un montaje encolaba uno por cuadro. Ahora la
    vigilancia se detiene mientras se monta y las peticiones en espera se funden en una.
 
+Ronda 1 de revisión:
+
+- **Dos descensos seguidos.** El segundo montaje soltaba los relevos antes de que existiera su
+  sustituto y el plano volvía a vaciarse. Ahora un relevo solo se suelta cuando su sustituto está
+  listo (o al cambiar de formato o de preferencia de movimiento, porque el camino es otro);
+  también el haz de cierre.
+- **Coste de la cúpula y de las cintas.** Three dibuja lo transparente de doble cara en dos
+  pasadas. Las dos piezas llevan ahora `forceSinglePass`: la mezcla es aditiva (no depende del
+  orden) y el sombreador distingue la cara, así que una pasada da la misma imagen. Las cifras de
+  `info()` (1 llamada, triángulos contados una vez) pasan a ser las reales por construcción; hay
+  que contrastarlas con `renderer_info` en las capturas. Los filamentos del módulo de relaciones
+  (ajeno, doble cara) siguen en dos pasadas, igual que en la ruta por defecto.
+- **Ruta por defecto.** Esta corrección de la transición **afecta a la ruta por defecto por
+  diseño**: el fallo estaba ahí. Lo que no hace es crear nada de antemano: el mapa de relevos
+  nace con el primer relevo, la lista de ensayo solo con `?descenso=`, y sin `?universo=` no se
+  crean objetos de paleta ni de ajustes al montar relaciones.
+
 Para ejercitarlo hay un parámetro de ensayo: `?descenso=0.45,0.65` baja un nivel al pasar por
 cada avance (queda anotado en `__medidas.calidad.descensos` con motivo «ensayo»).
 
@@ -60,10 +77,16 @@ CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.3,0.5 --espera-ms 900 --etiqueta lamina-dentro --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?calidad=alto&descenso=0.45,0.65" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.4,0.5,0.7,1 --espera-ms 900 --etiqueta descenso --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.45,0.65" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0.4,0.5,0.7,1 --espera-ms 900 --etiqueta descenso-lamina --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.45,0.46" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0.4,0.5,1 --espera-ms 900 --etiqueta descenso-doble --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?calidad=alto&descenso=0.95,0.96" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.8,1 --espera-ms 900 --etiqueta descenso-cierre --gpu --medir
 ```
 
 Qué mirar: 0 errores y 0 peticiones externas en todas; en las de `descenso`, dos entradas en
-`descensos`, nivel final `bajo`, y en p 0,5 Gastro y Travel en cuadro (no un plano vacío). El
+`descensos`, nivel final `bajo`, y en p 0,5 Gastro y Travel en cuadro (no un plano vacío). En
+`descenso-doble` los dos descensos caen en cuadros consecutivos, con el primer montaje aún en
+marcha; en `descenso-cierre`, con los tres mundos y el haz de cierre en cuadro. Coste: en
+`lamina` p 0,4 frente a `defecto` p 0,4, `renderer_info` debe subir 3 llamadas (cintas,
+destellos, cúpula) y 2 976 + 784 triángulos en `alto`. El
 guion salta a cada paso, así que **no demuestra la suavidad del relevo**: eso solo se ve
 desplazando a mano con `?descenso=` puesto. Las capturas de móvil salen a 1170×2532: las doce de
 `capturas-universo/` no cabrán en el tope de 2 MB sin reducir además de pasar a paleta.

@@ -43,8 +43,9 @@ export async function iniciar(ctx) {
     rel: { modulo: null, paradas: [], cierre: null },
     // Relevos (ES-0039): lo que estaba en cuadro al cambiar de calidad sigue dibujándose hasta que su
     // sustituto del nivel nuevo está listo. id → { e, haz }; el haz de cierre va aparte.
-    relevos: new Map(), relevoCierre: null,
-    ambiente: null, montajes: 0, ensayo: [...(ctx.config.descenso ?? [])],
+    // El mapa se crea con el primer relevo y la lista de ensayo solo con ?descenso=.
+    relevos: null, relevoCierre: null,
+    ambiente: null, montajes: 0, ensayo: ctx.config.descenso?.length ? [...ctx.config.descenso] : null,
     pendientes: new Set(), generacion: 0,
     p: ctx.leer().p, t: 0, previo: null, sucio: true, saltar: true, indice: -1,
     vigia: { n: 0, suma: 0, cuenta: 0, lentas: 0 }, cuadros: [], cpu: [], montando: Promise.resolve(), detenido: false,
@@ -126,9 +127,15 @@ export async function iniciar(ctx) {
   function soltarHaz(haz) {
     if (haz) { escena.remove(haz.grupo); haz.liberar(); }
   }
+  function soltarRelevo(id) {
+    const r = S.relevos?.get(id);
+    if (!r) return;
+    soltarMundo(r.e);
+    soltarHaz(r.haz);
+    S.relevos.delete(id);
+  }
   function soltarRelevos() {
-    for (const r of S.relevos.values()) { soltarMundo(r.e); soltarHaz(r.haz); }
-    S.relevos.clear();
+    for (const id of [...(S.relevos?.keys() ?? [])]) soltarRelevo(id);
     soltarHaz(S.relevoCierre);
     S.relevoCierre = null;
   }
@@ -137,30 +144,36 @@ export async function iniciar(ctx) {
    * Libera mundos y relaciones. Con `conservar` (solo cambia la calidad: las posiciones son las
    * mismas), lo que está en cuadro pasa a ser relevo y se sigue viendo hasta que llega su sustituto:
    * un descenso en mitad de una transición no deja el plano vacío mientras se vuelve a montar.
+   * Un relevo solo se suelta cuando SU sustituto existe: si llega otro descenso antes de que el
+   * sustituto termine de montarse (se descarta por generación), el relevo anterior sigue en cuadro.
    */
   function liberarMundosYRelaciones(conservar = false) {
     S.generacion++;
-    soltarRelevos();
+    if (!conservar) soltarRelevos(); // otro camino: las posiciones de los relevos ya no valen
     (S.camino?.orden ?? []).forEach((id, i) => {
       const e = S.mundos.get(id);
       const haz = S.rel.paradas[i] ?? null;
-      if (e?.estado !== 'listo') return; // el que estaba a medio montar se libera él solo (generación)
-      if (conservar && (e.visible || haz?.grupo.visible)) S.relevos.set(id, { e, haz });
+      if (e?.estado !== 'listo') return; // el que estaba a medio montar se libera él solo (generación); su relevo, si lo hay, se queda
+      soltarRelevo(id); // ya tenía sustituto: ahora el que releva, si hace falta, es el sustituto
+      if (conservar && (e.visible || haz?.grupo.visible)) (S.relevos ??= new Map()).set(id, { e, haz });
       else { soltarMundo(e); soltarHaz(haz); }
     });
     S.mundos.clear();
     S.rel.paradas = [];
-    if (conservar && S.rel.cierre?.grupo.visible) S.relevoCierre = S.rel.cierre;
-    else soltarHaz(S.rel.cierre);
+    if (S.rel.cierre) {
+      soltarHaz(S.relevoCierre);
+      S.relevoCierre = null;
+      if (conservar && S.rel.cierre.grupo.visible) S.relevoCierre = S.rel.cierre;
+      else soltarHaz(S.rel.cierre);
+    }
     S.rel.cierre = null;
   }
 
   function crearHaz(puntos, vigores, ajustes, propios) {
-    const haz = S.rel.modulo.crearRelaciones({
-      THREE, puntos, calidad: S.nivel, vigores, movimientoReducido: S.reducido,
-      colores: universo?.relaciones?.colores ?? {},
-    });
-    haz.ajustar?.({ ...(ajustes ?? {}), ...(propios ?? {}) });
+    const opciones = { THREE, puntos, calidad: S.nivel, vigores, movimientoReducido: S.reducido };
+    if (universo?.relaciones?.colores) opciones.colores = universo.relaciones.colores;
+    const haz = S.rel.modulo.crearRelaciones(opciones);
+    haz.ajustar?.(propios ? { ...(ajustes ?? {}), ...propios } : ajustes ?? {});
     haz.grupo.visible = false;
     escena.add(haz.grupo);
     return haz;
@@ -321,14 +334,9 @@ export async function iniciar(ctx) {
       const hace_falta = E.montar[id] || E.visibles[id];
       if (hace_falta) asegurarMundo(id);
       let e = S.mundos.get(id);
-      const relevo = S.relevos.get(id);
       // El relevo (nivel anterior) se suelta cuando su sustituto está listo o cuando ya no hace falta.
-      if (relevo && (e?.estado === 'listo' || !hace_falta)) {
-        soltarMundo(relevo.e);
-        soltarHaz(relevo.haz);
-        S.relevos.delete(id);
-      }
-      if (e?.estado !== 'listo') e = S.relevos.get(id)?.e;
+      if (S.relevos?.has(id) && (e?.estado === 'listo' || !hace_falta)) soltarRelevo(id);
+      if (e?.estado !== 'listo') e = S.relevos?.get(id)?.e;
       if (!e) continue;
       e.visible = E.visibles[id];
       e.progreso = E.mundos[id];
@@ -343,7 +351,7 @@ export async function iniciar(ctx) {
 
     // Relaciones: un haz por parada (colibrí → mundo) y tres en el cierre. Nunca mundo ↔ mundo.
     S.camino.orden.forEach((id, i) => {
-      const haz = S.rel.paradas[i] ?? S.relevos.get(id)?.haz;
+      const haz = S.rel.paradas[i] ?? S.relevos?.get(id)?.haz;
       if (!haz) return;
       const { crece, retira } = E.relaciones.paradas[i];
       haz.grupo.visible = crece > 0.001 && retira < 0.999;
@@ -399,7 +407,7 @@ export async function iniciar(ctx) {
     S.saltar = false;
     S.sucio = false;
     // Ensayo (?descenso=): baja un nivel al pasar por cada avance pedido, esté lo que esté en cuadro.
-    if (S.ensayo.length && S.p >= S.ensayo[0]) {
+    if (S.ensayo?.length && S.p >= S.ensayo[0]) {
       S.ensayo.shift();
       bajarCalidad(null, 'ensayo con ?descenso=').catch(ctx.alFallar);
     }
@@ -429,7 +437,7 @@ export async function iniciar(ctx) {
         progreso: e?.visible ? redondear(e.progreso, 3) : null, montaje_ms: e?.montaje_ms ?? null,
         presupuesto: e?.m?.presupuesto ?? null,
         cupula: e?.cupula?.info() ?? null,
-        relevo_del_nivel_anterior: S.relevos.has(id),
+        relevo_del_nivel_anterior: S.relevos?.has(id) ?? false,
         tramo: { se_monta_desde: redondear(M.montar_desde, 3), se_ve_desde: M.desde, parada: M.parada, dentro: M.dentro, fuera_de_cuadro_desde: M.fuera },
       };
     }
@@ -446,7 +454,7 @@ export async function iniciar(ctx) {
       animaciones_detenidas: L.pausado,
       calidad: { nivel: S.nivel, forzada: S.forzada, motivo: S.motivo, ajustes: NIVELES[S.nivel], antialias_del_contexto: antialias, umbral_descenso_ms: UMBRAL_MS, descensos: S.descensos },
       luz: S.luzUsada,
-      universo: universo ? { clave: ctx.config.universo, ambiente: S.ambiente?.info() ?? null } : { clave: 'por defecto' },
+      universo: universo ? { clave: ctx.config.universo, ambiente: S.ambiente?.info() ?? null } : null,
       colibri: S.colibri ? { archivo: S.colibri.archivo, bytes: S.colibri.bytes, triangulos: S.colibri.triangulos, material: S.colibri.material, clips: S.colibri.clips, fase_de_vuelo: redondear(S.colibri.fase) } : null,
       mundos,
       relaciones: haces,
