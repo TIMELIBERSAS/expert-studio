@@ -1,0 +1,577 @@
+{
+ "blender": "5.1.2",
+ "archivos": {
+  "colibri_v2_heroe": {
+   "bytes": 731036,
+   "objetos": {
+    "cuerpo": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 3490,
+     "aristas_no_variedad": 0,
+     "volumen": 0.01034,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 12692,
+     "triangulos": 22208,
+     "min": [
+      -0.378,
+      -0.111,
+      -0.464
+     ],
+     "max": [
+      0.443,
+      0.1,
+      0.142
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri",
+      "mat_tentaculo"
+     ],
+     "caras_por_ranura": {
+      "0": 14304,
+      "1": 7904
+     },
+     "atributos_color": []
+    },
+    "ala_izq": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 756,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00094,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 2207,
+     "triangulos": 3744,
+     "min": [
+      -0.448,
+      0.014,
+      -0.076
+     ],
+     "max": [
+      0.074,
+      0.512,
+      0.45
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 3744
+     },
+     "atributos_color": []
+    },
+    "pivote_ala_izq": {
+     "tipo": "EMPTY",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0379,
+      0.0456,
+      0.0026
+     ]
+    },
+    "ala_der": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 826,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00094,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 2252,
+     "triangulos": 3744,
+     "min": [
+      -0.448,
+      -0.512,
+      -0.078
+     ],
+     "max": [
+      0.074,
+      -0.014,
+      0.45
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 3744
+     },
+     "atributos_color": []
+    },
+    "pivote_ala_der": {
+     "tipo": "EMPTY",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0379,
+      -0.0456,
+      0.0026
+     ]
+    }
+   }
+  },
+  "colibri_v2_heroe_cristal": {
+   "bytes": 661108,
+   "objetos": {
+    "cristal": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 5034,
+     "aristas_no_variedad": 0,
+     "volumen": 0.01197,
+     "aristas_abiertas_soldando": 15,
+     "aristas_no_variedad_soldando": 7,
+     "vertices": 15599,
+     "triangulos": 26626,
+     "min": [
+      -0.448,
+      -0.512,
+      -0.464
+     ],
+     "max": [
+      0.443,
+      0.512,
+      0.45
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri",
+      "mat_tentaculo"
+     ],
+     "caras_por_ranura": {
+      "0": 20962,
+      "1": 5664
+     },
+     "atributos_color": []
+    }
+   }
+  },
+  "colibri_v2_movil": {
+   "bytes": 185572,
+   "objetos": {
+    "cuerpo": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 1362,
+     "aristas_no_variedad": 0,
+     "volumen": 0.01026,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 3102,
+     "triangulos": 4992,
+     "min": [
+      -0.378,
+      -0.111,
+      -0.464
+     ],
+     "max": [
+      0.443,
+      0.1,
+      0.142
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri",
+      "mat_tentaculo"
+     ],
+     "caras_por_ranura": {
+      "0": 3576,
+      "1": 1416
+     },
+     "atributos_color": []
+    },
+    "ala_izq": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 368,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00088,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 630,
+     "triangulos": 936,
+     "min": [
+      -0.448,
+      0.012,
+      -0.076
+     ],
+     "max": [
+      0.074,
+      0.509,
+      0.45
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 936
+     },
+     "atributos_color": []
+    },
+    "pivote_ala_izq": {
+     "tipo": "EMPTY",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0379,
+      0.0456,
+      0.0026
+     ]
+    },
+    "ala_der": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 412,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00088,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 655,
+     "triangulos": 936,
+     "min": [
+      -0.448,
+      -0.509,
+      -0.078
+     ],
+     "max": [
+      0.073,
+      -0.012,
+      0.45
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 936
+     },
+     "atributos_color": []
+    },
+    "pivote_ala_der": {
+     "tipo": "EMPTY",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0379,
+      -0.0456,
+      0.0026
+     ]
+    }
+   }
+  },
+  "colibri_B_heroe": {
+   "bytes": 351636,
+   "objetos": {
+    "colibri_cuerpo_B_heroe": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 316,
+     "aristas_no_variedad": 0,
+     "volumen": 0.0064,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 2539,
+     "triangulos": 4760,
+     "min": [
+      -0.154,
+      -0.091,
+      -0.464
+     ],
+     "max": [
+      0.443,
+      0.091,
+      0.142
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 4760
+     },
+     "atributos_color": []
+    },
+    "colibri_ala_izq_B_heroe": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 0,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00073,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 1640,
+     "triangulos": 3276,
+     "min": [
+      -0.437,
+      0.002,
+      -0.06
+     ],
+     "max": [
+      0.08,
+      0.139,
+      0.456
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 3276
+     },
+     "atributos_color": []
+    },
+    "colibri_ala_der_B_heroe": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 0,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00073,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 1640,
+     "triangulos": 3276,
+     "min": [
+      -0.437,
+      -0.139,
+      -0.06
+     ],
+     "max": [
+      0.08,
+      -0.002,
+      0.456
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 3276
+     },
+     "atributos_color": []
+    },
+    "colibri_cola_B_heroe": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 0,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00124,
+     "aristas_abiertas_soldando": 0,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 1094,
+     "triangulos": 2184,
+     "min": [
+      -0.386,
+      -0.02,
+      -0.441
+     ],
+     "max": [
+      0.069,
+      0.02,
+      -0.057
+     ],
+     "uv": [
+      "UVMap"
+     ],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 2184
+     },
+     "atributos_color": []
+    },
+    "colibri_ventosas_B_heroe": {
+     "tipo": "MESH",
+     "padre": null,
+     "escala": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "aristas_abiertas": 256,
+     "aristas_no_variedad": 0,
+     "volumen": 0.00012,
+     "aristas_abiertas_soldando": 256,
+     "aristas_no_variedad_soldando": 0,
+     "vertices": 1296,
+     "triangulos": 2304,
+     "min": [
+      -0.086,
+      -0.038,
+      -0.432
+     ],
+     "max": [
+      0.14,
+      0.038,
+      -0.138
+     ],
+     "uv": [],
+     "ranuras": [
+      "mat_colibri"
+     ],
+     "caras_por_ranura": {
+      "0": 2304
+     },
+     "atributos_color": []
+    }
+   }
+  }
+ }
+}

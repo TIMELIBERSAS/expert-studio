@@ -1,0 +1,1167 @@
+{
+ "archivos": {
+  "colibri_v2_heroe_cristal.glb": {
+   "bytes": 663324,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe_cristal.glb",
+   "mallas": 1,
+   "material_por_malla": {
+    "cristal": "cristal-unico"
+   },
+   "materiales": [
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.025,
+       "thicknessFactor": 0.05999999865889549
+      }
+     },
+     "name": "cristal-unico",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.03999999910593033
+     }
+    }
+   ],
+   "nodos": 1,
+   "origen": {
+    "bytes": 661108,
+    "mallas": 1,
+    "nodos": 1,
+    "triangulos": 26626,
+    "vertices": 15599
+   },
+   "primitivas": 2,
+   "texturas": 0,
+   "triangulos": 26626,
+   "vertices": 15664
+  },
+  "colibri_v2_heroe_hibrido-alas.glb": {
+   "bytes": 733348,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "cristal-fino",
+    "ala_izq": "cristal-fino",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.005,
+       "thicknessFactor": 0.014999999664723873
+      }
+     },
+     "name": "cristal-fino",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05999999865889549
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 731036,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 29696,
+    "vertices": 17151
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 29696,
+   "vertices": 17208
+  },
+  "colibri_v2_heroe_hibrido-nucleo.glb": {
+   "bytes": 1274576,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe.glb",
+   "mallas": 4,
+   "material_por_malla": {
+    "ala_der": "cristal-fino",
+    "ala_izq": "cristal-fino",
+    "cuerpo": "piel",
+    "nucleo": "nucleo"
+   },
+   "materiales": [
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.4065696597099304,
+        0.49658530950546265,
+        0.904837429523468
+       ],
+       "attenuationDistance": 0.060000002288818445,
+       "thicknessFactor": 0.019999999552965164
+      }
+     },
+     "name": "piel",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.029999999329447746
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.005,
+       "thicknessFactor": 0.014999999664723873
+      }
+     },
+     "name": "cristal-fino",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05999999865889549
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "nucleo",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.005303007084876299,
+       0.03766322508454323,
+       0.36158356070518494,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+     }
+    }
+   ],
+   "nodos": 6,
+   "origen": {
+    "bytes": 731036,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 29696,
+    "vertices": 17151
+   },
+   "primitivas": 6,
+   "texturas": 0,
+   "triangulos": 51904,
+   "vertices": 29900
+  },
+  "colibri_v2_heroe_hibrido-tentaculo.glb": {
+   "bytes": 733352,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "laca",
+    "ala_izq": "laca",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.02,
+       "thicknessFactor": 0.03999999910593033
+      }
+     },
+     "name": "cristal-tentaculo",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05000000074505806
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 731036,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 29696,
+    "vertices": 17151
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 29696,
+   "vertices": 17208
+  },
+  "colibri_v2_heroe_laca.glb": {
+   "bytes": 732864,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "laca",
+    "ala_izq": "laca",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 731036,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 29696,
+    "vertices": 17151
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 29696,
+   "vertices": 17208
+  },
+  "colibri_v2_heroe_navegador.glb": {
+   "bytes": 928776,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_heroe.glb",
+   "mallas": 4,
+   "material_por_malla": {
+    "ala_der": "ala-falsa",
+    "ala_izq": "ala-falsa",
+    "cuerpo": "laca-honda",
+    "nucleo": "nucleo-vivo"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.0006264164903815872,
+      0.004228279794120493,
+      0.04051006703428772
+     ],
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca-honda",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.4065696597099304,
+        0.49658530950546265,
+        0.904837429523468
+       ],
+       "attenuationDistance": 0.060000002288818445,
+       "thicknessFactor": 0.019999999552965164
+      }
+     },
+     "name": "piel",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.029999999329447746
+     }
+    },
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.0007258599461795398,
+      0.007141348261952063,
+      0.06930965268664835
+     ],
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.07999999821186066
+      }
+     },
+     "name": "ala-falsa",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.0053858766332268715,
+       0.04009078070521355,
+       0.38558319211006165,
+       1
+      ],
+      "metallicFactor": 0.20000000298023224,
+      "roughnessFactor": 0.3499999940395355
+     }
+    },
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.002117091520957154,
+      0.020828932541541834,
+      0.20215315474521844
+     ],
+     "name": "nucleo-vivo",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.005551615729928017,
+       0.04494589567184448,
+       0.43358251452445984,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+     }
+    }
+   ],
+   "nodos": 6,
+   "origen": {
+    "bytes": 731036,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 29696,
+    "vertices": 17151
+   },
+   "primitivas": 5,
+   "texturas": 0,
+   "triangulos": 37600,
+   "vertices": 21783
+  },
+  "colibri_v2_movil_hibrido-alas.glb": {
+   "bytes": 187752,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_movil.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "cristal-fino",
+    "ala_izq": "cristal-fino",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.005,
+       "thicknessFactor": 0.014999999664723873
+      }
+     },
+     "name": "cristal-fino",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05999999865889549
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 185572,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 6864,
+    "vertices": 4387
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 6864,
+   "vertices": 4440
+  },
+  "colibri_v2_movil_hibrido-nucleo.glb": {
+   "bytes": 318792,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_movil.glb",
+   "mallas": 4,
+   "material_por_malla": {
+    "ala_der": "cristal-fino",
+    "ala_izq": "cristal-fino",
+    "cuerpo": "piel",
+    "nucleo": "nucleo"
+   },
+   "materiales": [
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.4065696597099304,
+        0.49658530950546265,
+        0.904837429523468
+       ],
+       "attenuationDistance": 0.060000002288818445,
+       "thicknessFactor": 0.019999999552965164
+      }
+     },
+     "name": "piel",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.029999999329447746
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.005,
+       "thicknessFactor": 0.014999999664723873
+      }
+     },
+     "name": "cristal-fino",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05999999865889549
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "nucleo",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.005303007084876299,
+       0.03766322508454323,
+       0.36158356070518494,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+     }
+    }
+   ],
+   "nodos": 6,
+   "origen": {
+    "bytes": 185572,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 6864,
+    "vertices": 4387
+   },
+   "primitivas": 6,
+   "texturas": 0,
+   "triangulos": 11856,
+   "vertices": 7542
+  },
+  "colibri_v2_movil_hibrido-tentaculo.glb": {
+   "bytes": 187756,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_movil.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "laca",
+    "ala_izq": "laca",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.37531110644340515,
+        0.4065696597099304,
+        0.740818202495575
+       ],
+       "attenuationDistance": 0.02,
+       "thicknessFactor": 0.03999999910593033
+      }
+     },
+     "name": "cristal-tentaculo",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.05000000074505806
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 185572,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 6864,
+    "vertices": 4387
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 6864,
+   "vertices": 4440
+  },
+  "colibri_v2_movil_laca.glb": {
+   "bytes": 187268,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_movil.glb",
+   "mallas": 3,
+   "material_por_malla": {
+    "ala_der": "laca",
+    "ala_izq": "laca",
+    "cuerpo": "laca"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    }
+   ],
+   "nodos": 5,
+   "origen": {
+    "bytes": 185572,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 6864,
+    "vertices": 4387
+   },
+   "primitivas": 4,
+   "texturas": 0,
+   "triangulos": 6864,
+   "vertices": 4440
+  },
+  "colibri_v2_movil_navegador.glb": {
+   "bytes": 225460,
+   "extensionsRequired": [],
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_ior",
+    "KHR_materials_transmission",
+    "KHR_materials_volume"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20",
+   "imagenes": 0,
+   "malla_de_origen": "colibri_v2_movil.glb",
+   "mallas": 4,
+   "material_por_malla": {
+    "ala_der": "ala-falsa",
+    "ala_izq": "ala-falsa",
+    "cuerpo": "laca-honda",
+    "nucleo": "nucleo-vivo"
+   },
+   "materiales": [
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.0006264164903815872,
+      0.004228279794120493,
+      0.04051006703428772
+     ],
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.05999999865889549
+      }
+     },
+     "name": "laca-honda",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274,
+       1
+      ],
+      "metallicFactor": 0.4000000059604645,
+      "roughnessFactor": 0.46000000834465027
+     }
+    },
+    {
+     "doubleSided": false,
+     "extensions": {
+      "KHR_materials_ior": {
+       "ior": 1.5199999809265137
+      },
+      "KHR_materials_transmission": {
+       "transmissionFactor": 1
+      },
+      "KHR_materials_volume": {
+       "attenuationColor": [
+        0.4065696597099304,
+        0.49658530950546265,
+        0.904837429523468
+       ],
+       "attenuationDistance": 0.060000002288818445,
+       "thicknessFactor": 0.019999999552965164
+      }
+     },
+     "name": "piel",
+     "pbrMetallicRoughness": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.029999999329447746
+     }
+    },
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.0007258599461795398,
+      0.007141348261952063,
+      0.06930965268664835
+     ],
+     "extensions": {
+      "KHR_materials_clearcoat": {
+       "clearcoatFactor": 1,
+       "clearcoatRoughnessFactor": 0.07999999821186066
+      }
+     },
+     "name": "ala-falsa",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.0053858766332268715,
+       0.04009078070521355,
+       0.38558319211006165,
+       1
+      ],
+      "metallicFactor": 0.20000000298023224,
+      "roughnessFactor": 0.3499999940395355
+     }
+    },
+    {
+     "doubleSided": true,
+     "emissiveFactor": [
+      0.002117091520957154,
+      0.020828932541541834,
+      0.20215315474521844
+     ],
+     "name": "nucleo-vivo",
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       0.005551615729928017,
+       0.04494589567184448,
+       0.43358251452445984,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+     }
+    }
+   ],
+   "nodos": 6,
+   "origen": {
+    "bytes": 185572,
+    "mallas": 3,
+    "nodos": 5,
+    "triangulos": 6864,
+    "vertices": 4387
+   },
+   "primitivas": 5,
+   "texturas": 0,
+   "triangulos": 8280,
+   "vertices": 5303
+  }
+ },
+ "blender": "5.1.2",
+ "materiales_blender": {
+  "ala-falsa": {
+   "principled": {
+    "Base Color": [
+     0.00539,
+     0.04009,
+     0.38558,
+     1.0
+    ],
+    "Coat Roughness": 0.08,
+    "Coat Weight": 1.0,
+    "Emission Color": [
+     0.00605,
+     0.05951,
+     0.57758,
+     1.0
+    ],
+    "Emission Strength": 0.12,
+    "Metallic": 0.2,
+    "Roughness": 0.35
+   }
+  },
+  "cristal-fino": {
+   "absorcion_color_blender": [
+    0.02,
+    0.1,
+    0.7,
+    1.0
+   ],
+   "absorcion_color_convertido_gltf": [
+    0.37531,
+    0.40657,
+    0.74082,
+    1.0
+   ],
+   "absorcion_distancia_malla": 0.005,
+   "grosor_malla": 0.015,
+   "principled": {
+    "Base Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "IOR": 1.52,
+    "Roughness": 0.06,
+    "Transmission Weight": 1.0
+   }
+  },
+  "cristal-tentaculo": {
+   "absorcion_color_blender": [
+    0.02,
+    0.1,
+    0.7,
+    1.0
+   ],
+   "absorcion_color_convertido_gltf": [
+    0.37531,
+    0.40657,
+    0.74082,
+    1.0
+   ],
+   "absorcion_distancia_malla": 0.02,
+   "grosor_malla": 0.04,
+   "principled": {
+    "Base Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "IOR": 1.52,
+    "Roughness": 0.05,
+    "Transmission Weight": 1.0
+   }
+  },
+  "cristal-unico": {
+   "absorcion_color_blender": [
+    0.02,
+    0.1,
+    0.7,
+    1.0
+   ],
+   "absorcion_color_convertido_gltf": [
+    0.37531,
+    0.40657,
+    0.74082,
+    1.0
+   ],
+   "absorcion_distancia_malla": 0.025,
+   "grosor_malla": 0.06,
+   "principled": {
+    "Base Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "IOR": 1.52,
+    "Roughness": 0.04,
+    "Transmission Weight": 1.0
+   }
+  },
+  "laca": {
+   "principled": {
+    "Base Color": [
+     0.00481,
+     0.0231,
+     0.21759,
+     1.0
+    ],
+    "Coat IOR": 1.55,
+    "Coat Roughness": 0.06,
+    "Coat Tint": [
+     0.6,
+     0.72,
+     1.0,
+     1.0
+    ],
+    "Coat Weight": 1.0,
+    "Metallic": 0.4,
+    "Roughness": 0.46
+   }
+  },
+  "laca-honda": {
+   "principled": {
+    "Base Color": [
+     0.00481,
+     0.0231,
+     0.21759,
+     1.0
+    ],
+    "Coat IOR": 1.55,
+    "Coat Roughness": 0.06,
+    "Coat Tint": [
+     0.6,
+     0.72,
+     1.0,
+     1.0
+    ],
+    "Coat Weight": 1.0,
+    "Emission Color": [
+     0.00522,
+     0.03524,
+     0.33758,
+     1.0
+    ],
+    "Emission Strength": 0.12,
+    "Metallic": 0.4,
+    "Roughness": 0.46
+   }
+  },
+  "nucleo": {
+   "principled": {
+    "Base Color": [
+     0.0053,
+     0.03766,
+     0.36158,
+     1.0
+    ],
+    "Metallic": 0.0,
+    "Roughness": 0.5
+   }
+  },
+  "nucleo-vivo": {
+   "principled": {
+    "Base Color": [
+     0.00555,
+     0.04495,
+     0.43358,
+     1.0
+    ],
+    "Emission Color": [
+     0.00605,
+     0.05951,
+     0.57758,
+     1.0
+    ],
+    "Emission Strength": 0.35,
+    "Roughness": 0.5
+   }
+  },
+  "piel": {
+   "absorcion_color_blender": [
+    0.1,
+    0.3,
+    0.9,
+    1.0
+   ],
+   "absorcion_color_convertido_gltf": [
+    0.40657,
+    0.49659,
+    0.90484,
+    1.0
+   ],
+   "absorcion_distancia_malla": 0.06,
+   "grosor_malla": 0.02,
+   "principled": {
+    "Base Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "IOR": 1.52,
+    "Roughness": 0.03,
+    "Transmission Weight": 1.0
+   }
+  }
+ },
+ "repartos": {
+  "cristal": {
+   "archivo": "_cristal",
+   "cuerpo": "cristal-unico",
+   "tentaculo": "cristal-unico"
+  },
+  "hibrido-alas": {
+   "alas": "cristal-fino",
+   "cuerpo": "laca",
+   "tentaculo": "laca"
+  },
+  "hibrido-nucleo": {
+   "alas": "cristal-fino",
+   "cuerpo": "piel",
+   "nucleo": "nucleo",
+   "tentaculo": "piel"
+  },
+  "hibrido-tentaculo": {
+   "alas": "laca",
+   "cuerpo": "laca",
+   "tentaculo": "cristal-tentaculo"
+  },
+  "laca": {
+   "alas": "laca",
+   "cuerpo": "laca",
+   "tentaculo": "laca"
+  },
+  "navegador": {
+   "alas": "ala-falsa",
+   "cuerpo": "laca-honda",
+   "nucleo": "nucleo-vivo",
+   "nucleo_solo_tentaculo": true,
+   "tentaculo": "piel"
+  }
+ }
+}
