@@ -524,9 +524,11 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     // el cambio es directo; mientras la hoja carga, el ave espera mirando donde estaba.
     const meta = sentido * mira > 0 ? 0 : 1;
     const azFrente = giro ? Math.max(...giro.az) : 0;
+    // La vuelta espera a que acabe la revelación: comparten ranura y la silueta se encendería de golpe.
+    const revelada = !rev || Math.max(suave(0.6, 3.2, vivo), suave(0.015, 0.1, p)) > 0.97;
     if (primera || !e.animar || reducido || sinGiro || (giro && azFrente < 45)) {
       vuelta = meta;
-    } else if (giro) {
+    } else if (giro && revelada) {
       const paso = Math.min(dt, 0.05) / DURACION_VUELTA;
       vuelta = meta > vuelta ? Math.min(meta, vuelta + paso) : Math.max(meta, vuelta - paso);
     }
