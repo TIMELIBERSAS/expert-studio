@@ -16,7 +16,7 @@ unificado, bucle de 32 fotogramas):
 | 256 px | 2048 × 1024 | 184 KB | 91 KB | **276 KB** | 1.784 KB |
 
 - El objetivo de 1,5 MB en móvil se cumple con margen a 384 px, incluso con normales. En PNG no se cumple ni a 256.
-- El giro (24 fotogramas, modelo de criatura-a): 577 KB a 512 px y 260 KB a 256 px.
+- El giro (24 fotogramas, modelo unificado), color + normales en WebP: 602 KB a 512 px, 430 KB a 384 y 236 KB a 256.
 - **Fotogramas sueltos**: descartados sin medir; 32 peticiones y 32 texturas no aportan nada frente a una hoja.
 - **Vídeo con alfa**: no producido ni medido. Por lo que sé (sin comprobar aquí): Safari e iOS solo aceptan alfa en
   HEVC, el resto en WebM VP9, así que serían dos codificaciones; y un vídeo no se deja gobernar fotograma a fotograma
@@ -67,13 +67,15 @@ Render de la secuencia: entre 14 y 45 s por fotograma según la carga; no es med
 
 ## Qué no convence
 
-- **El modelo unificado cambió durante el render.** Criatura-b lo sigue puliendo: los fotogramas 24–31 del bucle tienen
-  el pico algo distinto de los 0–23. Hay un salto pequeño dos veces por vuelta. Se cura repitiendo la secuencia
-  entera cuando el modelo esté quieto (tres ejecuciones de la jaula).
+- **El modelo unificado cambió durante el render del bucle.** Los fotogramas 0–23 son de la cabeza anterior y los
+  24–31 de una posterior (pico algo distinto): hay un salto pequeño dos veces por vuelta. Tampoco recoge la ronda 3
+  de criatura-b (cabeza alargada, ala lejana sin blanco). Por indicación del orquestador no se repitió; se cura con
+  `rehacer=1` en las tres tandas. El giro sí salió entero con un mismo estado del modelo (unión 11–12 comprobada).
 - **Nada se ha visto en movimiento**; todo el juicio es sobre capturas fijas.
 - **Las alas no baten**: es una suspensión a cámara lenta con las alas alzadas, no el aleteo real de un colibrí.
 - **Sin giro de cabeza hacia cámara**: el cuerpo del modelo es un perfil en un plano y no gira la cabeza de lado.
 - **El plano mira siempre a cámara**: con órbitas grandes en el bucle el ave no rota y se nota la trampa.
-- **El primer fotograma del giro** de criatura-a roza el borde superior con la punta del ala.
+- En el giro el encuadre es justo: la punta del ala llega casi al borde superior en los primeros fotogramas.
+- Las luces del render son las de la lámina de criatura-b copiadas por valor, no su `colibri.luces()` nueva.
 - La reiluminación es aditiva sobre un render ya iluminado: la luz original del prerender no se puede quitar.
 - Sin probar en Safari, iOS ni ningún equipo real.
