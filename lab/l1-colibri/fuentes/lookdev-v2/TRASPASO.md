@@ -67,7 +67,7 @@ Los pasos 6 y 7 acumulan en `escalas-<formato>.json`; al repetirlos, cada clave 
 
 - **Ver los GLB en un navegador.** Nada de la tabla de portabilidad está comprobado fuera de Blender: lo verifica ES-0021.
 - **Validador de Khronos** sobre los ocho GLB: no lo ejecuté (no tengo esa herramienta en mi jaula). En la V1 lo hizo el orquestador con `tools/gltf/validar.mjs`.
-- **Repetir los planos clave sobre la malla V2** (ES-0019): no me llegó aviso de que estuviera lista.
+- **Repetir los planos clave sobre la malla V2** (ES-0019): hecho en la segunda parte, ver «Sobre la malla V2».
 - **Tentáculo translúcido dentro de la pieza del cuerpo:** en la malla V1 el tentáculo es parte del cuerpo; separarlo pide una textura de transmisión sobre las UV del cuerpo o una pieza aparte. No se hizo.
 - **Rugosidad variable y oclusión horneadas:** no se horneó nada. Las ventosas siguen sin UV.
 - **Color medido contra los tokens a la salida** (AgX altera el color): sin medir.
@@ -79,9 +79,39 @@ Ver el final de `lookdev-v2.md`.
 
 ## Siguiente responsable
 
-- `technical-artist` (ES-0021): abrir los ocho GLB en Three.js y completar la columna «sin verificar en navegador»; medir el costo de la transmisión en móvil.
-- `modeling-artist` (ES-0019): cerrar el cuerpo (316 aristas abiertas en B héroe), fundir alas y cuerpo, tentáculo como pieza o con UV que permitan enmascararlo.
-- `lookdev-artist`: repetir 01, 04, 06 y 09 sobre la malla V2 cuando exista.
+- `technical-artist` (ES-0021): abrir los GLB en Three.js y completar la columna «sin verificar en navegador»; medir el costo de la transmisión en móvil.
+- `modeling-artist` (ES-0019): hecho en la malla V2 (ver abajo). Las 316 aristas abiertas que anoté en el cuerpo V1 eran costuras sin soldar, no agujeros.
+
+## Sobre la malla V2 (segunda parte)
+
+Malla en `malla-v2/` de la jaula (`colibri_v2_heroe.glb`, `colibri_v2_heroe_cristal.glb`, `colibri_v2_movil.glb`). Guiones `w_comun.py` y `w0` a `w3`, que van en `v2/` junto a `v2_comun.py`. Escriben en `v2/out-mallav2/`. Ejecutados así, con código de salida 0:
+
+```zsh
+# 11. sonda-v2.json (cierre, ranuras de material, UV)
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w0_sonda_v2.py
+
+# 12. Once GLB y portabilidad-v2.json
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w1_exportar_glb.py
+
+# 13. Láminas 11, 14, 15 y 16, heroe-v2-16x9-*.png, heroes-v2-16x9.json (la 15 lee heroe-16x9-*.png del paso 2)
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w2_heroes.py -- 16x9
+
+# 14. Lámina 12, heroe-v2-9x16-*.png, heroes-v2-9x16.json
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w2_heroes.py -- 9x16
+
+# 15. Lámina 13 y giro-v2-navegador.json
+tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-lookdev -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/v2/w3_giro.py -- navegador
+```
+
+Entrega: seis láminas (`11` a `16`) y cinco JSON, que copia el orquestador a `../../renders/lookdev-v2/`; once GLB que no se versionan, en `v2/out-mallav2/glb/` (`colibri_v2_heroe_<material>.glb` y `colibri_v2_movil_<material>.glb`, con `<material>` = `laca`, `hibrido-alas`, `hibrido-nucleo`, `hibrido-tentaculo`, `navegador`, más `colibri_v2_heroe_cristal.glb`).
+
+Qué falta:
+
+- **Abrir en el visor los GLB `navegador`, `hibrido-nucleo` y `laca` sobre la V2.** La propuesta N está razonada, no vista en tiempo real.
+- Cristal B en móvil: el volumen único solo llegó en héroe.
+- El volumen único tiene 15 aristas abiertas y 7 de no variedad después de soldar: avisar a `modeling-artist`.
+- Escalas, reflejos y riesgos no se repitieron sobre la V2; tampoco el validador de Khronos.
+- La prueba «sin luz detrás» es un sustituto en Cycles, no una medida en navegador.
 
 ## Procedencia
 

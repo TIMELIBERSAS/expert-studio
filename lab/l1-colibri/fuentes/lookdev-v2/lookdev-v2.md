@@ -126,7 +126,7 @@ C2 cuesta una malla más: 4 760 triángulos en héroe y 1 512 en móvil.
 
 De la malla V1, que el material delata:
 
-- **El cuerpo está abierto:** 316 aristas abiertas en B héroe y 172 en B móvil; las ventosas, 256 y 160 (`sonda.json`). El cristal necesita volúmenes cerrados: las manchas duras de la cabeza en B pueden venir de ahí (no lo aislé).
+- **Corrección (segunda parte):** dije que el cuerpo estaba abierto por 316 aristas (`sonda.json`). Al repetir la cuenta soldando vértices coincidentes salen 0: eran costuras sin soldar, no agujeros (`sonda-v2.json`). Las ventosas sí están abiertas (256 aristas, también soldando). Las manchas duras del cristal B no venían de ahí.
 - **Alas y cola atraviesan el cuerpo.** En cristal se ven las piezas unas dentro de otras.
 - Hendidura ala–cuerpo, muescas del ala y tubos de la cola rompen el reflejo, igual que en la V1.
 - Frente y espalda siguen delgadas.
@@ -168,7 +168,98 @@ Ninguna llega a 4. No puntúo el criterio 7: nada se midió en navegador.
 
 Mostraría **C1** como candidato y mantendría **A** como base segura. C1 conserva la legibilidad de la laca en cuerpo y tentáculo y pone la translucidez donde la malla es delgada y se mueve; se exporta con dos materiales y sin malla extra. C2 es más rico de cerca pero cuesta un 30 % más de triángulos y depende de un efecto (luz a través de la piel) que el navegador no reproduce. El cristal entero no lo recomiendo sobre esta malla: necesita cuerpo cerrado y piezas fundidas, y aun así su aspecto en tiempo real será otro.
 
+## Sobre la malla V2 (segunda parte)
+
+Mismos materiales, cámara y luces, ahora sobre `colibri_v2_heroe.glb` (cuerpo con el tentáculo como segunda ranura de material, alas aparte) y `colibri_v2_heroe_cristal.glb` (volumen único). Láminas 11 a 16; medidas en `heroes-v2-16x9.json`, `heroes-v2-9x16.json`, `giro-v2-navegador.json`, `portabilidad-v2.json` y `sonda-v2.json`. Guiones `w*.py`.
+
+**Lo que vio el visor (ES-0021) cambia la lectura de la primera parte:** sobre fondo oscuro el cristal entero y las alas de cristal salen negros en tiempo real, y solo el híbrido de núcleo se lee. Mis renders de Cycles no lo anticipaban porque ponen paneles de luz detrás del colibrí, y el cristal los refracta.
+
+| Lámina | Contenido |
+|---|---|
+| `11-v2-heroes-16x9.png`, `16-v2-heroes-16x9-gris.png` | Seis repartos en color y en gris |
+| `12-v2-heroes-9x16.png` | Los mismos en 9:16 |
+| `13-v2-giro-navegador.png` | Ocho vistas de N |
+| `14-v2-sin-fondo.png` | Los seis solo con las luces delanteras |
+| `15-v2-malla-antes-despues.png` | B y C1 sobre la malla V1 y sobre la V2 |
+
+### La malla (`sonda-v2.json`)
+
+- Cuerpo y alas cerrados al soldar vértices coincidentes, en héroe y móvil. El importador los trae separados en las costuras de UV; a Cycles no le afecta.
+- **El volumen único no está del todo cerrado:** 15 aristas abiertas y 7 compartidas por más de dos caras después de soldar. No vi el defecto en el render, pero no lo aislé.
+- Las alas ya no atraviesan el cuerpo a la vista (lámina 15) y las ventosas y la cola forman parte del cuerpo.
+- Héroe 29 696 triángulos (V1: 15 800) y móvil 6 864 (V1: 5 896). El volumen único solo existe en héroe: **no hay cristal B móvil**.
+- Los reflejos están más rotos que sobre la V1: la laca pasa de 215 a 355 manchas de brillo en el plano héroe.
+
+### Los seis repartos, 16:9 (`heroes-v2-16x9.json`)
+
+C3 es el que faltaba: cuerpo y alas de laca, tentáculo de cristal. N es la propuesta nueva (abajo). «Sin luz detrás» apaga todos los paneles traseros.
+
+| | Fundido | Cuerpo | Tentáculo | Alas | Borde | Croma p95 | Sin luz detrás: fundido · luma · borde |
+|---|---|---|---|---|---|---|---|
+| A · Laca | 7,8 % | 13,4 % | 1,3 % | 4,6 % | 87,9 % | 0,41 | 25,9 % · 0,17 · 27,5 % |
+| B · Cristal, volumen único | 5,9 % | 5,9 % | 5,8 % | (con el cuerpo) | 80,0 % | 0,54 | 5,9 % · 0,06 · 36,7 % |
+| C1 · Alas de cristal | 10,7 % | 15,1 % | 1,8 % | 9,7 % | 83,2 % | 0,39 | 19,3 % · 0,12 · 26,3 % |
+| C2 · Núcleo bajo piel | 5,4 % | 3,0 % | 3,2 % | 8,9 % | 86,2 % | 0,45 | 20,7 % · 0,12 · 27,1 % |
+| C3 · Tentáculo translúcido | 8,4 % | 13,4 % | 5,0 % | 4,5 % | 87,9 % | 0,42 | 23,5 % · 0,15 · 32,3 % |
+| N · Pensada para navegador | 1,0 % | 1,3 % | 2,9 % | 0,0 % | 97,6 % | 0,58 | 7,1 % · 0,22 · 69,2 % |
+
+En 9:16 el fundido total es A 7,9 %, B 7,2 %, C1 11,1 %, C2 6,3 %, C3 8,9 %, N 0,9 %.
+
+- **B sobre el volumen único.** Ya no se ven piezas dentro de piezas, pero el cuerpo sigue cerrándose en negro y las alas quedan casi incoloras. Un solo material no sirve a la vez a un ala delgada y a un cuerpo grueso: con la distancia de absorción de la primera parte (0,065) todo salía blanco (croma media 0,08) y con 0,025, que es la que queda, el cuerpo es negro. Haría falta una textura de espesor o dos materiales.
+- **Cuidado con el «fundido» de B sin luz detrás (5,9 %):** el indicador no cuenta lo que es más oscuro que el fondo. La luma media del objeto (0,06) es la del fondo (0,06) y el borde cae al 36,7 %: en la lámina 14 es una silueta negra con filos, como en la captura del visor.
+- **C3 · Tentáculo translúcido.** Con luz detrás el tentáculo sale a rayas blancas y negras y se lee peor que en laca (5,0 % frente a 1,3 %). Sin luz detrás se queda negro (luma 0,07). Es el caso que el visor ya mostró en las alas. No lo recomiendo.
+- **C1 y C2 sin luz detrás:** las alas de cristal se quedan negras (luma 0,05).
+- **La prueba «sin luz detrás» es más dura que el navegador:** quita también los reflejos de borde, que un mapa de entorno sí daría. Por eso C2 sale aquí peor (20,7 %) de lo que se ve en el visor. Sirve para ordenar las propuestas, no para predecir el aspecto.
+
+### N · propuesta pensada para el navegador
+
+Nada en ella depende de refractar lo que hay detrás del colibrí:
+
+- **Cuerpo:** la laca A con una emisión azul muy baja (fuerza 0,12). Es un suelo de color que ningún entorno puede apagar: profundidad falsa, no luz.
+- **Alas:** opacas, azul algo más vivo bajo capa transparente, con la misma emisión baja. Renuncian a la translucidez real.
+- **Tentáculo:** la piel de cristal de C2 sobre un núcleo azul emisivo (fuerza 0,35) que solo existe bajo el tentáculo. Lo que la piel refracta está dentro, no detrás.
+
+Por qué debería aguantar: la emisión es `emissiveFactor`, del núcleo de glTF, sin extensión ni pase extra; el cuerpo y las alas son opacos; y el único cristal usa el mecanismo que el visor ya vio funcionar en C2. En Cycles es la que menos pierde al apagar las luces traseras (fundido del 1,0 % al 7,1 %; las demás acaban entre el 19 % y el 26 %, salvo B). **Sin verificar en navegador.**
+
+Lo que le veo en contra:
+
+- **Es la de más croma** (p95 0,58, igual que el cristal B de la primera parte): está en el límite de lo saturado. La emisión no responde a la luz y, con un efecto de resplandor encima, se iría a neón.
+- La emisión aplana: en gris (lámina 16) el cuerpo tiene menos modelado que en C2.
+- El tentáculo sigue pidiendo el pase de transmisión. Si el visor lo apaga en calidad baja, no sé cómo queda.
+- El núcleo añade 7 904 triángulos en héroe y 1 416 en móvil.
+
+### Giro de N (`13`, `giro-v2-navegador.json`)
+
+La elegí para el giro por ser la de mejores medidas; es juicio propio. Con la malla V2 el frente ocupa el 5,9 % del encuadre y la espalda el 8,7 % (sobre la V1, con la misma cámara, 4,4 % y 6,1 %); el perfil, el 14,9 %. El fundido no pasa del 4,1 % en ninguna vista (espalda).
+
+### GLB sobre la malla V2 (`portabilidad-v2.json`)
+
+Once archivos en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/glb/`, con la jerarquía recibida (pivotes de las alas incluidos) y la geometría sin tocar.
+
+| `colibri_v2_…` | Bytes héroe / móvil | Triángulos héroe / móvil | Extensiones escritas |
+|---|---|---|---|
+| `laca` | 732 864 / 187 268 | 29 696 / 6 864 | clearcoat |
+| `cristal` (solo héroe) | 663 324 | 26 626 | transmission, volume, ior |
+| `hibrido-alas` | 733 348 / 187 752 | 29 696 / 6 864 | clearcoat, transmission, volume, ior |
+| `hibrido-nucleo` | 1 274 576 / 318 792 | 51 904 / 11 856 | transmission, volume, ior |
+| `hibrido-tentaculo` | 733 352 / 187 756 | 29 696 / 6 864 | clearcoat, transmission, volume, ior |
+| `navegador` | 928 776 / 225 460 | 37 600 / 8 280 | clearcoat, transmission, volume, ior |
+
+- Los valores de laca, cristal fino, piel y núcleo son los de la primera parte; la tabla de portabilidad de arriba vale igual.
+- **Emisión (nueva):** viaja en el GLB como `emissiveFactor` = color × fuerza. Cuerpo (0,0006 · 0,0042 · 0,0405), alas (0,0007 · 0,0071 · 0,0693), núcleo (0,0021 · 0,0208 · 0,2022), en lineal. Con fuerza menor que 1 no se escribe ninguna extensión.
+- Volumen único: `attenuationDistance` 0,025 y `thicknessFactor` 0,06. Tentáculo de C3: 0,02 y 0,04.
+- **C2 sobre la V2 dobla el cuerpo:** 22 208 triángulos más en héroe, 1,27 MB.
+- No pasé el validador de Khronos ni abrí ninguno en navegador.
+
+### Autoevaluación y recomendación (decide el fundador)
+
+Mi puntuación, 1–4, sobre las láminas 11, 14 y 16: A 3 y 3; B 2 y 2; C1 3 y 3; C2 3 y 3; C3 2 y 2; N 3 y 3. Ninguna llega a 4.
+
+Con lo que vio el visor cambio la recomendación de la primera parte: **C1 deja de ser mi candidato**, porque sus alas se apagan sobre fondo oscuro. Mostraría **N** y **C2** en el visor, con **A** como base segura. Dejaría fuera B y C3 mientras el fondo sea oscuro y liso.
+
 ## Qué decide el fundador
+
+Tras la segunda parte, la primera pregunta pasa a ser: **¿se acepta que el colibrí lleve algo de luz propia (N) para sobrevivir al fondo oscuro, o el azul debe salir solo de la luz de la escena (A, C2)?** Y la segunda: **¿el fondo será siempre oscuro y liso?** Si hubiera algo detrás del colibrí, el cristal volvería a ser opción.
 
 1. **Dirección de material:** laca sola (A), híbrido por piezas (C1), híbrido con núcleo (C2) o seguir con el cristal entero (B) cuando exista la malla V2.
 2. **Cuánta claridad en las alas:** en C1 son lo más luminoso del encuadre. ¿Protagonistas, o subordinadas al cuerpo?
