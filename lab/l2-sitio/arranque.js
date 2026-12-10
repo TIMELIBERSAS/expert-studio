@@ -25,6 +25,11 @@ const marco = document.getElementById('lienzo-marco');
 const recorrido = document.getElementById('recorrido');
 const planos = [...document.querySelectorAll('.plano')];
 const enlaces = [...document.querySelectorAll('.momentos a')];
+const enlacesCabecera = [...document.querySelectorAll('.cabecera a[data-paso]')];
+const cierre = document.getElementById('cierre');
+
+// Prototipo: los accesos y la llamada a la acción aún no llevan a ninguna parte.
+for (const a of document.querySelectorAll('a[data-provisional]')) a.addEventListener('click', (e) => e.preventDefault());
 const boton = document.getElementById('b-animacion');
 const estado = document.getElementById('estado');
 const ULTIMO = planos.length - 1;
@@ -101,10 +106,17 @@ function pintarTexto(p) {
     const t = Math.min(1, Math.max(0, (d - 0.24) / 0.2));
     const opacidad = E.reducido ? (d < 0.5 ? 1 : 0) : 1 - t * t * (3 - 2 * t);
     plano.style.opacity = opacidad.toFixed(3);
+    // Entrada coordinada con el avance: el plano que llega sube desde abajo y el que se va sigue subiendo.
+    const y = E.reducido ? 0 : Math.max(-1, Math.min(1, i - p * ULTIMO)) * 28;
+    plano.style.setProperty('--y', y.toFixed(1));
     if (d < Math.abs(p * ULTIMO - actual)) actual = i;
   }
   for (const [i, a] of enlaces.entries()) {
     if (i === actual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }
+  for (const a of enlacesCabecera) {
+    if (a.classList.contains('marca')) continue;
+    if (Number(a.dataset.paso) === actual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   }
 }
 
@@ -137,7 +149,8 @@ function ponerEstatico(codigo, motivo) {
   estado.textContent = motivo;
   window.__medidas = { encargo: 'ES-0035', modo: 'estatico', motivo: codigo, pintura };
   window.__irA = async (p) => {
-    planos[Math.round(p * ULTIMO)].scrollIntoView({ behavior: 'instant', block: 'start' });
+    const destino = config.captura === 'cierre' && p >= 1 ? cierre : planos[Math.round(p * ULTIMO)];
+    destino.scrollIntoView({ behavior: 'instant', block: 'start' });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   };
   window.__listo = true;
@@ -150,6 +163,9 @@ async function iniciarPelicula(webgl, senal) {
   const respuesta = await fetch('escena.json');
   if (!respuesta.ok) throw new Error(`No se pudo leer escena.json (HTTP ${respuesta.status})`);
   const manifiesto = await respuesta.json();
+  // La variante de universo trae su fondo: el cierre y los velos de la página lo siguen.
+  const fondoUniverso = config.universo ? manifiesto.universos?.[config.universo]?.fondo : null;
+  if (/^#[0-9a-f]{6}$/i.test(fondoUniverso ?? '')) raiz.style.setProperty('--fondo', fondoUniverso);
   const { iniciar } = await import('./pelicula.js');
   pelicula = await iniciar({
     manifiesto, marco, config, webgl, pintura, importacion_inicio_ms,
@@ -162,7 +178,9 @@ async function iniciarPelicula(webgl, senal) {
   marco.classList.add('visible');
   boton.hidden = E.reducido;
   window.__irA = async (p) => {
-    window.scrollTo({ top: alturaDe(p), behavior: 'instant' });
+    // ?captura=cierre: el paso 1 baja hasta el cierre de la página (la película queda en su final).
+    const alCierre = config.captura === 'cierre' && p >= 1;
+    window.scrollTo({ top: alCierre ? cierre.offsetTop : alturaDe(p), behavior: 'instant' });
     E.p = leerAvance();
     await pelicula.asentar();
   };
@@ -189,6 +207,14 @@ if (config.estatico) {
       if (!raiz.classList.contains('pelicula')) return; // en estático, el ancla nativa basta
       e.preventDefault();
       irAlMomento(i, true);
+    });
+  }
+  // La cabecera lleva a los mismos momentos (la marca, a la apertura); «Contacto» es un ancla normal al cierre.
+  for (const a of enlacesCabecera) {
+    a.addEventListener('click', (e) => {
+      if (!raiz.classList.contains('pelicula')) return;
+      e.preventDefault();
+      irAlMomento(Number(a.dataset.paso), true);
     });
   }
 

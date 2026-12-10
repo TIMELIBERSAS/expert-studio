@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<title>Laboratorio 2 · prototipo cinematográfico (provisional)</title>
+<title>TimeLiber · prototipo del sitio (textos provisionales)</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="sitio.css">
 <script type="importmap">
@@ -19,7 +19,22 @@
 <script type="module" src="arranque.js"></script>
 </head>
 <body>
+<!-- Todos los textos de esta página son PROPUESTA y están reunidos en TEXTOS.md. -->
+<a class="saltar" href="#planos">Saltar al contenido</a>
+
 <div id="lienzo-marco" class="lienzo-marco" aria-hidden="true"></div>
+
+<header class="cabecera">
+  <a class="marca" href="#m-apertura" data-paso="0">TimeLiber</a>
+  <nav class="principal" aria-label="Principal">
+    <ul>
+      <li><a href="#m-gastro" data-paso="2">Gastro</a></li>
+      <li><a href="#m-travel" data-paso="3">Travel</a></li>
+      <li><a href="#m-operis" data-paso="4">Operis</a></li>
+      <li><a class="contacto" href="#cierre">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
 
 <p class="aviso-prototipo">Prototipo · textos y mundos provisionales</p>
 
@@ -42,6 +57,7 @@
     <div class="texto">
       <p class="sobre">TimeLiber</p>
       <h1 id="t-apertura" tabindex="-1">El valor está en las relaciones.</h1>
+      <p class="detalle">Tres productos para negocios que atienden personas.</p>
       <p class="pista">Desplázate para seguir al colibrí</p>
     </div>
   </section>
@@ -49,33 +65,34 @@
   <section id="m-partida" class="plano plano-partida" data-paso="1" aria-labelledby="t-partida">
     <img class="fotograma" alt="" hidden>
     <div class="texto">
+      <p class="sobre">El recorrido</p>
       <h2 id="t-partida" tabindex="-1">Tres mundos, uno a uno.</h2>
-      <p class="detalle">El colibrí guía.</p>
+      <p class="detalle">El colibrí va de uno a otro. Cada parada es un producto.</p>
     </div>
   </section>
 
   <section id="m-gastro" class="plano plano-mundo" data-paso="2" aria-labelledby="t-gastro">
     <img class="fotograma" alt="" hidden>
     <div class="texto">
-      <p class="sobre">Primer mundo</p>
+      <p class="sobre"><span class="numero">01</span> Restaurantes</p>
       <h2 id="t-gastro" tabindex="-1">Gastro</h2>
-      <p class="detalle">POS y carta digital para restaurantes.</p>
+      <p class="detalle">Punto de venta y carta digital para restaurantes.</p>
     </div>
   </section>
 
   <section id="m-travel" class="plano plano-mundo" data-paso="3" aria-labelledby="t-travel">
     <img class="fotograma" alt="" hidden>
     <div class="texto">
-      <p class="sobre">Segundo mundo</p>
+      <p class="sobre"><span class="numero">02</span> Hoteles</p>
       <h2 id="t-travel" tabindex="-1">Travel</h2>
-      <p class="detalle">PMS hotelero.</p>
+      <p class="detalle">Gestión hotelera: el sistema con el que un hotel lleva sus reservas y sus habitaciones.</p>
     </div>
   </section>
 
   <section id="m-operis" class="plano plano-mundo" data-paso="4" aria-labelledby="t-operis">
     <img class="fotograma" alt="" hidden>
     <div class="texto">
-      <p class="sobre">Tercer mundo</p>
+      <p class="sobre"><span class="numero">03</span> Equipos</p>
       <h2 id="t-operis" tabindex="-1">Operis</h2>
       <p class="detalle">Formación en pensamiento por procesos con IA. En prevalidación.</p>
     </div>
@@ -84,9 +101,9 @@
   <section id="m-relaciones" class="plano plano-cierre" data-paso="5" aria-labelledby="t-relaciones">
     <img class="fotograma" alt="" hidden>
     <div class="texto">
-      <p class="sobre">TimeLiber</p>
-      <h2 id="t-relaciones" tabindex="-1">El valor está en las relaciones.</h2>
-      <p class="detalle">Gastro · Travel · Operis</p>
+      <p class="sobre">El conjunto</p>
+      <h2 id="t-relaciones" tabindex="-1">Tres productos, una misma casa.</h2>
+      <p class="detalle">Cada uno resuelve lo suyo. Lo que los une es cómo se relacionan.</p>
     </div>
   </section>
 </main>
@@ -97,7 +114,48 @@
   <div class="tramo"></div><div class="tramo"></div><div class="tramo"></div>
 </div>
 
+<!-- Cierre: documento normal que sube sobre la película al terminar el recorrido. -->
+<section id="cierre" class="cierre" aria-labelledby="t-cierre">
+  <div class="cierre-dentro">
+    <p class="sobre">TimeLiber</p>
+    <h2 id="t-cierre" tabindex="-1">El valor está en las relaciones.</h2>
+    <p class="detalle">Hacemos software para negocios que atienden personas. Elige por dónde empezar.</p>
+
+    <ul class="accesos">
+      <li>
+        <a href="#" data-provisional>
+          <span class="numero">01</span>
+          <span class="nombre">Gastro</span>
+          <span class="que">Punto de venta y carta digital para restaurantes.</span>
+          <span class="ir" aria-hidden="true">Ver Gastro</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-provisional>
+          <span class="numero">02</span>
+          <span class="nombre">Travel</span>
+          <span class="que">Gestión hotelera: reservas y habitaciones.</span>
+          <span class="ir" aria-hidden="true">Ver Travel</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-provisional>
+          <span class="numero">03</span>
+          <span class="nombre">Operis</span>
+          <span class="que">Formación en pensamiento por procesos con IA. En prevalidación.</span>
+          <span class="ir" aria-hidden="true">Ver Operis</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="llamada">
+      <a class="boton" href="#" data-provisional>Hablar con TimeLiber</a>
+      <p class="nota">Cuéntanos qué negocio tienes y te decimos por dónde empezar.</p>
+    </div>
+  </div>
+</section>
+
 <p id="estado" class="oculto-visual" role="status" aria-live="polite"></p>
-<p id="descripcion-escena" class="oculto-visual">Escena tridimensional decorativa: un colibrí azul oscuro, cuya cola se resuelve en un tentáculo, flota en un espacio casi negro y vuela hacia tres formas abstractas lejanas, una por producto, que al final quedan unidas por filamentos de luz. Todo lo que dice la página está en el texto.</p>
+<p id="descripcion-escena" class="oculto-visual">Escena tridimensional decorativa: un colibrí azul cobalto aparece a contraluz en un espacio casi negro, se ilumina y vuela hacia tres formas abstractas lejanas, una por producto, que al final quedan unidas a él por filamentos de luz. Todo lo que dice la página está en el texto.</p>
 </body>
 </html>
