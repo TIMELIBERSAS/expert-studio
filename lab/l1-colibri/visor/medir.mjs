@@ -18,6 +18,7 @@
 // (categoría c) y, en el perfil «movil», además emulación (categoría b).
 
 import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -221,7 +222,9 @@ async function recibirResultado(pet, res, puerto) {
   if (datos?.modo !== '3d' || typeof datos.webgl !== 'object') return responder(400, { error: 'no parece un resultado del visor' });
   const d = new Date();
   const dos = (n) => String(n).padStart(2, '0');
-  const nombre = `${hoy()}-recibido-${dos(d.getHours())}${dos(d.getMinutes())}${dos(d.getSeconds())}.json`;
+  // Nombre único (hora con milésimas + sufijo aleatorio) y escritura exclusiva: dos envíos
+  // simultáneos nunca se pisan; si el archivo existiera, falla en vez de reemplazarlo.
+  const nombre = `${hoy()}-recibido-${dos(d.getHours())}${dos(d.getMinutes())}${dos(d.getSeconds())}-${String(d.getMilliseconds()).padStart(3, '0')}-${randomBytes(3).toString('hex')}.json`;
   const fichero = path.join(SALIDA, 'medidas', nombre);
   await fs.mkdir(path.dirname(fichero), { recursive: true });
   await fs.writeFile(fichero, `${JSON.stringify({
@@ -229,7 +232,7 @@ async function recibirResultado(pet, res, puerto) {
     recibido: d.toISOString(),
     recibido_de: pet.socket.remoteAddress,
     ...datos,
-  }, null, 1)}\n`);
+  }, null, 1)}\n`, { flag: 'wx' });
   console.log(`recibido ${path.relative(process.cwd(), fichero)} · ${datos.webgl?.renderizador} · ${datos.prueba?.cuadros_por_segundo ?? '—'} c/s · calidad ${datos.calidad?.nivel}`);
   for (const f of datos.barrido ?? []) console.log(`  ${f.nombre}: ${f.cuadros_por_segundo} c/s · cuadro ${f.cuadro_ms?.media} ms (p95 ${f.cuadro_ms?.p95})`);
   return responder(200, { archivo: `medidas/${nombre}` });
