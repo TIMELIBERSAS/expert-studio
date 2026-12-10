@@ -68,8 +68,12 @@ export function medirImagen(renderer, escena, camara, fondoHex) {
 
   let objeto = 0;
   let fundido = 0;
+  let quemado = 0;
   let sumaL = 0;
+  let sumaCroma = 0;
   const sumaRGB = [0, 0, 0];
+  const lumas = new Uint32Array(256);
+  const cromas = new Uint32Array(256);
   for (let i = 0; i < w * h; i++) {
     if (mascara[i * 4] <= 127) continue;
     objeto++;
@@ -77,19 +81,38 @@ export function medirImagen(renderer, escena, camara, fondoHex) {
     const g = imagen[i * 4 + 1] / 255;
     const b = imagen[i * 4 + 2] / 255;
     const L = r * LUMA[0] + g * LUMA[1] + b * LUMA[2];
+    const croma = Math.max(r, g, b) - Math.min(r, g, b);
     sumaL += L;
+    sumaCroma += croma;
     sumaRGB[0] += r;
     sumaRGB[1] += g;
     sumaRGB[2] += b;
+    lumas[Math.min(255, Math.round(L * 255))]++;
+    cromas[Math.min(255, Math.round(croma * 255))]++;
     if (Math.abs(L - lumaFondo) < 0.03) fundido++;
+    if (L > 0.92) quemado++;
   }
+  const percentil = (histograma, q) => {
+    let acumulado = 0;
+    for (let k = 0; k < 256; k++) {
+      acumulado += histograma[k];
+      if (acumulado >= q * objeto) return redondear(k / 255, 3);
+    }
+    return null;
+  };
   return {
     ancho: w,
     alto: h,
     encuadre_vacio_pct: redondear(100 * (1 - objeto / (w * h)), 1),
     L_media_objeto: objeto ? redondear(sumaL / objeto, 3) : null,
+    L_p05_objeto: objeto ? percentil(lumas, 0.05) : null,
+    L_p95_objeto: objeto ? percentil(lumas, 0.95) : null,
     objeto_fundido_pct: objeto ? redondear((100 * fundido) / objeto, 1) : null,
+    objeto_quemado_pct: objeto ? redondear((100 * quemado) / objeto, 2) : null,
+    croma_media_objeto: objeto ? redondear(sumaCroma / objeto, 3) : null,
+    croma_p95_objeto: objeto ? percentil(cromas, 0.95) : null,
     color_medio_objeto: objeto ? sumaRGB.map((s) => redondear(s / objeto, 3)) : null,
-    definiciones: 'Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03.',
+    luma_del_fondo: redondear(lumaFondo, 3),
+    definiciones: 'Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender).',
   };
 }

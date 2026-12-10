@@ -1,0 +1,2407 @@
+{
+ "encargo": "ES-0026",
+ "fecha": "2026-12-10T11:49:31.633Z",
+ "que_es": "Láminas comparativas: cada celda es el visor en un iframe. Las cifras de «imagen» miden la celda tal como se dibuja (luma, fundido, quemado y croma del colibrí); no hay medida de cuadros.",
+ "categoria": "sin-pantalla-gpu-fisica-equipo-cargado",
+ "explicacion": "sin pantalla con GPU física, equipo cargado: Chromium sin pantalla dibujando con la GPU de este equipo mientras otros procesos ocupan la CPU (ver carga_del_sistema). No es la categoría (a) «equipo real»: no hay pantalla, ni sesión de usuario, ni refresco real.",
+ "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "laminas": [
+  {
+   "id": "heroe",
+   "url": "/lamina.html?id=heroe",
+   "carga_del_sistema": [
+    36.03,
+    37.33,
+    24.78
+   ],
+   "termino": true,
+   "duracion_ms": 6742,
+   "medidas": {
+    "lamina": "heroe",
+    "titulo": "N refinada en la luz de la experiencia · plano héroe",
+    "celdas": [
+     {
+      "rotulo": "Tres cuartos delantero",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25,
+       "distancia": 0.62
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 1200,
+       "alto": 670,
+       "encuadre_vacio_pct": 89.3,
+       "L_media_objeto": 0.155,
+       "L_p05_objeto": 0.043,
+       "L_p95_objeto": 0.404,
+       "objeto_fundido_pct": 13.1,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.267,
+       "croma_p95_objeto": 0.408,
+       "color_medio_objeto": [
+        0.075,
+        0.16,
+        0.342
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 204.2,
+       "analisis_ms": 109.6,
+       "primer_render_cpu_ms": 387.3,
+       "primer_cuadro_desde_carga_ms": 1013.9,
+       "primer_cuadro_desde_navegacion_ms": 4778.4,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 1200,
+       "alto_px": 670,
+       "ancho_css": 1200,
+       "alto_css": 670,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-heroe.png",
+    "bytes": 136805,
+    "ancho": 1200,
+    "alto": 700
+   }
+  },
+  {
+   "id": "angulos",
+   "url": "/lamina.html?id=angulos",
+   "carga_del_sistema": [
+    40.29,
+    38.17,
+    25.26
+   ],
+   "termino": true,
+   "duracion_ms": 14774,
+   "medidas": {
+    "lamina": "angulos",
+    "titulo": "N refinada en la luz de la experiencia · tamaño héroe",
+    "celdas": [
+     {
+      "rotulo": "Lateral",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 0,
+       "distancia": 0.62
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 88.2,
+       "L_media_objeto": 0.165,
+       "L_p05_objeto": 0.043,
+       "L_p95_objeto": 0.4,
+       "objeto_fundido_pct": 12,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.262,
+       "croma_p95_objeto": 0.42,
+       "color_medio_objeto": [
+        0.086,
+        0.17,
+        0.349
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2153.8,
+       "analisis_ms": 66.6,
+       "primer_render_cpu_ms": 138.4,
+       "primer_cuadro_desde_carga_ms": 2598.6,
+       "primer_cuadro_desde_navegacion_ms": 10377.8,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Tres cuartos",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 45,
+       "distancia": 0.62
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 90.9,
+       "L_media_objeto": 0.156,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.384,
+       "objeto_fundido_pct": 9.4,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.254,
+       "croma_p95_objeto": 0.373,
+       "color_medio_objeto": [
+        0.079,
+        0.161,
+        0.333
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2277.5,
+       "analisis_ms": 70.6,
+       "primer_render_cpu_ms": 94,
+       "primer_cuadro_desde_carga_ms": 2653.1,
+       "primer_cuadro_desde_navegacion_ms": 11758.6,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Frontal",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 90,
+       "distancia": 0.62
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 95.1,
+       "L_media_objeto": 0.194,
+       "L_p05_objeto": 0.059,
+       "L_p95_objeto": 0.412,
+       "objeto_fundido_pct": 4.4,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.234,
+       "croma_p95_objeto": 0.373,
+       "color_medio_objeto": [
+        0.122,
+        0.199,
+        0.356
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 1938,
+       "analisis_ms": 120.2,
+       "primer_render_cpu_ms": 98.9,
+       "primer_cuadro_desde_carga_ms": 2590.8,
+       "primer_cuadro_desde_navegacion_ms": 12425,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Posterior",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 270,
+       "distancia": 0.62
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 92.9,
+       "L_media_objeto": 0.278,
+       "L_p05_objeto": 0.086,
+       "L_p95_objeto": 0.584,
+       "objeto_fundido_pct": 0.3,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.213,
+       "croma_p95_objeto": 0.404,
+       "color_medio_objeto": [
+        0.211,
+        0.284,
+        0.424
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 1986,
+       "analisis_ms": 76,
+       "primer_render_cpu_ms": 164.5,
+       "primer_cuadro_desde_carga_ms": 2618.4,
+       "primer_cuadro_desde_navegacion_ms": 10983.2,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-angulos.png",
+    "bytes": 161129,
+    "ancho": 1200,
+    "alto": 720
+   }
+  },
+  {
+   "id": "pequeno",
+   "url": "/lamina.html?id=pequeno",
+   "carga_del_sistema": [
+    45.81,
+    39.49,
+    25.9
+   ],
+   "termino": true,
+   "duracion_ms": 14553,
+   "medidas": {
+    "lamina": "pequeno",
+    "titulo": "N refinada en la luz de la experiencia · tamaño pequeño",
+    "celdas": [
+     {
+      "rotulo": "Lateral",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 0,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 299,
+       "alto": 300,
+       "encuadre_vacio_pct": 99.2,
+       "L_media_objeto": 0.169,
+       "L_p05_objeto": 0.059,
+       "L_p95_objeto": 0.329,
+       "objeto_fundido_pct": 2.4,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.238,
+       "croma_p95_objeto": 0.404,
+       "color_medio_objeto": [
+        0.096,
+        0.174,
+        0.334
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2486.6,
+       "analisis_ms": 22.4,
+       "primer_render_cpu_ms": 162.1,
+       "primer_cuadro_desde_carga_ms": 2918.8,
+       "primer_cuadro_desde_navegacion_ms": 13040.1,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 299,
+       "alto_px": 300,
+       "ancho_css": 299,
+       "alto_css": 300,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Tres cuartos",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 45,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 299,
+       "alto": 300,
+       "encuadre_vacio_pct": 99.3,
+       "L_media_objeto": 0.147,
+       "L_p05_objeto": 0.067,
+       "L_p95_objeto": 0.278,
+       "objeto_fundido_pct": 0.7,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.232,
+       "croma_p95_objeto": 0.357,
+       "color_medio_objeto": [
+        0.075,
+        0.152,
+        0.307
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 3555.3,
+       "analisis_ms": 57.7,
+       "primer_render_cpu_ms": 195.3,
+       "primer_cuadro_desde_carga_ms": 3972.2,
+       "primer_cuadro_desde_navegacion_ms": 11564.9,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 299,
+       "alto_px": 300,
+       "ancho_css": 299,
+       "alto_css": 300,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Frontal",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 90,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 299,
+       "alto": 300,
+       "encuadre_vacio_pct": 99.6,
+       "L_media_objeto": 0.172,
+       "L_p05_objeto": 0.082,
+       "L_p95_objeto": 0.306,
+       "objeto_fundido_pct": 0,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.202,
+       "croma_p95_objeto": 0.341,
+       "color_medio_objeto": [
+        0.109,
+        0.177,
+        0.311
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 3496.7,
+       "analisis_ms": 331.4,
+       "primer_render_cpu_ms": 226.5,
+       "primer_cuadro_desde_carga_ms": 4420.1,
+       "primer_cuadro_desde_navegacion_ms": 11020.6,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 299,
+       "alto_px": 300,
+       "ancho_css": 299,
+       "alto_css": 300,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Posterior",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 270,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 299,
+       "alto": 300,
+       "encuadre_vacio_pct": 99.6,
+       "L_media_objeto": 0.219,
+       "L_p05_objeto": 0.09,
+       "L_p95_objeto": 0.396,
+       "objeto_fundido_pct": 0.3,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.183,
+       "croma_p95_objeto": 0.333,
+       "color_medio_objeto": [
+        0.161,
+        0.223,
+        0.344
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2934.9,
+       "analisis_ms": 34.4,
+       "primer_render_cpu_ms": 145.9,
+       "primer_cuadro_desde_carga_ms": 3444.3,
+       "primer_cuadro_desde_navegacion_ms": 12171.4,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 299,
+       "alto_px": 300,
+       "ancho_css": 299,
+       "alto_css": 300,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-pequeno.png",
+    "bytes": 17556,
+    "ancho": 1200,
+    "alto": 330
+   }
+  },
+  {
+   "id": "antes-despues",
+   "url": "/lamina.html?id=antes-despues",
+   "carga_del_sistema": [
+    44.24,
+    39.36,
+    26
+   ],
+   "termino": true,
+   "duracion_ms": 10903,
+   "medidas": {
+    "lamina": "antes-despues",
+    "titulo": "N: antes y después (tres cuartos delantero, calidad alta)",
+    "celdas": [
+     {
+      "rotulo": "Antes · N original (GLB de ES-0020), luz de estudio",
+      "parametros": {
+       "modelo": "colibri_v2_heroe_navegador",
+       "material": "glb",
+       "entorno": "estudio",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_heroe_navegador.glb",
+      "calidad": "alto",
+      "apariencia": null,
+      "imagen": {
+       "ancho": 399,
+       "alto": 390,
+       "encuadre_vacio_pct": 92.7,
+       "L_media_objeto": 0.294,
+       "L_p05_objeto": 0.059,
+       "L_p95_objeto": 0.682,
+       "objeto_fundido_pct": 14.4,
+       "objeto_quemado_pct": 0.74,
+       "croma_media_objeto": 0.306,
+       "croma_p95_objeto": 0.467,
+       "color_medio_objeto": [
+        0.203,
+        0.299,
+        0.509
+       ],
+       "luma_del_fondo": 0.062,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_heroe_navegador.glb",
+       "bytes": 928776,
+       "descarga_ms": 2151,
+       "analisis_ms": 30.7,
+       "primer_render_cpu_ms": 431.5,
+       "primer_cuadro_desde_carga_ms": 2645.9,
+       "primer_cuadro_desde_navegacion_ms": 8085.1,
+       "transferido_bytes": 929076,
+       "triangulos": 37600,
+       "mallas": 5,
+       "extensiones_gltf": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "KHR_materials_volume"
+       ],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 67296,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 390,
+       "ancho_css": 399,
+       "alto_css": 390,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "N original en la luz de la experiencia",
+      "parametros": {
+       "modelo": "colibri_v2_heroe_navegador",
+       "material": "glb",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_heroe_navegador.glb",
+      "calidad": "alto",
+      "apariencia": null,
+      "imagen": {
+       "ancho": 399,
+       "alto": 390,
+       "encuadre_vacio_pct": 92.7,
+       "L_media_objeto": 0.225,
+       "L_p05_objeto": 0.125,
+       "L_p95_objeto": 0.4,
+       "objeto_fundido_pct": 0,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.416,
+       "croma_p95_objeto": 0.557,
+       "color_medio_objeto": [
+        0.083,
+        0.24,
+        0.499
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_heroe_navegador.glb",
+       "bytes": 928776,
+       "descarga_ms": 1315.1,
+       "analisis_ms": 82.7,
+       "primer_render_cpu_ms": 1155.6,
+       "primer_cuadro_desde_carga_ms": 2589.3,
+       "primer_cuadro_desde_navegacion_ms": 7306.5,
+       "transferido_bytes": 929076,
+       "triangulos": 37600,
+       "mallas": 5,
+       "extensiones_gltf": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "KHR_materials_volume"
+       ],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 67296,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 390,
+       "ancho_css": 399,
+       "alto_css": 390,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Después · N refinada, luz de la experiencia",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 390,
+       "encuadre_vacio_pct": 92.7,
+       "L_media_objeto": 0.158,
+       "L_p05_objeto": 0.047,
+       "L_p95_objeto": 0.38,
+       "objeto_fundido_pct": 9.4,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.262,
+       "croma_p95_objeto": 0.4,
+       "color_medio_objeto": [
+        0.078,
+        0.163,
+        0.34
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2394.1,
+       "analisis_ms": 27.1,
+       "primer_render_cpu_ms": 157.1,
+       "primer_cuadro_desde_carga_ms": 2860.4,
+       "primer_cuadro_desde_navegacion_ms": 8825.9,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 390,
+       "ancho_css": 399,
+       "alto_css": 390,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-antes-despues.png",
+    "bytes": 95562,
+    "ancho": 1200,
+    "alto": 420
+   }
+  },
+  {
+   "id": "transmision",
+   "url": "/lamina.html?id=transmision",
+   "carga_del_sistema": [
+    46.46,
+    40.08,
+    26.45
+   ],
+   "termino": true,
+   "duracion_ms": 15815,
+   "medidas": {
+    "lamina": "transmision",
+    "titulo": "N con transmisión real (piel de cristal + núcleo) y con sustituto barato (sin pase extra)",
+    "celdas": [
+     {
+      "rotulo": "Transmisión real",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "real",
+       "azimut": 12
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 1429.6,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 95.5,
+       "L_media_objeto": 0.171,
+       "L_p05_objeto": 0.047,
+       "L_p95_objeto": 0.396,
+       "objeto_fundido_pct": 8.9,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.264,
+       "croma_p95_objeto": 0.49,
+       "color_medio_objeto": [
+        0.092,
+        0.176,
+        0.356
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2475.3,
+       "analisis_ms": 68.6,
+       "primer_render_cpu_ms": 739.1,
+       "primer_cuadro_desde_carga_ms": 4909.7,
+       "primer_cuadro_desde_navegacion_ms": 11039.5,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 67296,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Sustituto barato",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "barata",
+       "azimut": 12
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 95.5,
+       "L_media_objeto": 0.164,
+       "L_p05_objeto": 0.047,
+       "L_p95_objeto": 0.38,
+       "objeto_fundido_pct": 8.9,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.26,
+       "croma_p95_objeto": 0.412,
+       "color_medio_objeto": [
+        0.085,
+        0.169,
+        0.345
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 5211.1,
+       "analisis_ms": 27,
+       "primer_render_cpu_ms": 59.8,
+       "primer_cuadro_desde_carga_ms": 5391.9,
+       "primer_cuadro_desde_navegacion_ms": 13854.6,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Transmisión real · tentáculo",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "real",
+       "azimut": 12,
+       "distancia": 0.4,
+       "objetivo_y": -0.22
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 1510.7,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 79.4,
+       "L_media_objeto": 0.186,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.424,
+       "objeto_fundido_pct": 7.1,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.287,
+       "croma_p95_objeto": 0.576,
+       "color_medio_objeto": [
+        0.097,
+        0.192,
+        0.384
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 4012.2,
+       "analisis_ms": 38.3,
+       "primer_render_cpu_ms": 338.5,
+       "primer_cuadro_desde_carga_ms": 6189.5,
+       "primer_cuadro_desde_navegacion_ms": 13211.8,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 67296,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Sustituto barato · tentáculo",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "barata",
+       "azimut": 12,
+       "distancia": 0.4,
+       "objetivo_y": -0.22
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 599,
+       "alto": 344,
+       "encuadre_vacio_pct": 79.4,
+       "L_media_objeto": 0.172,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.416,
+       "objeto_fundido_pct": 7.1,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.274,
+       "croma_p95_objeto": 0.443,
+       "color_medio_objeto": [
+        0.087,
+        0.178,
+        0.362
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 5543,
+       "analisis_ms": 26.9,
+       "primer_render_cpu_ms": 71,
+       "primer_cuadro_desde_carga_ms": 5926,
+       "primer_cuadro_desde_navegacion_ms": 13588.7,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 599,
+       "alto_px": 344,
+       "ancho_css": 599,
+       "alto_css": 344,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-transmision.png",
+    "bytes": 136482,
+    "ancho": 1200,
+    "alto": 720
+   }
+  },
+  {
+   "id": "niveles",
+   "url": "/lamina.html?id=niveles",
+   "carga_del_sistema": [
+    45.57,
+    40.1,
+    26.6
+   ],
+   "termino": true,
+   "duracion_ms": 9854,
+   "medidas": {
+    "lamina": "niveles",
+    "titulo": "N por nivel de calidad · arriba, tamaño héroe; abajo, pequeño",
+    "celdas": [
+     {
+      "rotulo": "Calidad alto",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.2,
+       "L_media_objeto": 0.157,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.365,
+       "objeto_fundido_pct": 7.7,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.259,
+       "croma_p95_objeto": 0.396,
+       "color_medio_objeto": [
+        0.079,
+        0.163,
+        0.338
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 1919.3,
+       "analisis_ms": 19.6,
+       "primer_render_cpu_ms": 107.7,
+       "primer_cuadro_desde_carga_ms": 2165.7,
+       "primer_cuadro_desde_navegacion_ms": 7528.1,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Calidad medio",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "medio",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_movil.glb",
+      "calidad": "medio",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 25
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.2,
+       "L_media_objeto": 0.164,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.376,
+       "objeto_fundido_pct": 6.8,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.254,
+       "croma_p95_objeto": 0.4,
+       "color_medio_objeto": [
+        0.087,
+        0.17,
+        0.341
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_movil.glb",
+       "bytes": 187248,
+       "descarga_ms": 2155.2,
+       "analisis_ms": 20.2,
+       "primer_render_cpu_ms": 168,
+       "primer_cuadro_desde_carga_ms": 2418.6,
+       "primer_cuadro_desde_navegacion_ms": 7145,
+       "transferido_bytes": 187548,
+       "triangulos": 6864,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 6864,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Calidad bajo",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "bajo",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_lejano.glb",
+      "calidad": "bajo",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": false,
+       "materiales": [
+        "n-cuerpo-sin-capa",
+        "n-tentaculo-sin-capa",
+        "n-alas-sin-capa"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 13
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.5,
+       "L_media_objeto": 0.155,
+       "L_p05_objeto": 0.043,
+       "L_p95_objeto": 0.38,
+       "objeto_fundido_pct": 9.6,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.283,
+       "croma_p95_objeto": 0.427,
+       "color_medio_objeto": [
+        0.07,
+        0.16,
+        0.353
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_lejano.glb",
+       "bytes": 48744,
+       "descarga_ms": 2304.4,
+       "analisis_ms": 47.4,
+       "primer_render_cpu_ms": 174.3,
+       "primer_cuadro_desde_carga_ms": 2566,
+       "primer_cuadro_desde_navegacion_ms": 6427.3,
+       "transferido_bytes": 49044,
+       "triangulos": 1680,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 1680,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": false
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Calidad alto · pequeño",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 99.4,
+       "L_media_objeto": 0.153,
+       "L_p05_objeto": 0.063,
+       "L_p95_objeto": 0.278,
+       "objeto_fundido_pct": 3.2,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.24,
+       "croma_p95_objeto": 0.38,
+       "color_medio_objeto": [
+        0.079,
+        0.158,
+        0.319
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 2188.1,
+       "analisis_ms": 32,
+       "primer_render_cpu_ms": 112.1,
+       "primer_cuadro_desde_carga_ms": 2579.1,
+       "primer_cuadro_desde_navegacion_ms": 6819.9,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Calidad medio · pequeño",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "medio",
+       "azimut": 25,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_movil.glb",
+      "calidad": "medio",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 25
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 99.4,
+       "L_media_objeto": 0.157,
+       "L_p05_objeto": 0.063,
+       "L_p95_objeto": 0.298,
+       "objeto_fundido_pct": 2.6,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.237,
+       "croma_p95_objeto": 0.384,
+       "color_medio_objeto": [
+        0.083,
+        0.162,
+        0.32
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_movil.glb",
+       "bytes": 187248,
+       "descarga_ms": 1840.5,
+       "analisis_ms": 10,
+       "primer_render_cpu_ms": 184.2,
+       "primer_cuadro_desde_carga_ms": 2098,
+       "primer_cuadro_desde_navegacion_ms": 8178.4,
+       "transferido_bytes": 187548,
+       "triangulos": 6864,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 6864,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Calidad bajo · pequeño",
+      "parametros": {
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "bajo",
+       "azimut": 25,
+       "distancia": 3.2
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2_lejano.glb",
+      "calidad": "bajo",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": false,
+       "materiales": [
+        "n-cuerpo-sin-capa",
+        "n-tentaculo-sin-capa",
+        "n-alas-sin-capa"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 13
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 99.5,
+       "L_media_objeto": 0.132,
+       "L_p05_objeto": 0.055,
+       "L_p95_objeto": 0.271,
+       "objeto_fundido_pct": 5.2,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.3,
+       "croma_p95_objeto": 0.443,
+       "color_medio_objeto": [
+        0.04,
+        0.138,
+        0.339
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2_lejano.glb",
+       "bytes": 48744,
+       "descarga_ms": 1897.3,
+       "analisis_ms": 14.4,
+       "primer_render_cpu_ms": 184.4,
+       "primer_cuadro_desde_carga_ms": 2246.7,
+       "primer_cuadro_desde_navegacion_ms": 7900.9,
+       "transferido_bytes": 49044,
+       "triangulos": 1680,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 1680,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": false
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-niveles.png",
+    "bytes": 78559,
+    "ancho": 1200,
+    "alto": 640
+   }
+  },
+  {
+   "id": "apariencias",
+   "url": "/lamina.html?id=apariencias",
+   "carga_del_sistema": [
+    44.87,
+    40.52,
+    27.18
+   ],
+   "termino": true,
+   "duracion_ms": 28799,
+   "medidas": {
+    "lamina": "apariencias",
+    "titulo": "N refinada (base) · laca (alternativa segura) · núcleo bajo cristal (secundaria, transmisión real)",
+    "celdas": [
+     {
+      "rotulo": "N refinada",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.2,
+       "L_media_objeto": 0.157,
+       "L_p05_objeto": 0.051,
+       "L_p95_objeto": 0.365,
+       "objeto_fundido_pct": 7.7,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.259,
+       "croma_p95_objeto": 0.396,
+       "color_medio_objeto": [
+        0.079,
+        0.163,
+        0.338
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 12440.5,
+       "analisis_ms": 57.3,
+       "primer_render_cpu_ms": 100.3,
+       "primer_cuadro_desde_carga_ms": 12742.7,
+       "primer_cuadro_desde_navegacion_ms": 25533.9,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Laca",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "laca",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "laca",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "laca-cuerpo",
+        "laca-tentaculo",
+        "laca-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": null
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.2,
+       "L_media_objeto": 0.162,
+       "L_p05_objeto": 0.063,
+       "L_p95_objeto": 0.365,
+       "objeto_fundido_pct": 2.3,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.291,
+       "croma_p95_objeto": 0.38,
+       "color_medio_objeto": [
+        0.071,
+        0.168,
+        0.363
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 4356.2,
+       "analisis_ms": 17.1,
+       "primer_render_cpu_ms": 29.5,
+       "primer_cuadro_desde_carga_ms": 4417.1,
+       "primer_cuadro_desde_navegacion_ms": 14238.6,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 1
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Núcleo bajo cristal",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "nucleo",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "real",
+       "azimut": 25
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "nucleo",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "nucleo-cuerpo-real",
+        "nucleo-nucleo-cuerpo-sin-capa",
+        "nucleo-tentaculo-real",
+        "nucleo-nucleo-tentaculo-sin-capa",
+        "nucleo-alas"
+       ],
+       "nucleos_generados": 2,
+       "nucleo_ms": 5191.9,
+       "vertices_de_union": null
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 94.2,
+       "L_media_objeto": 0.199,
+       "L_p05_objeto": 0.098,
+       "L_p95_objeto": 0.384,
+       "objeto_fundido_pct": 0.3,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.386,
+       "croma_p95_objeto": 0.565,
+       "color_medio_objeto": [
+        0.073,
+        0.211,
+        0.459
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 8008.6,
+       "analisis_ms": 25.5,
+       "primer_render_cpu_ms": 270.5,
+       "primer_cuadro_desde_carga_ms": 13523.6,
+       "primer_cuadro_desde_navegacion_ms": 25008.9,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 10,
+       "triangulos": 81600,
+       "geometrias": 6,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "N refinada · posterior",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "n",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 250
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "n",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo",
+        "n-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": 49
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 95.8,
+       "L_media_objeto": 0.237,
+       "L_p05_objeto": 0.067,
+       "L_p95_objeto": 0.506,
+       "objeto_fundido_pct": 2.2,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.234,
+       "croma_p95_objeto": 0.412,
+       "color_medio_objeto": [
+        0.164,
+        0.242,
+        0.398
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 12037.7,
+       "analisis_ms": 58,
+       "primer_render_cpu_ms": 170.3,
+       "primer_cuadro_desde_carga_ms": 12884.2,
+       "primer_cuadro_desde_navegacion_ms": 26531.2,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Laca · posterior",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "laca",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "azimut": 250
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "laca",
+       "transmision": "barata",
+       "capa": true,
+       "materiales": [
+        "laca-cuerpo",
+        "laca-tentaculo",
+        "laca-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": null
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 95.8,
+       "L_media_objeto": 0.237,
+       "L_p05_objeto": 0.075,
+       "L_p95_objeto": 0.506,
+       "objeto_fundido_pct": 1.2,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.274,
+       "croma_p95_objeto": 0.404,
+       "color_medio_objeto": [
+        0.153,
+        0.243,
+        0.427
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 5072.7,
+       "analisis_ms": 87.4,
+       "primer_render_cpu_ms": 183.1,
+       "primer_cuadro_desde_carga_ms": 5428,
+       "primer_cuadro_desde_navegacion_ms": 14030.2,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 4,
+       "triangulos": 29696,
+       "geometrias": 4,
+       "texturas": 2,
+       "programas": 1
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     },
+     {
+      "rotulo": "Núcleo bajo cristal · posterior",
+      "parametros": {
+       "modelo": "colibri_v2r2_heroe",
+       "material": "nucleo",
+       "entorno": "experiencia",
+       "calidad": "alto",
+       "transmision": "real",
+       "azimut": 250
+      },
+      "modo": "3d",
+      "webgl": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+      "modelo": "colibri_v2r2_heroe.glb",
+      "calidad": "alto",
+      "apariencia": {
+       "clave": "nucleo",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "nucleo-cuerpo-real",
+        "nucleo-nucleo-cuerpo-sin-capa",
+        "nucleo-tentaculo-real",
+        "nucleo-nucleo-tentaculo-sin-capa",
+        "nucleo-alas"
+       ],
+       "nucleos_generados": 2,
+       "nucleo_ms": 3758.6,
+       "vertices_de_union": null
+      },
+      "imagen": {
+       "ancho": 399,
+       "alto": 304,
+       "encuadre_vacio_pct": 95.8,
+       "L_media_objeto": 0.263,
+       "L_p05_objeto": 0.106,
+       "L_p95_objeto": 0.514,
+       "objeto_fundido_pct": 0,
+       "objeto_quemado_pct": 0,
+       "croma_media_objeto": 0.334,
+       "croma_p95_objeto": 0.545,
+       "color_medio_objeto": [
+        0.157,
+        0.272,
+        0.491
+       ],
+       "luma_del_fondo": 0.027,
+       "definiciones": "Luma Rec.709 sobre valores de pantalla 0..1; objeto = silueta dibujada aparte; fundido = |L − L del fondo| < 0,03; quemado = L > 0,92; croma = máx(R,G,B) − mín(R,G,B) sobre valores de pantalla (no es la croma de los guiones de Blender)."
+      },
+      "carga": {
+       "archivo": "colibri_v2r2_heroe.glb",
+       "bytes": 732328,
+       "descarga_ms": 3764.5,
+       "analisis_ms": 24.5,
+       "primer_render_cpu_ms": 945.2,
+       "primer_cuadro_desde_carga_ms": 8846.2,
+       "primer_cuadro_desde_navegacion_ms": 19386.4,
+       "transferido_bytes": 732628,
+       "triangulos": 29696,
+       "mallas": 4,
+       "extensiones_gltf": [],
+       "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 10,
+       "triangulos": 81600,
+       "geometrias": 6,
+       "texturas": 3,
+       "programas": 5
+      },
+      "lienzo": {
+       "ancho_px": 399,
+       "alto_px": 304,
+       "ancho_css": 399,
+       "alto_css": 304,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1,
+       "antialias": true
+      },
+      "errores": []
+     }
+    ]
+   },
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "captura": {
+    "fichero": "capturas/lamina-apariencias.png",
+    "bytes": 113210,
+    "ancho": 1200,
+    "alto": 640
+   }
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    36.83,
+    37.53,
+    24.71
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    44.87,
+    40.52,
+    27.18
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}

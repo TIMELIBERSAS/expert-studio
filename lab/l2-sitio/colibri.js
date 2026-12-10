@@ -72,11 +72,12 @@ export async function crearColibri({ manifiesto, nivel, material = null }) {
     triangulos += (g.index ? g.index.count : g.attributes.position.count) / 3;
   });
 
-  // Material enchufable (ES-0026): si el manifiesto nombra un módulo con vestir(), viste encima de
-  // lo anterior. Si falla, se queda el material del manifiesto. Sin probar: ver TRASPASO.md.
+  // Material enchufable (ES-0026): con «enchufe_es_0026.usar» en el manifiesto o ?material=es-0026,
+  // el módulo nombrado ahí viste el modelo con vestir(), encima de lo anterior. Si falla, se queda
+  // el material del manifiesto.
   let traje = null;
-  const enchufe = material === 'es-0026' ? M.material.enchufe_es_0026
-    : M.material.modulo ? { ...M.material.enchufe_es_0026, modulo: M.material.modulo } : null;
+  const E26 = M.material.enchufe_es_0026;
+  const enchufe = material === 'es-0026' || E26?.usar === true ? E26 : null;
   if (enchufe?.modulo) {
     try {
       const { vestir } = await import(new URL(enchufe.modulo, import.meta.url).href);

@@ -31,6 +31,17 @@
       <figcaption id="estatico-motivo"></figcaption>
     </figure>
     <p id="estado" class="estado" role="status" aria-live="polite">Preparando el visor…</p>
+    <section id="resultado" class="resultado" aria-labelledby="resultado-titulo" hidden>
+      <h2 id="resultado-titulo">Resultado de la prueba</h2>
+      <dl id="resultado-lista" class="resultado-lista"></dl>
+      <table id="resultado-barrido" hidden></table>
+      <div class="botones">
+        <button type="button" id="b-copiar-resultado">Copiar resultado</button>
+        <button type="button" id="b-barrido">Medir niveles</button>
+        <button type="button" id="b-cerrar-resultado">Cerrar</button>
+      </div>
+      <p id="resultado-estado" class="nota" role="status" aria-live="polite"></p>
+    </section>
     <p id="ayuda-lienzo" class="oculto-visual">Con el foco en el visor: flechas para orbitar, más y menos para acercar o alejar, Inicio para volver a la vista inicial. Las mismas acciones están en los botones del apartado Vista.</p>
   </section>
 
@@ -48,7 +59,10 @@
       <select id="c-material">
         <option value="auto">Automático (el del GLB si trae apariencia)</option>
         <option value="glb">El que trae el GLB</option>
-        <option value="laca">Reconstruido · laca azul tinta</option>
+        <option value="n">Por piezas · N refinada (base provisional)</option>
+        <option value="laca">Por piezas · laca (alternativa segura)</option>
+        <option value="nucleo">Por piezas · núcleo bajo cristal (secundaria)</option>
+        <option value="laca-v1">Reconstruido · laca azul tinta (1.ª ronda)</option>
         <option value="cristal">Reconstruido · cristal azul profundo</option>
         <option value="hibrido">Reconstruido · híbrido (laca con profundidad)</option>
       </select>
@@ -64,6 +78,7 @@
       <select id="c-entorno">
         <option value="estudio">Estudio propio (paneles del esquema de Blender)</option>
         <option value="sala">Sala (RoomEnvironment)</option>
+        <option value="experiencia">Experiencia (espacio oscuro, luz selectiva)</option>
       </select>
       <label for="c-tono">Mapeo de tonos</label>
       <select id="c-tono">

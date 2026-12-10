@@ -11,8 +11,19 @@ const uno = (clave, validos, defecto) => (validos.includes(q.get(clave)) ? q.get
 export const config = {
   modelo: q.get('modelo') ? q.get('modelo').replace(/\.glb$/i, '') : null,
   calidad: uno('calidad', ['alto', 'medio', 'bajo'], null),
-  material: uno('material', ['auto', 'glb', 'laca', 'cristal', 'hibrido'], 'auto'),
-  entorno: uno('entorno', ['estudio', 'sala'], 'estudio'),
+  // n, laca y nucleo son los trajes por piezas de ES-0026; laca-v1, cristal e hibrido, las recetas de un solo material de ES-0021.
+  material: uno('material', ['auto', 'glb', 'n', 'laca', 'nucleo', 'laca-v1', 'cristal', 'hibrido'], 'auto'),
+  transmision: uno('transmision', ['real', 'barata'], null),
+  capa: q.has('capa') ? q.get('capa') !== '0' : null,
+  entorno: uno('entorno', ['estudio', 'sala', 'experiencia'], 'estudio'),
+  giro_luz: num('giro_luz', 0),
+  azimut: q.has('azimut') ? num('azimut', 0) : null,
+  elevacion: num('elevacion', 4),
+  distancia: Math.max(0.2, num('distancia', 1)),
+  objetivo_y: num('objetivo_y', 0),
+  barrido: q.get('barrido') === '1',
+  enviar: q.get('enviar') === '1',
+  tarjeta: q.get('tarjeta') !== '0' && q.get('panel') !== '0',
   tono: uno('tono', ['ninguno', 'aces', 'agx', 'neutral'], 'agx'),
   exposicion: num('exposicion', 1),
   luz: num('luz', 1),
@@ -73,7 +84,11 @@ function sondearWebGL() {
 export function mostrarEstatico(motivo) {
   document.getElementById('lienzo-marco').hidden = true;
   const figura = document.getElementById('estatico');
-  document.getElementById('estatico-img').src = 'estatico/colibri.png';
+  // Con la N o la luz de la experiencia, la imagen fija es la de la N en esa luz.
+  const deLaN = config.material === 'n' || config.entorno === 'experiencia';
+  const imagen = document.getElementById('estatico-img');
+  if (deLaN) imagen.alt = 'Colibrí suspendido en un espacio casi negro, visto de tres cuartos. Es de laca azul profundo con una luz interior tenue; una luz fría recorre el lomo y el canto de las alas, y el vientre se prolonga en un único tentáculo curvo, algo más luminoso por dentro.';
+  imagen.src = deLaN ? 'estatico/colibri-n.png' : 'estatico/colibri.png';
   document.getElementById('estatico-motivo').textContent = motivo;
   figura.hidden = false;
   estado.textContent = '';

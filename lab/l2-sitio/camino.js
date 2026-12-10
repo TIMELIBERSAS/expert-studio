@@ -51,7 +51,6 @@ export const COMPOSICION = {
     },
     primer_mundo_desde: 0.16,
     giro_parada: 58,
-    // Final: el colibrí vuelve hacia el visitante y se vuelve; los tres mundos quedan a su espalda.
     // Final: el colibrí vuelve hacia el visitante y gira sobre sí mismo hasta ofrecer tres cuartos de
     // frente («giro»: ángulo entre su pico y la cámara); los tres mundos quedan a su espalda.
     final: { pos: [150, 16, 135], dir: [-0.3, 0.15, 1], foco: [150, 16, 10], giro: 40 },

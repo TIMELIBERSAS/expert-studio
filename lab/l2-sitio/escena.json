@@ -1,5 +1,5 @@
 {
- "nota": "Manifiesto único de lo que se enchufa en la película (ES-0027, ampliado en ES-0035): modelo, material, luz, mundos y relaciones. Cambiar una pieza es cambiar una línea de aquí; la composición (dónde va cada cosa y qué ve la cámara) vive en camino.js. Colores en RGB lineal, como en el JSON de un GLB.",
+ "nota": "Manifiesto único de lo que se enchufa en la película (ES-0027, ampliado en ES-0035): modelo, material, luz, mundos y relaciones. Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz de ES-0026, «luz.usar»; para su material, «colibri.material.enchufe_es_0026.usar» (los valores de «colibri.material» siguen siendo la base y la reserva). La composición (dónde va cada cosa y qué ve la cámara) vive en camino.js. Colores en RGB lineal, como en el JSON de un GLB.",
  "colibri": {
   "base": "../l1-colibri/visor/modelos/",
   "archivos": {
@@ -30,9 +30,9 @@
   "material": {
    "nombre": "N reconstruido sobre el rig (provisional)",
    "procedencia": "Valores copiados de colibri_v2_heroe_navegador.glb según lab/l1-colibri/renders/lookdev-v2/portabilidad-v2.json (laca-honda, ala-falsa, nucleo-vivo). El GLB con rig no trae la malla del núcleo: el tentáculo se aproxima con el color y la emisión del núcleo bajo una capa transparente, sin transmisión. Es juicio propio, no el material N completo.",
-   "modulo": null,
    "enchufe_es_0026": {
-    "nota": "Para vestir el colibrí con la N refinada de ES-0026 cuando su rama esté fusionada: copiar «modulo» de aquí a «colibri.material.modulo» (o abrir la página con ?material=es-0026). El módulo debe exportar vestir(raiz, apariencia, opciones) → { liberar() }. Sin probar en esta rama: el archivo todavía no existe aquí.",
+    "nota": "Viste el colibrí con la N refinada de ES-0026: poner «usar» en true (o abrir la página con ?material=es-0026). colibri.js importa «modulo» y llama a vestir(raiz, apariencia, opciones del nivel) → { liberar() }. Apagado por defecto: cambiar el aspecto del colibrí lo decide el fundador.",
+    "usar": false,
     "modulo": "../l1-colibri/visor/materiales.js",
     "apariencia": "n",
     "opciones": {
@@ -90,7 +90,7 @@
     "sigue_a_la_camara": true
    },
    "es-0026": {
-    "nota": "Luz de la experiencia de ES-0026 a través de un adaptador del sitio. Enchufar = poner «usar»: \"es-0026\" cuando lab/l1-colibri/visor/luz-experiencia.js esté en esta rama. «sigue»: \"mundo\" (fija, como la diseñó su autor), \"camara\" (gira con la cámara) o \"colibri\" (gira con el rumbo del colibrí). Sin probar en esta rama: el archivo todavía no existe aquí.",
+    "nota": "Luz de la experiencia de ES-0026 a través de un adaptador del sitio. Enchufar = poner «usar»: \"es-0026\" (o abrir la página con ?luz=es-0026). «sigue»: \"mundo\" (fija, como la diseñó su autor), \"camara\" (gira con la cámara) o \"colibri\" (gira con el rumbo del colibrí).",
     "modulo": "./luz-es0026.js",
     "origen": "../l1-colibri/visor/luz-experiencia.js",
     "intensidad_entorno": 1,

@@ -1,0 +1,438 @@
+{
+ "encargo": "ES-0021 y ES-0026",
+ "fecha": "2026-12-10T11:52:54.714Z",
+ "que_es": "Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.",
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "pruebas": [
+  {
+   "nombre": "estatico-pedido",
+   "ok": true,
+   "detalle": {
+    "modo": "estatico",
+    "motivo": "pedido",
+    "figura_visible": true,
+    "imagen_cargada": true,
+    "ancho_natural": 1280,
+    "texto_alternativo": 220,
+    "lienzos": 0,
+    "three_importado": false,
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "movimiento-reducido",
+   "ok": true,
+   "detalle": {
+    "giro_en_prueba": false,
+    "estado": {
+     "azimut": 0.34906585039886584,
+     "polar": 1.5108681716736887,
+     "distancia": 2.5633865499792226,
+     "giro_modelo": 0,
+     "memoria_gpu": {
+      "geometrias": 4,
+      "texturas": 2
+     },
+     "giro_automatico": false,
+     "movimiento_reducido": true,
+     "calidad": "bajo",
+     "modelo": "colibri_B_lejano.glb",
+     "material": "laca-v1",
+     "foco": ""
+    },
+    "casilla_desactivada": true,
+    "nota": "Tu sistema pide menos movimiento: no hay giro automático, solo la pose fija.",
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "teclado",
+   "ok": true,
+   "detalle": {
+    "tabuladores_hasta_el_lienzo": 1,
+    "foco": {
+     "enfocado": true,
+     "foco_visible": true,
+     "contorno": "solid 2px rgb(156, 192, 255)",
+     "etiqueta": "Visor 3D del colibrí",
+     "descripcion": 181
+    },
+    "azimut": [
+     0.34906585039886584,
+     0.24434609527920603,
+     0.34906585039886584
+    ],
+    "polar": [
+     1.5108681716736887,
+     1.406148416554029
+    ],
+    "distancia": [
+     2.563386549979222,
+     2.2290317825906287,
+     2.5633865499792226
+    ],
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "glb-sin-recursos-externos",
+   "ok": true,
+   "detalle": {
+    "casos": [
+     {
+      "caso": "autocontenido",
+      "debe_aceptarse": true,
+      "aceptado": true,
+      "triangulos": 1,
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-data",
+      "debe_aceptarse": true,
+      "aceptado": true,
+      "triangulos": 1,
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-http-externa",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: imagen 0 apunta a un recurso externo (http://recurso-externo.invalid/textura.png)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "bufer-https-externo",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: búfer 1 apunta a un recurso externo (https://recurso-externo.invalid/datos.bin)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "bufer-relativo",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: búfer 1 apunta a un recurso externo (../medir.mjs)",
+      "urls_bloqueadas": []
+     },
+     {
+      "caso": "imagen-relativa",
+      "debe_aceptarse": false,
+      "aceptado": false,
+      "motivo": "GLB rechazado: imagen 0 apunta a un recurso externo (otra-carpeta/textura.png)",
+      "urls_bloqueadas": []
+     }
+    ],
+    "peticiones_fuera_de_127_0_0_1": [],
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "cambio-de-modelo-libera-recursos",
+   "ok": true,
+   "detalle": {
+    "cuentas": [
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_B_heroe_normal.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_rig_heroe.glb",
+      "cargado": true,
+      "geometrias": 5,
+      "texturas": 3
+     },
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_B_heroe_normal.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     },
+     {
+      "archivo": "colibri_rig_heroe.glb",
+      "cargado": true,
+      "geometrias": 5,
+      "texturas": 3
+     },
+     {
+      "archivo": "colibri_B_lejano.glb",
+      "cargado": true,
+      "geometrias": 4,
+      "texturas": 2
+     }
+    ],
+    "nota": "renderer.info.memory: geometrías y texturas vivas en la GPU según Three.js; no es memoria en bytes.",
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "trajes-liberan-recursos",
+   "ok": true,
+   "detalle": {
+    "vueltas": [
+     {
+      "material": "n",
+      "geometrias": 5,
+      "texturas": 3,
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 847.1,
+       "vertices_de_union": 49
+      },
+      "programas": 5
+     },
+     {
+      "material": "laca",
+      "geometrias": 4,
+      "texturas": 3,
+      "apariencia": {
+       "clave": "laca",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "laca-cuerpo",
+        "laca-tentaculo",
+        "laca-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": null
+      },
+      "programas": 1
+     },
+     {
+      "material": "n",
+      "geometrias": 5,
+      "texturas": 3,
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 1194.7,
+       "vertices_de_union": 49
+      },
+      "programas": 5
+     },
+     {
+      "material": "laca",
+      "geometrias": 4,
+      "texturas": 3,
+      "apariencia": {
+       "clave": "laca",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "laca-cuerpo",
+        "laca-tentaculo",
+        "laca-alas"
+       ],
+       "nucleos_generados": 0,
+       "nucleo_ms": 0,
+       "vertices_de_union": null
+      },
+      "programas": 1
+     },
+     {
+      "material": "n",
+      "geometrias": 5,
+      "texturas": 3,
+      "apariencia": {
+       "clave": "n",
+       "transmision": "real",
+       "capa": true,
+       "materiales": [
+        "n-cuerpo",
+        "n-tentaculo-real",
+        "n-nucleo-tentaculo-sin-capa",
+        "n-alas"
+       ],
+       "nucleos_generados": 1,
+       "nucleo_ms": 991.9,
+       "vertices_de_union": 49
+      },
+      "programas": 5
+     }
+    ],
+    "nota": "Con transmisión real la N añade una geometría (el núcleo generado) que desaparece al cambiar de traje.",
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "estatico-de-la-n",
+   "ok": true,
+   "detalle": {
+    "modo": "estatico",
+    "motivo": "pedido",
+    "figura_visible": true,
+    "imagen_cargada": true,
+    "ancho_natural": 1280,
+    "texto_alternativo": 257,
+    "lienzos": 0,
+    "three_importado": false,
+    "src": "estatico/colibri-n.png",
+    "consola": {
+     "errores": [],
+     "avisos": []
+    }
+   }
+  },
+  {
+   "nombre": "primera-pintura-antes-del-3d",
+   "ok": true,
+   "detalle": {
+    "first_contentful_paint_ms": 316,
+    "importacion_3d_inicio_ms": 325.1,
+    "nota": "La importación de Three.js empieza después de la primera pintura con contenido."
+   }
+  },
+  {
+   "nombre": "sin-webgl",
+   "ok": true,
+   "detalle": {
+    "modo": "estatico",
+    "motivo": "sin-webgl",
+    "figura_visible": true,
+    "imagen_cargada": true,
+    "ancho_natural": 1280,
+    "texto_alternativo": 220,
+    "lienzos": 0,
+    "three_importado": false,
+    "consola": {
+     "errores": [],
+     "avisos": []
+    },
+    "como": "Chromium con --disable-3d-apis"
+   }
+  },
+  {
+   "nombre": "servidor-sin-enlaces-hacia-fuera",
+   "ok": true,
+   "detalle": {
+    "codigos_http": {
+     "enlace_hacia_fuera": 403,
+     "archivo_normal": 200,
+     "puntos_codificados": 404,
+     "inexistente": 404
+    },
+    "destino_del_enlace": "../renders/malla-apariencia/heroes-medidas-16x9.json"
+   }
+  },
+  {
+   "nombre": "servidor-de-medicion-real",
+   "ok": true,
+   "detalle": {
+    "codigos_http": {
+     "mismo_origen": 200,
+     "archivo_escrito": true,
+     "otro_origen": 403,
+     "sin_origen": 403,
+     "texto_plano": 415,
+     "json_ajeno": 400,
+     "servidor_normal": 405
+    },
+    "nota": "El archivo de prueba se borra al terminar."
+   }
+  },
+  {
+   "nombre": "chromium-se-limpia-si-falla",
+   "ok": true,
+   "detalle": {
+    "fallo": "fallo simulado tras conectar",
+    "pid": 1298028,
+    "proceso_terminado": true,
+    "perfil_borrado": true,
+    "proceso_sigue_vivo": false
+   }
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    29.47,
+    35.48,
+    27.46
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    30.16,
+    35.01,
+    27.65
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}

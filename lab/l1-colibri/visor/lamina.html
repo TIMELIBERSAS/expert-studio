@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio 1 · lámina comparativa del colibrí</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #05070b; color: #e2e8f2; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; display: flex; flex-direction: column; }
+  h1 { margin: 0; padding: 6px 10px; font-size: 13px; font-weight: 600; color: #a7b2c5; }
+  #rejilla { flex: 1; min-height: 0; display: grid; gap: 2px; background: #1b2028; }
+  figure { margin: 0; position: relative; min-width: 0; min-height: 0; background: #05070b; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  figcaption { position: absolute; left: 8px; bottom: 6px; padding: 2px 6px; border-radius: 3px; background: rgb(5 7 11 / 0.7); color: #e2e8f2; font-size: 12px; pointer-events: none; }
+  body.gris #rejilla { filter: grayscale(1); }
+  #error { padding: 16px; }
+</style>
+</head>
+<body>
+<h1 id="titulo">Lámina</h1>
+<main id="rejilla"></main>
+<script type="module">
+import { LAMINAS } from './laminas.js';
+
+window.__listo = false;
+window.__medidas = null;
+const q = new URLSearchParams(location.search);
+const id = q.get('id');
+const lamina = LAMINAS[id];
+const rejilla = document.getElementById('rejilla');
+
+if (!lamina) {
+  rejilla.innerHTML = '';
+  const p = document.createElement('p');
+  p.id = 'error';
+  p.textContent = `Lámina desconocida. Disponibles: ${Object.keys(LAMINAS).join(', ')}. Ejemplo: lamina.html?id=angulos (añade &gris=1 para verla en escala de grises).`;
+  rejilla.append(p);
+  window.__listo = true;
+} else {
+  if (q.get('gris') === '1') document.body.classList.add('gris');
+  document.getElementById('titulo').textContent = `${lamina.titulo}${q.get('gris') === '1' ? ' · escala de grises' : ''}`;
+  rejilla.style.gridTemplateColumns = `repeat(${lamina.columnas}, minmax(0, 1fr))`;
+  const marcos = lamina.celdas.map((celda) => {
+    const { rotulo, ...parametros } = celda;
+    const figura = document.createElement('figure');
+    const marco = document.createElement('iframe');
+    marco.title = rotulo;
+    marco.src = `index.html?${new URLSearchParams({ ...parametros, panel: 0, imagen: 1 })}`;
+    const pie = document.createElement('figcaption');
+    pie.textContent = rotulo;
+    figura.append(marco, pie);
+    rejilla.append(figura);
+    return { rotulo, parametros, marco };
+  });
+  const vigia = setInterval(() => {
+    const listos = marcos.every(({ marco }) => { try { return marco.contentWindow.__listo === true; } catch { return false; } });
+    if (!listos) return;
+    clearInterval(vigia);
+    window.__medidas = {
+      lamina: id,
+      titulo: lamina.titulo,
+      celdas: marcos.map(({ rotulo, parametros, marco }) => {
+        const m = marco.contentWindow.__medidas ?? {};
+        return {
+          rotulo, parametros, modo: m.modo, webgl: m.webgl?.renderizador, modelo: m.configuracion?.modelo, calidad: m.calidad?.nivel,
+          apariencia: m.configuracion?.apariencia ?? null, imagen: m.imagen ?? null, carga: m.carga ?? null,
+          renderer_info: m.renderer_info ?? null, lienzo: m.lienzo ?? null, errores: m.errores ?? [],
+        };
+      }),
+    };
+    window.__listo = true;
+  }, 200);
+}
+</script>
+</body>
+</html>
