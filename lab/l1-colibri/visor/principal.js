@@ -21,6 +21,9 @@ export const config = {
   auto: q.get('auto') === '1',
   imagen: q.get('imagen') === '1',
   estatico: q.get('estatico') === '1',
+  pelicula: q.get('pelicula') === '1',
+  clip: q.get('clip'),
+  avance: Math.min(1, Math.max(0, num('avance', 0))),
   panel: q.get('panel') !== '0',
 };
 

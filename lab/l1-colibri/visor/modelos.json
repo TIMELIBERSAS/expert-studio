@@ -547,6 +547,54 @@
    "generador": "Khronos glTF Blender I/O v5.1.20"
   },
   {
+   "archivo": "colibri_rig_heroe.glb",
+   "familia": "rig",
+   "nivel": "heroe",
+   "variante": "",
+   "draco": false,
+   "bytes": 569044,
+   "triangulos": 15800,
+   "triangulos_unicos": 15800,
+   "mallas": 5,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_rig_movil.glb",
+   "familia": "rig",
+   "nivel": "movil",
+   "variante": "",
+   "draco": false,
+   "bytes": 250836,
+   "triangulos": 5896,
+   "triangulos_unicos": 5896,
+   "mallas": 5,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "estados.glb",
+   "familia": null,
+   "nivel": null,
+   "variante": "estados",
+   "draco": false,
+   "bytes": 867184,
+   "triangulos": 16162,
+   "triangulos_unicos": 16162,
+   "mallas": 12,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
    "archivo": "prueba-extensiones.glb",
    "familia": null,
    "nivel": null,

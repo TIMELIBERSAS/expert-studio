@@ -103,8 +103,67 @@ function liberarObjeto(objeto) {
   });
 }
 
+// ───────────────────────────── Película (animación horneada) ─────────────────────────────
+
+/** Cámara con la que se dibuja: la del GLB en modo película, la del visor en el resto. */
+const camaraActiva = () => E.pelicula?.camara ?? E.camara;
+
+/** Prepara el mezclador con todos los clips del GLB; el tiempo lo fija el avance (0–1), no un reloj. */
+function prepararPelicula(gltf) {
+  E.pelicula = null;
+  $('pelicula-caja').hidden = true;
+  if (E.controles) E.controles.enabled = true;
+  if (!gltf.animations.length) return;
+  const mezclador = new THREE.AnimationMixer(gltf.scene);
+  let huesos = 0;
+  gltf.scene.traverse((o) => { if (o.isSkinnedMesh) huesos = Math.max(huesos, o.skeleton.bones.length); });
+  E.pelicula = {
+    mezclador,
+    acciones: new Map(gltf.animations.map((c) => [c.name, mezclador.clipAction(c)])),
+    duracion: 0,
+    clip: null,
+    clips: gltf.animations.map((c) => ({ nombre: c.name, duracion_s: redondear(c.duration, 3), pistas: c.tracks.length })),
+    huesos,
+    camara: gltf.cameras[0] ?? null,
+    avance: 0,
+    ultimoCpu: 0,
+  };
+  if (E.controles) E.controles.enabled = !E.pelicula.camara;
+  // Con cámara horneada es una película: todos los clips a la vez. Sin ella (esqueleto), un clip cada vez.
+  const sel = $('c-clip');
+  sel.replaceChildren(new Option('Todas a la vez', ''), ...gltf.animations.map((c) => new Option(c.name, c.name)));
+  const pedido = E.pelicula.acciones.has(E.cfg.clip) ? E.cfg.clip : null;
+  elegirClip(pedido ?? (E.pelicula.camara ? '' : gltf.animations[0].name));
+  $('pelicula-caja').hidden = false;
+}
+
+function elegirClip(nombre) {
+  const P = E.pelicula;
+  P.mezclador.stopAllAction();
+  const elegidas = nombre ? [P.acciones.get(nombre)] : [...P.acciones.values()];
+  for (const accion of elegidas) accion.play();
+  P.clip = nombre || null;
+  P.duracion = Math.max(...elegidas.map((a) => a.getClip().duration));
+  $('c-clip').value = nombre;
+  ponerAvance(E.cfg.avance);
+}
+
+function ponerAvance(avance) {
+  const P = E.pelicula;
+  if (!P) return;
+  P.avance = THREE.MathUtils.clamp(avance, 0, 1);
+  const a = performance.now();
+  // Un pelo antes del final: con el bucle por defecto, el tiempo exacto de la duración volvería al principio.
+  P.mezclador.setTime(Math.min(P.avance * P.duracion, P.duracion - 1e-4));
+  P.ultimoCpu = performance.now() - a;
+  $('c-avance').value = P.avance;
+  $('o-avance').textContent = `${fmt(P.avance * 100, 1)} % · ${fmt(P.avance * P.duracion, 2)} s`;
+}
+
 function retirarModelo() {
   if (!E.modelo) return;
+  E.pelicula?.mezclador.stopAllAction();
+  E.pelicula = null;
   for (const [malla, original] of E.modelo.originales) malla.material = original;
   E.raiz.remove(E.modelo.gltf.scene);
   liberarObjeto(E.modelo.gltf.scene);
@@ -137,9 +196,11 @@ async function cargarModelo(entrada) {
 
   aplicarMaterial();
   if (!E.encuadrado) { encuadrar(E.cfg.vista); E.encuadrado = true; }
+  prepararPelicula(gltf);
+  ajustarTamano();
 
   const r0 = performance.now();
-  E.renderer.render(E.escena, E.camara);
+  E.renderer.render(E.escena, camaraActiva());
   const r1 = performance.now();
   await new Promise(requestAnimationFrame);
   const t3 = performance.now();
@@ -233,6 +294,12 @@ function ajustarTamano() {
   E.camara.aspect = ancho / alto;
   if (E.vista === 'heroe') E.camara.fov = fovHeroe(E.camara.aspect);
   E.camara.updateProjectionMatrix();
+  const delGlb = E.pelicula?.camara;
+  if (delGlb?.isPerspectiveCamera) {
+    // La cámara del GLB conserva su campo de visión vertical; solo se adapta la proporción al lienzo.
+    delGlb.aspect = ancho / alto;
+    delGlb.updateProjectionMatrix();
+  }
 }
 
 // Cámara del plano héroe de Blender (malla_comun.camara_heroe, 16:9): lente de 56 mm sobre sensor
@@ -294,6 +361,13 @@ function acercar(factor) {
 
 function moverVista(accion) {
   if (!E.controles) return;
+  if (E.pelicula?.camara) {
+    // Con la cámara del GLB no se orbita: izquierda y derecha recorren la película.
+    if (accion === 'izq') ponerAvance(E.pelicula.avance - 0.01);
+    if (accion === 'der') ponerAvance(E.pelicula.avance + 0.01);
+    if (accion === 'inicio') ponerAvance(0);
+    return;
+  }
   const paso = THREE.MathUtils.degToRad(6);
   switch (accion) {
     case 'izq': E.controles.rotateLeft(paso); break;
@@ -469,13 +543,19 @@ function cuadro(t) {
   const dt = E.tPrevio === null ? null : t - E.tPrevio;
   E.tPrevio = t;
   const P = E.prueba;
-  if (P) {
+  if (P && E.pelicula) {
+    // Prueba en modo película: el avance recorre 0→1 por número de cuadro (salvo movimiento reducido).
+    if (P.giro) {
+      ponerAvance(Math.min(1, P.i / (PRUEBA.calentamiento + PRUEBA.cuadros - 1)));
+      P.mezclador.push(E.pelicula.ultimoCpu);
+    }
+  } else if (P) {
     if (P.giro) E.raiz.rotation.y = P.angulo0 + 2 * Math.PI * (P.i / PRUEBA.cuadros);
-  } else if (E.giro && !E.reducido && dt !== null) {
+  } else if (E.giro && !E.reducido && !E.pelicula && dt !== null) {
     E.raiz.rotation.y += Math.min(dt, 100) * 0.0004;
   }
   const a = performance.now();
-  E.renderer.render(E.escena, E.camara);
+  E.renderer.render(E.escena, camaraActiva());
   E.ultimoCpu = performance.now() - a;
   if (dt === null) return;
   E.vivos.push(dt);
@@ -506,6 +586,15 @@ function pasoPrueba(P, dt, cpu) {
     cuadros_por_segundo: cuadros.media ? redondear(1000 / cuadros.media, 1) : null,
     cuadro_ms: cuadros,
     render_cpu_ms: estadisticas(P.cpu),
+    pelicula: E.pelicula ? {
+      duracion_s: redondear(E.pelicula.duracion, 3),
+      clip: E.pelicula.clip ?? 'todas a la vez',
+      huesos: E.pelicula.huesos,
+      clips: E.pelicula.clips,
+      camara_del_glb: Boolean(E.pelicula.camara),
+      mezclador_cpu_ms: estadisticas(P.dts.length ? P.mezclador.slice(-P.dts.length) : []),
+      nota: 'El avance recorre 0→1 por número de cuadro; mezclador_cpu_ms = duración de AnimationMixer.setTime() por cuadro.',
+    } : null,
     renderer_info: infoRenderer(),
     lienzo: infoLienzo(),
     memoria_js: memoriaJS(),
@@ -517,7 +606,7 @@ function pasoPrueba(P, dt, cpu) {
 
 const unaPrueba = () => new Promise((resolver) => {
   E.prueba = {
-    i: 0, dts: [], cpu: [], inicio: performance.now(), giro: !E.reducido,
+    i: 0, dts: [], cpu: [], mezclador: [], inicio: performance.now(), giro: !E.reducido,
     angulo0: E.raiz.rotation.y, resolver,
   };
 });
@@ -529,7 +618,7 @@ async function ejecutarPrueba() {
   pruebaEnCurso = true;
   $('b-prueba').disabled = true;
   try {
-    if (E.cfg.imagen) E.medidas.imagen = medirImagen(E.renderer, E.escena, E.camara, FONDO);
+    if (E.cfg.imagen) E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), FONDO);
     const pruebas = [];
     for (;;) {
       decir(`Midiendo · calidad ${NIVELES[E.calidad.nivel].rotulo.toLowerCase()}…`);
@@ -868,6 +957,8 @@ function prepararInterfaz() {
   alCambiarMovimiento();
   $('c-giro').addEventListener('change', (e) => { E.giro = e.target.checked && !E.reducido; });
 
+  $('c-avance').addEventListener('input', (e) => { E.cfg.avance = parseFloat(e.target.value); ponerAvance(E.cfg.avance); });
+  $('c-clip').addEventListener('change', (e) => elegirClip(e.target.value));
   $('b-prueba').addEventListener('click', () => ejecutarPrueba().catch(alFallar));
   $('b-copiar').addEventListener('click', copiarMedidas);
 
@@ -892,6 +983,7 @@ export async function iniciar(cfg, ctx) {
   E.manifiesto = await respuesta.json();
   if (!E.manifiesto.modelos?.length) throw new Error('modelos.json no lista ningún modelo');
 
+  if (cfg.pelicula && !cfg.modelo) cfg.modelo = 'estados'; // previsualización de ES-0022
   if (cfg.modelo) {
     E.modeloForzado = E.manifiesto.modelos.find((m) => m.archivo === `${cfg.modelo}.glb`) ?? null;
     if (!E.modeloForzado) E.medidas.avisos = [`?modelo=${cfg.modelo} no está en modelos.json; se usa el automático.`];
@@ -924,7 +1016,7 @@ export async function iniciar(cfg, ctx) {
     await ejecutarPrueba();
   } else if (cfg.imagen) {
     // Solo la medida de la imagen (comparación de color), sin la prueba de cuadros.
-    E.medidas.imagen = medirImagen(E.renderer, E.escena, E.camara, FONDO);
+    E.medidas.imagen = medirImagen(E.renderer, E.escena, camaraActiva(), FONDO);
     publicar();
   }
   window.__listo = true;

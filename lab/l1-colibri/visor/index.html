@@ -106,6 +106,13 @@
         <button type="button" data-vista="inicio">Vista inicial</button>
         <button type="button" data-vista="heroe">Cámara héroe de Blender</button>
       </div>
+      <div id="pelicula-caja" hidden>
+        <label for="c-clip">Animación del GLB</label>
+        <select id="c-clip"></select>
+        <label for="c-avance">Avance <output id="o-avance"></output></label>
+        <input id="c-avance" type="range" min="0" max="1" step="0.001" value="0">
+        <p class="nota">Animación horneada en el GLB. No se reproduce sola: avanza con este deslizador. Si el GLB trae cámara, se usa esa y las flechas izquierda y derecha recorren la película.</p>
+      </div>
       <label class="casilla"><input id="c-giro" type="checkbox"> Giro automático</label>
       <p id="giro-nota" class="nota"></p>
     </details>

@@ -446,7 +446,7 @@ async function compararColor() {
     for (const material of materiales) for (const entorno of entornos) for (const tono of tonos) {
       const clave = `${entorno}:${tono}${material === 'glb' ? '' : `:${material}`}`;
       const conCaptura = guardar.has('todas') || guardar.has(clave);
-      const r = await ejecutar(cdp, perfil, direccion(origen, { modelo: 'colibri_B_heroe_laca', material, calidad: 'alto', vista: 'heroe', panel: 0, imagen: 1, entorno, tono }), {
+      const r = await ejecutar(cdp, perfil, direccion(origen, { modelo: valor('modelo', 'colibri_B_heroe_laca'), material, calidad: 'alto', vista: 'heroe', panel: 0, imagen: 1, entorno, tono }), {
         captura: conCaptura ? path.join(SALIDA, 'capturas', `color-${clave.replaceAll(':', '-')}.png`) : null,
       });
       webgl ??= r.medidas?.webgl ?? null;

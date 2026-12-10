@@ -1,0 +1,2120 @@
+{
+ "encargo": "ES-0021",
+ "fecha": "2026-12-10T02:52:06.151Z",
+ "perfil": "movil",
+ "perfil_detalle": {
+  "ancho": 390,
+  "alto": 844,
+  "dpr": 3,
+  "movil": true,
+  "cpu": 4,
+  "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, CPU ralentizada ×4"
+ },
+ "categoria": "b-emulacion-sobre-software",
+ "explicacion": "b · emulación: perfil móvil emulado en Chromium de escritorio (tamaño, relación de píxeles y CPU ×4); la GPU no se emula. No es rendimiento móvil real. Además: c · sin pantalla / software: WebGL por software (SwiftShader o llvmpipe). No representa un equipo real.",
+ "webgl": {
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "proveedor": "Google Inc. (Google)",
+  "sin_enmascarar": true,
+  "textura_max": 8192,
+  "software": true
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "notas": [
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; render_cpu_ms es el coste de render() en el hilo principal.",
+  "La calidad va forzada con ?calidad= y el modelo con ?modelo=, así que no hay descenso automático en estas ejecuciones."
+ ],
+ "ejecuciones": [
+  {
+   "modelo": "colibri_B_heroe_laca",
+   "calidad": "alto",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_heroe_laca&calidad=alto&material=auto&auto=1",
+   "carga_del_sistema": [
+    39.18,
+    44.07,
+    45.07
+   ],
+   "termino": true,
+   "duracion_ms": 40464,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:47:15.229Z",
+    "url": "?modelo=colibri_B_heroe_laca&calidad=alto&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 292,
+      "first-contentful-paint": 484,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 889.5,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_heroe_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "alto",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Alto",
+      "dpr": 2,
+      "nivel_modelo": "heroe",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 1
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 780,
+     "alto_px": 1046,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 2,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 15800,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.57,
+     "total_mb": 7.5,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 724,
+    "carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 5324,
+     "analisis_ms": 190.3,
+     "primer_render_cpu_ms": 120.1,
+     "primer_cuadro_desde_carga_ms": 5750.7,
+     "primer_cuadro_desde_navegacion_ms": 8985.2,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 5324,
+     "analisis_ms": 190.3,
+     "primer_render_cpu_ms": 120.1,
+     "primer_cuadro_desde_carga_ms": 5750.7,
+     "primer_cuadro_desde_navegacion_ms": 8985.2,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "alto",
+     "modelo": "colibri_B_heroe_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 47,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30252.2,
+     "cuadros_por_segundo": 2.8,
+     "cuadro_ms": {
+      "n": 47,
+      "media": 358.5,
+      "p50": 366.7,
+      "p95": 449.9,
+      "min": 266.7,
+      "max": 483.3
+     },
+     "render_cpu_ms": {
+      "n": 47,
+      "media": 5.18,
+      "p50": 4.2,
+      "p95": 14,
+      "min": 0.5,
+      "max": 33.9
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 15800,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 780,
+      "alto_px": 1046,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 2,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 6.57,
+      "total_mb": 7.5,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_heroe_laca&calidad=alto&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_heroe_laca",
+   "calidad": "medio",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_heroe_laca&calidad=medio&material=auto&auto=1",
+   "carga_del_sistema": [
+    37.67,
+    43,
+    44.66
+   ],
+   "termino": true,
+   "duracion_ms": 39113,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:47:54.803Z",
+    "url": "?modelo=colibri_B_heroe_laca&calidad=medio&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 456,
+      "first-contentful-paint": 456,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 833.9,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_heroe_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "medio",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Medio",
+      "dpr": 1.5,
+      "nivel_modelo": "movil",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 585,
+     "alto_px": 784,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1.5,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 15800,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.46,
+     "total_mb": 7.24,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 489.2,
+    "carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 4967.2,
+     "analisis_ms": 180.1,
+     "primer_render_cpu_ms": 210.1,
+     "primer_cuadro_desde_carga_ms": 5435.1,
+     "primer_cuadro_desde_navegacion_ms": 8065.3,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 4967.2,
+     "analisis_ms": 180.1,
+     "primer_render_cpu_ms": 210.1,
+     "primer_cuadro_desde_carga_ms": 5435.1,
+     "primer_cuadro_desde_navegacion_ms": 8065.3,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "medio",
+     "modelo": "colibri_B_heroe_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 63,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30089.8,
+     "cuadros_por_segundo": 3.2,
+     "cuadro_ms": {
+      "n": 63,
+      "media": 310.57,
+      "p50": 316.6,
+      "p95": 399.9,
+      "min": 199.9,
+      "max": 433.4
+     },
+     "render_cpu_ms": {
+      "n": 63,
+      "media": 5.3,
+      "p50": 4.6,
+      "p95": 11.8,
+      "min": 0.4,
+      "max": 25
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 15800,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 585,
+      "alto_px": 784,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1.5,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 6.46,
+      "total_mb": 7.24,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_heroe_laca&calidad=medio&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_heroe_laca",
+   "calidad": "bajo",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_heroe_laca&calidad=bajo&material=auto&auto=1",
+   "carga_del_sistema": [
+    32.03,
+    40.89,
+    43.88
+   ],
+   "termino": true,
+   "duracion_ms": 37039,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:48:32.248Z",
+    "url": "?modelo=colibri_B_heroe_laca&calidad=bajo&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 372,
+      "first-contentful-paint": 372,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 874.6,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_heroe_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "bajo",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Bajo",
+      "dpr": 1,
+      "nivel_modelo": "lejano",
+      "antialias": false,
+      "transmision": false,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": false,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 390,
+     "alto_px": 523,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": false
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 15800,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.48,
+     "total_mb": 7.31,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 758.8,
+    "carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 4558.6,
+     "analisis_ms": 148.1,
+     "primer_render_cpu_ms": 126.2,
+     "primer_cuadro_desde_carga_ms": 4920.1,
+     "primer_cuadro_desde_navegacion_ms": 7808.5,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_heroe_laca.glb",
+     "bytes": 351824,
+     "descarga_ms": 4558.6,
+     "analisis_ms": 148.1,
+     "primer_render_cpu_ms": 126.2,
+     "primer_cuadro_desde_carga_ms": 4920.1,
+     "primer_cuadro_desde_navegacion_ms": 7808.5,
+     "transferido_bytes": 352124,
+     "triangulos": 15800,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "bajo",
+     "modelo": "colibri_B_heroe_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 180,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": true,
+     "duracion_ms": 28395.7,
+     "cuadros_por_segundo": 7.3,
+     "cuadro_ms": {
+      "n": 180,
+      "media": 137.31,
+      "p50": 133.3,
+      "p95": 216.7,
+      "min": 49.9,
+      "max": 333.4
+     },
+     "render_cpu_ms": {
+      "n": 180,
+      "media": 4.11,
+      "p50": 3.3,
+      "p95": 11.4,
+      "min": 0.3,
+      "max": 35.4
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 15800,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 390,
+      "alto_px": 523,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": false
+     },
+     "memoria_js": {
+      "usado_mb": 6.46,
+      "total_mb": 7.31,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_heroe_laca&calidad=bajo&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_movil_laca",
+   "calidad": "alto",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_movil_laca&calidad=alto&material=auto&auto=1",
+   "carga_del_sistema": [
+    34.64,
+    40.35,
+    43.57
+   ],
+   "termino": true,
+   "duracion_ms": 40505,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:49:12.733Z",
+    "url": "?modelo=colibri_B_movil_laca&calidad=alto&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 276,
+      "first-contentful-paint": 376,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 841.1,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_movil_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "alto",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Alto",
+      "dpr": 2,
+      "nivel_modelo": "heroe",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 1
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 780,
+     "alto_px": 1046,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 2,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 5896,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 5.98,
+     "total_mb": 7.34,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 817.6,
+    "carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 5615.6,
+     "analisis_ms": 144.3,
+     "primer_render_cpu_ms": 150.9,
+     "primer_cuadro_desde_carga_ms": 6000.3,
+     "primer_cuadro_desde_navegacion_ms": 9447.1,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 5615.6,
+     "analisis_ms": 144.3,
+     "primer_render_cpu_ms": 150.9,
+     "primer_cuadro_desde_carga_ms": 6000.3,
+     "primer_cuadro_desde_navegacion_ms": 9447.1,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "alto",
+     "modelo": "colibri_B_movil_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 66,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30052.7,
+     "cuadros_por_segundo": 3.4,
+     "cuadro_ms": {
+      "n": 66,
+      "media": 289.89,
+      "p50": 283.3,
+      "p95": 383.3,
+      "min": 166.8,
+      "max": 450
+     },
+     "render_cpu_ms": {
+      "n": 66,
+      "media": 5.13,
+      "p50": 4.6,
+      "p95": 13.6,
+      "min": 0.4,
+      "max": 20.6
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 5896,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 780,
+      "alto_px": 1046,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 2,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 5.98,
+      "total_mb": 7.34,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_movil_laca&calidad=alto&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_movil_laca",
+   "calidad": "medio",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_movil_laca&calidad=medio&material=auto&auto=1",
+   "carga_del_sistema": [
+    33.89,
+    39.5,
+    43.16
+   ],
+   "termino": true,
+   "duracion_ms": 39160,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:49:52.166Z",
+    "url": "?modelo=colibri_B_movil_laca&calidad=medio&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 404,
+      "first-contentful-paint": 672,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 965.8,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_movil_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "medio",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Medio",
+      "dpr": 1.5,
+      "nivel_modelo": "movil",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 585,
+     "alto_px": 784,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1.5,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 5896,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.32,
+     "total_mb": 7.22,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 668.2,
+    "carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 4784.5,
+     "analisis_ms": 168.7,
+     "primer_render_cpu_ms": 120.7,
+     "primer_cuadro_desde_carga_ms": 5225.5,
+     "primer_cuadro_desde_navegacion_ms": 8140,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 4784.5,
+     "analisis_ms": 168.7,
+     "primer_render_cpu_ms": 120.7,
+     "primer_cuadro_desde_carga_ms": 5225.5,
+     "primer_cuadro_desde_navegacion_ms": 8140,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "medio",
+     "modelo": "colibri_B_movil_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 107,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30110.9,
+     "cuadros_por_segundo": 4.8,
+     "cuadro_ms": {
+      "n": 107,
+      "media": 209.8,
+      "p50": 200,
+      "p95": 300,
+      "min": 133.2,
+      "max": 400
+     },
+     "render_cpu_ms": {
+      "n": 107,
+      "media": 4.81,
+      "p50": 3.9,
+      "p95": 14.3,
+      "min": 0.4,
+      "max": 23.5
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 5896,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 585,
+      "alto_px": 784,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1.5,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 6.32,
+      "total_mb": 7.22,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_movil_laca&calidad=medio&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_movil_laca",
+   "calidad": "bajo",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_movil_laca&calidad=bajo&material=auto&auto=1",
+   "carga_del_sistema": [
+    36.73,
+    39.67,
+    43.1
+   ],
+   "termino": true,
+   "duracion_ms": 26371,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:50:18.915Z",
+    "url": "?modelo=colibri_B_movil_laca&calidad=bajo&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 464,
+      "first-contentful-paint": 712,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 981.3,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_movil_laca.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "glb",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "bajo",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Bajo",
+      "dpr": 1,
+      "nivel_modelo": "lejano",
+      "antialias": false,
+      "transmision": false,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": false,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "laca",
+      "extensiones": [
+       "KHR_materials_clearcoat"
+      ],
+      "color": "#0f2a80",
+      "color_lineal": [
+       0.004805789794772863,
+       0.02309788018465042,
+       0.21758562326431274
+      ],
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0f2a80",
+      "roughness": 0.46000000834465027,
+      "metalness": 0.4000000059604645,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05999999865889549,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 390,
+     "alto_px": 523,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": false
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 5,
+     "triangulos": 5896,
+     "geometrias": 5,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 7.4,
+     "total_mb": 8.53,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 556.1,
+    "carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 4410.1,
+     "analisis_ms": 138.3,
+     "primer_render_cpu_ms": 137.2,
+     "primer_cuadro_desde_carga_ms": 4751.1,
+     "primer_cuadro_desde_navegacion_ms": 7632.3,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_movil_laca.glb",
+     "bytes": 135184,
+     "descarga_ms": 4410.1,
+     "analisis_ms": 138.3,
+     "primer_render_cpu_ms": 137.2,
+     "primer_cuadro_desde_carga_ms": 4751.1,
+     "primer_cuadro_desde_navegacion_ms": 7632.3,
+     "transferido_bytes": 135484,
+     "triangulos": 5896,
+     "mallas": 5,
+     "extensiones_gltf": [
+      "KHR_materials_clearcoat"
+     ],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "bajo",
+     "modelo": "colibri_B_movil_laca.glb",
+     "material": "glb",
+     "giro": true,
+     "cuadros_medidos": 180,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": true,
+     "duracion_ms": 17979.7,
+     "cuadros_por_segundo": 11.9,
+     "cuadro_ms": {
+      "n": 180,
+      "media": 83.79,
+      "p50": 83.3,
+      "p95": 133.4,
+      "min": 33.2,
+      "max": 233.3
+     },
+     "render_cpu_ms": {
+      "n": 180,
+      "media": 3.3,
+      "p50": 2.6,
+      "p95": 8.9,
+      "min": 0.3,
+      "max": 16.8
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 5,
+      "triangulos": 5896,
+      "geometrias": 5,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 390,
+      "alto_px": 523,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": false
+     },
+     "memoria_js": {
+      "usado_mb": 7.4,
+      "total_mb": 8.53,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_movil_laca&calidad=bajo&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_lejano",
+   "calidad": "alto",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_lejano&calidad=alto&material=auto&auto=1",
+   "carga_del_sistema": [
+    40.21,
+    40.15,
+    43.11
+   ],
+   "termino": true,
+   "duracion_ms": 40229,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:50:59.138Z",
+    "url": "?modelo=colibri_B_lejano&calidad=alto&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 544,
+      "first-contentful-paint": 544,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 790.6,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_lejano.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "laca",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "alto",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Alto",
+      "dpr": 2,
+      "nivel_modelo": "heroe",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 1
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "mat_colibri",
+      "extensiones": [],
+      "color": "#e7e7e7",
+      "color_lineal": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "reconstruido-laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0e1b58",
+      "roughness": 0.55,
+      "metalness": 0,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.03,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationDistance": 1,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 780,
+     "alto_px": 1046,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 2,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 4,
+     "triangulos": 1232,
+     "geometrias": 4,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 5.75,
+     "total_mb": 6.69,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 473.7,
+    "carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5535.4,
+     "analisis_ms": 170,
+     "primer_render_cpu_ms": 135.5,
+     "primer_cuadro_desde_carga_ms": 5975.2,
+     "primer_cuadro_desde_navegacion_ms": 8954.4,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5535.4,
+     "analisis_ms": 170,
+     "primer_render_cpu_ms": 135.5,
+     "primer_cuadro_desde_carga_ms": 5975.2,
+     "primer_cuadro_desde_navegacion_ms": 8954.4,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "alto",
+     "modelo": "colibri_B_lejano.glb",
+     "material": "laca",
+     "giro": true,
+     "cuadros_medidos": 94,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30321,
+     "cuadros_por_segundo": 4.5,
+     "cuadro_ms": {
+      "n": 94,
+      "media": 221.09,
+      "p50": 216.7,
+      "p95": 300.1,
+      "min": 116.6,
+      "max": 333.3
+     },
+     "render_cpu_ms": {
+      "n": 94,
+      "media": 5.62,
+      "p50": 3.7,
+      "p95": 16.4,
+      "min": 0.5,
+      "max": 66.2
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 4,
+      "triangulos": 1232,
+      "geometrias": 4,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 780,
+      "alto_px": 1046,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 2,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 5.75,
+      "total_mb": 6.69,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_lejano&calidad=alto&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_lejano",
+   "calidad": "medio",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_lejano&calidad=medio&material=auto&auto=1",
+   "carga_del_sistema": [
+    38.09,
+    39.59,
+    42.8
+   ],
+   "termino": true,
+   "duracion_ms": 40303,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:51:39.754Z",
+    "url": "?modelo=colibri_B_lejano&calidad=medio&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 736,
+      "first-contentful-paint": 736,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 1167.3,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_lejano.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "laca",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "medio",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Medio",
+      "dpr": 1.5,
+      "nivel_modelo": "movil",
+      "antialias": true,
+      "transmision": true,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": true,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "mat_colibri",
+      "extensiones": [],
+      "color": "#e7e7e7",
+      "color_lineal": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "reconstruido-laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0e1b58",
+      "roughness": 0.55,
+      "metalness": 0,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.03,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationDistance": 1,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 585,
+     "alto_px": 784,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1.5,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": true
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 4,
+     "triangulos": 1232,
+     "geometrias": 4,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.21,
+     "total_mb": 7.2,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 611.2,
+    "carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5653.8,
+     "analisis_ms": 153.1,
+     "primer_render_cpu_ms": 141.6,
+     "primer_cuadro_desde_carga_ms": 6117.6,
+     "primer_cuadro_desde_navegacion_ms": 9396.6,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5653.8,
+     "analisis_ms": 153.1,
+     "primer_render_cpu_ms": 141.6,
+     "primer_cuadro_desde_carga_ms": 6117.6,
+     "primer_cuadro_desde_navegacion_ms": 9396.6,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "medio",
+     "modelo": "colibri_B_lejano.glb",
+     "material": "laca",
+     "giro": true,
+     "cuadros_medidos": 160,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": false,
+     "duracion_ms": 30028.6,
+     "cuadros_por_segundo": 6.8,
+     "cuadro_ms": {
+      "n": 160,
+      "media": 147.91,
+      "p50": 149.9,
+      "p95": 216.6,
+      "min": 66.6,
+      "max": 316.7
+     },
+     "render_cpu_ms": {
+      "n": 160,
+      "media": 4.19,
+      "p50": 2.9,
+      "p95": 12.1,
+      "min": 0.3,
+      "max": 39.6
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 4,
+      "triangulos": 1232,
+      "geometrias": 4,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 585,
+      "alto_px": 784,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1.5,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": true
+     },
+     "memoria_js": {
+      "usado_mb": 6.21,
+      "total_mb": 7.2,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_lejano&calidad=medio&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  },
+  {
+   "modelo": "colibri_B_lejano",
+   "calidad": "bajo",
+   "material": "auto",
+   "url": "/index.html?modelo=colibri_B_lejano&calidad=bajo&material=auto&auto=1",
+   "carga_del_sistema": [
+    37.46,
+    39.33,
+    42.63
+   ],
+   "termino": true,
+   "duracion_ms": 25349,
+   "medidas": {
+    "encargo": "ES-0021",
+    "modo": "3d",
+    "tomado": "2026-12-10T02:52:05.561Z",
+    "url": "?modelo=colibri_B_lejano&calidad=bajo&material=auto&auto=1",
+    "three": "187",
+    "webgl": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "proveedor": "Google Inc. (Google)",
+     "sin_enmascarar": true,
+     "textura_max": 8192,
+     "software": true
+    },
+    "advertencia": "WebGL por software (SwiftShader/llvmpipe): estas cifras no representan un equipo real.",
+    "navegador": {
+     "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+     "nucleos_logicos": 16,
+     "memoria_dispositivo_gb": 32,
+     "automatizado": true,
+     "pantalla": [
+      390,
+      844
+     ],
+     "movimiento_reducido": false
+    },
+    "pagina": {
+     "pintura": {
+      "first-paint": 436,
+      "first-contentful-paint": 436,
+      "senal_de_inicio": "marca"
+     },
+     "importacion_3d_inicio_ms": 952.4,
+     "nota": "El 3D se importa después del primer cuadro pintado; compara first-contentful-paint con importacion_3d_inicio_ms."
+    },
+    "configuracion": {
+     "modelo": "colibri_B_lejano.glb",
+     "modelo_forzado": true,
+     "material_pedido": "auto",
+     "material": "laca",
+     "entorno": "estudio",
+     "mapeo_de_tonos": "agx",
+     "exposicion": 1,
+     "intensidad_entorno": 1,
+     "fondo_entorno": false,
+     "vista": "inicio",
+     "espacio_de_salida": "srgb"
+    },
+    "calidad": {
+     "nivel": "bajo",
+     "forzada": true,
+     "motivo": "forzada con ?calidad=",
+     "ajustes": {
+      "rotulo": "Bajo",
+      "dpr": 1,
+      "nivel_modelo": "lejano",
+      "antialias": false,
+      "transmision": false,
+      "escala_transmision": 0.5
+     },
+     "transmision_activa": false,
+     "umbral_descenso_ms": 25,
+     "descensos": []
+    },
+    "materiales_glb": [
+     {
+      "materiales": 1,
+      "nombre": "mat_colibri",
+      "extensiones": [],
+      "color": "#e7e7e7",
+      "color_lineal": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "doubleSided": true
+     }
+    ],
+    "materiales_three": [
+     {
+      "nombre": "reconstruido-laca",
+      "tipo": "MeshPhysicalMaterial",
+      "color": "#0e1b58",
+      "roughness": 0.55,
+      "metalness": 0,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.03,
+      "ior": 1.5,
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationDistance": 1,
+      "attenuationColor": "#ffffff",
+      "doubleSided": true,
+      "sustituto_opaco": false
+     }
+    ],
+    "lienzo": {
+     "ancho_px": 390,
+     "alto_px": 523,
+     "ancho_css": 390,
+     "alto_css": 523,
+     "relacion_pixeles_usada": 1,
+     "relacion_pixeles_dispositivo": 3,
+     "antialias": false
+    },
+    "renderer_info": {
+     "llamadas_de_dibujo": 4,
+     "triangulos": 1232,
+     "geometrias": 4,
+     "texturas": 2,
+     "programas": 1
+    },
+    "memoria_js": {
+     "usado_mb": 6.55,
+     "total_mb": 7.68,
+     "limite_mb": 4192,
+     "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+    },
+    "importacion_3d_ms": 642.9,
+    "carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5444.2,
+     "analisis_ms": 148.9,
+     "primer_render_cpu_ms": 93.3,
+     "primer_cuadro_desde_carga_ms": 5849.3,
+     "primer_cuadro_desde_navegacion_ms": 9205.4,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "primera_carga": {
+     "archivo": "colibri_B_lejano.glb",
+     "bytes": 32568,
+     "descarga_ms": 5444.2,
+     "analisis_ms": 148.9,
+     "primer_render_cpu_ms": 93.3,
+     "primer_cuadro_desde_carga_ms": 5849.3,
+     "primer_cuadro_desde_navegacion_ms": 9205.4,
+     "transferido_bytes": 32868,
+     "triangulos": 1232,
+     "mallas": 4,
+     "extensiones_gltf": [],
+     "notas": "descarga = fetch + lectura del cuerpo; análisis = GLTFLoader.parseAsync (incluye Draco si lo hay); primer render = render() síncrono con compilación de sombreadores; primer cuadro = siguiente requestAnimationFrame."
+    },
+    "prueba": {
+     "calidad": "bajo",
+     "modelo": "colibri_B_lejano.glb",
+     "material": "laca",
+     "giro": true,
+     "cuadros_medidos": 180,
+     "cuadros_previstos": 180,
+     "cuadros_de_calentamiento": 30,
+     "ventana_completa": true,
+     "duracion_ms": 15461.8,
+     "cuadros_por_segundo": 14.2,
+     "cuadro_ms": {
+      "n": 180,
+      "media": 70.18,
+      "p50": 66.6,
+      "p95": 116.7,
+      "min": 16.7,
+      "max": 283.3
+     },
+     "render_cpu_ms": {
+      "n": 180,
+      "media": 3.61,
+      "p50": 2.9,
+      "p95": 9.4,
+      "min": 0.2,
+      "max": 24.8
+     },
+     "pelicula": null,
+     "renderer_info": {
+      "llamadas_de_dibujo": 4,
+      "triangulos": 1232,
+      "geometrias": 4,
+      "texturas": 2,
+      "programas": 1
+     },
+     "lienzo": {
+      "ancho_px": 390,
+      "alto_px": 523,
+      "ancho_css": 390,
+      "alto_css": 523,
+      "relacion_pixeles_usada": 1,
+      "relacion_pixeles_dispositivo": 3,
+      "antialias": false
+     },
+     "memoria_js": {
+      "usado_mb": 6.55,
+      "total_mb": 7.68,
+      "limite_mb": 4192,
+      "fuente": "performance.memory (no estándar, solo Chromium; no incluye memoria de GPU)"
+     },
+     "metodo": "Giro completo del modelo repartido por número de cuadro; cuadro_ms = diferencia entre marcas de requestAnimationFrame (limitada por el refresco de pantalla); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU."
+    },
+    "pruebas_previas": []
+   },
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:43787/index.html?modelo=colibri_B_lejano&calidad=bajo&material=auto&auto=1)"
+    ]
+   },
+   "captura": null
+  }
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    46.13,
+    42.11,
+    44.15
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    37.46,
+    39.33,
+    42.63
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
+}

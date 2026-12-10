@@ -1,6 +1,6 @@
 {
  "encargo": "ES-0021",
- "fecha": "2026-12-10T02:22:00.979Z",
+ "fecha": "2026-12-10T03:02:34.742Z",
  "que_es": "Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.",
  "navegador": {
   "producto": "Chrome/156.0.8078.79",
@@ -64,11 +64,11 @@
     "consola": {
      "errores": [],
      "avisos": [
-      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:44569/index.html?auto=1&calidad=bajo)",
-      "rendering: [.WebGL-0x3b6c008d1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44569/index.html?auto=1&calidad=bajo)",
-      "rendering: [.WebGL-0x3b6c008d1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44569/index.html?auto=1&calidad=bajo)",
-      "rendering: [.WebGL-0x3b6c008d1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44569/index.html?auto=1&calidad=bajo)",
-      "rendering: [.WebGL-0x3b6c008d1e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:44569/index.html?auto=1&calidad=bajo)"
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:41985/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0xb94001ddc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:41985/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0xb94001ddc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:41985/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0xb94001ddc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:41985/index.html?auto=1&calidad=bajo)",
+      "rendering: [.WebGL-0xb94001ddc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:41985/index.html?auto=1&calidad=bajo)"
      ]
     }
    }
@@ -102,7 +102,7 @@
     "consola": {
      "errores": [],
      "avisos": [
-      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:44569/index.html?calidad=bajo)"
+      "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:41985/index.html?calidad=bajo)"
      ]
     }
    }
@@ -111,8 +111,8 @@
    "nombre": "primera-pintura-antes-del-3d",
    "ok": true,
    "detalle": {
-    "first_contentful_paint_ms": 440,
-    "importacion_3d_inicio_ms": 486.7,
+    "first_contentful_paint_ms": 396,
+    "importacion_3d_inicio_ms": 411.6,
     "nota": "La importación de Three.js empieza después de la primera pintura con contenido."
    }
   },
@@ -135,5 +135,25 @@
     "como": "Chromium con --disable-3d-apis"
    }
   }
- ]
+ ],
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    25.72,
+    28.6,
+    35.66
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    35.21,
+    30.6,
+    35.89
+   ],
+   "nucleos_logicos": 16,
+   "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
+  }
+ }
 }
