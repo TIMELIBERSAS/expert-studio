@@ -43,7 +43,9 @@ Ganchos: `window.__listo`, `window.__irA(p)` (promesa), `window.__medidas`.
 - **Mundo**: `mundos[i].modulo`. Contrato: `crearMundo({THREE, calidad}) → {grupo, actualizar(t, progreso), liberar()}`,
   dentro de ±10 unidades. Su posición la pone `camino.js`.
 - **Relaciones**: `relaciones.modulo`. Contrato: `crearRelaciones({THREE, puntos, calidad}) → {grupo, actualizar(t, progreso), liberar()}`.
-- **Material**: `colibri.material` (valores lineales copiados de `portabilidad-v2.json`).
+- **Material**: `colibri.material` (valores lineales copiados de `portabilidad-v2.json`). Se cambian
+  los valores; **no hay enchufe por módulo** para el material (el manifiesto anunciaba
+  `colibri.material.modulo` sin que `colibri.js` lo usara: retirado en la ronda 2).
 
 ## Medidas
 
@@ -63,9 +65,11 @@ pesimistas y ruidosos. Fuente: los tres JSON versionados.
 | 3D listo | 2 673 ms | 2 827 ms |
 
 - Calidad automática (`medidas/capturas.json`): escritorio se quedó en `alto`, móvil en `medio`,
-  17,4–23,9 ms y 17,0–23,0 ms. En una pasada anterior, con el equipo más cargado, escritorio bajó
-  solo a `medio` y luego a `bajo` (dos ventanas por encima de 25 ms): el descenso funciona, pero
-  también lo dispara un equipo ocupado por otra cosa.
+  17,4–23,9 ms y 17,0–23,0 ms, con `descensos: []`. **El descenso automático de calidad queda sin
+  demostrar**: ningún JSON del árbol lo registra. Solo hay un indicio fuera del árbol: el
+  `capturas/capturas.json` del commit `50110b7` (sobrescrito después por la pasada con calidad
+  fijada) anota dos descensos en escritorio, `alto` → `medio` → `bajo`, con el equipo saturado. Es
+  una sola pasada, no reproducida a propósito, y no distingue una escena pesada de un equipo ocupado.
 - 0 errores de consola, 0 avisos, 0 peticiones fuera de 127.0.0.1 en todas las pasadas.
 - Probado y sin fallos: `--gpu`, `--medir`, `--movimiento-reducido`, `window.__irA` y `?estatico=1`
   (este último en GPU por software).
@@ -73,8 +77,8 @@ pesimistas y ruidosos. Fuente: los tres JSON versionados.
 Reproducir:
 
 ```
-node lab/l2-sitio/capturar.mjs --raiz lab --pagina l2-sitio/index.html?calidad=alto --salida lab/l2-sitio/capturas --perfiles escritorio --pasos 0,0.2,0.4,0.6,0.8,1 --gpu --medir
-node lab/l2-sitio/capturar.mjs --raiz lab --pagina l2-sitio/index.html?calidad=medio --salida lab/l2-sitio/capturas-movil --perfiles movil --pasos 0,0.2,0.4,0.6,0.8,1 --gpu --medir
+node lab/l2-sitio/capturar.mjs --raiz lab --pagina 'l2-sitio/index.html?calidad=alto' --salida lab/l2-sitio/capturas --perfiles escritorio --pasos 0,0.2,0.4,0.6,0.8,1 --gpu --medir
+node lab/l2-sitio/capturar.mjs --raiz lab --pagina 'l2-sitio/index.html?calidad=medio' --salida lab/l2-sitio/capturas-movil --perfiles movil --pasos 0,0.2,0.4,0.6,0.8,1 --gpu --medir
 node lab/l2-sitio/capturar.mjs --raiz lab --pagina l2-sitio/index.html --salida lab/l2-sitio/medidas --perfiles escritorio,movil --pasos 0,0.2,0.4,0.6,0.8,1 --gpu --medir
 ```
 

@@ -146,7 +146,7 @@ async function iniciarPelicula(webgl, senal) {
     manifiesto, marco, config, webgl, pintura, importacion_inicio_ms,
     leer: () => E,
     alAvanzar: pintarTexto,
-    alCortar: () => { marco.classList.remove('corte'); void marco.offsetWidth; marco.classList.add('corte'); },
+    alCortar: () => {}, // corte seco: con movimiento reducido no se anima nada, tampoco la opacidad
     alPerderContexto: () => ponerEstatico('contexto-perdido', 'Se perdió el contexto gráfico: se muestran los fotogramas fijos. Recarga la página para volver a la película.'),
     alFallar: (error) => { console.error(error); },
   });

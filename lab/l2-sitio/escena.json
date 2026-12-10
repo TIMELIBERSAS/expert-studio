@@ -1,5 +1,5 @@
 {
- "nota": "Manifiesto único de lo que depende del modelo, del material y de la luz (ES-0027). Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz y el material de ES-0026, «luz.modulo» (y, si ese módulo trae material, «colibri.material.modulo»). Colores en RGB lineal, como en el JSON de un GLB.",
+ "nota": "Manifiesto único de lo que depende del modelo, del material y de la luz (ES-0027). Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz y el material de ES-0026, «luz.modulo». El material no se enchufa por módulo: se cambian los valores de «colibri.material». Colores en RGB lineal, como en el JSON de un GLB.",
  "colibri": {
   "base": "../l1-colibri/visor/modelos/",
   "archivos": {
@@ -30,7 +30,6 @@
   "material": {
    "nombre": "N reconstruido sobre el rig (provisional)",
    "procedencia": "Valores copiados de colibri_v2_heroe_navegador.glb según lab/l1-colibri/renders/lookdev-v2/portabilidad-v2.json (laca-honda, ala-falsa, nucleo-vivo). El GLB con rig no trae la malla del núcleo: el tentáculo se aproxima con el color y la emisión del núcleo bajo una capa transparente, sin transmisión. Es juicio propio, no el material N completo.",
-   "modulo": null,
    "asignacion": [
     { "malla_contiene": "ala", "material": "alas" },
     { "material_glb": "mat_tentaculo", "material": "tentaculo" },

@@ -143,8 +143,7 @@ h1, h2 {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 46%, rgba(4, 6, 10, 0) 42%, rgba(4, 6, 10, 0.62) 100%);
 }
-.pelicula .lienzo-marco.corte canvas { animation: aparecer 0.28s ease both; }
-@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+/* Con movimiento reducido el paso entre estados es un corte seco: sin fundido del lienzo. */
 
 /* ───────── Película: el texto queda fijo sobre el lienzo y el scroll lo da «recorrido» ───────── */
 
