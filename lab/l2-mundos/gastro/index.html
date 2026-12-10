@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio 2 · mundo de Gastro</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #04060b; color: #e2e8f2; overflow: hidden;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #lienzo:focus-visible { outline: 2px solid #a9c4ff; outline-offset: -4px; }
+  .panel { position: fixed; left: 16px; bottom: 16px; width: min(320px, calc(100vw - 32px)); box-sizing: border-box;
+    padding: 12px 14px; background: rgba(8, 12, 20, 0.78); border: 1px solid rgba(169, 196, 255, 0.16); border-radius: 10px; }
+  .panel h1 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+  .panel p { margin: 0 0 8px; color: #a7b2c5; font-size: 12px; }
+  .panel label { display: block; margin-top: 8px; font-size: 12px; color: #a7b2c5; }
+  .panel input[type=range], .panel select { width: 100%; box-sizing: border-box; }
+  .panel select, .panel button { font: inherit; color: inherit; background: #131a28; border: 1px solid rgba(169, 196, 255, 0.25);
+    border-radius: 6px; padding: 6px 10px; min-height: 36px; }
+  .panel button { cursor: pointer; }
+  .panel button:focus-visible, .panel select:focus-visible, .panel input:focus-visible { outline: 2px solid #a9c4ff; outline-offset: 2px; }
+  .fila { display: flex; gap: 8px; margin-top: 10px; }
+  .fila > * { flex: 1; }
+  #cifras { margin: 10px 0 0; font-size: 12px; color: #a7b2c5; font-variant-numeric: tabular-nums; }
+  #estado { position: fixed; left: 16px; top: 14px; margin: 0; font-size: 12px; color: #a7b2c5; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [hidden] { display: none !important; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../l1-colibri/visor/node_modules/three/build/three.module.js",
+    "three/addons/": "../../l1-colibri/visor/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="lienzo" tabindex="0" aria-label="Mundo de Gastro, vista tridimensional" aria-describedby="descripcion"></canvas>
+<p id="descripcion" class="oculto">Una celda de corrientes azules, alargada hacia un lado. Por una garganta estrecha y descentrada sube una luz ámbar que se abre al cruzar un umbral fino y se enfría sobre una bóveda amplia. Arrastra para orbitar; la rueda o el gesto de pinza acercan. El deslizador «Acercamiento» recorre la llegada de la cámara.</p>
+<p id="estado" role="status" aria-live="polite">Preparando…</p>
+
+<section id="panel" class="panel" aria-label="Controles del banco de pruebas">
+  <h1>Gastro · la celda de servicio</h1>
+  <p id="subtitulo">Laboratorio. Exploración, no dirección definitiva.</p>
+  <label for="c-progreso">Acercamiento <output id="o-progreso">0,00</output></label>
+  <input id="c-progreso" type="range" min="0" max="1" step="0.001" value="0">
+  <div class="fila">
+    <button type="button" id="b-llegar">Llegar</button>
+    <button type="button" id="b-pausa" aria-pressed="false">Pausar</button>
+  </div>
+  <label for="c-calidad">Calidad</label>
+  <select id="c-calidad">
+    <option value="alto">Alto</option>
+    <option value="medio">Medio</option>
+    <option value="bajo">Bajo (móvil)</option>
+  </select>
+  <p id="cifras"></p>
+</section>
+
+<noscript><p style="padding:16px">Este banco de pruebas necesita JavaScript y WebGL.</p></noscript>
+<script type="module" src="principal.js"></script>
+</body>
+</html>
