@@ -67,6 +67,12 @@ dibujo iguales en los tres niveles; cambian los triángulos.
   móvil emulado, `--movimiento-reducido` (seis estados fijos), `?estatico=1`, y
   `?luz=es-0026&material=es-0026` (monta la luz y la N de ES-0026: `luz: "es-0026"`,
   `material: "es-0026:n"`).
+- Ronda 1 (P2): medio y bajo comparten GLB pero no opciones de material. `colibri.revestir(nivel)`
+  reaplica el traje de ES-0026 cuando cambia su configuración, liberando el anterior, y
+  `pelicula.js` lo llama al cambiar de nivel sin cambiar de GLB. Comprobado por nivel con
+  `?material=es-0026&calidad=…`: `__medidas.colibri.material` da `capa: true` en medio y
+  `capa: false` en bajo. **La transición en marcha (medio → bajo) no se ejercitó**: no hay banco de
+  pruebas en `lab/l2-sitio/` y el guion de capturas no puede forzar un descenso.
 - **No probado**: el botón «Detener animaciones» y el teclado con los módulos reales (el código no
   cambió, pero no los ejercité); el descenso de calidad en marcha; la pérdida de contexto; scroll
   humano y el recorrido en movimiento (solo fotogramas con `__irA`); Safari, Firefox, táctil real,
@@ -74,10 +80,9 @@ dibujo iguales en los tres niveles; cambian los triángulos.
 
 ## Límites declarados
 
-1. **Las capturas versionadas pasan del tope.** Los 6 PNG de `capturas/` pesan 2,62 MB (tope:
-   2 MB); los mundos reales comprimen peor que los marcadores. La alternativa estática necesita los
-   seis y no tengo herramienta permitida para reducirlos ni para dejar de versionarlos. Las de
-   móvil (3,8 MB) siguen en `capturas-movil/`, ignoradas por git.
+1. **Capturas.** Los 6 PNG de `capturas/` los pasó el orquestador a paleta para dejarlos bajo el
+   tope de 2 MB (ronda 1 de revisión). Las de móvil (3,8 MB) siguen en `capturas-movil/`,
+   ignoradas por git: sin ellas, la alternativa estática en móvil muestra solo el texto.
 2. **Adaptación desde el sitio** (sin tocar módulos ajenos): `mundos.js` pone `toneMapped = false`
    y `depthTest = true` en los materiales de los mundos, para que el AgX del sitio no los lave y
    para que el colibrí los tape cuando pasa por delante.
@@ -100,9 +105,8 @@ dibujo iguales en los tres niveles; cambian los triángulos.
 ## Para el orquestador
 
 - **Copiar**: los dos GLB con rig a `lab/l1-colibri/visor/modelos/`.
-- **Retirar** (ya no se usan; no tengo herramienta para borrar): `mundos/marcador-gastro.js`,
-  `mundos/marcador-travel.js`, `mundos/marcador-operis.js` y `relaciones.js` de `lab/l2-sitio/`.
-- **Decidir sobre el tope de 2 MB**: reducir los PNG de `capturas/` o aceptar 2,62 MB.
+- Ya hecho por el orquestador en la ronda 1: retirados los tres marcadores y el `relaciones.js`
+  del sitio; capturas de escritorio bajo 2 MB.
 - **Solo ocupan disco** (ignorados): `borrador/`, `medidas/*.png`, `capturas-movil/*.png`.
 
 ## Lo que decide el fundador

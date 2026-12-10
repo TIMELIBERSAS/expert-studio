@@ -177,6 +177,9 @@ export async function iniciar(ctx) {
       if (S.colibri) { escena.remove(S.colibri.grupo); S.colibri.liberar(); }
       S.colibri = nuevo;
       escena.add(nuevo.grupo);
+    } else {
+      // Mismo GLB en otro nivel (medio y bajo lo comparten): el material sí puede cambiar.
+      await S.colibri.revestir(S.nivel);
     }
     S.saltar = true;
     S.sucio = true;
