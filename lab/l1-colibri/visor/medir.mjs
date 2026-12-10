@@ -1,0 +1,581 @@
+#!/usr/bin/env node
+// ES-0021 · medición automática del visor del laboratorio.
+// Node 22, sin dependencias: servidor estático en 127.0.0.1, Chromium sin pantalla y el
+// protocolo de depuración por el WebSocket global de Node.
+//
+//   node lab/l1-colibri/visor/medir.mjs                 matriz modelo × calidad × perfil
+//   node lab/l1-colibri/visor/medir.mjs --manifiesto    regenera modelos.json leyendo modelos/*.glb
+//   node lab/l1-colibri/visor/medir.mjs --estatico      captura la imagen de la alternativa estática
+//   node lab/l1-colibri/visor/medir.mjs --color         compara el plano héroe con el render de Blender
+//   node lab/l1-colibri/visor/medir.mjs --comprobar     alternativa estática, movimiento reducido, teclado, consola
+//
+// Opciones de la matriz: --modelos a,b  --calidades alto,medio,bajo  --perfiles escritorio,movil
+//   --materiales auto,glb,laca,cristal,hibrido  --etiqueta texto  --capturas naturales|todas|ninguna
+// Generales: --borrador (escribe en borrador/, no versionado)  --param clave=valor (se añade a la URL)
+//   --chromium-arg=--bandera  --sin-sandbox
+//
+// IMPORTANTE: nada de lo que mide este guion es un equipo real. Es Chromium sin pantalla
+// (categoría c) y, en el perfil «movil», además emulación (categoría b).
+
+import { spawn } from 'node:child_process';
+import { createReadStream } from 'node:fs';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = path.dirname(fileURLToPath(import.meta.url));
+const CHROMIUM = '/usr/bin/chromium';
+const REFERENCIA_BLENDER = path.join(RAIZ, '..', 'renders', 'malla-apariencia', 'heroes-medidas-16x9.json');
+
+const PERFILES = {
+  escritorio: { ancho: 1440, alto: 900, dpr: 1, movil: false, cpu: 1, descripcion: 'Escritorio 1440×900, relación de píxeles 1, sin ralentizar' },
+  movil: { ancho: 390, alto: 844, dpr: 3, movil: true, cpu: 4, descripcion: 'Móvil EMULADO 390×844, relación de píxeles 3, CPU ralentizada ×4' },
+};
+const NIVEL_NATURAL = { alto: 'heroe', medio: 'movil', bajo: 'lejano' };
+const TIPOS = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary',
+  '.wasm': 'application/wasm', '.png': 'image/png',
+};
+
+// ───────────────────────────── argumentos ─────────────────────────────
+
+const args = process.argv.slice(2);
+const tiene = (nombre) => args.includes(`--${nombre}`);
+const valor = (nombre, defecto) => {
+  const i = args.indexOf(`--${nombre}`);
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : defecto;
+};
+const lista = (nombre, defecto) => valor(nombre, defecto).split(',').map((s) => s.trim()).filter(Boolean);
+const repetidos = (nombre) => args.flatMap((a, i) => (a === `--${nombre}` && args[i + 1] ? [args[i + 1]] : []));
+
+const SALIDA = tiene('borrador') ? path.join(RAIZ, 'borrador') : RAIZ;
+const PARAMETROS_EXTRA = Object.fromEntries(repetidos('param').map((p) => p.split('=')));
+const hoy = () => {
+  const d = new Date();
+  const dos = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+};
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ───────────────────────────── manifiesto ─────────────────────────────
+
+async function leerJsonDeGlb(ruta) {
+  const b = await fs.readFile(ruta);
+  if (b.toString('latin1', 0, 4) !== 'glTF') throw new Error(`${ruta}: no es un GLB`);
+  const largo = b.readUInt32LE(12);
+  if (b.readUInt32LE(16) !== 0x4e4f534a) throw new Error(`${ruta}: el primer bloque no es JSON`);
+  return { json: JSON.parse(b.toString('utf8', 20, 20 + largo)), bytes: b.length };
+}
+
+function triangulosDe(json) {
+  const acc = json.accessors ?? [];
+  const deMalla = (json.meshes ?? []).map((m) => m.primitives.reduce((s, p) => {
+    if ((p.mode ?? 4) !== 4) return s;
+    const n = p.indices !== undefined ? acc[p.indices].count : acc[p.attributes.POSITION].count;
+    return s + n / 3;
+  }, 0));
+  let dibujados = 0;
+  for (const nodo of json.nodes ?? []) {
+    if (nodo.mesh === undefined) continue;
+    const inst = nodo.extensions?.EXT_mesh_gpu_instancing?.attributes;
+    const copias = inst ? acc[Object.values(inst)[0]].count : 1;
+    dibujados += deMalla[nodo.mesh] * copias;
+  }
+  return { triangulos: Math.round(dibujados), triangulos_unicos: Math.round(deMalla.reduce((s, v) => s + v, 0)) };
+}
+
+async function generarManifiesto() {
+  const carpeta = path.join(RAIZ, 'modelos');
+  const archivos = (await fs.readdir(carpeta)).filter((a) => a.endsWith('.glb')).sort();
+  const modelos = [];
+  for (const archivo of archivos) {
+    const { json, bytes } = await leerJsonDeGlb(path.join(carpeta, archivo));
+    const base = archivo.replace(/\.glb$/, '');
+    const m = /^colibri_([A-Za-z0-9]+)_(heroe|movil|lejano)(?:_(.+))?$/.exec(base.replace(/_draco$/, ''));
+    modelos.push({
+      archivo,
+      familia: m ? m[1] : null,
+      nivel: m ? m[2] : null,
+      variante: m ? (m[3] ?? '') : base,
+      draco: base.endsWith('_draco') || (json.extensionsUsed ?? []).includes('KHR_draco_mesh_compression'),
+      bytes,
+      ...triangulosDe(json),
+      mallas: (json.meshes ?? []).length,
+      extensiones: json.extensionsUsed ?? [],
+      materiales: (json.materials ?? []).map((x) => x.name ?? null),
+      generador: json.asset?.generator ?? null,
+    });
+  }
+  const orden = { heroe: 0, movil: 1, lejano: 2 };
+  modelos.sort((a, b) => (a.familia ?? 'z').localeCompare(b.familia ?? 'z')
+    || (orden[a.nivel] ?? 9) - (orden[b.nivel] ?? 9) || a.archivo.localeCompare(b.archivo));
+  const manifiesto = {
+    nota: 'Lista de GLB de modelos/ (carpeta no versionada). Se regenera con: node lab/l1-colibri/visor/medir.mjs --manifiesto',
+    generado: hoy(),
+    modelos,
+  };
+  await fs.writeFile(path.join(RAIZ, 'modelos.json'), `${JSON.stringify(manifiesto, null, 1)}\n`);
+  console.log(`modelos.json: ${modelos.length} modelos`);
+  for (const x of modelos) console.log(`  ${x.archivo}  ${x.bytes} bytes  ${x.triangulos} tri  [${x.extensiones.join(', ')}]`);
+}
+
+// ───────────────────────────── servidor ─────────────────────────────
+
+function levantarServidor() {
+  const servidor = http.createServer(async (pet, res) => {
+    try {
+      if (pet.method !== 'GET' && pet.method !== 'HEAD') { res.writeHead(405).end(); return; }
+      let ruta = decodeURIComponent(new URL(pet.url, 'http://127.0.0.1').pathname);
+      if (ruta.endsWith('/')) ruta += 'index.html';
+      const fichero = path.join(RAIZ, ruta);
+      if (!fichero.startsWith(RAIZ + path.sep)) { res.writeHead(403).end(); return; }
+      const info = await fs.stat(fichero).catch(() => null);
+      if (!info?.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('no encontrado'); return; }
+      res.writeHead(200, {
+        'Content-Type': TIPOS[path.extname(fichero)] ?? 'application/octet-stream',
+        'Content-Length': info.size,
+        'Cache-Control': 'no-store',
+      });
+      if (pet.method === 'HEAD') { res.end(); return; }
+      createReadStream(fichero).pipe(res);
+    } catch (error) {
+      res.writeHead(500).end(String(error));
+    }
+  });
+  return new Promise((resolver, rechazar) => {
+    servidor.once('error', rechazar);
+    servidor.listen(0, '127.0.0.1', () => resolver({
+      origen: `http://127.0.0.1:${servidor.address().port}`,
+      cerrar: () => new Promise((r) => { servidor.closeAllConnections?.(); servidor.close(() => r()); }),
+    }));
+  });
+}
+
+// ───────────────────────────── Chromium y protocolo ─────────────────────────────
+
+class Protocolo {
+  constructor(url) {
+    this.ws = new WebSocket(url);
+    this.id = 0;
+    this.pendientes = new Map();
+    this.oyentes = new Set();
+    this.ws.addEventListener('message', (e) => {
+      const m = JSON.parse(e.data);
+      if (m.id !== undefined) {
+        const p = this.pendientes.get(m.id);
+        if (!p) return;
+        this.pendientes.delete(m.id);
+        if (m.error) p.rechazar(new Error(`${p.metodo}: ${m.error.message}`)); else p.resolver(m.result);
+      } else {
+        for (const o of this.oyentes) o(m);
+      }
+    });
+  }
+
+  abierto() {
+    return new Promise((resolver, rechazar) => {
+      this.ws.addEventListener('open', () => resolver(), { once: true });
+      this.ws.addEventListener('error', () => rechazar(new Error('no se pudo abrir el WebSocket de depuración')), { once: true });
+    });
+  }
+
+  enviar(metodo, params = {}, sessionId) {
+    const id = ++this.id;
+    return new Promise((resolver, rechazar) => {
+      this.pendientes.set(id, { resolver, rechazar, metodo });
+      this.ws.send(JSON.stringify({ id, method: metodo, params, ...(sessionId ? { sessionId } : {}) }));
+    });
+  }
+}
+
+async function lanzarChromium(extra = []) {
+  const perfil = await fs.mkdtemp(path.join(os.tmpdir(), 'es0021-chromium-'));
+  const argumentos = [
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`,
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync',
+    '--disable-background-networking', '--disable-component-update', '--disable-default-apps',
+    '--no-pings', '--mute-audio', '--hide-scrollbars',
+    // Solo se resuelve 127.0.0.1: el navegador no puede salir a la red.
+    '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
+    ...(tiene('sin-sandbox') ? ['--no-sandbox'] : []),
+    // --gpu: el Chromium sin pantalla usa la GPU física del equipo en vez de SwiftShader.
+    ...(tiene('gpu') ? ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist'] : []),
+    ...args.filter((a) => a.startsWith('--chromium-arg=')).map((a) => a.slice('--chromium-arg='.length)),
+    ...extra,
+    'about:blank',
+  ];
+  const proceso = spawn(CHROMIUM, argumentos, { stdio: ['ignore', 'ignore', 'pipe'] });
+  let registro = '';
+  const url = await new Promise((resolver, rechazar) => {
+    const tope = setTimeout(() => rechazar(new Error(`Chromium no abrió el puerto de depuración en 30 s.\n${registro}`)), 30000);
+    proceso.stderr.on('data', (d) => {
+      registro += d;
+      const m = /DevTools listening on (ws:\/\/\S+)/.exec(registro);
+      if (m) { clearTimeout(tope); resolver(m[1]); }
+    });
+    proceso.once('exit', (codigo) => { clearTimeout(tope); rechazar(new Error(`Chromium terminó (código ${codigo}).\n${registro}`)); });
+  }).catch(async (error) => {
+    proceso.kill('SIGKILL');
+    await fs.rm(perfil, { recursive: true, force: true });
+    throw error;
+  });
+  const cdp = new Protocolo(url);
+  await cdp.abierto();
+  const version = await cdp.enviar('Browser.getVersion');
+  const cerrar = async () => {
+    const salio = new Promise((r) => { if (proceso.exitCode !== null) r(); else proceso.once('exit', r); });
+    await cdp.enviar('Browser.close').catch(() => {});
+    await Promise.race([salio, pausa(5000)]);
+    if (proceso.exitCode === null) proceso.kill('SIGKILL');
+    await fs.rm(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  };
+  return {
+    cdp, cerrar,
+    info: { producto: version.product, agente: version.userAgent, binario: CHROMIUM, argumentos: argumentos.filter((a) => !a.startsWith('--user-data-dir')) },
+  };
+}
+
+/** Abre una pestaña con el perfil dado. Devuelve utilidades para evaluar, esperar, capturar y cerrar. */
+async function abrirPagina(cdp, perfil, { movimientoReducido = false } = {}) {
+  const { targetId } = await cdp.enviar('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await cdp.enviar('Target.attachToTarget', { targetId, flatten: true });
+  const s = (metodo, params) => cdp.enviar(metodo, params, sessionId);
+  const consola = { errores: [], avisos: [] };
+  const oyente = (m) => {
+    if (m.sessionId !== sessionId) return;
+    const p = m.params;
+    if (m.method === 'Runtime.exceptionThrown') {
+      consola.errores.push(`excepción: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
+    } else if (m.method === 'Runtime.consoleAPICalled' && ['error', 'assert', 'warning'].includes(p.type)) {
+      const texto = p.args.map((a) => a.value ?? a.description ?? a.type).join(' ');
+      (p.type === 'warning' ? consola.avisos : consola.errores).push(`console.${p.type}: ${texto}`);
+    } else if (m.method === 'Log.entryAdded' && ['error', 'warning'].includes(p.entry.level)) {
+      const texto = `${p.entry.source}: ${p.entry.text}${p.entry.url ? ` (${p.entry.url})` : ''}`;
+      (p.entry.level === 'warning' ? consola.avisos : consola.errores).push(texto);
+    }
+  };
+  cdp.oyentes.add(oyente);
+  await s('Page.enable');
+  await s('Runtime.enable');
+  await s('Log.enable');
+  await s('Network.enable');
+  await s('Network.setCacheDisabled', { cacheDisabled: true });
+  await s('Emulation.setDeviceMetricsOverride', { width: perfil.ancho, height: perfil.alto, deviceScaleFactor: perfil.dpr, mobile: perfil.movil });
+  if (perfil.movil) await s('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  if (perfil.cpu > 1) await s('Emulation.setCPUThrottlingRate', { rate: perfil.cpu });
+  if (movimientoReducido) await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+
+  const evaluar = async (expresion) => {
+    const r = await s('Runtime.evaluate', { expression: expresion, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) throw new Error(`al evaluar «${expresion}»: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
+    return r.result.value;
+  };
+  return {
+    consola,
+    evaluar,
+    ir: (url) => s('Page.navigate', { url }),
+    async esperar(expresion, topeMs = 120000) {
+      const fin = Date.now() + topeMs;
+      while (Date.now() < fin) {
+        if (await evaluar(expresion).catch(() => false)) return true;
+        await pausa(200);
+      }
+      return false;
+    },
+    async tecla(key, { code = key, vk, texto } = {}) {
+      const base = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk };
+      await s('Input.dispatchKeyEvent', { type: texto ? 'keyDown' : 'rawKeyDown', ...base, ...(texto ? { text: texto } : {}) });
+      await s('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+    },
+    async capturar(fichero) {
+      // En el perfil móvil la captura se reduce a píxeles CSS para que pese poco.
+      const r = await s('Page.captureScreenshot', {
+        format: 'png',
+        clip: { x: 0, y: 0, width: perfil.ancho, height: perfil.alto, scale: 1 / perfil.dpr },
+      });
+      const datos = Buffer.from(r.data, 'base64');
+      await fs.mkdir(path.dirname(fichero), { recursive: true });
+      await fs.writeFile(fichero, datos);
+      return { fichero: path.relative(SALIDA, fichero), bytes: datos.length, ancho: datos.readUInt32BE(16), alto: datos.readUInt32BE(20) };
+    },
+    async cerrar() {
+      cdp.oyentes.delete(oyente);
+      await cdp.enviar('Target.closeTarget', { targetId }).catch(() => {});
+    },
+  };
+}
+
+function direccion(origen, parametros) {
+  const q = new URLSearchParams({ ...parametros, ...PARAMETROS_EXTRA });
+  return `${origen}/index.html?${q}`;
+}
+
+/** Carga del equipo en el momento de medir: sin ella las cifras se leen fuera de contexto. */
+function carga() {
+  return {
+    loadavg_1_5_15_min: os.loadavg().map((x) => Math.round(x * 100) / 100),
+    nucleos_logicos: os.cpus().length,
+    nota: 'os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado.',
+  };
+}
+
+function categoria(perfil, webgl) {
+  const software = Boolean(webgl?.software);
+  const base = software
+    ? 'c · sin pantalla / software: WebGL por software (SwiftShader o llvmpipe). No representa un equipo real.'
+    : 'sin pantalla con GPU física, equipo cargado: Chromium sin pantalla dibujando con la GPU de este equipo mientras otros procesos ocupan la CPU (ver carga_del_sistema). No es la categoría (a) «equipo real»: no hay pantalla, ni sesión de usuario, ni refresco real.';
+  if (!perfil.movil) return { categoria: software ? 'c-software' : 'sin-pantalla-gpu-fisica-equipo-cargado', explicacion: base };
+  return {
+    categoria: software ? 'b-emulacion-sobre-software' : 'b-emulacion-sobre-gpu-fisica-sin-pantalla',
+    explicacion: `b · emulación: perfil móvil emulado en Chromium de escritorio (tamaño, relación de píxeles y CPU ×${perfil.cpu}); la GPU no se emula. No es rendimiento móvil real. Además: ${base}`,
+  };
+}
+
+const CARGA_INICIAL = carga();
+
+async function conNavegador(fn, extra) {
+  const servidor = await levantarServidor();
+  let navegador;
+  try {
+    navegador = await lanzarChromium(extra);
+    return await fn({ origen: servidor.origen, cdp: navegador.cdp, info: navegador.info });
+  } finally {
+    await navegador?.cerrar().catch((e) => console.error('al cerrar Chromium:', e.message));
+    await servidor.cerrar();
+  }
+}
+
+async function escribirJson(nombre, datos) {
+  const fichero = path.join(SALIDA, 'medidas', nombre);
+  await fs.mkdir(path.dirname(fichero), { recursive: true });
+  datos = { ...datos, carga_del_sistema: { al_empezar: CARGA_INICIAL, al_escribir: carga() } };
+  await fs.writeFile(fichero, `${JSON.stringify(datos, null, 1)}\n`);
+  console.log(`escrito ${path.relative(process.cwd(), fichero)}`);
+}
+
+/** Carga una URL, espera a window.__listo y devuelve medidas, consola y (si se pide) captura. */
+async function ejecutar(cdp, perfil, url, { captura, opciones, topeMs } = {}) {
+  const pagina = await abrirPagina(cdp, perfil, opciones);
+  const inicio = Date.now();
+  try {
+    await pagina.ir(url);
+    const listo = await pagina.esperar('window.__listo === true', topeMs);
+    const medidas = listo ? await pagina.evaluar('window.__medidas') : null;
+    await pausa(150); // deja que se pinte el último estado del panel
+    const imagen = captura ? await pagina.capturar(captura) : null;
+    return { url: url.replace(/^http:\/\/127\.0\.0\.1:\d+/, ''), carga_del_sistema: carga().loadavg_1_5_15_min, termino: listo, duracion_ms: Date.now() - inicio, medidas, consola: pagina.consola, captura: imagen };
+  } finally {
+    await pagina.cerrar();
+  }
+}
+
+// ───────────────────────────── modos ─────────────────────────────
+
+async function medirMatriz() {
+  const modelos = lista('modelos', 'colibri_B_heroe_laca,colibri_B_movil_laca,colibri_B_lejano');
+  const calidades = lista('calidades', 'alto,medio,bajo');
+  const perfiles = lista('perfiles', 'escritorio,movil');
+  const materiales = lista('materiales', 'auto');
+  const etiqueta = [tiene('gpu') ? 'gpu' : '', valor('etiqueta', '')].filter(Boolean).join('-');
+  const capturas = valor('capturas', 'naturales');
+  const manifiesto = JSON.parse(await fs.readFile(path.join(RAIZ, 'modelos.json'), 'utf8'));
+  const nivelDe = (modelo) => manifiesto.modelos.find((m) => m.archivo === `${modelo}.glb`)?.nivel;
+  let fallos = 0;
+
+  await conNavegador(async ({ origen, cdp, info }) => {
+    for (const nombrePerfil of perfiles) {
+      const perfil = PERFILES[nombrePerfil];
+      if (!perfil) throw new Error(`perfil desconocido: ${nombrePerfil}`);
+      const ejecuciones = [];
+      for (const modelo of modelos) for (const calidad of calidades) for (const material of materiales) {
+        const natural = nivelDe(modelo) === NIVEL_NATURAL[calidad];
+        const conCaptura = capturas === 'todas' || (capturas === 'naturales' && natural);
+        const nombre = [nombrePerfil, etiqueta, modelo.replace(/^colibri_/, ''), calidad, material === 'auto' ? '' : material].filter(Boolean).join('-');
+        const r = await ejecutar(cdp, perfil, direccion(origen, { modelo, calidad, material, auto: 1 }), {
+          captura: conCaptura ? path.join(SALIDA, 'capturas', `${nombre}.png`) : null,
+        });
+        const p = r.medidas?.prueba;
+        console.log(`${nombrePerfil} ${modelo} ${calidad} ${material}: ${r.termino ? `${p?.cuadros_por_segundo} c/s, cuadro ${p?.cuadro_ms.media} ms (p95 ${p?.cuadro_ms.p95}), render ${p?.render_cpu_ms.media} ms` : 'NO TERMINÓ'} · consola ${r.consola.errores.length} errores, ${r.consola.avisos.length} avisos${r.captura ? ` · ${r.captura.fichero} ${r.captura.ancho}×${r.captura.alto} ${r.captura.bytes} B` : ''}`);
+        if (!r.termino || r.consola.errores.length) fallos++;
+        ejecuciones.push({ modelo, calidad, material, ...r });
+      }
+      const webgl = ejecuciones.find((e) => e.medidas)?.medidas.webgl ?? null;
+      await escribirJson(`${hoy()}-${nombrePerfil}${etiqueta ? `-${etiqueta}` : ''}.json`, {
+        encargo: 'ES-0021',
+        fecha: new Date().toISOString(),
+        perfil: nombrePerfil,
+        perfil_detalle: perfil,
+        ...categoria(perfil, webgl),
+        webgl,
+        navegador: info,
+        notas: [
+          'Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.',
+          'cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; render_cpu_ms es el coste de render() en el hilo principal.',
+          'La calidad va forzada con ?calidad= y el modelo con ?modelo=, así que no hay descenso automático en estas ejecuciones.',
+        ],
+        ejecuciones,
+      });
+    }
+  });
+  if (fallos) { console.error(`${fallos} ejecuciones con errores de consola o sin terminar`); process.exitCode = 1; }
+}
+
+async function capturarEstatico() {
+  await conNavegador(async ({ origen, cdp }) => {
+    const perfil = { ancho: 1280, alto: 720, dpr: 1, movil: false, cpu: 1 };
+    const destino = path.join(SALIDA, 'estatico', 'colibri.png');
+    const r = await ejecutar(cdp, perfil, direccion(origen, { modelo: 'colibri_B_heroe_laca', calidad: 'alto', vista: 'heroe', panel: 0 }), { captura: destino });
+    console.log(`estático: ${r.captura.fichero} ${r.captura.ancho}×${r.captura.alto} ${r.captura.bytes} B · WebGL ${r.medidas?.webgl?.renderizador} · consola ${r.consola.errores.length} errores`);
+    if (r.consola.errores.length) { console.error(r.consola.errores.join('\n')); process.exitCode = 1; }
+  });
+}
+
+async function compararColor() {
+  const entornos = lista('entornos', 'estudio,sala');
+  const tonos = lista('tonos', 'ninguno,aces,agx,neutral');
+  const materiales = lista('materiales', 'glb');
+  const guardar = new Set(lista('capturar', tiene('borrador') ? 'todas' : ''));
+  const ref = JSON.parse(await fs.readFile(REFERENCIA_BLENDER, 'utf8'))['laca+azul'];
+  const perfil = { ancho: 640, alto: 360, dpr: 1, movil: false, cpu: 1 };
+  const filas = [];
+  let webgl = null;
+  await conNavegador(async ({ origen, cdp, info }) => {
+    for (const material of materiales) for (const entorno of entornos) for (const tono of tonos) {
+      const clave = `${entorno}:${tono}${material === 'glb' ? '' : `:${material}`}`;
+      const conCaptura = guardar.has('todas') || guardar.has(clave);
+      const r = await ejecutar(cdp, perfil, direccion(origen, { modelo: 'colibri_B_heroe_laca', material, calidad: 'alto', vista: 'heroe', panel: 0, imagen: 1, entorno, tono }), {
+        captura: conCaptura ? path.join(SALIDA, 'capturas', `color-${clave.replaceAll(':', '-')}.png`) : null,
+      });
+      webgl ??= r.medidas?.webgl ?? null;
+      const im = r.medidas?.imagen;
+      const fila = {
+        clave, material, entorno, mapeo_de_tonos: tono,
+        exposicion: r.medidas?.configuracion.exposicion, intensidad_entorno: r.medidas?.configuracion.intensidad_entorno,
+        imagen: im ?? null,
+        diferencia_con_blender: im ? {
+          L_media_objeto: +(im.L_media_objeto - ref.L_media_objeto).toFixed(3),
+          objeto_fundido_pct: +(im.objeto_fundido_pct - ref.objeto_fundido_pct).toFixed(1),
+          encuadre_vacio_pct: +(im.encuadre_vacio_pct - ref.encuadre_vacio_pct).toFixed(1),
+        } : null,
+        consola: r.consola, captura: r.captura,
+      };
+      filas.push(fila);
+      console.log(`${clave}: L ${im?.L_media_objeto} (Blender ${ref.L_media_objeto}) · fundido ${im?.objeto_fundido_pct} % (${ref.objeto_fundido_pct}) · vacío ${im?.encuadre_vacio_pct} % (${ref.encuadre_vacio_pct}) · color ${im?.color_medio_objeto} · consola ${r.consola.errores.length} errores`);
+    }
+    await escribirJson(`${hoy()}-color${valor('etiqueta', '') ? `-${valor('etiqueta', '')}` : ''}.json`, {
+      encargo: 'ES-0021',
+      fecha: new Date().toISOString(),
+      que_es: 'Plano héroe 16:9 a 640×360 con la cámara de Blender, medido con las definiciones de malla_comun.medir. Compara estadísticas de la imagen, no píxel a píxel.',
+      ...categoria(perfil, webgl),
+      nota_color: 'Aunque el dibujado sea por software, los valores de imagen dependen del sombreador, no de la velocidad; aun así no se han contrastado con una GPU real.',
+      webgl,
+      navegador: info,
+      referencia_blender: { archivo: 'lab/l1-colibri/renders/malla-apariencia/heroes-medidas-16x9.json', clave: 'laca+azul', ...ref, nota: 'Cycles, 32 muestras, vista AgX; ventosas en azul vivo (aquí todo el colibrí lleva un único material).' },
+      filas,
+    });
+  });
+}
+
+async function comprobar() {
+  const escritorio = PERFILES.escritorio;
+  const pruebas = [];
+  const anotar = (nombre, ok, detalle) => {
+    pruebas.push({ nombre, ok: Boolean(ok), detalle });
+    console.log(`${ok ? 'OK   ' : 'FALLA'} ${nombre} · ${typeof detalle === 'string' ? detalle : JSON.stringify(detalle)}`);
+  };
+  const leerEstatico = `(() => { const i = document.getElementById('estatico-img'); return {
+    modo: window.__medidas?.modo, motivo: window.__medidas?.motivo, figura_visible: !document.getElementById('estatico').hidden,
+    imagen_cargada: i.complete && i.naturalWidth > 0, ancho_natural: i.naturalWidth, texto_alternativo: i.alt.length,
+    lienzos: document.querySelectorAll('canvas').length, three_importado: performance.getEntriesByType('resource').some((e) => e.name.includes('three.module')) }; })()`;
+  let info;
+
+  await conNavegador(async (n) => {
+    info = n.info;
+    const { origen, cdp } = n;
+
+    // 1 · alternativa estática pedida
+    let p = await abrirPagina(cdp, escritorio);
+    await p.ir(direccion(origen, { estatico: 1 }));
+    await p.esperar('window.__listo === true', 20000);
+    await p.esperar(`document.getElementById('estatico-img').complete`, 10000);
+    let e = await p.evaluar(leerEstatico);
+    anotar('estatico-pedido', e.modo === 'estatico' && e.figura_visible && e.imagen_cargada && e.texto_alternativo > 20 && e.lienzos === 0 && !e.three_importado && !p.consola.errores.length, { ...e, consola: p.consola });
+    await p.cerrar();
+
+    // 2 · movimiento reducido: sin giro, tampoco durante la prueba
+    p = await abrirPagina(cdp, escritorio, { movimientoReducido: true });
+    await p.ir(direccion(origen, { auto: 1, calidad: 'bajo' }));
+    await p.esperar('window.__listo === true');
+    e = await p.evaluar(`({ giro_en_prueba: window.__medidas.prueba.giro, estado: window.__estado(), casilla_desactivada: document.getElementById('c-giro').disabled, nota: document.getElementById('giro-nota').textContent })`);
+    anotar('movimiento-reducido', e.giro_en_prueba === false && e.estado.giro_modelo === 0 && e.estado.movimiento_reducido && e.casilla_desactivada && !p.consola.errores.length, { ...e, consola: p.consola });
+    await p.cerrar();
+
+    // 3 · teclado: se llega al lienzo con Tab, foco visible y las flechas orbitan
+    p = await abrirPagina(cdp, escritorio);
+    await p.ir(direccion(origen, { calidad: 'bajo' }));
+    await p.esperar('window.__listo === true');
+    let tabuladores = 0;
+    while (tabuladores < 40 && (await p.evaluar('document.activeElement?.id')) !== 'lienzo') {
+      await p.tecla('Tab', { vk: 9 });
+      tabuladores++;
+    }
+    const foco = await p.evaluar(`(() => { const c = document.getElementById('lienzo'); const s = getComputedStyle(c); return {
+      enfocado: document.activeElement === c, foco_visible: c.matches(':focus-visible'), contorno: s.outlineStyle + ' ' + s.outlineWidth + ' ' + s.outlineColor,
+      etiqueta: c.getAttribute('aria-label'), descripcion: document.getElementById(c.getAttribute('aria-describedby'))?.textContent.length ?? 0 }; })()`);
+    const antes = await p.evaluar('window.__estado()');
+    await p.tecla('ArrowLeft', { vk: 37 });
+    await p.tecla('ArrowUp', { vk: 38 });
+    const girado = await p.evaluar('window.__estado()');
+    await p.tecla('+', { code: 'Equal', vk: 187, texto: '+' });
+    const cerca = await p.evaluar('window.__estado()');
+    await p.tecla('Home', { vk: 36 });
+    const vuelta = await p.evaluar('window.__estado()');
+    const casi = (a, b) => Math.abs(a - b) < 1e-6;
+    anotar('teclado', foco.enfocado && foco.foco_visible && !foco.contorno.startsWith('none') && foco.etiqueta && foco.descripcion > 20
+      && !casi(antes.azimut, girado.azimut) && !casi(antes.polar, girado.polar) && cerca.distancia < girado.distancia
+      && casi(vuelta.azimut, antes.azimut) && casi(vuelta.distancia, antes.distancia) && !p.consola.errores.length,
+    { tabuladores_hasta_el_lienzo: tabuladores, foco, azimut: [antes.azimut, girado.azimut, vuelta.azimut], polar: [antes.polar, girado.polar], distancia: [girado.distancia, cerca.distancia, vuelta.distancia], consola: p.consola });
+
+    // 4 · el 3D no retrasa la primera pintura (misma página)
+    e = await p.evaluar('window.__medidas.pagina');
+    const fcp = e.pintura['first-contentful-paint'];
+    anotar('primera-pintura-antes-del-3d', typeof fcp === 'number' && fcp <= e.importacion_3d_inicio_ms, { first_contentful_paint_ms: fcp ?? null, importacion_3d_inicio_ms: e.importacion_3d_inicio_ms, nota: 'La importación de Three.js empieza después de la primera pintura con contenido.' });
+    await p.cerrar();
+  });
+
+  // 5 · navegador sin WebGL (otra instancia de Chromium con las API 3D apagadas)
+  await conNavegador(async ({ origen, cdp }) => {
+    const p = await abrirPagina(cdp, escritorio);
+    await p.ir(direccion(origen, {}));
+    await p.esperar('window.__listo === true', 20000);
+    await p.esperar(`document.getElementById('estatico-img').complete`, 10000);
+    const e = await p.evaluar(leerEstatico);
+    anotar('sin-webgl', e.modo === 'estatico' && e.motivo === 'sin-webgl' && e.figura_visible && e.imagen_cargada && e.lienzos === 0 && !e.three_importado && !p.consola.errores.length, { ...e, consola: p.consola, como: 'Chromium con --disable-3d-apis' });
+    await p.cerrar();
+  }, ['--disable-3d-apis']);
+
+  await escribirJson(`${hoy()}-comprobaciones.json`, {
+    encargo: 'ES-0021',
+    fecha: new Date().toISOString(),
+    que_es: 'Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.',
+    navegador: info,
+    pruebas,
+  });
+  if (pruebas.some((x) => !x.ok)) process.exitCode = 1;
+}
+
+// ───────────────────────────── principal ─────────────────────────────
+
+try {
+  if (tiene('manifiesto')) await generarManifiesto();
+  else if (tiene('estatico')) await capturarEstatico();
+  else if (tiene('color')) await compararColor();
+  else if (tiene('comprobar')) await comprobar();
+  else await medirMatriz();
+} catch (error) {
+  console.error(error.stack ?? error);
+  process.exitCode = 1;
+}
