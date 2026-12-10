@@ -1,6 +1,6 @@
 {
  "nota": "Lista de GLB de modelos/ (carpeta no versionada). Se regenera con: node lab/l1-colibri/visor/medir.mjs --manifiesto",
- "generado": "2026-12-09",
+ "generado": "2026-12-10",
  "modelos": [
   {
    "archivo": "colibri_A_heroe_draco.glb",
@@ -712,7 +712,7 @@
    "nivel": "heroe",
    "variante": "",
    "draco": false,
-   "bytes": 731036,
+   "bytes": 732328,
    "triangulos": 29696,
    "triangulos_unicos": 29696,
    "mallas": 3,
@@ -837,7 +837,7 @@
    "nivel": "movil",
    "variante": "",
    "draco": false,
-   "bytes": 185572,
+   "bytes": 187248,
    "triangulos": 6864,
    "triangulos_unicos": 6864,
    "mallas": 3,
@@ -857,6 +857,40 @@
    "bytes": 48744,
    "triangulos": 1680,
    "triangulos_unicos": 1680,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2r1_heroe.glb",
+   "familia": "v2r1",
+   "nivel": "heroe",
+   "variante": "",
+   "draco": false,
+   "bytes": 731036,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2r2_heroe.glb",
+   "familia": "v2r2",
+   "nivel": "heroe",
+   "variante": "",
+   "draco": false,
+   "bytes": 732328,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
    "mallas": 3,
    "extensiones": [],
    "materiales": [
