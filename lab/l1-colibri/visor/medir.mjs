@@ -51,6 +51,59 @@ const valor = (nombre, defecto) => {
 const lista = (nombre, defecto) => valor(nombre, defecto).split(',').map((s) => s.trim()).filter(Boolean);
 const repetidos = (nombre) => args.flatMap((a, i) => (a === `--${nombre}` && args[i + 1] ? [args[i + 1]] : []));
 
+const USO = `Uso: node lab/l1-colibri/visor/medir.mjs [modo] [opciones]
+
+Modos (uno; sin modo se mide la matriz modelo × calidad × perfil):
+  --manifiesto   regenera modelos.json leyendo modelos/*.glb (no abre el navegador)
+  --estatico     captura estatico/colibri.png
+  --color        compara el plano héroe con el render de Blender
+  --comprobar    alternativa estática, movimiento reducido, teclado, GLB externos, servidor, limpieza
+  --help, -h     muestra esta ayuda y sale
+
+Opciones de la matriz:
+  --modelos a,b            nombres de GLB sin extensión
+  --calidades alto,medio,bajo
+  --perfiles escritorio,movil
+  --materiales auto,glb,laca,cristal,hibrido
+  --capturas naturales|todas|ninguna
+  --etiqueta texto         sufijo de los archivos de salida
+
+Opciones de --color:
+  --modelo nombre  --entornos estudio,sala  --tonos ninguno,aces,agx,neutral
+  --materiales glb,laca  --capturar entorno:tono[,…]  --etiqueta texto
+
+Generales:
+  --gpu                    Chromium sin pantalla con la GPU física (sigue sin ser «equipo real»)
+  --borrador               escribe en borrador/ (no versionado)
+  --param clave=valor      parámetro añadido a la URL del visor (repetible)
+  --chromium-arg=--bandera bandera extra para Chromium (repetible)
+  --sin-sandbox            lanza Chromium con --no-sandbox
+
+Nada de lo que mide este guion es un equipo real.`;
+
+const CON_VALOR = ['modelos', 'calidades', 'perfiles', 'materiales', 'capturas', 'etiqueta', 'modelo', 'entornos', 'tonos', 'capturar', 'param'];
+const SIN_VALOR = ['manifiesto', 'estatico', 'color', 'comprobar', 'help', 'gpu', 'borrador', 'sin-sandbox'];
+
+/** Una opción desconocida o sin su valor es un error: nunca se lanza una medición por un despiste. */
+function validarArgumentos() {
+  const errores = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '-h' || a.startsWith('--chromium-arg=')) continue;
+    const nombre = a.startsWith('--') ? a.slice(2) : null;
+    if (nombre && SIN_VALOR.includes(nombre)) continue;
+    if (nombre && CON_VALOR.includes(nombre)) {
+      if (args[i + 1] === undefined || args[i + 1].startsWith('--')) errores.push(`--${nombre} necesita un valor`);
+      else i++;
+      continue;
+    }
+    errores.push(`opción desconocida: ${a}`);
+  }
+  const modos = ['manifiesto', 'estatico', 'color', 'comprobar'].filter(tiene);
+  if (modos.length > 1) errores.push(`solo un modo a la vez (recibidos: ${modos.map((m) => `--${m}`).join(', ')})`);
+  return errores;
+}
+
 const SALIDA = tiene('borrador') ? path.join(RAIZ, 'borrador') : RAIZ;
 const PARAMETROS_EXTRA = Object.fromEntries(repetidos('param').map((p) => p.split('=')));
 const hoy = () => {
@@ -124,14 +177,20 @@ async function generarManifiesto() {
 
 // ───────────────────────────── servidor ─────────────────────────────
 
-function levantarServidor() {
+async function levantarServidor() {
+  // Se compara siempre la ruta REAL (enlaces simbólicos resueltos) con la carpeta real del visor:
+  // un enlace dentro de la carpeta que apunte fuera se rechaza igual que un «..».
+  const raizReal = await fs.realpath(RAIZ);
   const servidor = http.createServer(async (pet, res) => {
     try {
       if (pet.method !== 'GET' && pet.method !== 'HEAD') { res.writeHead(405).end(); return; }
       let ruta = decodeURIComponent(new URL(pet.url, 'http://127.0.0.1').pathname);
       if (ruta.endsWith('/')) ruta += 'index.html';
-      const fichero = path.join(RAIZ, ruta);
-      if (!fichero.startsWith(RAIZ + path.sep)) { res.writeHead(403).end(); return; }
+      const pedido = path.join(RAIZ, ruta);
+      if (!pedido.startsWith(RAIZ + path.sep)) { res.writeHead(403, { 'Content-Type': 'text/plain' }).end('fuera de la carpeta'); return; }
+      const fichero = await fs.realpath(pedido).catch(() => null);
+      if (!fichero) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('no encontrado'); return; }
+      if (!fichero.startsWith(raizReal + path.sep)) { res.writeHead(403, { 'Content-Type': 'text/plain' }).end('fuera de la carpeta'); return; }
       const info = await fs.stat(fichero).catch(() => null);
       if (!info?.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('no encontrado'); return; }
       res.writeHead(200, {
@@ -191,7 +250,8 @@ class Protocolo {
   }
 }
 
-async function lanzarChromium(extra = []) {
+/** `falloSimulado` solo lo usa --comprobar para demostrar que un fallo tras conectar no deja restos. */
+async function lanzarChromium(extra = [], { falloSimulado = false } = {}) {
   const perfil = await fs.mkdtemp(path.join(os.tmpdir(), 'es0021-chromium-'));
   const argumentos = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`,
@@ -208,34 +268,50 @@ async function lanzarChromium(extra = []) {
     'about:blank',
   ];
   const proceso = spawn(CHROMIUM, argumentos, { stdio: ['ignore', 'ignore', 'pipe'] });
-  let registro = '';
-  const url = await new Promise((resolver, rechazar) => {
-    const tope = setTimeout(() => rechazar(new Error(`Chromium no abrió el puerto de depuración en 30 s.\n${registro}`)), 30000);
-    proceso.stderr.on('data', (d) => {
-      registro += d;
-      const m = /DevTools listening on (ws:\/\/\S+)/.exec(registro);
-      if (m) { clearTimeout(tope); resolver(m[1]); }
-    });
-    proceso.once('exit', (codigo) => { clearTimeout(tope); rechazar(new Error(`Chromium terminó (código ${codigo}).\n${registro}`)); });
-  }).catch(async (error) => {
-    proceso.kill('SIGKILL');
-    await fs.rm(perfil, { recursive: true, force: true });
-    throw error;
+  const salio = new Promise((r) => {
+    proceso.once('exit', r);
+    proceso.once('error', r); // el binario no existe o no se pudo lanzar
   });
-  const cdp = new Protocolo(url);
-  await cdp.abierto();
-  const version = await cdp.enviar('Browser.getVersion');
+  const terminado = () => proceso.exitCode !== null || proceso.signalCode !== null || proceso.pid === undefined;
+  let cdp = null;
+  // Limpieza única, válida en cualquier punto: cierre amable si hay conexión, SIGKILL si no basta,
+  // esperar SIEMPRE a que el proceso haya salido y solo entonces borrar el perfil temporal.
   const cerrar = async () => {
-    const salio = new Promise((r) => { if (proceso.exitCode !== null) r(); else proceso.once('exit', r); });
-    await cdp.enviar('Browser.close').catch(() => {});
-    await Promise.race([salio, pausa(5000)]);
-    if (proceso.exitCode === null) proceso.kill('SIGKILL');
+    if (!terminado()) {
+      if (cdp?.ws.readyState === WebSocket.OPEN) {
+        cdp.enviar('Browser.close').catch(() => {});
+        await Promise.race([salio, pausa(5000)]);
+      }
+      if (!terminado()) proceso.kill('SIGKILL');
+      await Promise.race([salio, pausa(10000)]);
+    }
+    try { cdp?.ws.close(); } catch { /* ya cerrado */ }
     await fs.rm(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   };
-  return {
-    cdp, cerrar,
-    info: { producto: version.product, agente: version.userAgent, binario: CHROMIUM, argumentos: argumentos.filter((a) => !a.startsWith('--user-data-dir')) },
-  };
+  try {
+    let registro = '';
+    const url = await new Promise((resolver, rechazar) => {
+      const tope = setTimeout(() => rechazar(new Error(`Chromium no abrió el puerto de depuración en 30 s.\n${registro}`)), 30000);
+      proceso.stderr.on('data', (d) => {
+        registro += d;
+        const m = /DevTools listening on (ws:\/\/\S+)/.exec(registro);
+        if (m) { clearTimeout(tope); resolver(m[1]); }
+      });
+      salio.then((codigo) => { clearTimeout(tope); rechazar(new Error(`Chromium terminó antes de tiempo (${codigo?.message ?? `código ${codigo}`}).\n${registro}`)); });
+    });
+    cdp = new Protocolo(url);
+    await cdp.abierto();
+    if (falloSimulado) throw new Error('fallo simulado tras conectar');
+    const version = await cdp.enviar('Browser.getVersion');
+    return {
+      cdp, cerrar,
+      info: { producto: version.product, agente: version.userAgent, binario: CHROMIUM, argumentos: argumentos.filter((a) => !a.startsWith('--user-data-dir')) },
+    };
+  } catch (error) {
+    await cerrar();
+    error.limpieza = { pid: proceso.pid ?? null, proceso_terminado: terminado(), perfil_borrado: !(await fs.stat(perfil).catch(() => null)) };
+    throw error;
+  }
 }
 
 /** Abre una pestaña con el perfil dado. Devuelve utilidades para evaluar, esperar, capturar y cerrar. */
@@ -244,10 +320,14 @@ async function abrirPagina(cdp, perfil, { movimientoReducido = false } = {}) {
   const { sessionId } = await cdp.enviar('Target.attachToTarget', { targetId, flatten: true });
   const s = (metodo, params) => cdp.enviar(metodo, params, sessionId);
   const consola = { errores: [], avisos: [] };
+  const peticionesExternas = []; // cualquier petición http(s) que no vaya a 127.0.0.1
   const oyente = (m) => {
     if (m.sessionId !== sessionId) return;
     const p = m.params;
-    if (m.method === 'Runtime.exceptionThrown') {
+    if (m.method === 'Network.requestWillBeSent') {
+      const u = p.request.url;
+      if (/^(https?|wss?):/i.test(u) && !/^https?:\/\/127\.0\.0\.1[:/]/i.test(u)) peticionesExternas.push(u);
+    } else if (m.method === 'Runtime.exceptionThrown') {
       consola.errores.push(`excepción: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
     } else if (m.method === 'Runtime.consoleAPICalled' && ['error', 'assert', 'warning'].includes(p.type)) {
       const texto = p.args.map((a) => a.value ?? a.description ?? a.type).join(' ');
@@ -275,6 +355,7 @@ async function abrirPagina(cdp, perfil, { movimientoReducido = false } = {}) {
   };
   return {
     consola,
+    peticionesExternas,
     evaluar,
     ir: (url) => s('Page.navigate', { url }),
     async esperar(expresion, topeMs = 120000) {
@@ -479,6 +560,36 @@ async function compararColor() {
   });
 }
 
+/** GLB mínimo (un triángulo) generado en memoria; `cambiar` altera su JSON antes de empaquetarlo. */
+function glbDePrueba(cambiar) {
+  const json = {
+    asset: { version: '2.0' },
+    scene: 0,
+    scenes: [{ nodes: [0] }],
+    nodes: [{ mesh: 0 }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] }],
+    bufferViews: [{ buffer: 0, byteLength: 36 }],
+    buffers: [{ byteLength: 36 }],
+  };
+  cambiar(json);
+  let texto = Buffer.from(JSON.stringify(json), 'utf8');
+  texto = Buffer.concat([texto, Buffer.alloc((4 - (texto.length % 4)) % 4, 0x20)]);
+  const binario = Buffer.alloc(36);
+  [0, 0, 0, 1, 0, 0, 0, 1, 0].forEach((v, i) => binario.writeFloatLE(v, i * 4));
+  const cabecera = Buffer.alloc(12);
+  cabecera.writeUInt32LE(0x46546c67, 0);
+  cabecera.writeUInt32LE(2, 4);
+  cabecera.writeUInt32LE(12 + 8 + texto.length + 8 + binario.length, 8);
+  const bloque = (tipo, datos) => {
+    const c = Buffer.alloc(8);
+    c.writeUInt32LE(datos.length, 0);
+    c.writeUInt32LE(tipo, 4);
+    return Buffer.concat([c, datos]);
+  };
+  return Buffer.concat([cabecera, bloque(0x4e4f534a, texto), bloque(0x004e4942, binario)]);
+}
+
 async function comprobar() {
   const escritorio = PERFILES.escritorio;
   const pruebas = [];
@@ -539,6 +650,47 @@ async function comprobar() {
       && casi(vuelta.azimut, antes.azimut) && casi(vuelta.distancia, antes.distancia) && !p.consola.errores.length,
     { tabuladores_hasta_el_lienzo: tabuladores, foco, azimut: [antes.azimut, girado.azimut, vuelta.azimut], polar: [antes.polar, girado.polar], distancia: [girado.distancia, cerca.distancia, vuelta.distancia], consola: p.consola });
 
+    // 3b · el visor rechaza GLB con recursos externos (GLB de prueba generados en memoria)
+    const PNG_1X1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+    const conImagen = (uri) => (j) => {
+      j.images = [{ uri }];
+      j.textures = [{ source: 0 }];
+      j.materials = [{ pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }];
+      j.meshes[0].primitives[0].material = 0;
+    };
+    const casos = [
+      ['autocontenido', true, () => {}],
+      ['imagen-data', true, conImagen(`data:image/png;base64,${PNG_1X1}`)],
+      ['imagen-http-externa', false, conImagen('http://recurso-externo.invalid/textura.png')],
+      ['bufer-https-externo', false, (j) => { j.buffers.push({ uri: 'https://recurso-externo.invalid/datos.bin', byteLength: 4 }); }],
+      ['bufer-relativo', false, (j) => { j.buffers.push({ uri: '../medir.mjs', byteLength: 4 }); }],
+      ['imagen-relativa', false, conImagen('otra-carpeta/textura.png')],
+    ];
+    const resultados = [];
+    for (const [nombre, debeAceptarse, cambiar] of casos) {
+      const r = await p.evaluar(`window.__probarGlb(${JSON.stringify(glbDePrueba(cambiar).toString('base64'))})`);
+      resultados.push({ caso: nombre, debe_aceptarse: debeAceptarse, ...r });
+    }
+    await pausa(300);
+    anotar('glb-sin-recursos-externos',
+      resultados.every((r) => r.aceptado === r.debe_aceptarse && r.urls_bloqueadas.length === 0) && p.peticionesExternas.length === 0 && !p.consola.errores.length,
+      { casos: resultados, peticiones_fuera_de_127_0_0_1: p.peticionesExternas, consola: p.consola });
+
+    // 3c · cambiar de modelo libera geometrías, texturas y esqueletos: tras dos vueltas por un GLB
+    //      con textura y otro con esqueleto, los contadores vuelven a los de la primera vez.
+    const ronda = ['colibri_B_lejano.glb', 'colibri_B_heroe_normal.glb', 'colibri_rig_heroe.glb'];
+    const cuentas = [];
+    for (const archivo of [...ronda, ...ronda, ronda[0]]) {
+      await p.evaluar(`(() => { const s = document.getElementById('c-modelo'); s.value = ${JSON.stringify(archivo)}; s.dispatchEvent(new Event('change')); })()`);
+      const cargado = await p.esperar(`window.__estado().modelo === ${JSON.stringify(archivo)}`, 30000);
+      await pausa(400); // unos cuadros dibujados con el modelo nuevo
+      cuentas.push({ archivo, cargado, ...(await p.evaluar('window.__estado().memoria_gpu')) });
+    }
+    const igual = (a, b) => a.geometrias === b.geometrias && a.texturas === b.texturas;
+    anotar('cambio-de-modelo-libera-recursos',
+      cuentas.every((c) => c.cargado) && [0, 1, 2].every((i) => igual(cuentas[i], cuentas[i + 3])) && igual(cuentas[0], cuentas[6]) && !p.consola.errores.length,
+      { cuentas, nota: 'renderer.info.memory: geometrías y texturas vivas en la GPU según Three.js; no es memoria en bytes.', consola: p.consola });
+
     // 4 · el 3D no retrasa la primera pintura (misma página)
     e = await p.evaluar('window.__medidas.pagina');
     const fcp = e.pintura['first-contentful-paint'];
@@ -557,6 +709,47 @@ async function comprobar() {
     await p.cerrar();
   }, ['--disable-3d-apis']);
 
+  // 6 · el servidor no sirve enlaces simbólicos que apunten fuera de la carpeta
+  {
+    const servidor = await levantarServidor();
+    const carpeta = path.join(RAIZ, 'borrador');
+    const enlace = path.join(carpeta, 'enlace-de-prueba.json');
+    try {
+      await fs.mkdir(carpeta, { recursive: true });
+      await fs.rm(enlace, { force: true });
+      await fs.symlink(REFERENCIA_BLENDER, enlace); // destino real: ../renders/…, fuera del visor
+      const estado = async (ruta) => (await fetch(servidor.origen + ruta)).status;
+      const r = {
+        enlace_hacia_fuera: await estado('/borrador/enlace-de-prueba.json'),
+        archivo_normal: await estado('/index.html'),
+        puntos_codificados: await estado('/%2e%2e/renders/malla-apariencia/heroes-medidas-16x9.json'),
+        inexistente: await estado('/no-existe.txt'),
+      };
+      anotar('servidor-sin-enlaces-hacia-fuera', r.enlace_hacia_fuera === 403 && r.archivo_normal === 200 && r.puntos_codificados !== 200 && r.inexistente === 404,
+        { codigos_http: r, destino_del_enlace: path.relative(RAIZ, REFERENCIA_BLENDER) });
+    } finally {
+      await fs.rm(enlace, { force: true });
+      await servidor.cerrar();
+    }
+  }
+
+  // 7 · un fallo justo después de conectar no deja ni proceso ni perfil temporal
+  {
+    let limpieza = null;
+    let mensaje = null;
+    try {
+      const n = await lanzarChromium([], { falloSimulado: true });
+      await n.cerrar();
+    } catch (error) {
+      limpieza = error.limpieza ?? null;
+      mensaje = error.message;
+    }
+    let vivo = null;
+    if (limpieza?.pid) { try { process.kill(limpieza.pid, 0); vivo = true; } catch { vivo = false; } }
+    anotar('chromium-se-limpia-si-falla', limpieza?.proceso_terminado === true && limpieza?.perfil_borrado === true && vivo === false,
+      { fallo: mensaje, ...limpieza, proceso_sigue_vivo: vivo });
+  }
+
   await escribirJson(`${hoy()}-comprobaciones.json`, {
     encargo: 'ES-0021',
     fecha: new Date().toISOString(),
@@ -569,7 +762,13 @@ async function comprobar() {
 
 // ───────────────────────────── principal ─────────────────────────────
 
-try {
+const erroresDeUso = validarArgumentos();
+if (tiene('help') || args.includes('-h')) {
+  console.log(USO);
+} else if (erroresDeUso.length) {
+  console.error(`${erroresDeUso.join('\n')}\n\n${USO}`);
+  process.exitCode = 2;
+} else try {
   if (tiene('manifiesto')) await generarManifiesto();
   else if (tiene('estatico')) await capturarEstatico();
   else if (tiene('color')) await compararColor();

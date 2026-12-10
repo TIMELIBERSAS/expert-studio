@@ -7,11 +7,14 @@ Página estática aislada del Laboratorio 1. No es el sitio, no toca producción
 Desde la raíz del repositorio:
 
 ```
-npm ci --ignore-scripts --prefix lab/l1-colibri/visor
 python3 -m http.server 8137 --bind 127.0.0.1 --directory lab/l1-colibri/visor
 ```
 
-Abrir <http://127.0.0.1:8137/>. La primera línea solo hace falta si no existe `node_modules/`. Los GLB van en `modelos/` (no versionada); al añadir o quitar alguno:
+Abrir <http://127.0.0.1:8137/>. Usar el visor no instala nada ni sale a la red: necesita que ya existan `node_modules/three` y `modelos/` (ninguna de las dos se versiona).
+
+**La instalación no forma parte del uso del visor.** `node_modules/` lo dejó instalado el orquestador. Reproducir esa instalación (`npm ci --ignore-scripts` en esta carpeta, contra `package-lock.json`, que fija three 0.187.0 con su huella de integridad) **requiere red** y solo la ejecutan el orquestador o el fundador; ni el visor, ni `medir.mjs`, ni un especialista lo hacen. La evidencia de la auditoría de ese paquete está en `auditoria-three.txt` (la ejecutó y la añadió el orquestador: `npm audit` sin vulnerabilidades, sin dependencias, sin scripts de instalación, integridad fijada).
+
+Los GLB van en `modelos/`. El visor solo acepta GLB autocontenidos: rechaza cualquiera cuyos búferes o imágenes apunten fuera del archivo (`glb-seguro.js`). Al añadir o quitar alguno:
 
 ```
 node lab/l1-colibri/visor/medir.mjs --manifiesto
@@ -41,7 +44,7 @@ Abrir `http://127.0.0.1:8137/?auto=1` en el navegador con pantalla, esperar a qu
 
 ## Medición automática
 
-`node lab/l1-colibri/visor/medir.mjs` levanta un servidor en 127.0.0.1, abre `/usr/bin/chromium` sin pantalla y escribe `medidas/` y `capturas/`. Modos y opciones, en la cabecera del guion. Nada de lo que produce es «equipo real».
+`node lab/l1-colibri/visor/medir.mjs` levanta un servidor en 127.0.0.1, abre `/usr/bin/chromium` sin pantalla y escribe `medidas/` y `capturas/`. **Sin argumentos lanza la matriz completa**; modos y opciones con `node lab/l1-colibri/visor/medir.mjs --help`. Una opción desconocida es un error y no mide nada. Nada de lo que produce es «equipo real».
 
 ## Archivos
 
@@ -51,6 +54,8 @@ Abrir `http://127.0.0.1:8137/?auto=1` en el navegador con pantalla, esperar a qu
 | `principal.js` | Arranque: lee la URL, decide 3D o imagen fija, importa el 3D tras la primera pintura |
 | `visor.js` | Escena, modelos, calidad, prueba, panel |
 | `materiales.js` | Materiales reconstruidos y lectura del GLB |
+| `glb-seguro.js` | Rechazo de GLB con recursos externos |
+| `auditoria-three.txt` | Evidencia de la auditoría de three 0.187.0 (del orquestador) |
 | `entorno.js` | Entornos de luz generados en local |
 | `medicion.js` | Estadística de cuadros y medida de la imagen |
 | `medir.mjs` | Medición automática y manifiesto |

@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { AJUSTES, BLENDER_LACA, RECETAS, crearMaterial, leerMaterial, leerMaterialesGLB, sustitutoOpaco, traeApariencia } from './materiales.js';
 import { crearEntorno } from './entorno.js';
+import { exigirAutocontenido, soloMismoOrigen } from './glb-seguro.js';
 import { estadisticas, medirImagen, memoriaJS, redondear } from './medicion.js';
 
 const FONDO = '#0e1013';
@@ -95,12 +96,28 @@ function contarTriangulos(objeto) {
   return { triangulos: Math.round(total), mallas };
 }
 
+/** Libera material y texturas propias (nunca la del entorno, que pertenece al renderizador). */
+function liberarMaterial(material) {
+  for (const valor of Object.values(material)) {
+    if (valor?.isTexture && valor !== E.entorno?.textura) valor.dispose();
+  }
+  material.dispose();
+}
+
+/** Libera geometrías, materiales, texturas y esqueletos (su textura de huesos) de un modelo. */
 function liberarObjeto(objeto) {
   objeto.traverse((o) => {
     if (!o.isMesh) return;
     o.geometry.dispose();
-    for (const m of [].concat(o.material)) m.dispose();
+    for (const m of [].concat(o.material)) liberarMaterial(m);
+    if (o.isSkinnedMesh) o.skeleton?.dispose();
   });
+}
+
+/** Única puerta de entrada de un GLB: primero se exige que sea autocontenido, luego se analiza. */
+async function analizarGlb(datos, base) {
+  exigirAutocontenido(datos);
+  return E.cargador.parseAsync(datos, base);
 }
 
 // ───────────────────────────── Película (animación horneada) ─────────────────────────────
@@ -162,8 +179,15 @@ function ponerAvance(avance) {
 
 function retirarModelo() {
   if (!E.modelo) return;
-  E.pelicula?.mezclador.stopAllAction();
+  if (E.pelicula) {
+    E.pelicula.mezclador.stopAllAction();
+    E.pelicula.mezclador.uncacheRoot(E.modelo.gltf.scene);
+  }
   E.pelicula = null;
+  E.material.reconstruido?.dispose();
+  E.material.reconstruido = null;
+  for (const s of E.material.sustitutos.values()) s.dispose();
+  E.material.sustitutos.clear();
   for (const [malla, original] of E.modelo.originales) malla.material = original;
   E.raiz.remove(E.modelo.gltf.scene);
   liberarObjeto(E.modelo.gltf.scene);
@@ -180,7 +204,7 @@ async function cargarModelo(entrada) {
   if (!respuesta.ok) throw new Error(`No se pudo descargar ${entrada.archivo} (HTTP ${respuesta.status})`);
   const datos = await respuesta.arrayBuffer();
   const t1 = performance.now();
-  const gltf = await E.cargador.parseAsync(datos, base);
+  const gltf = await analizarGlb(datos, base);
   const t2 = performance.now();
   if (ficha !== E.fichaCarga) { liberarObjeto(gltf.scene); return; }
 
@@ -990,7 +1014,24 @@ export async function iniciar(cfg, ctx) {
   }
 
   const draco = new DRACOLoader().setDecoderPath('./node_modules/three/examples/jsm/libs/draco/gltf/');
-  E.cargador = new GLTFLoader().setDRACOLoader(draco);
+  // Segunda barrera: el gestor de carga de GLTFLoader no deja salir ninguna URL de otro origen.
+  E.urls_bloqueadas = [];
+  const gestor = new THREE.LoadingManager();
+  gestor.setURLModifier((url) => soloMismoOrigen(url, E.urls_bloqueadas));
+  E.cargador = new GLTFLoader(gestor).setDRACOLoader(draco);
+
+  // Gancho para la comprobación automática: pasa un GLB (en base64) por la misma puerta que cargarModelo.
+  window.__probarGlb = async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    try {
+      const gltf = await analizarGlb(bytes.buffer, new URL('modelos/', location.href).href);
+      const { triangulos } = contarTriangulos(gltf.scene);
+      liberarObjeto(gltf.scene);
+      return { aceptado: true, triangulos, urls_bloqueadas: [...E.urls_bloqueadas] };
+    } catch (error) {
+      return { aceptado: false, motivo: String(error?.message ?? error), urls_bloqueadas: [...E.urls_bloqueadas] };
+    }
+  };
 
   prepararInterfaz();
   Object.assign(E.calidad, calidadInicial());
@@ -1003,6 +1044,7 @@ export async function iniciar(cfg, ctx) {
     polar: E.controles.getPolarAngle(),
     distancia: E.controles.getDistance(),
     giro_modelo: E.raiz.rotation.y,
+    memoria_gpu: { geometrias: E.renderer.info.memory.geometries, texturas: E.renderer.info.memory.textures },
     giro_automatico: E.giro,
     movimiento_reducido: E.reducido,
     calidad: E.calidad.nivel,

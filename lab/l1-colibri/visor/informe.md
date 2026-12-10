@@ -32,7 +32,7 @@ Prueba: 30 cuadros de calentamiento y 180 medidos con un giro completo repartido
 | | medio | 34,5 · 29,0 · 50,0 · 2,3 | 36,4 · 27,5 · 66,7 · 6,1 |
 | | bajo | 48,9 · 20,5 · 33,4 · 1,3 | 38,7 · 25,8 · 66,7 · 6,4 |
 
-Lectura: las diferencias entre modelos y niveles quedan dentro del ruido de la carga del equipo (el modelo más ligero no es el más rápido). Con esta escena la geometría no es el límite; `render()` cuesta entre 1 y 2 ms en escritorio. No se puede concluir más sin un equipo en reposo.
+Lectura: las diferencias entre modelos y niveles no siguen ningún orden (el modelo más ligero no es el más rápido), así que con el equipo en este estado **no se puede atribuir el tiempo de cuadro a la geometría, a la resolución ni a ninguna otra causa**. Dato sin interpretar: `render()` ocupó entre 1,3 y 2,3 ms del hilo principal en escritorio. Hace falta un equipo en reposo para concluir algo.
 
 **(c) Software, SwiftShader** · `2026-12-09-escritorio.json`, `2026-12-09-movil.json`
 
@@ -42,26 +42,26 @@ Lectura: las diferencias entre modelos y niveles quedan dentro del ruido de la c
 | B móvil laca | alto / medio / bajo | 2,3 · 434 / 2,4 · 423 / 3,8 · 260 | 3,4 · 290 / 4,8 · 210 / 11,9 · 84 |
 | B lejano | alto / medio / bajo | 4,1 · 242 / 6,0 · 166 / 8,5 · 118 | 4,5 · 221 / 6,8 · 148 / 14,2 · 70 |
 
-Solo sirve para una cosa: aquí sí se ve que cada nivel de calidad abarata el cuadro. El móvil emulado sale «más rápido» que el escritorio porque su lienzo es más pequeño; no significa nada sobre un teléfono.
+Solo sirve para una cosa: en los tres modelos de cada perfil el nivel bajo da un cuadro más corto que el alto con el mismo modelo. Como cada nivel cambia a la vez resolución, antialias y transmisión, no dice cuál de las tres pesa. El móvil emulado sale «más rápido» que el escritorio porque su lienzo es más pequeño; no significa nada sobre un teléfono.
 
 ## Carga
 
 B héroe laca, calidad alta, GPU física sin pantalla, equipo cargado, servidor en 127.0.0.1 con la caché apagada (no representa una red): descarga 57,9 ms (351 824 bytes), análisis del GLB 111,9 ms, primer `render()` con compilación de sombreadores 158,8 ms, primer cuadro a 366 ms del inicio de la carga. `renderer.info`: 5 llamadas de dibujo, 15 800 triángulos, 5 geometrías, 2 texturas (las del entorno), 1 programa. Memoria JS 8,4 MB (`performance.memory`, solo Chromium; no incluye GPU). El resto de combinaciones, en los JSON.
 
-Primera pintura: el 3D se importa después de la marca `first-contentful-paint` (396 ms frente a 411,6 ms en `2026-12-09-comprobaciones.json`).
+Primera pintura: el 3D se importa después de la marca `first-contentful-paint` (168 ms frente a 171,1 ms en `2026-12-09-comprobaciones.json`).
 
 ## Materiales: qué llega del GLB
 
 | Propiedad | Llega del GLB | Nota |
 |---|---|---|
-| Color base, rugosidad, metal | Sí | Laca: `#0e1b58`, 0,55, 0 |
-| Capa (`KHR_materials_clearcoat`) | Sí, el factor | **La rugosidad de capa no se escribió** en la laca de la primera ronda: Three.js la deja en 0 (Blender 0,03). Hay que reconstruirla; el panel la marca en ámbar |
+| Color base, rugosidad, metal | Sí | **Laca v1** (`colibri_B_heroe_laca-v1.glb`, primera ronda): `#0e1b58`, 0,55, 0. **Laca refinada de ES-0020** (`colibri_B_heroe_laca.glb`, la de las capturas y de `2026-12-09-escritorio-gpu.json`): `#0f2a80`, 0,46, 0,4 |
+| Capa (`KHR_materials_clearcoat`) | Sí, el factor | **Laca v1: la rugosidad de capa no se escribió**; Three.js la deja en 0 (Blender 0,03), hay que reconstruirla y el panel la marca en ámbar. La laca refinada sí la trae escrita (0,06) |
 | Transmisión, volumen (espesor, atenuación), IOR | Sí | Comprobado con los GLB de ES-0020: cristal (transmisión 1, IOR 1,52, espesor 0,09, atenuación 0,035 `#a5abdf`), híbridos y `prueba-extensiones.glb`. El panel muestra una tabla por material |
 | Dos caras | Sí | La laca v1 es de dos caras; el cristal de ES-0020, de una |
 
 Diferencia medida entre el GLB de la laca v1 y la laca reconstruida con rugosidad de capa 0,03: ninguna en las estadísticas del plano héroe (L 0,212 y fundido 16,2 % en los dos). A 640×360 esa rugosidad no se nota.
 
-Coste de la transmisión (GPU física, escritorio, calidad alta frente a baja, que la apaga): cristal 42,9 → 55,4 c/s; híbrido de alas 48,2 → 50,7; híbrido de núcleo 51,2 → 54,3 (`2026-12-09-escritorio-gpu-transmision.json`). Por software, en una ejecución de borrador que no se versionó, la prueba con transmisión no completó el calentamiento en 30 s.
+Calidad alta frente a baja en los GLB con transmisión (GPU física sin pantalla, escritorio, equipo cargado): cristal 42,9 → 55,4 c/s; híbrido de alas 48,2 → 50,7; híbrido de núcleo 51,2 → 54,3 (`2026-12-09-escritorio-gpu-transmision.json`). **No es el coste de la transmisión:** el nivel bajo apaga la transmisión, pero también quita el antialias y baja el tope de resolución, y la carga del equipo añade ruido del mismo orden. El coste aislado de la transmisión está sin medir.
 
 **Hallazgo sobre el cristal (juicio propio, visible en `capturas/escritorio-gpu-transmision-B_heroe_cristal-alto.png`):** sobre fondo oscuro liso el cristal se ve negro con filos de luz, más oscuro que el fondo. Es coherente: refracta un fondo casi negro y lo atenúa. Para leerse como cristal necesita algo detrás o dentro. El híbrido de núcleo lo demuestra: el núcleo azul se ve a través de la piel. La casilla «Entorno visible de fondo» permite probarlo.
 
@@ -89,7 +89,16 @@ En qué difiere de Blender:
 
 ## Accesibilidad y alternativa estática
 
-`2026-12-09-comprobaciones.json`, cinco de cinco: imagen fija con `?estatico=1` y en un Chromium sin WebGL (sin cargar Three.js, con texto alternativo); con movimiento reducido no hay giro ni en la prueba; el lienzo se alcanza con un tabulador, tiene foco visible, etiqueta y descripción, y las flechas, + y − e Inicio orbitan, acercan y restablecen. **No probado:** lector de pantalla, zoom del navegador, personas.
+`2026-12-09-comprobaciones.json`, nueve de nueve (las cuatro últimas, de la ronda 2, están en «Aislamiento y limpieza»): imagen fija con `?estatico=1` y en un Chromium sin WebGL (sin cargar Three.js, con texto alternativo); con movimiento reducido no hay giro ni en la prueba; el lienzo se alcanza con un tabulador, tiene foco visible, etiqueta y descripción, y las flechas, + y − e Inicio orbitan, acercan y restablecen. **No probado:** lector de pantalla, zoom del navegador, personas.
+
+## Aislamiento y limpieza (ronda 2)
+
+Todo en `2026-12-09-comprobaciones.json`:
+
+- **GLB con recursos externos:** el visor lee el JSON del GLB antes de entregarlo a `GLTFLoader` y rechaza cualquier `uri` de búfer o imagen que no sea `data:`. Seis GLB de prueba generados en memoria: se aceptan el autocontenido y el de imagen `data:`; se rechazan imagen `http`, búfer `https`, búfer relativo e imagen relativa. Peticiones fuera de 127.0.0.1 durante la prueba: ninguna. Hay una segunda barrera en el gestor de carga (sustituye cualquier URL de otro origen); **no se ha ejercitado**, porque la primera rechaza antes.
+- **Servidor de `medir.mjs`:** resuelve la ruta real. Un enlace simbólico dentro de `borrador/` hacia un archivo de fuera devuelve 403; un archivo normal, 200.
+- **Chromium:** un fallo provocado justo después de conectar deja el proceso terminado y el perfil temporal borrado.
+- **Cambio de modelo:** tras dos vueltas por tres GLB (uno con esqueleto) los contadores de geometrías y texturas de Three.js vuelven a los de la primera vez (4 y 2; 5 y 3 con el esqueleto). Cubre la textura de huesos; **no cubre texturas de material**, porque a calidad baja el GLB con mapa de normales se viste con la laca reconstruida y esa textura no llega a subirse.
 
 ## Consola
 
