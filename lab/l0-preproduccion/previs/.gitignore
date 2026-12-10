@@ -1,0 +1,9 @@
+# Productos generados por los scripts de esta carpeta.
+# No se versionan hasta que se revisen (ver TRASPASO.md).
+*.blend
+*.blend1
+*.glb
+*.mp4
+*.png
+planos/
+__pycache__/

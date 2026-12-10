@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0 · Storyboard de preproducción (provisional)</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 20px 64px;
+    background: #f3f3f1;
+    color: #161616;
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 48px 0 4px; padding-top: 20px; border-top: 2px solid #161616; }
+  h3 { font-size: 1rem; margin: 20px 0 6px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  a { color: #161616; }
+  a:focus-visible { outline: 3px solid #161616; outline-offset: 3px; }
+  .aviso {
+    border: 2px solid #161616;
+    padding: 12px 16px;
+    margin: 16px 0 24px;
+    background: #fff;
+  }
+  .aviso strong { text-transform: uppercase; letter-spacing: .04em; }
+  nav ul { padding-left: 20px; margin: 0 0 12px; }
+  .par { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 12px 0 8px; }
+  figure { margin: 0; }
+  figure.h { flex: 0 1 560px; min-width: 260px; }
+  figure.v { flex: 0 1 177px; min-width: 140px; }
+  figure.planta { max-width: 620px; }
+  svg { display: block; width: 100%; height: auto; border: 1px solid #161616; background: #1c1c1c; }
+  figcaption { font-size: .9rem; margin-top: 6px; max-width: 62ch; }
+  figcaption b { display: block; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 8px 0 12px; font-size: .95rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  table { border-collapse: collapse; margin: 8px 0 16px; font-size: .95rem; }
+  th, td { border: 1px solid #161616; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #e4e4e1; }
+  .leyenda svg { width: 44px; height: 28px; background: #2b2b2b; }
+  .leyenda td:first-child { width: 60px; }
+  /* Dibujo: solo grises; cada nivel se distingue también por contorno y trama */
+  .cielo { fill: #1c1c1c; }
+  .suelo { fill: #2b2b2b; }
+  .hor   { stroke: #6a6a6a; stroke-width: .8; }
+  .guia  { stroke: #ffffff; stroke-opacity: .16; stroke-width: .5; }
+  .n1 { fill: #f0f0f0; stroke: #ffffff; stroke-width: 1.5; }
+  .n2 { fill: #8a8a8a; stroke: #dcdcdc; stroke-width: 1; stroke-dasharray: 3 2; }
+  .n3 { fill: url(#trama); stroke: #9a9a9a; stroke-width: .8; }
+  .pt { fill: #070707; stroke: #7a7a7a; stroke-width: .8; stroke-dasharray: 1 2; }
+  .vacio { fill: none; stroke: #b4b4b4; stroke-width: .7; stroke-dasharray: 5 4; }
+  .rot { fill: #f0f0f0; font: 7px system-ui, sans-serif; }
+  .rotv { fill: #f0f0f0; font: 8.5px system-ui, sans-serif; }
+  .flecha { stroke: #f0f0f0; stroke-width: 1; fill: none; marker-end: url(#punta); }
+  .linea { stroke: #f0f0f0; stroke-width: .6; fill: none; }
+  .curva { stroke: #f0f0f0; stroke-width: 1.6; fill: none; }
+  .anillo { stroke: #8c8c8c; stroke-width: .8; stroke-dasharray: 2 4; fill: none; }
+  .mira { stroke: #b4b4b4; stroke-width: .7; stroke-dasharray: 4 3; fill: none; }
+  .ancla { fill: #1c1c1c; stroke: #ffffff; stroke-width: 1.5; }
+  .rotp { fill: #f0f0f0; font: 11px system-ui, sans-serif; }
+  @media print {
+    body { background: #fff; }
+    h2 { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Definiciones compartidas por todos los dibujos -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;border:0">
+  <defs>
+    <pattern id="trama" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#454545"/>
+      <path d="M0 4 L4 0" stroke="#707070" stroke-width="1"/>
+    </pattern>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f0f0f0"/>
+    </marker>
+  </defs>
+</svg>
+
+<main>
+<h1>Laboratorio 0 · Storyboard de preproducción</h1>
+<p>Cinco planos, un fotograma por ancla de scroll, en horizontal (16:9) y en vertical (9:16). El plano 4 en vertical lleva tres. Acompaña a <a href="04-tabla-de-planos.md">04-tabla-de-planos.md</a>.</p>
+
+<div class="aviso" role="note">
+  <p><strong>Nada es definitivo.</strong> Tema sintético («un sistema que libera tiempo a negocios pequeños») y geometría provisional de cajas grises. No es la maqueta de la web corporativa ni la decide: esa la valida el fundador. No aparece ni se sustituye el isotipo institucional.</p>
+  <p style="margin:0">Los encuadres son dibujos, no vistas de una cámara real: sirven para discutir la intención, no para medir. Las posiciones de los centros (núcleo, mundos, piezas del relevo) coinciden con la proyección calculada por <code>trayectoria.py</code>; tamaños, contornos y primer término siguen siendo estimación. Los fotogramas reales los genera <code>animatica.py</code>.</p>
+</div>
+
+<nav aria-label="Planos">
+  <ul>
+    <li><a href="#leyenda">Cómo leer los dibujos</a></li>
+    <li><a href="#planta">Vista en planta</a></li>
+    <li><a href="#p01">L0-P01 · Umbral</a></li>
+    <li><a href="#p02">L0-P02 · Mundo A</a></li>
+    <li><a href="#p03">L0-P03 · Mundo B</a></li>
+    <li><a href="#p04">L0-P04 · Relevo</a> (<a href="#p04v">en vertical, tres tiempos</a>)</li>
+    <li><a href="#p05">L0-P05 · Claro</a></li>
+  </ul>
+</nav>
+
+<h2 id="leyenda">Cómo leer los dibujos</h2>
+<p>Solo se usan grises. Cada nivel de luz se distingue además por el contorno y por la trama, de modo que el dibujo se entiende impreso en blanco y negro o sin percibir diferencias de tono.</p>
+<table class="leyenda">
+  <thead><tr><th scope="col">Muestra</th><th scope="col">Qué es</th><th scope="col">Cómo se reconoce sin depender del tono</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><svg viewBox="0 0 44 28" role="img" aria-label="Rectángulo claro con contorno continuo grueso"><rect class="n1" x="8" y="6" width="28" height="16"/></svg></td>
+      <td>Protagonista del plano (nivel de luz 1)</td>
+      <td>Relleno liso claro, contorno continuo grueso</td>
+    </tr>
+    <tr>
+      <td><svg viewBox="0 0 44 28" role="img" aria-label="Rectángulo gris medio con contorno de rayas"><rect class="n2" x="8" y="6" width="28" height="16"/></svg></td>
+      <td>El núcleo cuando no protagoniza (nivel 2)</td>
+      <td>Relleno liso medio, contorno de rayas. Siempre con forma de rombo</td>
+    </tr>
+    <tr>
+      <td><svg viewBox="0 0 44 28" role="img" aria-label="Rectángulo con trama diagonal y contorno fino"><rect class="n3" x="8" y="6" width="28" height="16"/></svg></td>
+      <td>Mundos apagados y piezas dispersas (nivel 3)</td>
+      <td>Trama diagonal, contorno fino</td>
+    </tr>
+    <tr>
+      <td><svg viewBox="0 0 44 28" role="img" aria-label="Rectángulo negro con contorno de puntos"><rect class="pt" x="8" y="6" width="28" height="16"/></svg></td>
+      <td>Primer término: piezas cercanas a la cámara</td>
+      <td>Negro, contorno de puntos, siempre pegado a un borde</td>
+    </tr>
+    <tr>
+      <td><svg viewBox="0 0 44 28" role="img" aria-label="Rectángulo vacío con contorno de rayas largas"><rect class="vacio" x="6" y="5" width="32" height="18"/></svg></td>
+      <td>Espacio negativo reservado</td>
+      <td>Recuadro vacío de rayas largas, con rótulo</td>
+    </tr>
+  </tbody>
+</table>
+<p>Formas: el núcleo es un rombo; el Mundo A es escalonado; el Mundo B es una torre sobre una base; el Mundo C es un pórtico. Las líneas muy tenues marcan los tercios del encuadre.</p>
+
+<h2 id="planta">Vista en planta</h2>
+<p>Una sola cámara recorre una espiral que se cierra y baja, siempre girando hacia su derecha. Los puntos numerados son las cinco anclas. Las líneas de rayas van de cada ancla al punto al que mira la cámara.</p>
+<figure class="planta">
+  <svg viewBox="0 0 440 320" role="img" aria-labelledby="planta-t planta-d">
+    <title id="planta-t">Planta de la escena con la trayectoria de cámara</title>
+    <desc id="planta-d">Vista desde arriba. En el centro, el núcleo. A seis metros, dos mundos: A arriba a la derecha y B arriba a la izquierda. El tercero, C, es un pórtico delgado a 4,2 metros, abajo y algo a la izquierda, girado de modo que su cara mira hacia la izquierda, donde está la cámara cuando llegan las piezas. El relevo va en recta de B al núcleo y luego en curva: rodea el extremo del pórtico y entra de frente por su hueco. La cámara empieza abajo a la derecha, a dieciocho metros, y recorre una espiral en sentido antihorario que se cierra hasta siete metros, terminando justo debajo del centro. Cinco anclas numeradas a lo largo de la espiral, separadas setenta y cinco grados entre sí.</desc>
+    <rect class="suelo" width="440" height="320"/>
+    <circle class="anillo" cx="180" cy="185" r="66"/>
+    <!-- relevo de piezas B → núcleo → C -->
+    <path class="mira" d="M133.4 138.4 L180 185 Q136.9 231.3 164.2 228.4" style="stroke:#f0f0f0;stroke-dasharray:1 3;stroke-width:1.4"/>
+    <!-- líneas de mira -->
+    <path class="mira" d="M351.5 284 L180 185"/>
+    <path class="mira" d="M298.6 66.4 L203.8 112.5"/>
+    <path class="mira" d="M111.3 65.9 L122.4 140.9"/>
+    <path class="mira" d="M76.4 212.7 L180 185"/>
+    <path class="mira" d="M180 262 L180 185"/>
+    <!-- espiral -->
+    <polyline class="curva" points="351.5,284 365.5,234.7 365.9,185 353.7,138.5 330.5,98.1 298.6,66.4 260.9,45 220.3,34.6 180,35.4 142.8,46.3 111.3,65.9 87.1,92.1 71.4,122.3 64.7,154.1 66.7,185 76.4,212.7 92.3,235.6 112.7,252.3 135.5,262.1 158.6,265.2 180,262"/>
+    <path class="flecha" d="M364 205 L366 180"/>
+    <!-- mundos -->
+    <rect class="n3" x="200" y="114.8" width="26" height="26"/>
+    <rect class="n3" x="120.4" y="125.4" width="26" height="26"/>
+    <!-- Mundo C: pórtico de 2,4 × 0,5 m, a 4,2 m, con la cara hacia el azimut 186° -->
+    <rect class="n3" x="151" y="225.6" width="26.4" height="5.5" transform="rotate(-96 164.2 228.4)"/>
+    <text class="rotp" x="232" y="126">Mundo A</text>
+    <text class="rotp" x="128" y="120" text-anchor="end">Mundo B</text>
+    <text class="rotp" x="160" y="253" text-anchor="middle">C</text>
+    <!-- núcleo -->
+    <polygon class="n1" points="180,176 188,185 180,194 172,185"/>
+    <text class="rotp" x="194" y="189">núcleo</text>
+    <!-- anclas -->
+    <circle class="ancla" cx="351.5" cy="284" r="9"/><text class="rotp" x="351.5" y="288" text-anchor="middle">1</text>
+    <circle class="ancla" cx="298.6" cy="66.4" r="9"/><text class="rotp" x="298.6" y="70.4" text-anchor="middle">2</text>
+    <circle class="ancla" cx="111.3" cy="65.9" r="9"/><text class="rotp" x="111.3" y="69.9" text-anchor="middle">3</text>
+    <circle class="ancla" cx="76.4" cy="212.7" r="9"/><text class="rotp" x="76.4" y="216.7" text-anchor="middle">4</text>
+    <circle class="ancla" cx="180" cy="262" r="9"/><text class="rotp" x="180" y="266" text-anchor="middle">5</text>
+    <text class="rotp" x="366" y="304" text-anchor="middle">inicio · 18 m</text>
+    <text class="rotp" x="180" y="290" text-anchor="middle">fin · 7 m</text>
+    <text class="rotp" x="376" y="176">giro</text>
+    <!-- escala -->
+    <path class="linea" d="M330 20 L385 20 M330 16 L330 24 M385 16 L385 24"/>
+    <text class="rotp" x="357.5" y="14" text-anchor="middle">5 m</text>
+  </svg>
+  <figcaption><b>Planta.</b> Línea continua: trayectoria de cámara. Línea de puntos claros: recorrido del relevo de piezas, de B al núcleo y del núcleo al hueco de C, al que entra de frente. Desde la ronda 3 el Mundo C está más cerca del centro (4,2 m en lugar de 6) y girado: el punto más estrecho del recorrido, poco antes del ancla 5, queda a 2,1 m de él (antes, 0,35 m). <code>verificar.py</code> exige 1,5 m en todos los fotogramas.</figcaption>
+</figure>
+
+<!-- ============================ P01 ============================ -->
+<h2 id="p01">L0-P01 · Umbral</h2>
+<dl>
+  <dt>Propósito</dt><dd>Situar: el lugar y su centro.</dd>
+  <dt>Protagonista</dt><dd>El núcleo.</dd>
+  <dt>Escala y lente</dt><dd>Gran plano general. 24 mm en ambos formatos.</dd>
+  <dt>Ancla</dt><dd>Recorrido 0,00 · inicio de la sección.</dd>
+</dl>
+<div class="par">
+  <figure class="h">
+    <svg viewBox="0 0 320 180" role="img" aria-labelledby="p01h-t p01h-d">
+      <title id="p01h-t">P01 horizontal: el núcleo, pequeño y encendido, en un espacio casi vacío</title>
+      <desc id="p01h-d">Encuadre apaisado. El horizonte cruza algo por encima del centro. En el tercio inferior, centrado, un rombo claro muy pequeño: el núcleo, único elemento iluminado. A su alrededor, tres grupos de cajas apagadas con trama: el Mundo C, un pórtico que desde aquí se ve casi de frente, a la izquierda y cerca del núcleo; el B justo detrás y a la derecha del núcleo, el A a la derecha. Puntos sueltos alrededor de cada mundo. En las esquinas inferiores, cajas negras cercanas. Toda la mitad superior está vacía.</desc>
+      <rect class="cielo" width="320" height="180"/>
+      <rect class="suelo" y="83" width="320" height="97"/>
+      <line class="hor" x1="0" y1="83" x2="320" y2="83"/>
+      <path class="guia" d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/>
+      <!-- Mundo B (detrás) -->
+      <rect class="n3" x="163" y="115.8" width="21.5" height="4.2"/><rect class="n3" x="177" y="106" width="6.5" height="9.8"/>
+      <!-- Mundo C -->
+      <rect class="n3" x="93" y="113.4" width="6.2" height="23.4"/><rect class="n3" x="118.4" y="113.4" width="6.4" height="23.4"/><rect class="n3" x="99.2" y="113.4" width="19.2" height="5.4"/>
+      <!-- Mundo A -->
+      <rect class="n3" x="217.5" y="124" width="27" height="6"/><rect class="n3" x="217.5" y="118" width="18" height="6"/><rect class="n3" x="217.5" y="112" width="9" height="6"/>
+      <!-- piezas dispersas -->
+      <g class="n3">
+        <rect x="212" y="134" width="2.5" height="2.5"/><rect x="250" y="128" width="2.5" height="2.5"/><rect x="238" y="138" width="2.5" height="2.5"/><rect x="226" y="106" width="2.5" height="2.5"/>
+        <rect x="72" y="138" width="2.5" height="2.5"/><rect x="131" y="134" width="2.5" height="2.5"/><rect x="100" y="143" width="2.5" height="2.5"/><rect x="80" y="122" width="2.5" height="2.5"/>
+        <rect x="190" y="112" width="2.5" height="2.5"/><rect x="196" y="124" width="2.5" height="2.5"/><rect x="150" y="104" width="2.5" height="2.5"/>
+      </g>
+      <!-- núcleo -->
+      <polygon class="n1" points="160,115 165,121 160,127 155,121"/>
+      <path class="linea" d="M160 131 L160 146"/><text class="rot" x="160" y="154" text-anchor="middle">núcleo (protagonista)</text>
+      <text class="rot" x="109" y="109" text-anchor="middle">C</text><text class="rot" x="231" y="108" text-anchor="middle">A</text><text class="rot" x="188" y="103">B</text>
+      <!-- primer término -->
+      <rect class="pt" x="8" y="158" width="26" height="22"/><rect class="pt" x="40" y="170" width="14" height="10"/><rect class="pt" x="286" y="164" width="22" height="16"/>
+      <rect class="vacio" x="20" y="10" width="280" height="62"/><text class="rot" x="160" y="44" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Horizontal 16:9.</b> El núcleo ocupa cerca del 6 % del alto y es lo único encendido. Los tres mundos se intuyen apagados. Mitad superior vacía.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p01v-t p01v-d">
+      <title id="p01v-t">P01 vertical: el mismo encuadre girado, con el vacío arriba</title>
+      <desc id="p01v-d">Encuadre vertical. El horizonte queda un poco por debajo del centro. El núcleo, un rombo claro muy pequeño, centrado bajo el horizonte. Los tres mundos apagados caben: C, un pórtico, a la izquierda, ya separado del borde; B junto al núcleo; A cerca del borde derecho. Dos cajas negras abajo. La mitad superior está vacía.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="125" width="135" height="115"/>
+      <line class="hor" x1="0" y1="125" x2="135" y2="125"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <rect class="n3" x="70" y="140" width="16" height="3"/><rect class="n3" x="80.4" y="133" width="4.8" height="7"/>
+      <rect class="n3" x="17.6" y="138" width="4.7" height="18"/><rect class="n3" x="35.8" y="138" width="4.7" height="18"/><rect class="n3" x="22.3" y="138" width="13.5" height="3.6"/>
+      <rect class="n3" x="111" y="145.2" width="20" height="4.3"/><rect class="n3" x="111" y="140.8" width="13.3" height="4.4"/><rect class="n3" x="111" y="136.5" width="6.7" height="4.3"/>
+      <g class="n3">
+        <rect x="104" y="154" width="2" height="2"/><rect x="126" y="152" width="2" height="2"/><rect x="46" y="158" width="2" height="2"/><rect x="8" y="160" width="2" height="2"/><rect x="92" y="138" width="2" height="2"/><rect x="58" y="132" width="2" height="2"/>
+      </g>
+      <polygon class="n1" points="67.5,138.5 71.5,143 67.5,147.5 63.5,143"/>
+      <path class="linea" d="M67.5 151 L67.5 168"/><text class="rotv" x="67.5" y="178" text-anchor="middle">núcleo</text>
+      <rect class="pt" x="6" y="214" width="24" height="26"/><rect class="pt" x="104" y="222" width="20" height="18"/>
+      <rect class="vacio" x="10" y="12" width="115" height="100"/><text class="rotv" x="67.5" y="64" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Vertical 9:16.</b> Misma lente con el encuadre girado. Los tres mundos caben; desde la ronda 3 C ya no toca el borde izquierdo, y el que queda más justo es A, a la derecha.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================ P02 ============================ -->
+<h2 id="p02">L0-P02 · Mundo A</h2>
+<dl>
+  <dt>Propósito</dt><dd>Presentar un mundo y ver cómo se asienta.</dd>
+  <dt>Protagonista</dt><dd>Mundo A (escalonado).</dd>
+  <dt>Escala y lente</dt><dd>Plano general. 35 mm en ambos formatos.</dd>
+  <dt>Ancla</dt><dd>Recorrido 0,25 · 100 alturas de pantalla.</dd>
+</dl>
+<div class="par">
+  <figure class="h">
+    <svg viewBox="0 0 320 180" role="img" aria-labelledby="p02h-t p02h-d">
+      <title id="p02h-t">P02 horizontal: el Mundo A encendido en el tercio izquierdo, vacío a la derecha</title>
+      <desc id="p02h-d">Encuadre apaisado visto desde arriba en ángulo: todo el cuadro es suelo, sin horizonte. Sobre el tercio izquierdo, el Mundo A, tres escalones claros de contorno grueso. Más a la izquierda y más arriba, el núcleo, un rombo gris pequeño de contorno rayado. Pegado a él por la izquierda y cortado por el borde, el Mundo C apagado, un pórtico. Arriba, cerca del centro, el Mundo B apagado con trama. Alrededor de A, cinco piezas sueltas a medio camino. En la esquina inferior izquierda, cajas negras cercanas. El tercio derecho entero está vacío.</desc>
+      <rect class="suelo" width="320" height="180"/>
+      <line class="hor" x1="0" y1="2" x2="320" y2="2"/>
+      <path class="guia" d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/>
+      <!-- Mundo B apagado -->
+      <rect class="n3" x="150.5" y="61" width="45" height="9"/><rect class="n3" x="179.8" y="40" width="13.5" height="21"/>
+      <text class="rot" x="200" y="50">B</text>
+      <!-- núcleo -->
+      <!-- Mundo C apagado, cortado por el borde izquierdo y pegado al núcleo -->
+      <rect class="n3" x="0" y="36.9" width="8" height="31.5"/><rect class="n3" x="32" y="36.9" width="9.6" height="31.5"/><rect class="n3" x="8" y="36.9" width="24" height="7.2"/>
+      <text class="rot" x="4" y="32">C</text>
+      <polygon class="n2" points="52,45 60,55 52,65 44,55"/>
+      <text class="rot" x="63" y="50">núcleo</text>
+      <!-- Mundo A protagonista -->
+      <rect class="n1" x="69" y="98.3" width="75" height="16.7"/><rect class="n1" x="69" y="81.7" width="50" height="16.6"/><rect class="n1" x="69" y="65" width="25" height="16.7"/>
+      <text class="rot" x="106" y="140" text-anchor="middle">Mundo A (protagonista)</text>
+      <g class="n3">
+        <rect x="150" y="116" width="5" height="5"/><rect x="58" y="122" width="5" height="5"/><rect x="122" y="124" width="5" height="5"/><rect x="100" y="56" width="5" height="5"/><rect x="158" y="96" width="5" height="5"/>
+      </g>
+      <rect class="pt" x="0" y="150" width="34" height="30"/><rect class="pt" x="44" y="166" width="18" height="14"/>
+      <rect class="vacio" x="218" y="16" width="92" height="148"/><text class="rot" x="264" y="88" text-anchor="middle">vacío: hacia aquí</text><text class="rot" x="264" y="97" text-anchor="middle">gira la cámara</text>
+    </svg>
+    <figcaption><b>Horizontal 16:9.</b> A ocupa el 28 % del alto. Sus piezas van a medio asentarse. El Mundo B, apagado, cae dentro de la zona libre: hay que vigilar que no compita. Desde la ronda 3 el Mundo C, más cerca del centro, entra por el borde izquierdo y queda pegado al núcleo: tangencia nueva, por ver en el fotograma.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p02v-t p02v-d">
+      <title id="p02v-t">P02 vertical: el Mundo A centrado, con el núcleo arriba a la izquierda</title>
+      <desc id="p02v-d">Encuadre vertical. El horizonte queda en el tercio superior. El Mundo A, escalonado y claro, centrado algo por debajo de la mitad. El núcleo, rombo gris, arriba a la izquierda, rozando la esquina de A. A su izquierda, cortado por el borde, el Mundo C apagado. El Mundo B apagado, arriba a la derecha, junto al borde. Cuatro piezas sueltas. Una caja negra en cada esquina inferior. Vacío por encima del horizonte y por debajo de A.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="74" width="135" height="166"/>
+      <line class="hor" x1="0" y1="74" x2="135" y2="74"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <rect class="n3" x="100.7" y="116.5" width="34" height="6.7"/><rect class="n3" x="122.8" y="100.7" width="10.2" height="15.8"/>
+      <rect class="n3" x="14.9" y="97" width="6" height="23"/><rect class="n3" x="0" y="97" width="14.9" height="5"/>
+      <polygon class="n2" points="29,104.5 35,112 29,119.5 23,112"/>
+      <rect class="n1" x="39" y="144.8" width="57" height="12.7"/><rect class="n1" x="39" y="132.2" width="38" height="12.6"/><rect class="n1" x="39" y="119.5" width="19" height="12.7"/>
+      <text class="rotv" x="67.5" y="174" text-anchor="middle">Mundo A</text>
+      <text class="rotv" x="29" y="98" text-anchor="middle">núcleo</text>
+      <g class="n3">
+        <rect x="102" y="150" width="4" height="4"/><rect x="28" y="162" width="4" height="4"/><rect x="74" y="184" width="4" height="4"/><rect x="84" y="110" width="4" height="4"/>
+      </g>
+      <rect class="pt" x="0" y="212" width="26" height="28"/><rect class="pt" x="98" y="224" width="18" height="16"/>
+      <rect class="vacio" x="10" y="10" width="115" height="54"/><text class="rotv" x="67.5" y="40" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Vertical 9:16.</b> A pasa al centro. El núcleo roza la esquina de A: tangencia que hay que separar en el blockout. El Mundo C asoma por el borde izquierdo, pegado al núcleo.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================ P03 ============================ -->
+<h2 id="p03">L0-P03 · Mundo B</h2>
+<dl>
+  <dt>Propósito</dt><dd>Mostrar que otro mundo es distinto y de la misma casa.</dd>
+  <dt>Protagonista</dt><dd>Mundo B (torre sobre base).</dd>
+  <dt>Escala y lente</dt><dd>Plano entero. 40 mm en horizontal, 35 mm en vertical.</dd>
+  <dt>Ancla</dt><dd>Recorrido 0,50 · 200 alturas de pantalla.</dd>
+</dl>
+<div class="par">
+  <figure class="h">
+    <svg viewBox="0 0 320 180" role="img" aria-labelledby="p03h-t p03h-d">
+      <title id="p03h-t">P03 horizontal: el Mundo B encendido y más cerca, vacío a la derecha</title>
+      <desc id="p03h-d">Encuadre apaisado, todo suelo. Sobre el tercio izquierdo, el Mundo B: una base ancha con una torre a la derecha, clara y de contorno grueso, bastante más grande que el mundo del plano anterior. Arriba a la izquierda, casi en el borde, el núcleo como rombo gris de contorno rayado. Por encima de la base de B y a la izquierda de su torre asoma el Mundo C apagado: un pórtico con trama que desde aquí se ve casi de canto, estrecho. Dos piezas sueltas. Una caja negra en la esquina inferior izquierda. El tercio derecho está vacío.</desc>
+      <rect class="suelo" width="320" height="180"/>
+      <path class="guia" d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/>
+      <!-- Mundo C apagado, detrás -->
+      <rect class="n3" x="86.4" y="14.4" width="8" height="45"/><rect class="n3" x="104" y="14.4" width="6.4" height="45"/><rect class="n3" x="94.4" y="14.4" width="9.6" height="9.9"/>
+      <text class="rot" x="114" y="22">C</text>
+      <!-- núcleo -->
+      <polygon class="n2" points="19,26 30,40 19,54 8,40"/>
+      <text class="rot" x="36" y="30">núcleo</text>
+      <!-- Mundo B protagonista -->
+      <rect class="n1" x="47" y="106" width="120" height="24"/><rect class="n1" x="125" y="50" width="36" height="56"/>
+      <text class="rot" x="107" y="146" text-anchor="middle">Mundo B (protagonista)</text>
+      <g class="n3"><rect x="176" y="132" width="6" height="6"/><rect x="36" y="118" width="6" height="6"/></g>
+      <rect class="pt" x="0" y="152" width="36" height="28"/><rect class="pt" x="52" y="168" width="16" height="12"/>
+      <rect class="vacio" x="200" y="16" width="110" height="148"/><text class="rot" x="255" y="92" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Horizontal 16:9.</b> B ocupa el 44 % del alto. Desde la ronda 3 el Mundo C se ve casi de canto (estrecho) y queda a la izquierda de la torre, no detrás: según la proyección la tangencia desaparece, pero sigue solapado con el contorno de B y hay que verlo en el fotograma.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p03v-t p03v-d">
+      <title id="p03v-t">P03 vertical: el Mundo B centrado con lente más abierta</title>
+      <desc id="p03v-d">Encuadre vertical. Horizonte en el tercio superior. El Mundo B, base y torre claras, centrado bajo la mitad, ocupa más de la mitad del ancho. El núcleo, rombo gris, a la izquierda, cortado por el borde. El Mundo C apagado, estrecho porque se ve casi de canto, encima de la base de B y a la izquierda de su torre. Dos piezas sueltas. Cajas negras en las esquinas inferiores. Vacío arriba y abajo.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="72.5" width="135" height="167.5"/>
+      <line class="hor" x1="0" y1="72.5" x2="135" y2="72.5"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <rect class="n3" x="55.4" y="90" width="5.4" height="28.8"/><rect class="n3" x="65.5" y="90" width="4.7" height="28.8"/><rect class="n3" x="60.8" y="90" width="4.7" height="6"/>
+      <polygon class="n2" points="13.5,97.2 21,106.5 13.5,115.8 6,106.5"/>
+      <rect class="n1" x="28.2" y="149.5" width="78.6" height="15.7"/><rect class="n1" x="79.3" y="112.8" width="23.6" height="36.7"/>
+      <text class="rotv" x="67.5" y="182" text-anchor="middle">Mundo B</text>
+      <g class="n3"><rect x="112" y="168" width="4" height="4"/><rect x="18" y="172" width="4" height="4"/></g>
+      <rect class="pt" x="0" y="214" width="30" height="26"/><rect class="pt" x="100" y="226" width="18" height="14"/>
+      <rect class="vacio" x="10" y="10" width="115" height="52"/><text class="rotv" x="67.5" y="39" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Vertical 9:16.</b> Lente algo más abierta que en horizontal (35 mm en vez de 40). Con 40 mm B cabría, al 67 % del ancho, pero el núcleo quedaría en el borde. El núcleo queda cortado por el borde izquierdo; C, de canto, queda a la izquierda de la torre.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================ P04 ============================ -->
+<h2 id="p04">L0-P04 · Relevo</h2>
+<dl>
+  <dt>Propósito</dt><dd>Mostrar la relación: lo de un mundo llega a otro a través del centro.</dd>
+  <dt>Protagonista</dt><dd>El relevo: una fila de piezas en tránsito de B a C.</dd>
+  <dt>Escala y lente</dt><dd>Plano general. 24 mm en ambos formatos.</dd>
+  <dt>Ancla</dt><dd>Recorrido 0,75 · 300 alturas de pantalla.</dd>
+</dl>
+<div class="par">
+  <figure class="h">
+    <svg viewBox="0 0 320 180" role="img" aria-labelledby="p04h-t p04h-d">
+      <title id="p04h-t">P04 horizontal: una fila de piezas cruza de izquierda a derecha bajo el núcleo</title>
+      <desc id="p04h-d">Encuadre apaisado. Horizonte en el tercio superior. En el centro, el núcleo como rombo gris de contorno rayado. Por debajo de él, cinco cuadrados pequeños y claros forman una fila que cruza el cuadro de izquierda a derecha. El Mundo B, apagado, entra cortado por el borde izquierdo. A la derecha, entero, el Mundo C apagado: un pórtico visto casi de frente, con dos pilares y un dintel; las dos primeras piezas de la fila están ya ante su hueco. Al fondo a la izquierda, el Mundo A pequeño y apagado. Una flecha de anotación bajo la fila indica el sentido, hacia la derecha. Tres piezas dispersas cerca de C. El tercio superior está vacío.</desc>
+      <rect class="cielo" width="320" height="180"/>
+      <rect class="suelo" y="53" width="320" height="127"/>
+      <line class="hor" x1="0" y1="53" x2="320" y2="53"/>
+      <path class="guia" d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/>
+      <!-- Mundo A lejano -->
+      <rect class="n3" x="77.5" y="75.8" width="35" height="7.7"/><rect class="n3" x="77.5" y="68.2" width="23.3" height="7.6"/><rect class="n3" x="77.5" y="60.5" width="11.7" height="7.7"/>
+      <text class="rot" x="118" y="68">A</text>
+      <!-- B cortado por el borde; C entero, pórtico casi de frente -->
+      <rect class="n3" x="0" y="95" width="26" height="12"/><rect class="n3" x="5" y="67" width="18" height="28"/>
+      <rect class="n3" x="220.8" y="66.6" width="12.8" height="49.5"/><rect class="n3" x="283.2" y="66.6" width="19.2" height="49.5"/><rect class="n3" x="233.6" y="66.6" width="49.6" height="12.6"/>
+      <text class="rot" x="6" y="62">B</text><text class="rot" x="262" y="62" text-anchor="middle">C</text>
+      <!-- núcleo -->
+      <polygon class="n2" points="160,66 169,77 160,88 151,77"/>
+      <text class="rot" x="174" y="72">núcleo</text>
+      <!-- fila de piezas (protagonista) -->
+      <rect class="n1" x="82.9" y="100" width="7" height="7"/><rect class="n1" x="132.5" y="94.6" width="7" height="7"/><rect class="n1" x="177.3" y="98.2" width="7" height="7"/><rect class="n1" x="236.5" y="110.8" width="7" height="7"/><rect class="n1" x="274.9" y="110.8" width="7" height="7"/>
+      <path class="flecha" d="M96 126 L268 126"/>
+      <text class="rot" x="182" y="138" text-anchor="middle">el relevo (protagonista): de B a C, bajo el núcleo</text>
+      <g class="n3"><rect x="250" y="146" width="5" height="5"/><rect x="308" y="130" width="5" height="5"/><rect x="290" y="154" width="5" height="5"/></g>
+      <rect class="vacio" x="20" y="8" width="280" height="38"/><text class="rot" x="160" y="30" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Horizontal 16:9.</b> La lente se abre para que entren origen y destino. Desde la ronda 3 ya no son un marco simétrico: B sigue cortado por el borde izquierdo, y C, que se acercó al centro y se giró, se ve entero y casi de frente, con su hueco reconocible. Cada pieza mide unos 7 px de 180: por eso el protagonista es la fila entera. Es el plano con más elementos. La flecha es una anotación del storyboard, no un elemento de la escena.</figcaption>
+  </figure>
+</div>
+
+<h3 id="p04v">P04 en vertical: paneo en tres tiempos</h3>
+<p>Los dos mundos no caben en ningún encuadre vertical fijo desde esta trayectoria. En vertical el plano se resuelve con movimiento: la cámara sigue su curva y el punto de mira acompaña al relevo. En cada tiempo hay dos términos de la relación en cuadro, y el núcleo está en los tres. El tercero se rehízo en la ronda 3, con el Mundo C convertido en un pórtico delgado, girado y más cerca del centro. Las posiciones de estos tres dibujos salen de proyectar con la fórmula de la trayectoria, no de estimación a mano.</p>
+<div class="par">
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p04va-t p04va-d">
+      <title id="p04va-t">P04 vertical, tiempo a: las piezas salen del Mundo B hacia el núcleo</title>
+      <desc id="p04va-d">Encuadre vertical. Horizonte algo por encima del centro. A la izquierda, cortado por el borde, el Mundo B apagado: base y torre. Justo detrás de él asoma el Mundo A, pequeño y apagado. A la derecha, el núcleo como rombo gris. Entre ambos, dos cuadrados claros: las primeras piezas del relevo, que van de B hacia el núcleo. Una flecha de anotación indica el sentido, hacia la derecha. La parte superior está vacía.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="103" width="135" height="137"/>
+      <line class="hor" x1="0" y1="103" x2="135" y2="103"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <!-- Mundo A, detrás de B -->
+      <rect class="n3" x="24" y="124.3" width="27.8" height="6.2"/><rect class="n3" x="24" y="118.2" width="18.5" height="6.1"/><rect class="n3" x="24" y="112" width="9.3" height="6.2"/>
+      <!-- Mundo B, origen -->
+      <rect class="n3" x="0" y="149.2" width="50.8" height="11.4"/><rect class="n3" x="31.3" y="122.6" width="16.7" height="26.6"/>
+      <text class="rotv" x="4" y="174">B: origen</text>
+      <!-- núcleo -->
+      <polygon class="n2" points="106.7,116.2 112.7,123.6 106.7,131 100.7,123.6"/>
+      <text class="rotv" x="106.7" y="110" text-anchor="middle">núcleo</text>
+      <!-- piezas -->
+      <rect class="n1" x="40.2" y="149.4" width="6" height="6"/><rect class="n1" x="72.6" y="141" width="6" height="6"/>
+      <path class="flecha" d="M58 166 L104 146"/>
+      <rect class="vacio" x="10" y="12" width="115" height="80"/><text class="rotv" x="67.5" y="54" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>a · Salida</b> (fotograma 380). Origen y centro en el mismo cuadro. El Mundo A queda justo detrás de B: otra tangencia por vigilar.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p04vb-t p04vb-d">
+      <title id="p04vb-t">P04 vertical, tiempo b: la fila pasa bajo el núcleo</title>
+      <desc id="p04vb-d">Encuadre vertical. Horizonte algo por encima del centro. En el centro, el núcleo como rombo gris. Por debajo de él, cuatro cuadrados pequeños y claros en fila, de borde a borde. A la izquierda, pequeño y apagado, el Mundo A. El Mundo B queda fuera de cuadro; por el borde derecho asoma ya, cortado, el primer pilar y parte del dintel del Mundo C, y la pieza más adelantada está ante él. Una flecha de anotación indica el sentido, hacia la derecha. La parte superior está vacía.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="103.6" width="135" height="136.4"/>
+      <line class="hor" x1="0" y1="103.6" x2="135" y2="103.6"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <rect class="n3" x="6" y="121.7" width="26" height="5.8"/><rect class="n3" x="6" y="115.8" width="17.3" height="5.9"/><rect class="n3" x="6" y="110" width="8.7" height="5.8"/>
+      <polygon class="n2" points="67.5,113.2 74,121.2 67.5,129.2 61,121.2"/>
+      <text class="rotv" x="67.5" y="100" text-anchor="middle">núcleo</text>
+      <!-- Mundo C: entra por el borde derecho -->
+      <rect class="n3" x="113.4" y="114" width="10.1" height="37.2"/><rect class="n3" x="123.5" y="114" width="11.5" height="8.4"/>
+      <rect class="n1" x="9.2" y="138.6" width="6" height="6"/><rect class="n1" x="47" y="133.8" width="6" height="6"/><rect class="n1" x="80.7" y="137.4" width="6" height="6"/><rect class="n1" x="125.9" y="147" width="6" height="6"/>
+      <path class="flecha" d="M16 158 L118 158"/>
+      <text class="rotv" x="67.5" y="172" text-anchor="middle">el relevo</text>
+      <rect class="vacio" x="10" y="12" width="115" height="72"/><text class="rotv" x="67.5" y="50" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>b · Paso</b> (ancla, fotograma 432). El centro, con la fila cruzando por debajo; el destino empieza a asomar por la derecha. Por sí sola esta imagen no dice de dónde ni adónde: por eso no va sola.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p04vc-t p04vc-d">
+      <title id="p04vc-t">P04 vertical, tiempo c: las piezas llegan del núcleo al Mundo C</title>
+      <desc id="p04vc-d">Encuadre vertical. Horizonte algo por encima del centro. A la izquierda, cerca del borde, el núcleo como rombo gris. Del centro hacia la derecha, entero y visto de frente, el Mundo C apagado: un pórtico de dos pilares y un dintel que ocupa algo menos de la mitad del ancho. Dentro de su hueco, al pie, dos cuadrados claros ya encajados en el lado derecho; un tercero está llegando justo delante, junto al sitio que le toca. Otros dos vienen detrás desde el núcleo: uno pasa por delante del pilar izquierdo y el otro aún está a medio camino. Una flecha curva de anotación indica el recorrido: desde el núcleo, rodeando el pilar, hasta el hueco. La parte superior está vacía.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="103.6" width="135" height="136.4"/>
+      <line class="hor" x1="0" y1="103.6" x2="135" y2="103.6"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <!-- Mundo C, destino -->
+      <!-- pórtico entero, de frente: pilar, pilar y dintel; el hueco va de x 66 a 104 -->
+      <rect class="n3" x="54.7" y="110.4" width="11.5" height="42"/><rect class="n3" x="104" y="110.4" width="12.1" height="42"/><rect class="n3" x="66.2" y="110.4" width="37.8" height="10.8"/>
+      <text class="rotv" x="85.4" y="104" text-anchor="middle">C: destino</text>
+      <!-- núcleo -->
+      <polygon class="n2" points="15.5,111.5 22.5,120 15.5,128.5 8.5,120"/>
+      <text class="rotv" x="4" y="106">núcleo</text>
+      <!-- piezas: 4 y 3 en camino, 2 llegando, 1 y 0 encajadas en el hueco -->
+      <rect class="n1" x="23.3" y="138.6" width="6" height="6"/><rect class="n1" x="53.7" y="148.2" width="6" height="6"/><rect class="n1" x="80.7" y="146.4" width="6" height="6"/><rect class="n1" x="88.8" y="143.4" width="6" height="6"/><rect class="n1" x="96.2" y="143.4" width="6" height="6"/>
+      <path class="flecha" d="M24 152 Q48 172 78 160"/>
+      <text class="rotv" x="67.5" y="182" text-anchor="middle">llegan y encajan</text>
+      <rect class="vacio" x="10" y="12" width="115" height="72"/><text class="rotv" x="67.5" y="50" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>c · Llegada</b> (fotograma 461). Centro y destino en el mismo cuadro. Rehecho en la ronda 3: el pórtico se ve entero y de frente, dos piezas están ya en su hueco y la tercera llega junto al sitio que le toca. Las cinco acaban llenando el hueco de derecha a izquierda (fotograma 492).</figcaption>
+  </figure>
+</div>
+<p>Vertical 9:16, misma lente de 24 mm en los tres tiempos; solo se mueve el punto de mira. El sentido es siempre de izquierda a derecha. Sin movimiento, el plano 4 vertical son estas tres imágenes. La comprobación final es la animática vertical: que alguien sin contexto diga que algo pasa de un mundo a otro a través del centro.</p>
+
+<!-- ============================ P05 ============================ -->
+<h2 id="p05">L0-P05 · Claro</h2>
+<dl>
+  <dt>Propósito</dt><dd>Cerrar: el centro de cerca y el suelo libre.</dd>
+  <dt>Protagonista</dt><dd>El núcleo.</dd>
+  <dt>Escala y lente</dt><dd>Plano entero. 70 mm en ambos formatos.</dd>
+  <dt>Ancla</dt><dd>Recorrido 1,00 · 400 alturas de pantalla.</dd>
+</dl>
+<div class="par">
+  <figure class="h">
+    <svg viewBox="0 0 320 180" role="img" aria-labelledby="p05h-t p05h-d">
+      <title id="p05h-t">P05 horizontal: el núcleo grande y centrado sobre un suelo despejado</title>
+      <desc id="p05h-d">Encuadre apaisado. Horizonte en el tercio superior. En el centro, el núcleo: un rombo claro de contorno grueso que ocupa la mitad del alto. Por el borde derecho entra a medias el Mundo A, escalonado, apagado y ordenado. No hay primer término. No queda ninguna pieza dispersa: el suelo está libre a ambos lados.</desc>
+      <rect class="cielo" width="320" height="180"/>
+      <rect class="suelo" y="54" width="320" height="126"/>
+      <line class="hor" x1="0" y1="54" x2="320" y2="54"/>
+      <path class="guia" d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/>
+      <!-- Mundo A asentado, al fondo -->
+      <rect class="n3" x="254" y="99.3" width="66" height="26.7"/><rect class="n3" x="254" y="72.7" width="66" height="26.6"/><rect class="n3" x="254" y="46" width="39" height="26.7"/>
+      <text class="rot" x="246" y="70" text-anchor="end">A</text>
+      <!-- núcleo protagonista -->
+      <polygon class="n1" points="160,45.5 195.5,90 160,134.5 124.5,90"/>
+      <text class="rot" x="160" y="150" text-anchor="middle">núcleo (protagonista)</text>
+      <rect class="vacio" x="206" y="134" width="104" height="36"/><text class="rot" x="258" y="155" text-anchor="middle">suelo despejado</text>
+      <rect class="vacio" x="14" y="8" width="292" height="34"/><text class="rot" x="160" y="28" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Horizontal 16:9.</b> El mismo núcleo de un metro pasa del 6 % al 49 % del alto sin cambiar de tamaño. Ya no hay piezas sueltas. Sin primer término: desde esta altura y con esta lente el suelo cercano no entra en cuadro, así que la pieza que se dibujó en la primera versión no era posible.</figcaption>
+  </figure>
+  <figure class="v">
+    <svg viewBox="0 0 135 240" role="img" aria-labelledby="p05v-t p05v-d">
+      <title id="p05v-t">P05 vertical: el núcleo centrado; no entra ningún mundo</title>
+      <desc id="p05v-d">Encuadre vertical. Horizonte algo por encima del centro. Bajo él, el núcleo: un rombo claro de contorno grueso, centrado, que ocupa algo más de un cuarto del alto. No hay primer término. No entra ningún mundo: el fondo es solo el horizonte. El resto está vacío.</desc>
+      <rect class="cielo" width="135" height="240"/>
+      <rect class="suelo" y="113.5" width="135" height="126.5"/>
+      <line class="hor" x1="0" y1="113.5" x2="135" y2="113.5"/>
+      <path class="guia" d="M45 0V240M90 0V240M0 80H135M0 160H135"/>
+      <polygon class="n1" points="67.5,106.7 94,140 67.5,173.3 41,140"/>
+      <text class="rotv" x="67.5" y="190" text-anchor="middle">núcleo</text>
+      <rect class="vacio" x="10" y="12" width="115" height="84"/><text class="rotv" x="67.5" y="56" text-anchor="middle">vacío reservado</text>
+    </svg>
+    <figcaption><b>Vertical 9:16.</b> El plano que mejor se adapta en tamaño. El fondo es solo el horizonte y no hay primer término: de las tres capas de profundidad queda una. Es el defecto conocido de este encuadre.</figcaption>
+  </figure>
+</div>
+
+<h2 id="hallazgos">Lo que el dibujo ya enseñó</h2>
+<table>
+  <thead><tr><th scope="col">Plano</th><th scope="col">Hallazgo</th><th scope="col">Qué se hizo o qué queda</th></tr></thead>
+  <tbody>
+    <tr><td>P03</td><td>Con 50 mm el mundo ocupaba más de la mitad del cuadro</td><td>Se abrió a 40 mm</td></tr>
+    <tr><td>P03</td><td>El Mundo C quedaba casi detrás de B, en tangencia</td><td>Ronda 3: al mover y girar C, se ve de canto a la izquierda de la torre. Pendiente: confirmarlo en el fotograma</td></tr>
+    <tr><td>P02</td><td>Ronda 3: el Mundo C, más cerca del centro, entra por el borde izquierdo pegado al núcleo</td><td>Tangencia nueva. Pendiente: verla en el fotograma; si molesta, se desplaza el punto de mira</td></tr>
+    <tr><td>P04</td><td>Una pieza sola mide 7 px: no puede ser protagonista</td><td>El protagonista pasó a ser una fila de piezas</td></tr>
+    <tr><td>P04 vertical</td><td>No caben los dos mundos en ningún encuadre fijo</td><td>Resuelto con un paneo en tres tiempos, dibujado arriba. Pendiente: comprobar su lectura en la animática vertical</td></tr>
+    <tr><td>P04 vertical, tiempo a</td><td>El Mundo A queda justo detrás de B</td><td>Pendiente: separar en el blockout</td></tr>
+    <tr><td>P04 vertical, tiempo c</td><td>En el primer fotograma real el destino era un bloque liso cortado por el borde: no se reconocía el pórtico ni dónde encajaban las piezas</td><td>Ronda 3: C pasa a ser un pórtico delgado, girado de cara a la cámara de ese instante y más cerca del centro; las piezas entran de frente y llenan su hueco. <code>verificar.py</code> comprueba que el pórtico entero, el hueco y la pieza que llega caen en cuadro. Visto en el fotograma regenerado: el pórtico se reconoce entero. Pendiente: juzgarlo en movimiento</td></tr>
+    <tr><td>P04 horizontal</td><td>Consecuencia de lo anterior: C ya no entra cortado por el borde derecho, sino entero</td><td>Dibujo y ficha actualizados</td></tr>
+    <tr><td>P05</td><td>La pieza de primer término no era posible: el suelo cercano no entra en cuadro</td><td>Se quitó. El plano queda sin primer término</td></tr>
+    <tr><td>P01 a P03</td><td>Las cajas de primer término están dibujadas más grandes de lo que serán: el suelo solo entra en cuadro a partir de 5 a 9 m de la cámara</td><td>Pendiente: verlo en los fotogramas del blockout y decidir si hace falta un primer término con altura</td></tr>
+    <tr><td>Todos, en vertical</td><td>Pasar a vertical con el mismo campo vertical multiplica por 3,16 lo que se mide a lo ancho: solo P03 desborda; el problema general es la composición</td><td>Se recentra y se gira el sensor. Detalle en 07</td></tr>
+    <tr><td>P02 vertical</td><td>El núcleo roza la esquina del mundo</td><td>Pendiente: separar en el blockout</td></tr>
+    <tr><td>Entre P04 y P05</td><td>La cámara pasaba a 0,35 m del Mundo C</td><td>Ronda 3: C se acercó al centro; el punto más estrecho queda a 2,1 m y <code>verificar.py</code> exige 1,5 m en todos los fotogramas</td></tr>
+    <tr><td>Entre P04 y P05</td><td>Ronda 3: hacia el fotograma 540 el pórtico cruza por delante de la cámara y su dintel tapa un momento al núcleo</td><td>Es el barrido de primer término que ya estaba previsto, ahora más lejos. Pendiente: ver en la animática si funciona como cortinilla o estorba</td></tr>
+  </tbody>
+</table>
+<p>Detalle en <a href="07-adaptacion-movil.md">07-adaptacion-movil.md</a> y <a href="08-riesgos-y-preguntas-al-fundador.md">08-riesgos-y-preguntas-al-fundador.md</a>.</p>
+</main>
+</body>
+</html>

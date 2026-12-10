@@ -2,7 +2,7 @@
 
 La versión barata es emisión pura: una MatCap capturada desde la vista A, indexada por la normal en
 espacio de cámara, multiplicada por oclusión. Es lo que haría un MeshMatcapMaterial con mapa de AO.
-La oclusión aquí sale del nodo AO de Cycles (equivalente visual): NO se horneó a textura en esta ronda.
+La oclusión aquí sale del nodo AO de Cycles (no se comparó con una textura horneada): NO se horneó a textura en esta ronda.
 
 Uso: blender -b --factory-startup --offline-mode --python-exit-code 1 -P /work/04_horneado.py
 """
