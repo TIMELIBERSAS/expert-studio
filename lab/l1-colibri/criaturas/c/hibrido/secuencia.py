@@ -26,7 +26,7 @@ import criatura_comun as cc  # noqa: E402
 import conceptos_a as ca  # noqa: E402
 
 A = dict(ave="a1", modo="bucle", n="24", tam="384", muestras="24", desde="0", hasta="", hoja="0", cols="6",
-         az0="4", az1="64")
+         az0="4", az1="64", rehacer="0")
 for a in sys.argv[sys.argv.index("--") + 1:]:
     k, v = a.split("=", 1)
     if k not in A:
@@ -160,6 +160,13 @@ def renderizar():
     azs = [AZ_REF] if MODO == "bucle" else [parametros(i)[1] for i in range(N)]
     cen, F = encuadre(vertices(ref), azs, 1.16 if MODO == "bucle" else 1.05)
     cc.borrar(ref)
+    if os.path.exists(f"{DIRC}/encuadre.json") and DESDE > 0:
+        # una secuencia reanudada conserva su encuadre aunque el modelo importado haya cambiado entre ejecuciones
+        with open(f"{DIRC}/encuadre.json") as f:
+            previo = json.load(f)
+        if np.abs(np.array(previo["centro"]) - cen).max() > 1e-4 or abs(previo["ancho"] - F) > 1e-4:
+            print("AVISO: el modelo cambió desde el primer fotograma; se mantiene el encuadre guardado")
+        cen, F = np.array(previo["centro"]), previo["ancho"]
     luces(cen)
     d = F * 85 / 36 + 0.6
     lente = 85 * d / (d - 0.6)
@@ -170,7 +177,7 @@ def renderizar():
     cam, vl = None, bpy.context.view_layer
     for i in range(DESDE, min(HASTA, N)):
         rc, rn = f"{DIRC}/c-{i:03d}.png", f"{DIRC}/n-{i:03d}.png"
-        if os.path.exists(rc) and os.path.exists(rn):
+        if os.path.exists(rc) and os.path.exists(rn) and A["rehacer"] != "1":
             continue
         t0 = time.time()
         p, az = parametros(i)
@@ -214,12 +221,15 @@ def guarda(arr, ruta, fmt, calidad, alfa, espacio):
     return b
 
 
-def mitad(a):
-    """Reducción ×2 promediando en alfa premultiplicado (sin halo en el borde)."""
-    h, w = a.shape[:2]
+def escala(a, sube, baja):
+    """Remuestreo por áreas a tamaño·sube/baja, promediando en alfa premultiplicado (sin halo en el borde)."""
+    if sube == baja:
+        return a
     pm = a.copy()
     pm[..., :3] *= pm[..., 3:4]
-    pm = pm.reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
+    pm = pm.repeat(sube, axis=0).repeat(sube, axis=1)
+    h, w = pm.shape[:2]
+    pm = pm.reshape(h // baja, baja, w // baja, baja, 4).mean(axis=(1, 3))
     pm[..., :3] /= np.maximum(pm[..., 3:4], 1e-6)
     return pm
 
@@ -228,19 +238,26 @@ def hoja():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     os.makedirs(DIRH, exist_ok=True)
     filas = math.ceil(N / COLS)
-    col = np.zeros((filas * TAM, COLS * TAM, 4), dtype=np.float32)
-    nor = np.zeros_like(col)
-    for i in range(N):
-        y, x = (i // COLS) * TAM, (i % COLS) * TAM
-        col[y:y + TAM, x:x + TAM] = cc.leer(f"{DIRC}/c-{i:03d}.png")
-        nor[y:y + TAM, x:x + TAM] = cc.leer(f"{DIRC}/n-{i:03d}.png")
-    # fuera de la silueta, la normal mira a cámara: el filtrado bilineal no arrastra negro al borde
-    nor[..., :3] = nor[..., :3] * nor[..., 3:4] + np.array([0.5, 0.5, 0.0]) * (1 - nor[..., 3:4])
+    fc = [cc.leer(f"{DIRC}/c-{i:03d}.png") for i in range(N)]
+    fn = [cc.leer(f"{DIRC}/n-{i:03d}.png") for i in range(N)]
+    for n_ in fn:   # fuera de la silueta, la normal mira a cámara: el filtrado no arrastra negro al borde
+        n_[..., :3] = n_[..., :3] * n_[..., 3:4] + np.array([0.5, 0.5, 0.0], dtype=np.float32) * (1 - n_[..., 3:4])
+        n_[..., 3] = 1
+
+    def monta(cuadros, sube, baja):
+        t = TAM * sube // baja
+        h = np.zeros((filas * t, COLS * t, 4), dtype=np.float32)
+        for i, c in enumerate(cuadros):
+            y, x = (i // COLS) * t, (i % COLS) * t
+            h[y:y + t, x:x + t] = escala(c, sube, baja)
+        return h
+
     nombre = f"{A['ave']}-{MODO}"
     with open(f"{DIRC}/encuadre.json") as f:
         enc = json.load(f)
     man = dict(ave=A["ave"], modo=MODO, fotogramas=N, columnas=COLS, filas=filas, encuadre=enc, variantes={})
-    for etiqueta, c_, n_, tam in (("entera", col, nor, TAM), ("mitad", mitad(col), mitad(nor), TAM // 2)):
+    for etiqueta, sube, baja in (("entera", 1, 1), ("media", 3, 4), ("mitad", 1, 2)):
+        c_, n_, tam = monta(fc, sube, baja), monta(fn, sube, baja), TAM * sube // baja
         v = dict(lado=tam, hoja=[c_.shape[1], c_.shape[0]], archivos={})
         for clave, arr, fmt, ext, q, alfa, esp in (
                 ("color_webp", c_, "WEBP", "webp", 82, True, "sRGB"),

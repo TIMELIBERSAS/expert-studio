@@ -7,7 +7,7 @@
 | `index.html`, `principal.js`, `pelicula.js` | página de prueba: garganta de escamas instanciadas y una primaria, tres niveles, dos sombreados, medidas |
 | `LEEME.md` | cómo abrirla y qué significa cada parámetro |
 | `viabilidad.md` | conclusión: qué aguanta el tiempo real, qué pide prerender, qué falta medir |
-| `capturas/matriz-*.png` + JSON | niveles × sombreados a tres ángulos (hechas por el orquestador) |
+| `capturas/matriz-*.jpg` + JSON | niveles × sombreados a tres ángulos (hechas por el orquestador, reducidas a 640 px) |
 | `medidas/*.json` | barrido de medidas y prueba de grosores; sus PNG no se versionan (`.gitignore`) |
 
 ## Estado

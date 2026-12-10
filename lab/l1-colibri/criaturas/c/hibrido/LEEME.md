@@ -13,7 +13,7 @@ se generan en la jaula y se copian desde `~/.cache/expert-studio/jaulas/l1-conce
 
 | Parámetro | Qué hace |
 |---|---|
-| `?sec=bucle\|giro` | suspensión con micro-movimiento en bucle, o giro de cámara horneado que gobierna el recorrido |
+| `?sec=bucle\|giro\|vuelo` | suspensión en bucle, giro de cámara horneado que gobierna el recorrido (ángulo más cercano, sin fundir), o vuelo con alas desenfocadas |
 | `?fot=tiempo\|recorrido` | en el bucle, qué mueve el fotograma |
 | `?relum=0` | sin reiluminación: el «vídeo pegado» de referencia |
 | `?ave=u\|a1` | modelo unificado de ES-0036 (por defecto; si falta su hoja, cae a a1) o el de criatura-a |
@@ -25,19 +25,22 @@ se generan en la jaula y se copian desde `~/.cache/expert-studio/jaulas/l1-conce
 
 ```
 J="tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-concepto -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/criaturas/c/hibrido/secuencia.py --"
-$J ave=u modo=bucle n=32 tam=512 muestras=48 cols=8 desde=0 hasta=12
-$J ave=u modo=bucle n=32 tam=512 muestras=48 cols=8 desde=12 hasta=24
-$J ave=u modo=bucle n=32 tam=512 muestras=48 cols=8 desde=24 hasta=32
+$J ave=u modo=bucle n=32 tam=512 cols=8 desde=0 hasta=16 rehacer=1
+$J ave=u modo=bucle n=32 tam=512 cols=8 desde=16 hasta=32 rehacer=1
 $J ave=u modo=bucle n=32 tam=512 cols=8 hoja=1
-$J ave=u modo=giro n=24 tam=512 muestras=48 cols=6 desde=0 hasta=12
-$J ave=u modo=giro n=24 tam=512 muestras=48 cols=6 desde=12 hasta=24
-$J ave=u modo=giro n=24 tam=512 cols=6 hoja=1
+$J ave=u modo=giro n=36 tam=512 cols=6 desde=0 hasta=20 rehacer=1
+$J ave=u modo=giro n=36 tam=512 cols=6 desde=20 hasta=36 rehacer=1
+$J ave=u modo=giro n=36 tam=512 cols=6 hoja=1
+$J ave=u modo=vuelo n=8 tam=512 cols=4 rehacer=1
+$J ave=u modo=vuelo n=8 tam=512 cols=4 hoja=1
 ```
 
-`secuencia.py` (copia en esta carpeta) carga el ave por la llamada de su autor, sin copiarla ni modificarla: `ave=u`
-(unificado, `colibri.construir`) o `ave=a1` (criatura-a). Parámetros: `ave`, `modo`, `n`, `tam`, `muestras`, `desde`,
-`hasta`, `cols`, `az0`, `az1`, `hoja`, `rehacer`. Los fotogramas existentes se saltan salvo con `rehacer=1`; una
-secuencia reanudada conserva el encuadre del primer fotograma. Para repetirla con el modelo ya quieto: `rehacer=1`
-en todas las tandas.
+`secuencia.py` (copia en esta carpeta) carga el ave por la llamada de su autor, sin modificarla: `ave=u` (unificado,
+`colibri.construir` + `colibri.luces`) o `ave=a1` (criatura-a). El unificado se importa de `modelo=<carpeta>`, por
+defecto `/work/criaturas/c/hibrido/modelo-r3` (copia congelada de la ronda 3 que dejó el orquestador, para que el
+modelo no cambie a mitad de render); para otra versión, `modelo=/work/criaturas/b/unificado` con `rehacer=1` en todas
+las tandas. Parámetros: `ave`, `modo` (`bucle`, `giro`, `vuelo`), `n`, `tam`, `muestras`, `desde`, `hasta`, `cols`,
+`az0`, `az1`, `hoja`, `rehacer`, `modelo`. Los fotogramas existentes se saltan salvo con `rehacer=1`; una secuencia
+reanudada conserva el encuadre del primer fotograma.
 
 Resultados y límites: `hibrido.md`.

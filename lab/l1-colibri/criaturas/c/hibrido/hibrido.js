@@ -13,7 +13,7 @@ import * as THREE from 'three';
 
 const q = new URLSearchParams(location.search);
 const num = (k, a, b) => (q.has(k) && q.get(k) !== '' && Number.isFinite(Number(q.get(k))) ? Math.min(b, Math.max(a, Number(q.get(k)))) : null);
-const SEC = q.get('sec') === 'giro' ? 'giro' : 'bucle';
+const SEC = ['giro', 'vuelo'].includes(q.get('sec')) ? q.get('sec') : 'bucle';
 const FOT = SEC === 'giro' ? 'recorrido' : (q.get('fot') === 'recorrido' ? 'recorrido' : 'tiempo');
 const RELUM = q.get('relum') !== '0';
 const VAR = ['entera', 'media', 'mitad'].includes(q.get('var')) ? q.get('var') : (Math.min(innerWidth, innerHeight) < 700 ? 'media' : 'entera');
@@ -234,15 +234,15 @@ if (!sinMan && texColor) {
         vec3 L = normalize(uLuzV), H = normalize(L + vec3(0.0, 0.0, 1.0));
         float nl = dot(n, L);
         // lo que el prerender dejó casi blanco (contraluz en la coronilla) se comprime: sobre el fondo se leía como un arco pegado
-        float pico = max(c.r, max(c.g, c.b)) / max(c.a, 1e-4);
-        vec3 rgb = c.rgb * (pico > 0.62 ? (0.62 + (pico - 0.62) * 0.30) / pico : 1.0);
-        // la luz del puntero tiñe: cálido donde da, frío y más oscuro donde no
+        // solo se recorta el exceso SIN color (el mínimo de los tres canales): un contraluz quemado a blanco se apaga,
+        // pero el cian de la garganta y el cobalto, que tienen un canal bajo, pasan intactos
+        float blanco = min(c.r, min(c.g, c.b)) / max(c.a, 1e-4);
+        vec3 rgb = c.rgb - max(blanco - 0.55, 0.0) * 0.7 * c.a;
+        // la luz del puntero tiñe multiplicando (no suma gris sobre el azul): algo cálido donde da, más frío y oscuro donde no
         float da = smoothstep(-0.25, 0.9, nl);
-        rgb *= mix(vec3(1.0), mix(vec3(0.50, 0.58, 0.85), vec3(1.42, 1.16, 0.96), da), uRelum);
-        float claro = dot(rgb, vec3(0.3, 0.5, 0.2)) / max(c.a, 1e-4);
-        vec3 extra = vec3(1.0, 0.66, 0.42) * pow(max(nl, 0.0), 1.6) * (0.05 + 0.5 * claro);   // difuso cálido, más donde la pluma ya refleja
+        rgb *= mix(vec3(1.0), mix(vec3(0.55, 0.62, 0.90), vec3(1.30, 1.12, 1.00), da), uRelum);
         float filo = pow(1.0 - max(n.z, 0.0), 3.0) * max(dot(normalize(n.xy + 1e-4), normalize(L.xy + 1e-4)), 0.0);
-        extra += vec3(1.0, 0.72, 0.55) * filo * 0.22 + vec3(0.9, 0.8, 0.7) * pow(max(dot(n, H), 0.0), 30.0) * 0.30;
+        vec3 extra = vec3(1.0, 0.70, 0.60) * filo * 0.20 + vec3(0.9, 0.8, 0.7) * pow(max(dot(n, H), 0.0), 40.0) * 0.18;
         rgb += extra * c.a * uRelum;
         rgb += vec3(0.010, 0.018, 0.050) * c.a * (1.0 - max(n.z, 0.0));           // el aire azul tiñe lo que no mira a cámara
         gl_FragColor = vec4(rgb, c.a);
@@ -315,11 +315,17 @@ function actualizar(ahora) {
   let f;
   if (SEC === 'giro') f = p * (N - 1);
   else if (FOT === 'recorrido') f = (p * 2 * N) % N;
-  else f = (t * FPS) % N;
-  const a = Math.min(N - 1, Math.floor(f));
-  U.uA.value = a;
-  U.uB.value = SEC === 'giro' ? Math.min(N - 1, a + 1) : (a + 1) % N;
-  U.uMezcla.value = MEZCLA ? f - a : 0;
+  else f = (t * (SEC === 'vuelo' ? 8 : FPS)) % N;
+  if (SEC === 'giro') {
+    /* dos ángulos distintos no se pueden fundir (doble contorno): se muestra el más cercano */
+    U.uA.value = U.uB.value = Math.min(N - 1, Math.round(f));
+    U.uMezcla.value = 0;
+  } else {
+    const a = Math.min(N - 1, Math.floor(f));
+    U.uA.value = a;
+    U.uB.value = (a + 1) % N;
+    U.uMezcla.value = MEZCLA ? f - a : 0;
+  }
   return { p, f };
 }
 

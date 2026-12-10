@@ -53,7 +53,8 @@ No dice nada de un móvil.
 
 ## Juicio propio sobre el aspecto (no medido)
 
-Mirando `capturas/matriz-escritorio-p015.png`, `-p050.png` y `-p085.png`:
+Mirando `capturas/matriz-escritorio-p015.jpg`, `-p050.jpg` y `-p085.jpg` (reducidas a 640 px; se juzgó sobre las
+capturas originales de 1440 × 900):
 
 - **Película propia, héroe**: ya se leen plumas redondeadas y solapadas, una a una, con base casi negra, cobalto y
   ultramar, y destello que cambia de sitio con el ángulo. La primaria muestra raquis, barbas estriadas y punta lila.
