@@ -36,7 +36,7 @@ Lo mismo con `f02`, `f05`, `f04`; `universo` da la escena sin ave; `prueba` la s
 ## Lo que no funcionó o queda flojo
 - **Resolución y muestras recortadas** por el tope de 600 s: 24–32 muestras con reducción de ruido; f03 y f04 a 960×540.
 - **La atmósfera sigue siendo un truco de sombreador**, no un volumen: vela las cúpulas, pero no hay rayos ni halos de luz en el aire.
-- **f03**: la cabeza de cerca es una esfera con el pico como varilla; el punto de luz del ojo es un reflejo blando, no un punto nítido. El tramo de cinta casi no se ve: el fondo quedó negro con la cúpula.
+- **f03** (ronda 3, cabeza nueva de criatura-b a tres cuartos frontal): el ojo es pequeño en cuadro aunque lleva su punto de luz; el tramo de cinta es muy tenue; el borde claro del ala lejana asoma junto al pecho.
 - **f02**: el ala cercana, en silueta sobre negro, casi se pierde; el filo sale rosado en cuerpo y ala lejana, pero casi blanco en cola y coronilla.
 - **f04**: el barrido de las alas es pálido y poco denso; la cola se quema en una raya blanca. No hay estela.
 - **f05**: el ave queda oscura; se reconoce por contorno, pero el filo rosado apenas asoma.

@@ -29,10 +29,11 @@ NOMBRE = {"f02": "f02-revelacion", "f03": "f03-vida", "f04": "f04-movimiento", "
 #      (el resto del ave la recibe entera); extra: [(posición local, vatios, tamaño, color)].
 # luz_b: en su lugar, las luces de criatura-b (colibri.luces), que traen el punto de luz del ojo.
 F = {
-    "f03": dict(universo=dict(cintas={1: 0.10}, libres=1, sueltos=6, estrellas=30),
-                plato=((-3.0, 0.0, 0.1), (-2.1, 17.0, 1.9)), estado="reposo", rz=-69, sobre=(0.90, 0.44, 0.16, -0.03),
-                lente=105, el=-3, fstop=4.0, exp=0.15, res=(960, 540), muestras=24,
-                luz_b=dict(alto=0.35, principal=60, borde=24, filo=0.3, alas=0.22)),
+    # el ángulo que criatura-b dio por bueno para la cabeza: tres cuartos frontal (rz=-55), no de frente puro
+    "f03": dict(universo=dict(cintas={0: 0.5}, hebras=0, libres=0, sueltos=6, estrellas=30),
+                plato=((-6.0, 0.0, 0.1), (-3.4, 17.0, 3.2)), estado="reposo", rz=-55, sobre=(0.86, 0.68, 0.17, -0.09),
+                lente=105, el=4, fstop=2.8, exp=0.28, res=(960, 540), muestras=24,
+                luz_b=dict(alto=0.35, principal=44, borde=45, filo=0.6, frente=16, alas=0.25)),
     "f02": dict(universo=dict(cintas={1: 1.0}, libres=1, sueltos=6, estrellas=30),
                 plato=((-2.0, 0.0, 0.6), (-11.0, 15.0, 4.15)), estado="reposo", rz=-22, k=1.35, lente=85, el=-4,
                 fstop=5.6, exp=1.4, luz=dict(principal=0.3, borde=200, relleno=0.2, alto=0.3, alas=0.07),
@@ -110,7 +111,7 @@ if con_ave and "luz_b" in F:
     import colibri          # ya en sys.path por universo.ave
     B = F["luz_b"]
     luces = colibri.luces(c_luz, B["alto"], borde=B["borde"], principal=B["principal"], raiz=raiz, cam=cam, mira=m,
-                          filo=B["filo"])
+                          filo=B["filo"], frente=B.get("frente", 0.0))
 elif con_ave:
     L = F["luz"]
     luces = cc.luz_experiencia(c_luz, k=1.3, lado=L.get("lado", 1), principal=L["principal"], borde=L["borde"],
