@@ -1,0 +1,627 @@
+{
+ "id": "ES-0022",
+ "glb": {
+  "peor_camara": {
+   "pos": 7.331332734314123e-05,
+   "dir": 0.0014334567129721109,
+   "lente": 4.8382568358817934e-05
+  },
+  "animaciones": [
+   {
+    "nombre": "Scene",
+    "canales": 111
+   }
+  ],
+  "nodos": 39,
+  "mallas": 12,
+  "bytes": 867184
+ },
+ "tolerancias": {
+  "posicion_m": 0.002,
+  "direccion_grados": 0.02,
+  "lente_grados": 0.01,
+  "caja": 0.01,
+  "centro": 0.03,
+  "margen": 0.96
+ },
+ "comprobaciones": [
+  {
+   "seccion": "A",
+   "comprobacion": "cabecera",
+   "bien": true,
+   "detalle": "glTF 2, 867184 bytes"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "cámaras",
+   "bien": true,
+   "detalle": "2 cámaras: ['CAM_estados_H', 'CAM_estados_V']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "animaciones",
+   "bien": true,
+   "detalle": "1 animación(es): ['Scene (111 canales)']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "nodos animados",
+   "bien": true,
+   "detalle": "37 nodos con canal, incluidos los 17 pedidos"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "duración y muestreo",
+   "bien": true,
+   "detalle": "385 muestras, de 0.0000 a 16.0000 s"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "piel",
+   "bien": true,
+   "detalle": "1 piel(es), [10] huesos, mallas: ['colibri_cuerpo', 'colibri_ventosas']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "marcadores",
+   "bien": true,
+   "detalle": "9 marcadores con su fotograma en extras"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "cámara del GLB en los fotogramas clave",
+   "bien": true,
+   "detalle": "peor desvío: posición 0.0001 m (tol 0.002), dirección 0.0014° (tol 0.02), lente 0.0000° (tol 0.01)"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "reimportación",
+   "bien": true,
+   "detalle": "mallas del colibrí: ['colibri_ala_der', 'colibri_ala_izq', 'colibri_cola', 'colibri_cuerpo', 'colibri_ventosas']"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 inicio (f 0)",
+   "bien": true,
+   "detalle": "centro (-0.300, -0.040) previsto (-0.30, -0.04); alto 0.430 previsto 0.35-0.62; borde 0.542; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 decisivo (f 84)",
+   "bien": true,
+   "detalle": "centro (-0.330, -0.000) previsto (-0.33, 0.00); alto 0.541 previsto 0.35-0.62; borde 0.636; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E1 final (f 119)",
+   "bien": true,
+   "detalle": "centro (-0.330, -0.000) previsto (-0.33, 0.00); alto 0.553 previsto 0.35-0.62; borde 0.630; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 inicio (f 120)",
+   "bien": true,
+   "detalle": "centro (-0.330, -0.000) previsto (-0.33, 0.00); alto 0.553 previsto 0.22-0.62; borde 0.631; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 decisivo (f 157)",
+   "bien": true,
+   "detalle": "centro (-0.280, -0.060) previsto (-0.28, -0.06); alto 0.480 previsto 0.22-0.62; borde 0.668; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E2 final (f 203)",
+   "bien": true,
+   "detalle": "centro (-0.221, -0.100) previsto (-0.22, -0.10); alto 0.304 previsto 0.22-0.62; borde 0.524; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 inicio (f 204)",
+   "bien": true,
+   "detalle": "centro (-0.220, -0.100) previsto (-0.22, -0.10); alto 0.323 previsto 0.06-0.40; borde 0.523; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 decisivo (f 276)",
+   "bien": true,
+   "detalle": "centro (-0.200, -0.000) previsto (-0.20, 0.00); alto 0.281 previsto 0.06-0.40; borde 0.427; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "16x9 E3 final (f 384)",
+   "bien": true,
+   "detalle": "centro (-0.440, -0.140) previsto (-0.44, -0.14); alto 0.265 previsto 0.06-0.40; borde 0.578; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 inicio (f 0)",
+   "bien": true,
+   "detalle": "centro (-0.000, -0.120) previsto (0.00, -0.12); alto 0.297 previsto 0.22-0.45; borde 0.515; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 decisivo (f 84)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.383 previsto 0.22-0.45; borde 0.711; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E1 final (f 119)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.383 previsto 0.22-0.45; borde 0.674; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 inicio (f 120)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.150) previsto (-0.04, -0.15); alto 0.383 previsto 0.12-0.45; borde 0.676; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 decisivo (f 157)",
+   "bien": true,
+   "detalle": "centro (-0.040, -0.200) previsto (-0.04, -0.20); alto 0.263 previsto 0.12-0.45; borde 0.664; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E2 final (f 203)",
+   "bien": true,
+   "detalle": "centro (-0.080, -0.260) previsto (-0.08, -0.26); alto 0.160 previsto 0.12-0.45; borde 0.475; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 inicio (f 204)",
+   "bien": true,
+   "detalle": "centro (-0.080, -0.260) previsto (-0.08, -0.26); alto 0.169 previsto 0.03-0.30; borde 0.520; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 decisivo (f 276)",
+   "bien": true,
+   "detalle": "centro (-0.080, -0.220) previsto (-0.08, -0.22); alto 0.144 previsto 0.03-0.30; borde 0.418; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "B",
+   "comprobacion": "9x16 E3 final (f 384)",
+   "bien": true,
+   "detalle": "centro (-0.120, -0.360) previsto (-0.12, -0.36); alto 0.147 previsto 0.03-0.30; borde 0.525; dif. con la construcción 0.0000"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E1, fotogramas 0-119",
+   "bien": true,
+   "detalle": "alto 0.430-0.553 (previsto 0.35-0.62); borde máximo 0.636 en f 88 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E2, fotogramas 120-203",
+   "bien": true,
+   "detalle": "alto 0.303-0.569 (previsto 0.22-0.62); borde máximo 0.677 en f 159 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "16x9 E3, fotogramas 204-384",
+   "bien": true,
+   "detalle": "alto 0.167-0.386 (previsto 0.06-0.40); borde máximo 0.616 en f 383 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E1, fotogramas 0-119",
+   "bien": true,
+   "detalle": "alto 0.297-0.383 (previsto 0.22-0.45); borde máximo 0.712 en f 82 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E2, fotogramas 120-203",
+   "bien": true,
+   "detalle": "alto 0.160-0.384 (previsto 0.12-0.45); borde máximo 0.677 en f 122 (margen 0.96)"
+  },
+  {
+   "seccion": "C",
+   "comprobacion": "9x16 E3, fotogramas 204-384",
+   "bien": true,
+   "detalle": "alto 0.105-0.180 (previsto 0.03-0.30); borde máximo 0.540 en f 207 (margen 0.96)"
+  }
+ ],
+ "fotogramas_clave": [
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "inicio",
+   "fotograma": 0,
+   "caja": {
+    "xmin": -0.5421,
+    "xmax": -0.0823,
+    "ymin": -0.4674,
+    "ymax": 0.3928
+   },
+   "alto": 0.4301,
+   "ancho": 0.2299,
+   "centro": [
+    -0.3,
+    -0.04
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5421,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "decisivo",
+   "fotograma": 84,
+   "caja": {
+    "xmin": -0.636,
+    "xmax": -0.0434,
+    "ymin": -0.5461,
+    "ymax": 0.5352
+   },
+   "alto": 0.5407,
+   "ancho": 0.2963,
+   "centro": [
+    -0.33,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 2e-05,
+   "borde": 0.636,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E1",
+   "momento": "final",
+   "fotograma": 119,
+   "caja": {
+    "xmin": -0.6302,
+    "xmax": -0.0396,
+    "ymin": -0.5363,
+    "ymax": 0.5699
+   },
+   "alto": 0.5531,
+   "ancho": 0.2953,
+   "centro": [
+    -0.33,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6302,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "inicio",
+   "fotograma": 120,
+   "caja": {
+    "xmin": -0.6307,
+    "xmax": -0.0399,
+    "ymin": -0.5369,
+    "ymax": 0.5698
+   },
+   "alto": 0.5533,
+   "ancho": 0.2954,
+   "centro": [
+    -0.33,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.6307,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "decisivo",
+   "fotograma": 157,
+   "caja": {
+    "xmin": -0.6485,
+    "xmax": -0.0291,
+    "ymin": -0.6678,
+    "ymax": 0.2915
+   },
+   "alto": 0.4797,
+   "ancho": 0.3097,
+   "centro": [
+    -0.28,
+    -0.06
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6678,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E2",
+   "momento": "final",
+   "fotograma": 203,
+   "caja": {
+    "xmin": -0.4127,
+    "xmax": 0.0439,
+    "ymin": -0.5242,
+    "ymax": 0.0828
+   },
+   "alto": 0.3035,
+   "ancho": 0.2283,
+   "centro": [
+    -0.2208,
+    -0.1
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5242,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "inicio",
+   "fotograma": 204,
+   "caja": {
+    "xmin": -0.4922,
+    "xmax": -0.0594,
+    "ymin": -0.5229,
+    "ymax": 0.1227
+   },
+   "alto": 0.3228,
+   "ancho": 0.2164,
+   "centro": [
+    -0.22,
+    -0.1
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5229,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "decisivo",
+   "fotograma": 276,
+   "caja": {
+    "xmin": -0.427,
+    "xmax": -0.0145,
+    "ymin": -0.3049,
+    "ymax": 0.2574
+   },
+   "alto": 0.2812,
+   "ancho": 0.2062,
+   "centro": [
+    -0.2,
+    -0.0
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.427,
+   "bien": true
+  },
+  {
+   "formato": "16x9",
+   "estado": "E3",
+   "momento": "final",
+   "fotograma": 384,
+   "caja": {
+    "xmin": -0.5785,
+    "xmax": -0.347,
+    "ymin": -0.4178,
+    "ymax": 0.1129
+   },
+   "alto": 0.2653,
+   "ancho": 0.1157,
+   "centro": [
+    -0.44,
+    -0.14
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5785,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "inicio",
+   "fotograma": 0,
+   "caja": {
+    "xmin": -0.5154,
+    "xmax": 0.4832,
+    "ymin": -0.4165,
+    "ymax": 0.1775
+   },
+   "alto": 0.297,
+   "ancho": 0.4993,
+   "centro": [
+    -0.0,
+    -0.12
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.5154,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "decisivo",
+   "fotograma": 84,
+   "caja": {
+    "xmin": -0.7113,
+    "xmax": 0.6043,
+    "ymin": -0.539,
+    "ymax": 0.2275
+   },
+   "alto": 0.3832,
+   "ancho": 0.6578,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.7113,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E1",
+   "momento": "final",
+   "fotograma": 119,
+   "caja": {
+    "xmin": -0.6745,
+    "xmax": 0.5958,
+    "ymin": -0.5227,
+    "ymax": 0.2437
+   },
+   "alto": 0.3832,
+   "ancho": 0.6352,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.6745,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "inicio",
+   "fotograma": 120,
+   "caja": {
+    "xmin": -0.6756,
+    "xmax": 0.5949,
+    "ymin": -0.5232,
+    "ymax": 0.2438
+   },
+   "alto": 0.3835,
+   "ancho": 0.6352,
+   "centro": [
+    -0.04,
+    -0.15
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.6756,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "decisivo",
+   "fotograma": 157,
+   "caja": {
+    "xmin": -0.6638,
+    "xmax": 0.3873,
+    "ymin": -0.5303,
+    "ymax": -0.0039
+   },
+   "alto": 0.2632,
+   "ancho": 0.5255,
+   "centro": [
+    -0.04,
+    -0.2
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.6638,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E2",
+   "momento": "final",
+   "fotograma": 203,
+   "caja": {
+    "xmin": -0.4016,
+    "xmax": 0.3709,
+    "ymin": -0.4754,
+    "ymax": -0.1547
+   },
+   "alto": 0.1604,
+   "ancho": 0.3862,
+   "centro": [
+    -0.0799,
+    -0.2599
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.4754,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "inicio",
+   "fotograma": 204,
+   "caja": {
+    "xmin": -0.5197,
+    "xmax": 0.159,
+    "ymin": -0.4747,
+    "ymax": -0.1366
+   },
+   "alto": 0.1691,
+   "ancho": 0.3394,
+   "centro": [
+    -0.08,
+    -0.26
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5197,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "decisivo",
+   "fotograma": 276,
+   "caja": {
+    "xmin": -0.4177,
+    "xmax": 0.2444,
+    "ymin": -0.3704,
+    "ymax": -0.0819
+   },
+   "alto": 0.1443,
+   "ancho": 0.331,
+   "centro": [
+    -0.08,
+    -0.22
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 5e-05,
+   "borde": 0.4177,
+   "bien": true
+  },
+  {
+   "formato": "9x16",
+   "estado": "E3",
+   "momento": "final",
+   "fotograma": 384,
+   "caja": {
+    "xmin": -0.3035,
+    "xmax": -0.0383,
+    "ymin": -0.5253,
+    "ymax": -0.232
+   },
+   "alto": 0.1466,
+   "ancho": 0.1326,
+   "centro": [
+    -0.12,
+    -0.36
+   ],
+   "desvio_centro": 0.0,
+   "diferencia_con_construccion": 4e-05,
+   "borde": 0.5253,
+   "bien": true
+  }
+ ],
+ "bien": 33,
+ "fallos": 0
+}
