@@ -36,7 +36,8 @@ const CLAVES = [0, 0.08, 0.14, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
  * · movil: van en línea y descendiendo; el cierre los ve apilados en profundidad y en vertical.
  * Por mundo: pos (centro), parada (distancia del colibrí al centro en su parada), paso (por dónde
  * lo atraviesa, relativo al centro), alabeo (giro del mundo alrededor del eje de mirada, radianes).
- * theta: monótona, el giro nunca cambia de sentido. cx, cy: dónde cae el punto de mira (−1…1).
+ * theta: la cámara rodea al colibrí hasta quedar a su espalda (≈ −198) y ahí se queda; al final es
+ * él quien se vuelve. cx, cy: dónde cae el punto de mira (−1…1).
  * giro_parada: grados que el colibrí se vuelve en cada parada para ofrecer el perfil a la cámara.
  */
 export const COMPOSICION = {
@@ -51,15 +52,17 @@ export const COMPOSICION = {
     primer_mundo_desde: 0.16,
     giro_parada: 58,
     // Final: el colibrí vuelve hacia el visitante y se vuelve; los tres mundos quedan a su espalda.
-    final: { pos: [150, 16, 135], dir: [-0.3, 0.15, 1], foco: [150, 16, 10], desvio: 6 },
-    theta: [58, 0, -90, -150, -185, -198, -198, -198, -198, -198, -240, -320],
+    // Final: el colibrí vuelve hacia el visitante y gira sobre sí mismo hasta ofrecer tres cuartos de
+    // frente («giro»: ángulo entre su pico y la cámara); los tres mundos quedan a su espalda.
+    final: { pos: [150, 16, 135], dir: [-0.3, 0.15, 1], foco: [150, 16, 10], giro: 40 },
+    theta: [58, 0, -90, -150, -185, -198, -198, -198, -198, -198, -186, -174],
     dist: [5.6, 4.0, 4.4, 5.2, 5.8, 6.4, 4.8, 6.4, 4.8, 6.4, 5.6, 5.6],
-    elev: [3, -3, 2, 9, 10, 8, 6, 8, 6, 8, 8, 12],
-    mira: [0, 0, 0, 0.05, 0.35, 0.8, 0.25, 0.8, 0.25, 0.8, 0.5, 0.9],
-    alinea: [0, 0, 0, 0, 0.5, 1, 0.3, 1, 0.3, 1, 0.2, 0],
+    elev: [3, -3, 2, 9, 10, 8, 6, 8, 6, 8, 10, 12],
+    mira: [0, 0, 0, 0.05, 0.35, 0.8, 0.25, 0.8, 0.25, 0.8, 0.7, 0.9],
+    alinea: [0, 0, 0, 0, 0.5, 1, 0.3, 1, 0.3, 1, 1, 1],
     campo: [27, 27, 27, 29, 31, 33, 40, 33, 40, 33, 36, 37],
     cx: [0.34, 0.12, 0, -0.2, -0.08, -0.12, 0, -0.12, 0, -0.12, 0, 0],
-    cy: [0.02, 0, 0, 0.02, 0.04, 0.02, 0.04, 0.02, 0.04, 0.02, 0.14, 0.52],
+    cy: [0.02, 0, 0, 0.02, 0.04, 0.02, 0.04, 0.02, 0.04, 0.02, 0.3, 0.52],
     niebla: [0.016, 0.016, 0.016, 0.016, 0.014, 0.011, 0.012, 0.011, 0.012, 0.011, 0.008, 0.004],
   },
   movil: {
@@ -67,21 +70,21 @@ export const COMPOSICION = {
     // Travel en medio, Operis cerca y abajo; cada uno más grande que el anterior.
     mundos: {
       gastro: { pos: [100.7, 20.5, 3], parada: 54, paso: [0, 2.2, 2.5], alabeo: 0 },
-      travel: { pos: [154.1, -25, -5], parada: 48, paso: [0, 0, 0], alabeo: 0 },
-      operis: { pos: [215.1, -56.3, 4], parada: 40, paso: [0, 0.8, 0], alabeo: 0 },
+      travel: { pos: [154.1, -25, -12], parada: 48, paso: [0, 0, 0], alabeo: 0 },
+      operis: { pos: [215.1, -56.3, 10], parada: 40, paso: [0, 0.8, 0], alabeo: 0 },
     },
     primer_mundo_desde: 0.22,
     giro_parada: 62,
     // Final: el colibrí sigue de frente y se vuelve; la cámara mira atrás y arriba, hacia el camino recorrido.
-    final: { pos: [300, -60, 0], dir: [1, 0, 0], foco: [150, -55, 0], desvio: -5 },
-    theta: [58, 0, -90, -168, -180, -186, -186, -186, -186, -186, -250, -320],
+    final: { pos: [300, -60, 0], dir: [1, 0, 0], foco: [150, -55, 0], giro: 40 },
+    theta: [58, 0, -90, -168, -180, -186, -186, -186, -186, -186, -186, -185],
     dist: [6.6, 5.0, 5.4, 6.2, 6.8, 7.5, 5.5, 7.5, 5.5, 7.5, 6.5, 9],
     elev: [4, -2, 3, 12, 14, 10, 8, 10, 8, 10, 8, 6.5],
-    mira: [0, 0, 0, 0.02, 0.3, 0.85, 0.3, 0.85, 0.3, 0.85, 0.5, 0.9],
-    alinea: [0, 0, 0, 0, 0.5, 1, 0.3, 1, 0.3, 1, 0.3, 0],
+    mira: [0, 0, 0, 0.02, 0.3, 0.85, 0.3, 0.85, 0.3, 0.85, 0.7, 0.9],
+    alinea: [0, 0, 0, 0, 0.5, 1, 0.3, 1, 0.3, 1, 1, 1],
     campo: [40, 40, 40, 42, 44, 48, 54, 48, 54, 48, 52, 54],
     cx: [0, 0, 0, 0.1, 0, 0, 0, 0, 0, 0, 0, 0],
-    cy: [0.3, 0.2, 0.2, 0.2, 0.2, 0.22, 0.15, 0.22, 0.15, 0.22, 0.12, 0],
+    cy: [0.3, 0.2, 0.2, 0.2, 0.2, 0.22, 0.15, 0.22, 0.15, 0.22, 0.12, 0.06],
     niebla: [0.012, 0.012, 0.012, 0.012, 0.011, 0.009, 0.01, 0.009, 0.01, 0.009, 0.007, 0.004],
   },
 };
@@ -178,10 +181,10 @@ export function crearCamino(formato, ajustes = []) {
 
   const foco = V(C.final.foco);
   const thetaFinal = grados(C.theta.at(-1));
-  // Rumbo final: el colibrí gira sobre sí mismo hasta que los mundos quedan a su espalda vistos
-  // desde la cámara (θ final), con un desvío para que no se monte sobre ellos.
+  // Al final la cámara queda a la espalda de la línea colibrí → mundos (θ final, con «alinea» = 1) y
+  // es el colibrí quien gira sobre sí mismo hasta mirar casi hacia ella: se le ve de tres cuartos.
   const haciaFoco = Math.atan2(foco.z - C.final.pos[2], foco.x - C.final.pos[0]);
-  const rumboFinal = haciaFoco + grados(C.final.desvio) - thetaFinal - Math.PI;
+  const rumboFinal = haciaFoco + thetaFinal - grados(C.final.giro);
 
   const tabla = Object.fromEntries(['theta', 'dist', 'elev', 'mira', 'alinea', 'campo', 'cx', 'cy', 'niebla']
     .map((k) => [k, curva(CLAVES, C[k])]));
@@ -257,7 +260,7 @@ export function crearCamino(formato, ajustes = []) {
     const [g, t, o] = orden.map((id) => mundos[id]);
     if (p <= 0.52) return focoMovil.lerpVectors(g, t, suave(0.43, 0.52, p));
     if (p <= 0.72) return focoMovil.lerpVectors(t, o, suave(0.63, 0.72, p));
-    return focoMovil.lerpVectors(o, foco, suave(0.83, 0.97, p));
+    return focoMovil.lerpVectors(o, foco, suave(0.81, 0.9, p));
   }
 
   const E = {

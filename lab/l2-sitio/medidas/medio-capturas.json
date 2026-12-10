@@ -1,0 +1,1963 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T12:24:36.227Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0035-l2-integracion/lab",
+  "pagina": "l2-sitio/index.html?calidad=medio",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0035-l2-integracion/lab/l2-sitio/medidas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0,
+   0.2,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.86,
+   1
+  ],
+  "espera_ms": 900,
+  "etiqueta": "medio",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    41.38,
+    38.24,
+    31.8
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    43.99,
+    40.04,
+    32.92
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 9,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-sitio/index.html?calidad=medio",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p000.png",
+     "bytes": 240104,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3033,
+      "cuadros": 86,
+      "cuadros_por_segundo": 28.35,
+      "cuadro_ms": {
+       "media": 35.27,
+       "p95": 66.7,
+       "max": 100
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "mundos": {
+       "gastro": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [],
+      "renderer_info": {
+       "llamadas_de_dibujo": 5,
+       "triangulos": 6862,
+       "puntos": 800,
+       "lineas": 0,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 36.67,
+       "p95": 66.7,
+       "max": 116.6,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 8.62,
+       "p95": 26,
+       "max": 54.7,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      45.99,
+      39.49,
+      32.35
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.2,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p020.png",
+     "bytes": 326469,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 88,
+      "cuadros_por_segundo": 29.33,
+      "cuadro_ms": {
+       "media": 34.09,
+       "p95": 66.7,
+       "max": 116.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.2,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.056,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 56914,
+       "puntos": 3328,
+       "lineas": 0,
+       "geometrias": 9,
+       "texturas": 3,
+       "programas": 6
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 32.08,
+       "p95": 66.6,
+       "max": 116.7,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 6.5,
+       "p95": 19.1,
+       "max": 55.4,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      45.67,
+      39.53,
+      32.4
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.4,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p040.png",
+     "bytes": 543471,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2967,
+      "cuadros": 123,
+      "cuadros_por_segundo": 41.46,
+      "cuadro_ms": {
+       "media": 24.12,
+       "p95": 50,
+       "max": 83.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.4,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.6,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": true,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 11,
+       "triangulos": 57154,
+       "puntos": 4028,
+       "lineas": 0,
+       "geometrias": 11,
+       "texturas": 3,
+       "programas": 13
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 24.17,
+       "p95": 50,
+       "max": 83.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 3.99,
+       "p95": 11.3,
+       "max": 17.2,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      46.42,
+      39.79,
+      32.52
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p050.png",
+     "bytes": 951894,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 114,
+      "cuadros_por_segundo": 38,
+      "cuadro_ms": {
+       "media": 26.31,
+       "p95": 50,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.5,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": true,
+        "progreso": 1,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.295,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": false,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": null,
+        "presupuesto": null,
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 13,
+       "triangulos": 64024,
+       "puntos": 4228,
+       "lineas": 3072,
+       "geometrias": 16,
+       "texturas": 3,
+       "programas": 13
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 26.53,
+       "p95": 49.9,
+       "max": 50,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 4.21,
+       "p95": 12.9,
+       "max": 23.2,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      46.64,
+      40.06,
+      32.69
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.6,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p060.png",
+     "bytes": 498686,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 122,
+      "cuadros_por_segundo": 40.89,
+      "cuadro_ms": {
+       "media": 24.45,
+       "p95": 50,
+       "max": 83.3
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.6,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.5,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 628,
+        "presupuesto": {
+         "triangulos": 35618,
+         "puntos": 1260,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": true,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-operis",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "cierre",
+        "visible": false,
+        "filamentos": 3,
+        "hebras_por_filamento": 3,
+        "triangulos": 720,
+        "vertices": 738,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 12,
+       "triangulos": 14340,
+       "puntos": 2400,
+       "lineas": 3072,
+       "geometrias": 18,
+       "texturas": 3,
+       "programas": 17
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 24.58,
+       "p95": 50,
+       "max": 83.3,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 4.8,
+       "p95": 16.9,
+       "max": 37.2,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      46.5,
+      40.14,
+      32.75
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.7,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p070.png",
+     "bytes": 230832,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 113,
+      "cuadros_por_segundo": 37.67,
+      "cuadro_ms": {
+       "media": 26.55,
+       "p95": 50,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.7,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.999,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.295,
+        "montaje_ms": 628,
+        "presupuesto": {
+         "triangulos": 35618,
+         "puntos": 1260,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-operis",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "cierre",
+        "visible": false,
+        "filamentos": 3,
+        "hebras_por_filamento": 3,
+        "triangulos": 720,
+        "vertices": 738,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 14,
+       "triangulos": 49718,
+       "puntos": 2960,
+       "lineas": 3072,
+       "geometrias": 22,
+       "texturas": 3,
+       "programas": 17
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 26.94,
+       "p95": 50,
+       "max": 66.7,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 4.1,
+       "p95": 12.6,
+       "max": 35.7,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      45.5,
+      40.04,
+      32.76
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.8,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p080.png",
+     "bytes": 438413,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2967,
+      "cuadros": 121,
+      "cuadros_por_segundo": 40.79,
+      "cuadro_ms": {
+       "media": 24.52,
+       "p95": 50,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.8,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.5,
+        "montaje_ms": 628,
+        "presupuesto": {
+         "triangulos": 35618,
+         "puntos": 1260,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-operis",
+        "visible": true,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "cierre",
+        "visible": false,
+        "filamentos": 3,
+        "hebras_por_filamento": 3,
+        "triangulos": 720,
+        "vertices": 738,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 11,
+       "triangulos": 42720,
+       "puntos": 2760,
+       "lineas": 0,
+       "geometrias": 24,
+       "texturas": 3,
+       "programas": 17
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 26.11,
+       "p95": 50,
+       "max": 83.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 3.56,
+       "p95": 8.9,
+       "max": 30.6,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      45.14,
+      40.05,
+      32.81
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.86,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p086.png",
+     "bytes": 236169,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 114,
+      "cuadros_por_segundo": 38.21,
+      "cuadro_ms": {
+       "media": 26.17,
+       "p95": 50,
+       "max": 66.6
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.86,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": false,
+        "progreso": null,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.98,
+        "montaje_ms": 628,
+        "presupuesto": {
+         "triangulos": 35618,
+         "puntos": 1260,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-operis",
+        "visible": true,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "cierre",
+        "visible": false,
+        "filamentos": 3,
+        "hebras_por_filamento": 3,
+        "triangulos": 720,
+        "vertices": 738,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 11,
+       "triangulos": 42720,
+       "puntos": 2760,
+       "lineas": 0,
+       "geometrias": 24,
+       "texturas": 3,
+       "programas": 17
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 25.69,
+       "p95": 50,
+       "max": 66.6,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 3.4,
+       "p95": 8.8,
+       "max": 37.1,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      44.49,
+      40,
+      32.83
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "medio-escritorio-p100.png",
+     "bytes": 409291,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 79,
+      "cuadros_por_segundo": 26.48,
+      "cuadro_ms": {
+       "media": 37.76,
+       "p95": 83.3,
+       "max": 133.3
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0035",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 1,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "luz": "provisional",
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "material": "manifiesto",
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "mundos": {
+       "gastro": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.36,
+        "montaje_ms": 2313,
+        "presupuesto": {
+         "triangulos": 50052,
+         "puntos": 2528,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.04,
+         "se_ve_desde": 0.16,
+         "parada": 0.4,
+         "dentro": 0.5,
+         "fuera_de_cuadro_desde": 0.541
+        }
+       },
+       "travel": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.4,
+        "montaje_ms": 403,
+        "presupuesto": {
+         "triangulos": 7238,
+         "puntos": 900,
+         "segmentos_de_linea": 3072,
+         "llamadas_de_dibujo": 5
+        },
+        "tramo": {
+         "se_monta_desde": 0.34,
+         "se_ve_desde": 0.46,
+         "parada": 0.6,
+         "dentro": 0.699,
+         "fuera_de_cuadro_desde": 0.745
+        }
+       },
+       "operis": {
+        "montado": true,
+        "visible": true,
+        "progreso": 0.5,
+        "montaje_ms": 628,
+        "presupuesto": {
+         "triangulos": 35618,
+         "puntos": 1260,
+         "segmentos_de_linea": null,
+         "llamadas_de_dibujo": 4
+        },
+        "tramo": {
+         "se_monta_desde": 0.54,
+         "se_ve_desde": 0.6599999999999999,
+         "parada": 0.8,
+         "dentro": 0.869,
+         "fuera_de_cuadro_desde": 0.892
+        }
+       }
+      },
+      "relaciones": [
+       {
+        "cual": "parada-gastro",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-travel",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "parada-operis",
+        "visible": false,
+        "filamentos": 1,
+        "hebras_por_filamento": 3,
+        "triangulos": 240,
+        "vertices": 246,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       },
+       {
+        "cual": "cierre",
+        "visible": true,
+        "filamentos": 3,
+        "hebras_por_filamento": 3,
+        "triangulos": 720,
+        "vertices": 738,
+        "particulas": 700,
+        "llamadas": 2,
+        "muestras_de_estela": 2,
+        "movimiento_reducido": false
+       }
+      ],
+      "renderer_info": {
+       "llamadas_de_dibujo": 20,
+       "triangulos": 100490,
+       "puntos": 6188,
+       "lineas": 3072,
+       "geometrias": 26,
+       "texturas": 3,
+       "programas": 19
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 34.86,
+       "p95": 66.7,
+       "max": 133.3,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 6.95,
+       "p95": 19.5,
+       "max": 41.4,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "senal_de_inicio": "reserva",
+        "first-paint": 2396,
+        "first-contentful-paint": 2396
+       },
+       "importacion_3d_inicio_ms": 2027.7,
+       "lista_ms": 7028
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
+     },
+     "carga_del_sistema": [
+      43.81,
+      39.94,
+      32.85
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 7268,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 62466,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
