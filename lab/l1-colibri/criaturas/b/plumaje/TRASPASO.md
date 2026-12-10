@@ -12,7 +12,7 @@
 | `plumaje/plumaje.py`, `plumaje/ave.py` | `lab/l1-colibri/criaturas/b/plumaje/` |
 | `criatura_lib.py`, `concepto3.py`, `montar.py` (dependencias de los dos anteriores) | `lab/l1-colibri/criaturas/b/` |
 
-**Los scripts no están en este commit.** No se duplicaron con Write; sin ellos el repositorio no puede regenerar nada. `ave.py` importa `plumaje.py`, `criatura_lib.py` y dos funciones de `concepto3.py` (`M_ala`, `deformar`).
+**Los scripts se versionaron después, en el primer commit de ES-0036** (duplicados a mano desde la jaula; se comprobó número de líneas y líneas sueltas, no byte a byte). Las láminas PNG siguen pendientes de copia. `ave.py` importa `plumaje.py`, `criatura_lib.py` y dos funciones de `concepto3.py` (`M_ala`, `deformar`).
 
 No se versionan (quedan en la jaula): `plumaje/glb/*.glb` (0-base, 1a, 1b, 1c-sin-realizar, 1c-gn-mesh, 2, 3, ave-alta, ave-baja), `plumaje/tex/*.png`, `plumaje/salida/`.
 
