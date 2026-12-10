@@ -192,7 +192,7 @@ function publicar(cercania) {
     lienzo: { ancho: renderer.domElement.width, alto: renderer.domElement.height, relacion_de_pixeles: renderer.getPixelRatio() },
     modulo: mundo.presupuesto,
     niveles: boceto ? null : { alto: presupuesto('alto'), medio: presupuesto('medio'), bajo: presupuesto('bajo') },
-    escena_completa: { triangulos: info.triangles, puntos: info.points, llamadas_de_dibujo: info.calls, nota: 'incluye el fondo y el polvo de la página (2 llamadas, 960 triángulos, 260 puntos), que no son del módulo' },
+    escena_completa: { triangulos: info.triangles, puntos: info.points, llamadas_de_dibujo: info.calls, nota: 'leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo' },
     pagina: { cuadro_ms_media_ultimos_120: media(intervalos), render_cpu_ms_media_ultimos_120: media(costes), nota: 'render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU' },
   };
   if ($('panel').hidden) return;

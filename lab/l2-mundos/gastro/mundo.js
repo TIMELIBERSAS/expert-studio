@@ -21,7 +21,7 @@ const T_QUIETO = 37; // instante fijo para movimiento reducido
 export const NIVELES = {
   alto: { lineas: 420, tramos: 128, corros: 72, vaho: 5200 },
   medio: { lineas: 260, tramos: 96, corros: 46, vaho: 2200 },
-  bajo: { lineas: 130, tramos: 64, corros: 26, vaho: 700 },
+  bajo: { lineas: 110, tramos: 80, corros: 26, vaho: 700 },
 };
 const CHISPAS_LIMA = 5;
 const SEGMENTOS_PASE = 64;
@@ -42,7 +42,7 @@ export function presupuesto(calidad) {
     triangulos: n.lineas * n.tramos * 2 + SEGMENTOS_PASE * 2 + 4,
     vertices: n.lineas * (n.tramos + 1) * 2,
     puntos: n.vaho + CHISPAS_LIMA, // más los de los corros, que dependen de la semilla
-    llamadas_de_dibujo: 5,
+    llamadas_de_dibujo: 4, // corrientes, puntos, pase, luces
     desglose: { corrientes: n.lineas, tramos_por_corriente: n.tramos, corros: n.corros, vaho: n.vaho },
   };
 }
@@ -116,7 +116,7 @@ export function curvaNivel(c, M) {
   for (let k = 0; k < N; k++) {
     let giro = ang[(k + 1) % N] - ang[k];
     giro = Math.atan2(Math.sin(giro), Math.cos(giro));
-    W[k + 1] = W[k] + ds[k] + 0.3 * Math.abs(giro);
+    W[k + 1] = W[k] + ds[k] + 0.75 * Math.abs(giro);
     T[k + 1] = T[k] + dt[k];
   }
   const rho = new Float32Array(M + 1);
@@ -182,7 +182,7 @@ void main() {
   vec2 nrm = vec2(-dir.y, dir.x);
   float ppu = projectionMatrix[1][1] * uRes.y * 0.5 / w; // píxeles por unidad a esta profundidad
   float anchoPx = max(aB.y * esc * ppu, 1e-3);
-  float finalPx = clamp(anchoPx, 1.1, 64.0);
+  float finalPx = clamp(anchoPx, 1.1, 22.0); // tope bajo: una cinta pegada a la cámara no debe llenar la pantalla
   // Conserva la energía: lo que se ensancha (por estar lejos o muy cerca) se atenúa.
   vAten = min(anchoPx / 1.1, 1.0) * pow(min(1.0, 3.0 / anchoPx), 0.9) * smoothstep(0.12, 1.1, clip.w) * aB.z;
   // Dentro, lo lejano se hunde en la oscuridad: profundidad sin niebla del anfitrión.
@@ -267,7 +267,7 @@ void main() {
   gl_Position = projectionMatrix * mv;
   float esc = length(modelMatrix[0].xyz);
   float px = tam * esc * projectionMatrix[1][1] * uRes.y * 0.5 / max(gl_Position.w, 1e-3);
-  gl_PointSize = clamp(px, 1.6, 44.0);
+  gl_PointSize = clamp(px, 1.6, 26.0);
   vBrillo = brillo * clamp(px / 1.6, 0.12, 1.0) * pow(min(1.0, 12.0 / px), 0.8) * smoothstep(0.1, 0.8, gl_Position.w);
   vTibio = tibio;
   vTipo = aB.x;

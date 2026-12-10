@@ -1,2 +1,7 @@
 borrador/
 fuera-de-presupuesto/
+# Las capturas «dentro» pesan 1,7 y 2,3 MB (píxeles de dispositivo): no caben en el tope de 2 MB.
+capturas/escritorio-p100.png
+capturas/movil-p100.png
+# De la medición del nivel medio solo se versiona el JSON.
+medidas/*.png
