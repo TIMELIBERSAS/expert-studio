@@ -16,9 +16,18 @@ const lienzo = $('lienzo');
 const video = $('video');
 
 const NOTAS = {
-  '3d': ['Todo calculado en vivo.', 'Se queda corto en el ave: las plumas se leen como piezas repetidas, sin barbas, translucidez ni la luz de la referencia.'],
-  video: ['Bucle grabado: no responde al dedo.', 'Los hilos y el fondo son los del híbrido, grabados; no se adapta a la forma exacta de la pantalla.'],
-  hibrido: ['Ave y fondo prerenderizados; hilos en vivo. Arrastra para mover la mirada, toca para enviar un pulso.', 'Se queda corto: el ave no puede girar ni cambiar de pose; el aleteo es una deformación contenida.'],
+  '3d': [
+    'Todo calculado en vivo. Arrastra y el ave gira de verdad; toca para enviar un pulso.',
+    'Se queda corto en el ave: las plumas parecen recortes repetidos, sin barbas ni plumón; las alas no dejan pasar la luz como en la referencia. Se ve como un buen modelo de videojuego, no como la foto.',
+  ],
+  video: [
+    'Bucle de 8 segundos grabado de antemano. No responde al dedo.',
+    'Se queda corto: no reacciona, y solo existe en horizontal y en vertical, así que en otras pantallas se recorta.',
+  ],
+  hibrido: [
+    'Ave y fondo prerenderizados; hilos calculados en vivo. Arrastra para mover la mirada y apartar los hilos; toca para enviar un pulso.',
+    'Se queda corto: el ave no puede girar ni cambiar de pose (el aleteo es una deformación pequeña) y los hilos de la derecha son menos densos y nítidos que en la referencia.',
+  ],
 };
 
 let renderer = null;
@@ -113,6 +122,17 @@ function colocarReferencia() {
 }
 
 // ---------- modos ----------
+let promesa3D = null;
+function cargarAve3D() {
+  promesa3D ||= import('./ave-3d.js').then(({ crearAve3D }) => {
+    ave3d = crearAve3D(uniformes);
+    ave3d.grupo.visible = false;
+    ave3d.ajustar(enc.alza);
+    escena.add(ave3d.grupo);
+  });
+  return promesa3D;
+}
+
 async function ponerModo(m) {
   if (!NOTAS[m]) m = 'hibrido';
   modo = m;
@@ -138,14 +158,8 @@ async function ponerModo(m) {
       video.hidden = true;
       lienzo.hidden = false;
       if (!renderer) { iniciarGL(); redimensionar(); }
-      if (m === 'hibrido') {
-        await Promise.all([ambiente.cargarPlaca(), aveCapas.cargar()]);
-      } else if (!ave3d) {
-        const { crearAve3D } = await import('./ave-3d.js');
-        ave3d = crearAve3D(uniformes);
-        ave3d.ajustar(enc.alza);
-        escena.add(ave3d.grupo);
-      }
+      if (m === 'hibrido') await Promise.all([ambiente.cargarPlaca(), aveCapas.cargar()]);
+      else await cargarAve3D();
       if (modo !== m) return;
       ambiente.usarPlaca(m === 'hibrido');
       aveCapas.grupo.visible = m === 'hibrido';
@@ -169,8 +183,8 @@ const suave = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 
 function dibujar(t, intro, aparece, dt) {
   const ahora = performance.now();
   const ocio = paraRender ? 1 : suave((ahora - ultimaEntrada - 2500) / 3000);
-  const autoX = Math.sin(W0 * t) * (paraRender ? 0.5 : 0.32);
-  const autoY = Math.sin(W0 * t + 1.57) * (paraRender ? 0.22 : 0.16);
+  const autoX = quieto ? 0 : Math.sin(W0 * t) * (paraRender ? 0.5 : 0.32);
+  const autoY = quieto ? 0 : Math.sin(W0 * t + 1.57) * (paraRender ? 0.22 : 0.16);
   const ox = comparando ? 0 : objetivo.x * (1 - ocio) + autoX * ocio;
   const oy = comparando ? 0 : objetivo.y * (1 - ocio) + autoY * ocio;
   const k = dt > 0 ? 1 - Math.exp(-dt * 3.6) : 1;
@@ -276,7 +290,7 @@ escenaDom.addEventListener('pointerleave', () => { if (!bajada) toque.fObj = 0; 
 // Inclinar la tableta también mueve la mirada (solo donde el navegador lo permite: https o localhost).
 let inclinacion0 = null;
 addEventListener('deviceorientation', (e) => {
-  if (e.gamma == null || bajada || performance.now() - ultimaEntrada < 1200 && inclinacion0 === null) return;
+  if (e.gamma == null || bajada || quieto) return;
   const h = screen.orientation?.angle || 0;
   const gx = h === 90 ? e.beta : h === 270 ? -e.beta : e.gamma;
   const gy = h === 90 ? -e.gamma : h === 270 ? e.gamma : e.beta;
@@ -317,6 +331,8 @@ window.__cuadro = async (t, o = {}) => {
   }
   mira.x = objetivo.x = o.px || 0;
   mira.y = objetivo.y = o.py || 0;
+  // con puntero indicado manda él; sin puntero, la cámara sigue su recorrido propio
+  ultimaEntrada = o.px === undefined ? -1e9 : performance.now();
   if (o.toque) { toque.x = o.toque[0]; toque.y = o.toque[1]; toque.f = toque.fObj = 1; } else { toque.f = toque.fObj = 0; }
   pulso = o.pulso ? { t0: performance.now() - o.pulso[2] * 1000, x: o.pulso[0], y: o.pulso[1] } : { t0: -1e9, x: 0, y: 0 };
   dibujar(t, 1, 1, 0);

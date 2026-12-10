@@ -6,7 +6,7 @@ La página se sirve desde /work/sitio. OJO: el WebGL es por software (SwiftShade
 sirve para ver la imagen y medir bytes, NO para medir cuadros por segundo.
 
 trabajos.json = {"capturas": [{"nombre", "url", "ancho", "alto", "dpr", "t", "opciones"}],
-                 "video": {"url", "ancho", "alto", "fps", "duracion", "subcuadros", "salida"}}
+                 "videos": [{"url", "ancho", "alto", "fps", "duracion", "subcuadros", "crf", "salida"}]}
 """
 import base64
 import functools
@@ -165,8 +165,7 @@ def main():
         c.informe()
         print(f"  {time.time() - t0:.1f} s")
 
-    v = trabajos.get("video")
-    if v:
+    for v in trabajos.get("videos", []):
         fps, dur, sub = v["fps"], v["duracion"], v.get("subcuadros", 1)
         total = int(round(fps * dur))
         c.abrir(v["url"], v["ancho"], v["alto"], 1)
@@ -175,10 +174,13 @@ def main():
             filtros += [f"tmix=frames={sub}", f"select='eq(mod(n\\,{sub})\\,{sub - 1})'", f"setpts=N/{fps}/TB"]
         # resplandor suave, propio de lo prerenderizado
         grafo = (",".join(filtros) + "," if filtros else "") + \
-            "format=gbrp,split[a][b];[b]curves=all='0/0 0.55/0.02 1/0.75',gblur=sigma=11[g];[a][g]blend=all_mode=screen:all_opacity=0.55,format=yuv420p"
+            "format=gbrp,split[a][b];[b]curves=all='0/0 0.55/0.02 1/0.75',gblur=sigma=11[g];[a][g]blend=all_mode=screen:all_opacity=0.55," \
+            "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,sidedata=mode=delete:type=ICC_PROFILE"
         ff = subprocess.Popen(
             ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(fps * sub), "-i", "-",
              "-filter_complex", grafo, "-r", str(fps), "-c:v", "libx264", "-preset", "slow", "-crf", str(v.get("crf", 23)),
+             # rango y matriz estándar: si no, el navegador aplasta el contraste
+             "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
              "-profile:v", "high", "-movflags", "+faststart", "-an", v["salida"]], stdin=subprocess.PIPE)
         t0 = time.time()
         for i in range(total):

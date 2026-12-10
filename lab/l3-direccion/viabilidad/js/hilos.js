@@ -170,8 +170,9 @@ void main() {
   float pulso = exp(-pow((fase - 0.5) / 0.028, 2.0)) * step(0.55, fract(vSemilla * 13.7)) * (1.0 - velo);
   float niebla = exp(-max(vDist, 0.0) * 0.075);
   vec3 col = mix(vec3(0.05, 0.17, 0.46), vColor, 0.35 + 0.65 * niebla);
-  col = mix(col, vec3(0.74, 0.93, 1.0), clamp(pulso * 0.75 + vOnda * 0.8, 0.0, 1.0));
-  float luz = vBrillo * tramo + pulso * 0.9 + vOnda * 1.6 + vCerca * 0.35;
+  float toque = vOnda * (1.0 - velo * 0.92);
+  col = mix(col, vec3(0.74, 0.93, 1.0), clamp(pulso * 0.75 + toque * 0.65, 0.0, 1.0));
+  float luz = vBrillo * tramo + pulso * 0.9 + toque * 0.85 + vCerca * 0.22 * (1.0 - velo);
   a *= luz * (0.45 + 0.55 * niebla);
   a *= smoothstep(0.0, 0.07, vS) * (1.0 - smoothstep(0.93, 1.0, vS));
   a *= smoothstep(0.0, 0.08, uCrece * 1.1 - vS);
