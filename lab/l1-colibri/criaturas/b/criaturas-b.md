@@ -1,6 +1,6 @@
 # ES-0033 — Diseñador b: conceptos 3 y 4 (ARCHIVADOS)
 
-**Estado: archivados el 2026-12-10 por cambio de dirección del fundador** (personaje sin tentáculo ni apéndices inventados; colibrí de anatomía natural). Se conservan como aprendizaje y no condicionan. El trabajo sigue en `../../plumaje/` (experimentos de técnica de plumaje).
+**Estado: archivados el 2026-12-10 por cambio de dirección del fundador** (personaje sin tentáculo ni apéndices inventados; colibrí de anatomía natural). Se conservan como aprendizaje y no condicionan. El trabajo sigue en `plumaje/plumaje-y-movimiento.md` (técnicas de plumaje y estudio de movimiento sobre un colibrí natural).
 
 Quedaron sin hacer: el fotograma de dirección definitivo de cada concepto (del 3 hay una primera pasada, anterior a los últimos ajustes; del 4, ninguno) y la hoja de movimiento del 3 con las alas ya alargadas.
 

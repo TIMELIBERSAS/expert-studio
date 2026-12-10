@@ -1,0 +1,39 @@
+{
+ "nota": "Transcrito de la salida de plumaje.py (etapas 1-4) y ave.py el 2026-12-10. Originales en la jaula: criaturas/b/plumaje/medidas-etapa*.json y medidas-ave-*.json. Blender 5.1.2, Cycles en CPU con 4 hilos compartidos. Tiempos de render: 156x230 px, 32 muestras, dos vistas (general, detalle).",
+ "comparacion_sobre_el_mismo_cuerpo": {
+  "base": {"triangulos": 5328, "glb_bytes": 148700},
+  "pluma_molde": {"triangulos_detallada": 240, "triangulos_ligera": 32},
+  "1a_nodos_pluma_detallada_realizada": {
+   "plumas": 1716, "triangulos_total": 417168, "glb_bytes": 14303424, "exportar_s": 7.4,
+   "render_s": [8.6, 9.7], "reimportado_triangulos": 413736, "reimportado_render_s": [7.4, 8.1]},
+  "1b_nodos_pluma_ligera_realizada": {
+   "plumas": 1716, "triangulos_total": 60240, "glb_bytes": 1838388, "exportar_s": 0.5,
+   "render_s": [9.3, 8.1], "reimportado_triangulos": 56808, "reimportado_render_s": [3.1, 4.1]},
+  "1c_nodos_sin_realizar": {
+   "glb_bytes": 148724, "triangulos_en_archivo": 5328, "plumaje_en_el_archivo": false,
+   "con_export_gn_mesh": {"glb_bytes": 630808, "triangulos_en_archivo": 5568, "nodos": 1722, "extensiones": []}},
+  "2_tarjetas_alfa_normal": {
+   "plumas": 1716, "triangulos_total": 12192, "glb_bytes": 772996, "textura_px": [256, 256],
+   "png_normal_bytes": 41388, "png_color_alfa_bytes": 4620, "alpha_mode": "MASK", "cobertura_alfa": 0.665,
+   "hornear_s": [0.4, 0.4], "render_s": [8.4, 10.1], "reimportado_triangulos": 12192, "reimportado_render_s": [4.4, 4.7]},
+  "3_solo_textura_y_normal": {
+   "triangulos_total": 5328, "glb_bytes": 3116620, "textura_px": [1024, 1024],
+   "png_normal_bytes": 1689918, "png_color_bytes": 1277607,
+   "hornear_s": {"normal": 7.2, "oclusion": 48.2, "color": 13.4},
+   "render_s": [5.9, 5.3], "reimportado_triangulos": 5328, "reimportado_render_s": [1.7, 2.1]}
+ },
+ "ave_completa_instanciada_por_zonas": {
+  "piezas_por_formula": {"por_ala": 200, "cola": 30},
+  "moldes_detallados": {
+   "densidad": 1.5,
+   "triangulos_molde": {"escama": 192, "contorno": 240, "cobertera": 240, "remera": 384, "secundaria": 288, "rectriz": 384},
+   "triangulos": {"piel": 4544, "plumaje_cuerpo": 941856, "ala_izq": 42432, "ala_der": 42432, "cola": 8640, "pico_y_ojos": 752},
+   "triangulos_total": 1040656, "glb_bytes": 38088984, "glb_triangulos_en_archivo": 998224, "construir_s": 1.7, "exportar_s": 9.7},
+  "moldes_ligeros": {
+   "densidad": 1.0,
+   "triangulos_molde": {"escama": 24, "contorno": 32, "cobertera": 32, "remera": 48, "secundaria": 40, "rectriz": 48},
+   "triangulos": {"piel": 4544, "plumaje_cuerpo": 81456, "ala_izq": 5392, "ala_der": 5392, "cola": 1120, "pico_y_ojos": 752},
+   "triangulos_total": 98656, "glb_bytes": 3324688, "glb_triangulos_en_archivo": 93264, "construir_s": 1.0, "exportar_s": 1.1}
+ },
+ "no_medido": ["fotogramas por segundo en navegador o en cualquier equipo", "sobredibujado de las tarjetas", "compresión Draco/Meshopt/KTX2", "reimportación del GLB del ave completa"]
+}
