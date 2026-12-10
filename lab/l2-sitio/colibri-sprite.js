@@ -15,7 +15,9 @@
 //     a ±giro_grados a mitad de tramo y vuelve a 0, así que enlaza con la suspensión (que es el
 //     ángulo 0) en los dos extremos. El paso de una secuencia a otra es un fundido corto entre dos
 //     imágenes del MISMO ángulo; entre ángulos se enseña siempre el más cercano, sin fundir.
-//   El plano se espeja cuando el colibrí cambia de sentido en pantalla.
+//   · Media vuelta (por tiempo): cuando el colibrí cambia de sentido en pantalla no se espeja de
+//     golpe; la hoja del giro lo lleva hasta quedar de frente, ahí se cruza con su espejo y sigue
+//     hacia el otro lado.
 //
 // Qué se descarga: una secuencia no se pide hasta que hace falta (el giro, al acercarse el despegue),
 // y la hoja de normales solo si se va a usar (no en el nivel bajo ni con movimiento reducido).
@@ -76,6 +78,8 @@ uniform float uB0;
 uniform float uSec;
 uniform float uEscB;
 uniform float uEspejo;
+uniform float uCruce;
+uniform float uCentro;
 uniform float uRevela;
 varying vec2 vUv;
 
@@ -94,9 +98,16 @@ void main() {
   // El giro puede traer otro encuadre (otro «ancho»): se muestrea a la escala de la suspensión para
   // que el ave mida lo mismo en las dos secuencias; fuera de su hoja no hay nada.
   vec2 uvb = (uv - 0.5) * uEscB + 0.5;
+  // Media vuelta: de frente el cuerpo no cae en el centro de la celda (uCentro lo corrige) y la
+  // imagen se funde con su espejo en el cruce (uCruce llega a 0,5 justo ahí, igual por los dos lados).
+  vec2 uvm = vec2(1.0 - uvb.x - uCentro, uvb.y);
+  uvb.x -= uCentro;
   float dentro = step(0.0, uvb.x) * step(uvb.x, 1.0) * step(0.0, uvb.y) * step(uvb.y, 1.0);
+  float dentroM = step(0.0, uvm.x) * step(uvm.x, 1.0) * step(0.0, uvm.y) * step(uvm.y, 1.0);
   vec2 b0 = celda(uB0, uRejB, uLadoB, uvb);
-  vec4 c = mix(mix(texture2D(uColorA, a0), texture2D(uColorA, a1), uMezcla), texture2D(uColorB, b0) * dentro, uSec);
+  vec2 bm = celda(uB0, uRejB, uLadoB, uvm);
+  vec4 cb = mix(texture2D(uColorB, b0) * dentro, texture2D(uColorB, bm) * dentroM, uCruce);
+  vec4 c = mix(mix(texture2D(uColorA, a0), texture2D(uColorA, a1), uMezcla), cb, uSec);
   #ifdef PROFUNDIDAD
   // Pasada previa: solo el cuerpo escribe profundidad, para que lo lejano no se pinte encima del ave.
   if (c.a < 0.5) discard;
@@ -107,7 +118,10 @@ void main() {
   float blanco = min(c.r, min(c.g, c.b)) / max(c.a, 1e-4);
   vec3 rgb = c.rgb - max(blanco - 0.55, 0.0) * 0.7 * c.a;
   #ifdef RELUM
-  vec3 n = mix(mix(texture2D(uNormalA, a0).xyz, texture2D(uNormalA, a1).xyz, uMezcla), texture2D(uNormalB, b0).xyz, uSec) * 2.0 - 1.0;
+  vec3 nm = texture2D(uNormalB, bm).xyz;
+  nm.x = 1.0 - nm.x; // la copia espejada mira al otro lado también en la normal
+  vec3 nb = mix(texture2D(uNormalB, b0).xyz, nm, uCruce);
+  vec3 n = mix(mix(texture2D(uNormalA, a0).xyz, texture2D(uNormalA, a1).xyz, uMezcla), nb, uSec) * 2.0 - 1.0;
   n.z = -n.z; // Cycles: +Z de cámara hacia el fondo
   n.x *= uEspejo;
   n = normalize(n + vec3(0.0, 0.0, 1e-4));
@@ -337,6 +351,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
   ]);
   let giro = null; // se pide al acercarse el primer tramo de traslación
   let pidiendoGiro = false;
+  let sinGiro = false; // la hoja no cargó
   let liberado = false;
   const hojas = [...susp.hojas, ...(rev?.hojas ?? [])];
 
@@ -347,6 +362,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     uLadoA: { value: susp.lado }, uLadoB: { value: susp.lado },
     uA0: { value: 0 }, uA1: { value: 0 }, uMezcla: { value: 0 }, uB0: { value: 0 },
     uSec: { value: 0 }, uEscB: { value: 1 }, uEspejo: { value: 1 }, uRevela: { value: 0 },
+    uCruce: { value: 0 }, uCentro: { value: 0 },
     uLuzV: { value: new THREE.Vector3(0.3, 0.5, 0.8) },
   };
   const definiciones = normales ? { RELUM: 1 } : {};
@@ -440,6 +456,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
       giro = g;
       hojas.push(...g.hojas);
     } catch (error) {
+      sinGiro = true;
       console.warn('No se pudo cargar el giro del colibrí; entre paradas sigue la suspensión.', error);
     }
   }
@@ -475,6 +492,10 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
   const v3 = new THREE.Vector3();
   const destino = new THREE.Vector3();
   let sentido = 1; // 1: avanza hacia la derecha de la pantalla
+  let vuelta = 0; // media vuelta en curso: 0 = como está en la hoja, 1 = espejado
+  const DURACION_VUELTA = C.vuelta_segundos ?? 1.4;
+  const CENTRO_FRENTE = C.vuelta_centrado ?? 0.05; // cuánto se corre el cuerpo del centro de la celda visto de frente
+  const ESCALA_CUERPO = (susp.ancho / ANCHO_REFERENCIA) * lado;
   let vivo = 0; // segundos con las animaciones en marcha: gobierna la revelación
   let primera = true;
   const mira = C.mira === 'izquierda' ? -1 : 1; // hacia dónde mira el ave en la hoja
@@ -484,7 +505,8 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     const camara = e.camara;
     if (e.animar) vivo += dt;
     UH.uT.value = e.t;
-    if (p > PARADAS[0] - 0.09) pedirGiro();
+    // El giro se pide al primer desplazamiento: la media vuelta lo necesita antes del despegue.
+    if (p > 0.005 || vivo > 4) pedirGiro();
 
     // Posición: la del camino más un flotar leve (también durante el giro, que es una pose quieta).
     const flotar = e.animar ? 1 : 0;
@@ -498,9 +520,25 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
       const d = frente.dot(derecha.setFromMatrixColumn(camara.matrixWorld, 0));
       if (d > 0.12) sentido = 1; else if (d < -0.12) sentido = -1;
     }
-    const espejo = sentido * mira;
-    U.uEspejo.value = espejo;
-    cuerpo.rotation.z = fijar((e.cabeceo ?? 0) * 0.6, -0.35, 0.35) * sentido;
+    // Media vuelta hacia el sentido nuevo. Sin animaciones, o si la hoja no llega a estar de frente,
+    // el cambio es directo; mientras la hoja carga, el ave espera mirando donde estaba.
+    const meta = sentido * mira > 0 ? 0 : 1;
+    const azFrente = giro ? Math.max(...giro.az) : 0;
+    if (primera || !e.animar || reducido || sinGiro || (giro && azFrente < 45)) {
+      vuelta = meta;
+    } else if (giro) {
+      const paso = Math.min(dt, 0.05) / DURACION_VUELTA;
+      vuelta = meta > vuelta ? Math.min(meta, vuelta + paso) : Math.max(meta, vuelta - paso);
+    }
+    const v = suave(0, 1, vuelta);
+    const deFrente = 1 - Math.abs(2 * v - 1); // 0 en reposo, 1 mirando a cámara
+    U.uEspejo.value = v < 0.5 ? 1 : -1;
+    U.uCentro.value = CENTRO_FRENTE * deFrente;
+    U.uCruce.value = 0.5 * (1 - suave(0, 0.12, Math.abs(v - 0.5)));
+    cuerpo.rotation.z = fijar((e.cabeceo ?? 0) * 0.6, -0.35, 0.35) * (1 - 2 * v) * mira;
+    // Trayectoria de la vuelta: sube un poco y se acerca mientras gira.
+    grupo.position.y += 0.09 * deFrente;
+    cuerpo.scale.setScalar(ESCALA_CUERPO * (1 + 0.06 * deFrente));
 
     // Séquito: sigue al ave con retraso y mira a la cámara; al saltar de plano, llega de golpe.
     if (sequito) {
@@ -513,8 +551,8 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
 
     // Fotograma. (Si toca la revelación, más abajo se cambia lo que hay en B.)
     const T = giro ? tramo(p) : { peso: 0, grados: 0 };
-    U.uSec.value = T.peso;
-    if (giro) U.uB0.value = anguloMasCercano(T.grados);
+    U.uSec.value = Math.max(T.peso, suave(0, 0.07, deFrente));
+    if (giro) U.uB0.value = anguloMasCercano(T.grados + (azFrente - T.grados) * deFrente);
     const N = susp.fotogramas;
     if (reducido) {
       // Un fotograma fijo por parada (distinto en cada una), sin bucle.
@@ -533,7 +571,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     // Revelación: empieza a contraluz y se ilumina sola al poco de llegar, o al empezar a desplazarse.
     const revela = reducido ? 0.3 + 0.7 * suave(0, 0.1, p) : Math.max(suave(0.6, 3.2, vivo), suave(0.015, 0.1, p));
     // Con secuencia de revelación propia el oscurecido lo trae la hoja; sin ella, lo hace el sombreador.
-    const conHoja = Boolean(rev) && revela < 1;
+    const conHoja = Boolean(rev) && revela < 1 && deFrente < 0.001; // la ranura B la necesita la vuelta
     U.uRevela.value = rev ? 1 : revela;
     if (conHoja) {
       ponerEnB(rev);

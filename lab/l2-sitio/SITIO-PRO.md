@@ -96,15 +96,14 @@ ya no se descarga por defecto, ni `GLTFLoader`.
 
 | Caso | Al abrir (suspensión + revelación) | Al acercarse el despegue (giro) | Total hojas |
 |---|---|---|---|
-| Escritorio, `alto`, 512 px, color + normales | 978 636 | 1 103 574 | **2 082 210** |
-| Móvil, `medio`, 384 px, color + normales | 687 748 | 776 116 | **1 463 864** |
-| `bajo`, 256 px, solo color | 263 528 | 294 642 | **558 170** |
+| Escritorio, `alto`, 512 px, color + normales | 978 636 | 856 952 | **1 835 588** |
+| Móvil, `medio`, 384 px, color + normales | 687 748 | 599 810 | **1 287 558** |
+| `bajo`, 256 px, solo color | 263 528 | 230 404 | **493 932** |
 | Movimiento reducido (solo suspensión, solo color): 512 / 384 / 256 | 513 404 / 392 652 / 211 634 | — | igual |
 
-- El móvil queda en 1,46 MB, pegado al tope de 1,5 MB. En vertical nunca se pide la hoja de 512.
-- Memoria de GPU sin comprimir: sin recalcular para el conjunto nuevo. Solo el giro son unos
-  101 MB a 512 px y 57 MB a 384 (cálculo de criatura-c, sin medir). Es el riesgo real de este
-  método.
+- El móvil queda en 1,29 MB, bajo el tope de 1,5 MB. En vertical nunca se pide la hoja de 512.
+- Memoria de GPU sin comprimir (calculada, sin medir): solo el giro son 84 MB a 512 px y 47 MB
+  a 384, con sus normales. Es el riesgo real de este método.
 - **No medido**: el peso de `three.module.js` y de los módulos propios, ni el total de la página.
   Sale de la orden `du` de abajo; los bytes reales de cada hoja quedan además en
   `__medidas.colibri.hojas` de cualquier captura con `--medir`.
@@ -120,7 +119,7 @@ ya no se descarga por defecto, ni `GLTFLoader`.
   cámara de viaje a un lado en `camino.js`, que no toqué porque cambia el encuadre de los mundos.
 - **El giro no responde al ángulo real de la cámara**, solo al avance: es un gesto, no una vista
   coherente. Y si el salto de 1,7° por paso se nota al arrastrar, no lo sé.
-- **El espejado es un corte**, sin transición; con histéresis para que no titubee.
+- La media vuelta enseña una pose quieta: las alas no baten mientras gira.
 - La suspensión no bate las alas (lo dice su autor): en las paradas es una cámara lenta.
 - La reiluminación actúa sobre un render ya iluminado; la revelación oscurece ese render, no
   apaga su luz original.
@@ -156,3 +155,21 @@ silueta a contraluz. Qué mirar además: 0 errores y 0 peticiones externas; en
 `__medidas.colibri`, `tipo: "prerenderizado"` y las hojas descargadas (en `pro-reducido` y
 `pro-bajo`, ninguna de normales; en p 0, ninguna de giro); que el ave mire hacia donde avanza; y
 que ningún texto pise al colibrí.
+
+## Media vuelta (pedida por el fundador al verlo en su tableta)
+
+Antes, al cambiar el sentido de la marcha el ave se espejaba de un cuadro al siguiente, y se veía
+como un golpe. Ahora gira en 1,4 s (`vuelta_segundos`) hasta quedar de frente, ahí se funde con su
+espejo y sigue hacia el otro lado, subiendo y acercándose un poco. Con las animaciones detenidas o
+con movimiento reducido el cambio sigue siendo directo.
+
+La hoja del giro es nueva: 37 ángulos, de unos 3° a 90° desde el perfil (30 de los anteriores, los
+que el recorrido llegaba a usar, y 7 de frente a 4° de paso). Los 7 se renderizaron con
+`secuencia.py modo=giro n=8 az0=28 az1=56 desde=1`, reutilizando el `encuadre.json` del giro
+anterior; la hoja se montó con `hoja=1 n=37` tras juntar los fotogramas y escribir sus ángulos en
+`encuadre.json`.
+
+Comprobado (Chromium sin pantalla): grabación del recorrido completo desplazando de verdad, sin
+excepciones; 29 capturas (escritorio, móvil emulado, movimiento reducido y calidad baja) con 0
+errores y 0 peticiones externas. Las medidas de 101 MB y 57 MB que aparecen más arriba son de la
+hoja anterior.
