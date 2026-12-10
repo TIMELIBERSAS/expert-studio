@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T13:03:30.844Z",
+ "fecha": "2026-12-10T17:35:47.453Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -18,9 +18,7 @@
    "escritorio"
   ],
   "pasos": [
-   0.15,
-   0.5,
-   0.85
+   0.5
   ],
   "espera_ms": 1500,
   "etiqueta": "matriz",
@@ -65,24 +63,24 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    9.05,
-    9.49,
-    16.7
+    28.12,
+    19.36,
+    12.8
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    8.46,
-    9.35,
-    16.58
+    27.66,
+    19.69,
+    13.01
    ],
    "nucleos_logicos": 16
   },
   "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
  },
  "resumen": {
-  "capturas": 3,
+  "capturas": 1,
   "errores_de_consola_y_excepciones": 0,
   "avisos_de_consola": 0,
   "peticiones_externas": 0,
@@ -104,41 +102,19 @@
    "url": "/l1-colibri/criaturas/c/web/index.html?vista=matriz",
    "capturas": [
     {
-     "paso": 0.15,
-     "desplazamiento": {
-      "metodo": "__irA"
-     },
-     "fichero": "matriz-escritorio-p015.png",
-     "bytes": 925281,
-     "ancho": 1440,
-     "alto": 900,
-     "errores_nuevos": 0
-    },
-    {
      "paso": 0.5,
      "desplazamiento": {
       "metodo": "__irA"
      },
      "fichero": "matriz-escritorio-p050.png",
-     "bytes": 1055667,
-     "ancho": 1440,
-     "alto": 900,
-     "errores_nuevos": 0
-    },
-    {
-     "paso": 0.85,
-     "desplazamiento": {
-      "metodo": "__irA"
-     },
-     "fichero": "matriz-escritorio-p085.png",
-     "bytes": 972613,
+     "bytes": 841224,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 1383,
+   "listo_ms": 6787,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -148,7 +124,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 9744,
+   "duracion_ms": 11347,
    "consola": {
     "errores": [],
     "avisos": []
