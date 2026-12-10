@@ -7,16 +7,16 @@
 | Lámina | Contenido |
 |---|---|
 | `01-abc-16x9.png` | A laca, B cristal y C1 híbrido, color y gris |
-| `02-abc-9x16-color.png`, `03-abc-9x16-gris.png` | Las mismas tres en 9:16 |
+| `02-abc-9x16-color.png`, `03-abc-9x16-gris.png` (en la jaula) | Las mismas tres en 9:16 |
 | `04-hibridos-16x9.png` | Los dos repartos de C: C1 (cuerpo de laca, alas y cola de cristal) y C2 (núcleo opaco bajo piel de cristal) |
 | `05-reflejos.png` | De qué luz viene cada brillo, capa pulida o satinada, índice del cristal, y la única variante con lima (en el entorno) |
 | `06-luz-antes-despues.png` | Luz V1 frente a luz V2, por material |
-| `07-escalas-16x9.png`, `08-escalas-9x16.png` | El colibrí al 30, 11 y 4 % del encuadre |
-| `09-giro-hibrido-alas.png` | Ocho vistas de C1; cámara y luz fijas, gira el objeto |
+| `07-escalas-16x9.png`; `08-escalas-9x16.png` (en la jaula) | El colibrí al 30, 11 y 4 % del encuadre |
+| `09-giro-hibrido-alas.png` (en la jaula) | Ocho vistas de C1; cámara y luz fijas, gira el objeto |
 | `10-riesgos.png` | Seis fallos provocados a propósito |
-| `heroe-16x9-hibrido-alas.png`, `heroe-9x16-hibrido-alas.png` | Plano héroe de C1 a tamaño completo |
+| `heroe-16x9-hibrido-alas.png`, `heroe-9x16-hibrido-alas.png` (en la jaula) | Plano héroe de C1 a tamaño completo |
 
-Los planos héroe a tamaño completo de A, B y C2 quedan en la jaula (`v2/out/heroe-<formato>-<reparto>.png`); no se versionan por el límite de doce imágenes.
+**Doce imágenes versionadas entre las dos partes**, que es el límite del encargo: `01`, `04`, `05`, `06`, `07` y `10` de esta parte y `11` a `16` de la segunda. Las marcadas «en la jaula» no están en el repositorio: quedan en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/`, junto a los demás planos héroe a tamaño completo (`heroe-<formato>-<reparto>.png`). Sus medidas sí están versionadas en los JSON. Retiré las de 9:16 y el giro de la malla V1 porque la segunda parte los repite sobre la malla V2 (`12` y `13`).
 
 ## Los materiales (todos Principled BSDF puro)
 
@@ -64,7 +64,7 @@ La V2 añade a la V1 una franja baja delantera, que deja un reflejo a lo largo d
 - **Cristal:** subir el índice da más reflejo interno y más manchas (111 a 1,33; 150 a 1,52; 174 a 1,75) y el cuerpo se cierra en negro. A 1,33 es el más limpio pero se lee como agua, no como cristal (juicio propio).
 - **Lima en el entorno:** la franja baja en color lima. La máscara de lima mide 0,000 % del encuadre; a la vista es un reflejo verdoso apagado en vientre y cola. Sube el fundido total al 19,5 %. No la recomiendo así; si se quiere lima en el entorno, mejor en un objeto secundario que en la luz que hace legible el vientre.
 
-## Escalas (`07`, `08`, `escalas-16x9.json`, `escalas-9x16.json`)
+## Escalas (`07`; `08` en la jaula; `escalas-16x9.json`, `escalas-9x16.json`)
 
 Sujeto centrado, misma lente y dirección; solo cambia la distancia. Cobertura medida dentro del ±2 % del objetivo.
 
@@ -78,7 +78,7 @@ En 9:16 las cifras difieren en centésimas. **Al 30 % el ave no cabe:** toca el 
 
 Las cifras no separan a los tres: ninguno se funde al encoger. Lo que cambia se ve, no se mide (juicio propio): al 4 % la laca y el híbrido siguen siendo una forma azul continua; el cristal se vuelve un grupo de trazos blancos y negros y pierde el cuerpo. Su contraste de borde es el más bajo en todos los tamaños.
 
-## Giro de C1 (`09`, `giro-hibrido-alas.json`)
+## Giro de C1 (`09` en la jaula, `giro-hibrido-alas.json`)
 
 De frente ocupa el 4,4 % del encuadre y de espalda el 6,1 %, frente al 13,6 % de perfil: sigue siendo una lámina, como en la V1. Es la malla, no el material. La peor vista es el tres cuartos trasero derecho (17,6 % fundido). La luz está pensada para el perfil derecho.
 
@@ -99,7 +99,12 @@ Ocho GLB en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/glb/`, exportador i
 
 C2 cuesta una malla más: 4 760 triángulos en héroe y 1 512 en móvil.
 
-**Todo lo de la columna derecha está sin verificar en navegador** (lo verifica ES-0021) y lo que digo de Three.js es de memoria, sin fuente verificada.
+**Estado en navegador.** Yo no abrí ningún GLB en navegador. Lo que digo de Three.js es de memoria, sin fuente verificada. Hay dos observaciones ajenas:
+
+- **Visor de ES-0021, GLB de la malla V1** (su `informe.md`, §Materiales): los valores de capa, rugosidad de capa, transmisión, índice, espesor y atenuación llegan a Three.js iguales a los del JSON. El cristal entero y las alas de cristal se ven negros sobre fondo oscuro; el núcleo de C2 se ve a través de la piel.
+- **Una vista del orquestador, GLB de la malla V2** (perfil, escritorio, GPU física, calidad alta): `navegador`, `laca`, `hibrido-nucleo` y `cristal`. Detalle en «N y la laca en el visor web».
+
+**Sigue sin verificar en navegador:** el parecido con los renders de Cycles (no hay comparación medida de la laca V2 ni de ningún material con transmisión), el tinte y el índice de la capa, la conversión del color de absorción, cualquier vista que no sea el perfil, el nivel móvil, la calidad baja y el rendimiento sobre la malla V2. En la tabla, el veredicto dice qué hay en el archivo; no qué se ve.
 
 | Propiedad | Valor en Blender | Qué hay en el GLB | Veredicto |
 |---|---|---|---|
@@ -153,7 +158,7 @@ Del material y la luz:
 
 ## Autoevaluación (criterios 5 y 6 de `CRITERIOS.md`)
 
-Mi propia puntuación, 1–4, mirando las láminas 01 a 04.
+Mi propia puntuación, 1–4, mirando las láminas 01 a 04 (la 02 y la 03 quedan en la jaula).
 
 | Propuesta | 5 · Riqueza por material | 6 · Luz selectiva y espacio negativo |
 |---|---|---|
@@ -219,7 +224,7 @@ Nada en ella depende de refractar lo que hay detrás del colibrí:
 - **Alas:** opacas, azul algo más vivo bajo capa transparente, con la misma emisión baja. Renuncian a la translucidez real.
 - **Tentáculo:** la piel de cristal de C2 sobre un núcleo azul emisivo (fuerza 0,35) que solo existe bajo el tentáculo. Lo que la piel refracta está dentro, no detrás.
 
-Por qué debería aguantar: la emisión es `emissiveFactor`, del núcleo de glTF, sin extensión ni pase extra; el cuerpo y las alas son opacos; y el único cristal usa el mecanismo que el visor ya vio funcionar en C2. En Cycles es la que menos pierde al apagar las luces traseras (fundido del 1,0 % al 7,1 %; las demás acaban entre el 19 % y el 26 %, salvo B). **Sin verificar en navegador.**
+Por qué debería aguantar: la emisión es `emissiveFactor`, del núcleo de glTF, sin extensión ni pase extra; el cuerpo y las alas son opacos; y el único cristal usa el mecanismo que el visor ya vio funcionar en C2. En Cycles es la que menos pierde al apagar las luces traseras (fundido del 1,0 % al 7,1 %; las demás acaban entre el 19 % y el 26 %, salvo B). En navegador solo hay una vista de perfil hecha por el orquestador (más abajo); lo demás está sin verificar.
 
 Lo que le veo en contra:
 
@@ -274,7 +279,9 @@ Once archivos en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/glb/`,
 - **Emisión (nueva):** viaja en el GLB como `emissiveFactor` = color × fuerza. Cuerpo (0,0006 · 0,0042 · 0,0405), alas (0,0007 · 0,0071 · 0,0693), núcleo (0,0021 · 0,0208 · 0,2022), en lineal. Con fuerza menor que 1 no se escribe ninguna extensión.
 - Volumen único: `attenuationDistance` 0,025 y `thicknessFactor` 0,06. Tentáculo de C3: 0,02 y 0,04.
 - **C2 sobre la V2 dobla el cuerpo:** 22 208 triángulos más en héroe, 1,27 MB.
-- No pasé el validador de Khronos ni abrí ninguno en navegador.
+- No pasé el validador de Khronos.
+- **Navegador.** Yo no abrí ninguno. El orquestador abrió cuatro de los héroe (`navegador`, `laca`, `hibrido-nucleo`, `cristal`) en una sola vista de perfil, en escritorio y calidad alta. Observado en esa vista: los cuatro cargan; el panel del visor muestra los valores del GLB (laca: color base, rugosidad 0,46, metal 0,4, capa 1 y rugosidad de capa 0,06; piel: transmisión 1, índice 1,52, espesor 0,02, atenuación 0,06; volumen único: espesor 0,06 y atenuación 0,025); N se lee azul y su tentáculo se distingue; cristal entero y alas de cristal salen negros; hay un corte recto en el tentáculo de N y una mancha clara en la raíz del ala en los cuatro.
+- **Sin verificar en navegador:** `hibrido-alas` y `hibrido-tentaculo`, los cinco GLB móviles, la lectura de `emissiveFactor` en el panel (en las capturas no llego a ver esa fila), el giro, la calidad baja, el rendimiento y cualquier comparación medida con Cycles.
 
 ### Autoevaluación y recomendación (decide el fundador)
 

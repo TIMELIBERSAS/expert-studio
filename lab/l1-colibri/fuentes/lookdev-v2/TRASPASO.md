@@ -9,12 +9,12 @@
 | `lookdev-v2.md` | Qué se ve, defectos, tabla de portabilidad, autoevaluación |
 | `v2_comun.py` | Materiales, repartos, luces, zonas, medidas, lectura de GLB. Importa `comun.py` (ES-0016) y `malla_comun.py` (ES-0018) |
 | `v0_sonda.py`, `v3_exportar_glb.py` … `v9_resumen.py` | Un guion por punto del encargo |
-| `../../renders/lookdev-v2/*.png` | Primera parte: doce imágenes (diez láminas y dos planos héroe). Segunda parte: seis láminas |
+| `../../renders/lookdev-v2/*.png` | Doce imágenes: seis láminas de la primera parte y seis de la segunda |
 | `../../renders/lookdev-v2/*.json` | Medidas |
 
 Los PNG y JSON los copia el orquestador desde la jaula; la lista exacta está en «Archivos por copiar», al final. Mis commits traen guiones y documentos.
 
-**Límite de imágenes.** El encargo fijaba un máximo de 12 PNG. El orquestador lo amplió el 2026-12-09 para la segunda parte: 12 de la primera más 6 de la segunda, 18 PNG en total, por debajo de 2 MB en conjunto. Es una ampliación dada por el orquestador, no una decisión mía.
+**Límite de imágenes.** El encargo fija un máximo de 12 PNG y se mantiene: hay 12 versionados entre las dos partes. Otros seis de la primera parte se retiraron del repositorio y quedan en la jaula (lista al final).
 
 No se versionan y quedan en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/glb/`: ocho GLB (`colibri_B_heroe_<material>.glb` y `colibri_B_movil_<material>.glb` con `<material>` = `laca`, `cristal`, `hibrido-alas`, `hibrido-nucleo`) y `prueba-extensiones.glb`.
 
@@ -81,7 +81,7 @@ Ver el final de `lookdev-v2.md`.
 
 ## Siguiente responsable
 
-- `technical-artist` (ES-0021): abrir los GLB en Three.js y completar la columna «sin verificar en navegador»; medir el costo de la transmisión en móvil.
+- `technical-artist` (ES-0021): abrir los GLB en Three.js y cerrar la lista «sigue sin verificar en navegador» de `lookdev-v2.md`; medir el costo de la transmisión en móvil.
 - `modeling-artist` (ES-0019): hecho en la malla V2 (ver abajo). Las 316 aristas abiertas que anoté en el cuerpo V1 eran costuras sin soldar, no agujeros.
 
 ## Sobre la malla V2 (segunda parte)
@@ -127,7 +127,7 @@ Los copia el orquestador. Los guiones ya están versionados en esta carpeta; par
 
 | Tipo | Archivos |
 |---|---|
-| PNG (12) | `01-abc-16x9.png`, `02-abc-9x16-color.png`, `03-abc-9x16-gris.png`, `04-hibridos-16x9.png`, `05-reflejos.png`, `06-luz-antes-despues.png`, `07-escalas-16x9.png`, `08-escalas-9x16.png`, `09-giro-hibrido-alas.png`, `10-riesgos.png`, `heroe-16x9-hibrido-alas.png`, `heroe-9x16-hibrido-alas.png` |
+| PNG (6) | `01-abc-16x9.png`, `04-hibridos-16x9.png`, `05-reflejos.png`, `06-luz-antes-despues.png`, `07-escalas-16x9.png`, `10-riesgos.png` |
 | JSON (11) | `sonda.json`, `portabilidad.json`, `heroes-16x9.json`, `heroes-9x16.json`, `luz-medidas.json`, `reflejos-medidas.json`, `escalas-16x9.json`, `escalas-9x16.json`, `giro-hibrido-alas.json`, `riesgos-medidas.json`, `resumen-medidas.json` |
 
 **Segunda parte.** Origen `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out-mallav2/`, mismo destino:
@@ -136,6 +136,8 @@ Los copia el orquestador. Los guiones ya están versionados en esta carpeta; par
 |---|---|
 | PNG (6) | `11-v2-heroes-16x9.png`, `12-v2-heroes-9x16.png`, `13-v2-giro-navegador.png`, `14-v2-sin-fondo.png`, `15-v2-malla-antes-despues.png`, `16-v2-heroes-16x9-gris.png` |
 | JSON (6) | `sonda-v2.json`, `portabilidad-v2.json`, `heroes-v2-16x9.json`, `heroes-v2-9x16.json`, `giro-v2-navegador.json`, `cristal-absorcion-v2.json` |
+
+**Retirados del repositorio para no pasar de 12 PNG** (quedan en `~/.cache/expert-studio/jaulas/l1-lookdev/v2/out/`): `02-abc-9x16-color.png`, `03-abc-9x16-gris.png`, `08-escalas-9x16.png`, `09-giro-hibrido-alas.png`, `heroe-16x9-hibrido-alas.png` y `heroe-9x16-hibrido-alas.png`. Sus medidas siguen versionadas (`heroes-9x16.json`, `escalas-9x16.json`, `giro-hibrido-alas.json`, `heroes-16x9.json`). Los comandos 3, 7 y 8 los regeneran en la jaula.
 
 **No se copian al repositorio** (quedan en la jaula): los 9 GLB de `v2/out/glb/` (ocho más `prueba-extensiones.glb`), los 11 GLB de `v2/out-mallav2/glb/`, los demás `heroe-*.png` a tamaño completo y todo `v2/tmp/`.
 
