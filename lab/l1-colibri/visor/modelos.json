@@ -579,6 +579,327 @@
    "generador": "Khronos glTF Blender I/O v5.1.20"
   },
   {
+   "archivo": "colibri_v2_heroe_cristal.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "cristal",
+   "draco": false,
+   "bytes": 663324,
+   "triangulos": 26626,
+   "triangulos_unicos": 26626,
+   "mallas": 1,
+   "extensiones": [
+    "KHR_materials_transmission",
+    "KHR_materials_volume",
+    "KHR_materials_ior"
+   ],
+   "materiales": [
+    "cristal-unico"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe_hibrido-alas.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "hibrido-alas",
+   "draco": false,
+   "bytes": 733348,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca",
+    "cristal-fino"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe_hibrido-nucleo.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "hibrido-nucleo",
+   "draco": false,
+   "bytes": 1274576,
+   "triangulos": 51904,
+   "triangulos_unicos": 51904,
+   "mallas": 4,
+   "extensiones": [
+    "KHR_materials_transmission",
+    "KHR_materials_volume",
+    "KHR_materials_ior"
+   ],
+   "materiales": [
+    "piel",
+    "cristal-fino",
+    "nucleo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe_hibrido-tentaculo.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "hibrido-tentaculo",
+   "draco": false,
+   "bytes": 733352,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca",
+    "cristal-tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe_laca.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "laca",
+   "draco": false,
+   "bytes": 732864,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat"
+   ],
+   "materiales": [
+    "laca"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe_navegador.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "navegador",
+   "draco": false,
+   "bytes": 928776,
+   "triangulos": 37600,
+   "triangulos_unicos": 37600,
+   "mallas": 4,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca-honda",
+    "piel",
+    "ala-falsa",
+    "nucleo-vivo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_heroe.glb",
+   "familia": "v2",
+   "nivel": "heroe",
+   "variante": "",
+   "draco": false,
+   "bytes": 731036,
+   "triangulos": 29696,
+   "triangulos_unicos": 29696,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil_hibrido-alas.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "hibrido-alas",
+   "draco": false,
+   "bytes": 187752,
+   "triangulos": 6864,
+   "triangulos_unicos": 6864,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca",
+    "cristal-fino"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil_hibrido-nucleo.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "hibrido-nucleo",
+   "draco": false,
+   "bytes": 318792,
+   "triangulos": 11856,
+   "triangulos_unicos": 11856,
+   "mallas": 4,
+   "extensiones": [
+    "KHR_materials_transmission",
+    "KHR_materials_volume",
+    "KHR_materials_ior"
+   ],
+   "materiales": [
+    "piel",
+    "cristal-fino",
+    "nucleo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil_hibrido-tentaculo.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "hibrido-tentaculo",
+   "draco": false,
+   "bytes": 187756,
+   "triangulos": 6864,
+   "triangulos_unicos": 6864,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca",
+    "cristal-tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil_laca.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "laca",
+   "draco": false,
+   "bytes": 187268,
+   "triangulos": 6864,
+   "triangulos_unicos": 6864,
+   "mallas": 3,
+   "extensiones": [
+    "KHR_materials_clearcoat"
+   ],
+   "materiales": [
+    "laca"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil_navegador.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "navegador",
+   "draco": false,
+   "bytes": 225460,
+   "triangulos": 8280,
+   "triangulos_unicos": 8280,
+   "mallas": 4,
+   "extensiones": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume"
+   ],
+   "materiales": [
+    "laca-honda",
+    "piel",
+    "ala-falsa",
+    "nucleo-vivo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_movil.glb",
+   "familia": "v2",
+   "nivel": "movil",
+   "variante": "",
+   "draco": false,
+   "bytes": 185572,
+   "triangulos": 6864,
+   "triangulos_unicos": 6864,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_lejano.glb",
+   "familia": "v2",
+   "nivel": "lejano",
+   "variante": "",
+   "draco": false,
+   "bytes": 48744,
+   "triangulos": 1680,
+   "triangulos_unicos": 1680,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_rig_heroe.glb",
+   "familia": null,
+   "nivel": null,
+   "variante": "colibri_v2_rig_heroe",
+   "draco": false,
+   "bytes": 1127160,
+   "triangulos": 29690,
+   "triangulos_unicos": 29690,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
+   "archivo": "colibri_v2_rig_movil.glb",
+   "familia": null,
+   "nivel": null,
+   "variante": "colibri_v2_rig_movil",
+   "draco": false,
+   "bytes": 326384,
+   "triangulos": 6862,
+   "triangulos_unicos": 6862,
+   "mallas": 3,
+   "extensiones": [],
+   "materiales": [
+    "mat_colibri",
+    "mat_tentaculo"
+   ],
+   "generador": "Khronos glTF Blender I/O v5.1.20"
+  },
+  {
    "archivo": "estados.glb",
    "familia": null,
    "nivel": null,

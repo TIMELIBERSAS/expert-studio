@@ -1,0 +1,10 @@
+# Auditoría de three 0.187.0 (la ejecutó el orquestador, 2026-12-09)
+## npm audit
+found 0 vulnerabilities
+## dependencias y scripts de instalación de node_modules/three/package.json
+version 0.187.0 license MIT
+dependencies None
+scripts de ciclo de instalación {}
+## integridad fijada
+      "version": "0.187.0",
+      "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
