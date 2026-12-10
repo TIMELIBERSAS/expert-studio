@@ -26,9 +26,9 @@ tiempos: en mi ejecución, con el equipo compartido con otros renders, cada vist
 medio minuto a un minuto y las hojas unos segundos. No hay registro de esas ejecuciones en la rama.
 
 ## Imágenes
-- **Para versionar** (jaula `criaturas/a/salida/` → `lab/l1-colibri/criaturas/a/`): `personaje-640.png`
-  (640×346), `anatomia-640.png` (640×240) y `materiales-640.png` (640×400). Las copia el orquestador;
-  hasta que lo haga no están en la rama.
+- **Versionadas** (copiadas por el orquestador de la jaula `criaturas/a/salida/` a
+  `lab/l1-colibri/criaturas/a/`): `personaje-640.png` (640×346), `anatomia-640.png` (640×240) y
+  `materiales-640.png` (640×400).
 - **Solo en la jaula**: las teselas `n-trescuartos.png`, `n-cabeza.png`, `n-dorsal.png` y el resto de
   `n-*.png` (640×480). No se versionan: con los cinco fotogramas de ES-0037 la rama pasaría del tope
   de 2 MiB de imágenes. Se regeneran con las órdenes 1–5 de la tabla.
