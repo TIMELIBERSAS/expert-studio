@@ -1,0 +1,321 @@
+{
+ "id": "ES-0022",
+ "naturaleza": "valores de diseño de estados_comun.py y cifras derivadas; no son mediciones",
+ "tiempos": {
+  "fps": 24,
+  "fotograma_final": 384,
+  "fotogramas": 385,
+  "duracion_s": 16.0,
+  "estados": [
+   {
+    "id": "E1",
+    "nombre": "reposo escultórico",
+    "inicio": 0,
+    "decisivo": 84,
+    "fin": 120,
+    "duracion_s": 5.0
+   },
+   {
+    "id": "E2",
+    "nombre": "inicio del vuelo",
+    "inicio": 120,
+    "decisivo": 157,
+    "fin": 204,
+    "duracion_s": 3.5
+   },
+   {
+    "id": "E3",
+    "nombre": "desplazamiento hacia otro mundo",
+    "inicio": 204,
+    "decisivo": 276,
+    "fin": 384,
+    "duracion_s": 7.5
+   }
+  ]
+ },
+ "respiracion": {
+  "periodo_s": 3.0,
+  "vaiven_m": 0.01,
+  "cabeceo_grados": 0.8,
+  "alas_grados": 1.5
+ },
+ "cabeza": {
+  "giro_E1_grados": [
+   -7.0,
+   3.0
+  ],
+  "recorrido_del_giro_E1_grados": 10.0,
+  "giro_E3_min_grados": -9.0,
+  "baja_grados": [
+   -5.0,
+   6.0
+  ],
+  "fotograma_baja_min": 162,
+  "fotograma_baja_max": 150
+ },
+ "anticipacion": {
+  "fotogramas": [
+   120,
+   150
+  ],
+  "duracion_s": 1.25,
+  "hundimiento_m": 0.07,
+  "fotograma_mas_bajo": 150,
+  "cabeceo_min_grados": -7.0
+ },
+ "despegue": {
+  "subida_al_final_de_E2_m": 0.45,
+  "cabeceo_max_grados": 12.0,
+  "fotograma_cabeceo_max": 160
+ },
+ "tentaculo": {
+  "huesos": 8,
+  "enrosque_max_grados": 70.0,
+  "fotograma_enrosque_max": 150,
+  "apertura_max_grados": 58.0,
+  "fotograma_apertura_max": 172,
+  "apertura_en_viaje_grados": 30.0,
+  "retardo_de_la_punta_fotogramas": 6.0,
+  "onda_reposo_grados_por_hueso": 2.5,
+  "onda_vuelo_grados_por_hueso": 5.0,
+  "lateral_reposo_grados_por_hueso": 2.0,
+  "lateral_vuelo_grados_por_hueso": 4.0
+ },
+ "aleteo": {
+  "fotograma_inicio": 150,
+  "batidos_por_s_despegue": 2.0,
+  "batidos_por_s_vuelo": 4.03,
+  "fotogramas_por_batido_vuelo": 5.95,
+  "despliegue_en_vuelo_grados": [
+   7.2,
+   88.0
+  ],
+  "despliegue_en_reposo_max_grados": 1.5,
+  "barrido_max_grados": 48.0
+ },
+ "cola": {
+  "sube_max_grados": 18.0
+ },
+ "recorrido": {
+  "longitud_m": 10.4,
+  "giro_a_su_derecha_grados": 72.0,
+  "alabeo_max_grados": 14.0,
+  "altura_reposo_m": 1.6,
+  "altura_max_m": 2.45,
+  "altura_final_m": 2.2
+ },
+ "camaras": {
+  "16x9": {
+   "claves": [
+    {
+     "f": 0,
+     "beta": 30,
+     "eps": 4,
+     "d": 5.2,
+     "mm": 50,
+     "sx": -0.3,
+     "sy": -0.04
+    },
+    {
+     "f": 84,
+     "beta": 0,
+     "eps": 2,
+     "d": 4.3,
+     "mm": 50,
+     "sx": -0.33,
+     "sy": 0.0
+    },
+    {
+     "f": 120,
+     "beta": -8,
+     "eps": 3,
+     "d": 4.2,
+     "mm": 50,
+     "sx": -0.33,
+     "sy": 0.0
+    },
+    {
+     "f": 157,
+     "beta": -22,
+     "eps": 12,
+     "d": 4.2,
+     "mm": 50,
+     "sx": -0.28,
+     "sy": -0.06
+    },
+    {
+     "f": 204,
+     "beta": -38,
+     "eps": 16,
+     "d": 5.0,
+     "mm": 45,
+     "sx": -0.22,
+     "sy": -0.1
+    },
+    {
+     "f": 276,
+     "beta": -26,
+     "eps": 10,
+     "d": 5.0,
+     "mm": 40,
+     "sx": -0.2,
+     "sy": 0.0
+    },
+    {
+     "f": 336,
+     "beta": -38,
+     "eps": 8,
+     "d": 5.6,
+     "mm": 35,
+     "sx": -0.32,
+     "sy": -0.08
+    },
+    {
+     "f": 384,
+     "beta": -48,
+     "eps": 6,
+     "d": 6.4,
+     "mm": 35,
+     "sx": -0.44,
+     "sy": -0.14
+    }
+   ],
+   "acimut_inicio_grados": 30,
+   "acimut_final_grados": -48,
+   "distancia_E1_m": [
+    5.2,
+    4.3
+   ],
+   "elevacion_E2_grados": [
+    3.0,
+    16.0
+   ],
+   "focal_E3_mm": [
+    45.0,
+    35
+   ]
+  },
+  "9x16": {
+   "claves": [
+    {
+     "f": 0,
+     "beta": 30,
+     "eps": 4,
+     "d": 4.2,
+     "mm": 50,
+     "sx": 0.0,
+     "sy": -0.12
+    },
+    {
+     "f": 84,
+     "beta": 0,
+     "eps": 2,
+     "d": 3.4,
+     "mm": 50,
+     "sx": -0.04,
+     "sy": -0.15
+    },
+    {
+     "f": 120,
+     "beta": -8,
+     "eps": 3,
+     "d": 3.4,
+     "mm": 50,
+     "sx": -0.04,
+     "sy": -0.15
+    },
+    {
+     "f": 157,
+     "beta": -24,
+     "eps": 14,
+     "d": 3.9,
+     "mm": 45,
+     "sx": -0.04,
+     "sy": -0.2
+    },
+    {
+     "f": 204,
+     "beta": -42,
+     "eps": 24,
+     "d": 4.4,
+     "mm": 35,
+     "sx": -0.08,
+     "sy": -0.26
+    },
+    {
+     "f": 276,
+     "beta": -46,
+     "eps": 18,
+     "d": 5.0,
+     "mm": 35,
+     "sx": -0.08,
+     "sy": -0.22
+    },
+    {
+     "f": 336,
+     "beta": -60,
+     "eps": 18,
+     "d": 5.4,
+     "mm": 35,
+     "sx": -0.1,
+     "sy": -0.28
+    },
+    {
+     "f": 384,
+     "beta": -72,
+     "eps": 15,
+     "d": 5.6,
+     "mm": 32,
+     "sx": -0.12,
+     "sy": -0.36
+    }
+   ],
+   "acimut_inicio_grados": 30,
+   "acimut_final_grados": -72,
+   "distancia_E1_m": [
+    4.2,
+    3.4
+   ],
+   "elevacion_E2_grados": [
+    3.0,
+    24.0
+   ],
+   "focal_E3_mm": [
+    35.0,
+    32
+   ]
+  }
+ },
+ "alto_previsto": {
+  "16x9": {
+   "E1": [
+    0.35,
+    0.62
+   ],
+   "E2": [
+    0.22,
+    0.62
+   ],
+   "E3": [
+    0.06,
+    0.4
+   ]
+  },
+  "9x16": {
+   "E1": [
+    0.22,
+    0.45
+   ],
+   "E2": [
+    0.12,
+    0.45
+   ],
+   "E3": [
+    0.03,
+    0.3
+   ]
+  }
+ },
+ "margen": 0.96,
+ "tolerancia_centro": 0.03
+}

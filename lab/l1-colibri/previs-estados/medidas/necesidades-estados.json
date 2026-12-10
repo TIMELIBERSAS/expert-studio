@@ -47,7 +47,21 @@
  },
  "paneles": [
   {
-   "nombre": "cuello",
+   "nombre": "cuello-reposo",
+   "fotograma": 84,
+   "pos": [
+    0.55,
+    -1.0,
+    0.22
+   ],
+   "obj": [
+    0.2,
+    0,
+    0.06
+   ]
+  },
+  {
+   "nombre": "cuello-cabeceo",
    "fotograma": 160,
    "pos": [
     0.55,
@@ -72,20 +86,6 @@
     0.03,
     0,
     0.0
-   ]
-  },
-  {
-   "nombre": "enrosque",
-   "fotograma": 150,
-   "pos": [
-    0.0,
-    -1.15,
-    -0.28
-   ],
-   "obj": [
-    0.0,
-    0,
-    -0.28
    ]
   },
   {

@@ -7,6 +7,7 @@
  "clip": "estados",
  "tiempo_del_clip": "fotograma / fps",
  "unidades": "metros nominales; ejes de autoría Z arriba (en el GLB, Y arriba)",
+ "lente": "el GLB no anima la lente: cada cámara lleva el campo vertical del fotograma 0 y la proporción de su formato (camara_en_el_glb); el consumidor fija fov desde LENTE_H/LENTE_V o por_fotograma, y la proporción desde su ventana",
  "convencion_pantalla": "x, y en -1..1 (derecha y arriba positivos); alto y ancho como fracción del encuadre",
  "estados": [
   {
@@ -6622,6 +6623,18 @@
      32.269,
      32.269
     ]
+   },
+   "aspecto": 1.7777777777777777,
+   "camara_en_el_glb": {
+    "camara": "CAM_estados_H",
+    "exportador": {
+     "aspectRatio": 1.7777777777777777,
+     "yfov": 0.39959652046304894
+    },
+    "escrito": {
+     "aspectRatio": 1.7777777777777777,
+     "yfov": 0.3995966229026057
+    }
    }
   },
   "9x16": {
@@ -11213,6 +11226,18 @@
      58.71,
      58.716
     ]
+   },
+   "aspecto": 0.5625,
+   "camara_en_el_glb": {
+    "camara": "CAM_estados_V",
+    "exportador": {
+     "aspectRatio": 1.7777777777777777,
+     "yfov": 0.6911112070083618
+    },
+    "escrito": {
+     "aspectRatio": 0.5625,
+     "yfov": 0.6911119865462106
+    }
    }
   }
  }

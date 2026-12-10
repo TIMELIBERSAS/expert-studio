@@ -14,7 +14,7 @@
   ],
   "nodos": 39,
   "mallas": 12,
-  "bytes": 867184
+  "bytes": 867172
  },
  "tolerancias": {
   "posicion_m": 0.002,
@@ -29,13 +29,25 @@
    "seccion": "A",
    "comprobacion": "cabecera",
    "bien": true,
-   "detalle": "glTF 2, 867184 bytes"
+   "detalle": "glTF 2, 867172 bytes"
   },
   {
    "seccion": "A",
    "comprobacion": "cámaras",
    "bien": true,
    "detalle": "2 cámaras: ['CAM_estados_H', 'CAM_estados_V']"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "proporción y campo de CAM_estados_H",
+   "bien": true,
+   "detalle": "aspectRatio 1.7778 (previsto 1.7778); yfov 22.8952° (fotograma 0: 22.8952°)"
+  },
+  {
+   "seccion": "A",
+   "comprobacion": "proporción y campo de CAM_estados_V",
+   "bien": true,
+   "detalle": "aspectRatio 0.5625 (previsto 0.5625); yfov 39.5978° (fotograma 0: 39.5978°)"
   },
   {
    "seccion": "A",
@@ -622,6 +634,6 @@
    "bien": true
   }
  ],
- "bien": 33,
+ "bien": 35,
  "fallos": 0
 }
