@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T12:23:12.669Z",
+ "fecha": "2026-12-10T12:38:46.731Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -71,17 +71,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    30.8,
-    35.95,
-    30.51
+    29.79,
+    31.13,
+    32.9
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    42.12,
-    38.22,
-    31.69
+    38.63,
+    33.28,
+    33.52
    ],
    "nucleos_logicos": 16
   },
@@ -115,17 +115,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p000.png",
-     "bytes": 240043,
+     "bytes": 240081,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2983,
-      "cuadros": 92,
-      "cuadros_por_segundo": 30.84,
+      "duracion_ms": 3000,
+      "cuadros": 171,
+      "cuadros_por_segundo": 57,
       "cuadro_ms": {
-       "media": 32.43,
-       "p95": 83.4,
-       "max": 116.6
+       "media": 17.54,
+       "p95": 16.8,
+       "max": 50
       }
      },
      "medidas_de_la_pagina": {
@@ -238,32 +238,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 32.36,
-       "p95": 83.3,
-       "max": 116.6,
+       "media": 17.78,
+       "p95": 16.8,
+       "max": 50,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 6.02,
-       "p95": 20.9,
-       "max": 60.3,
+       "media": 1.55,
+       "p95": 5.5,
+       "max": 10,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      33.17,
-      36.29,
-      30.67
+      28.1,
+      30.73,
+      32.75
      ],
      "errores_nuevos": 0
     },
@@ -273,17 +273,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p020.png",
-     "bytes": 299989,
+     "bytes": 331025,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
       "duracion_ms": 3033,
-      "cuadros": 81,
-      "cuadros_por_segundo": 26.7,
+      "cuadros": 140,
+      "cuadros_por_segundo": 46.16,
       "cuadro_ms": {
-       "media": 37.45,
-       "p95": 66.7,
-       "max": 83.3
+       "media": 21.67,
+       "p95": 33.5,
+       "max": 66.6
       }
      },
      "medidas_de_la_pagina": {
@@ -340,7 +340,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.056,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -414,32 +414,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 41.39,
-       "p95": 66.8,
-       "max": 216.8,
+       "media": 22.08,
+       "p95": 49.9,
+       "max": 66.6,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 7.46,
-       "p95": 23.6,
-       "max": 63.7,
+       "media": 3.99,
+       "p95": 12,
+       "max": 18.1,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      34.47,
-      36.45,
-      30.79
+      28.98,
+      30.86,
+      32.78
      ],
      "errores_nuevos": 0
     },
@@ -449,17 +449,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p040.png",
-     "bytes": 598305,
+     "bytes": 600945,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2967,
-      "cuadros": 65,
-      "cuadros_por_segundo": 21.91,
+      "duracion_ms": 3000,
+      "cuadros": 137,
+      "cuadros_por_segundo": 45.67,
       "cuadro_ms": {
-       "media": 45.64,
-       "p95": 83.4,
-       "max": 133.3
+       "media": 21.9,
+       "p95": 33.4,
+       "max": 66.7
       }
      },
      "medidas_de_la_pagina": {
@@ -516,7 +516,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.6,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -535,7 +535,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -607,32 +607,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 56.25,
-       "p95": 133.3,
-       "max": 266.6,
+       "media": 21.11,
+       "p95": 33.4,
+       "max": 66.7,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 15.64,
-       "p95": 41.8,
-       "max": 255.1,
+       "media": 3.18,
+       "p95": 8.4,
+       "max": 21.1,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      36.89,
-      36.89,
-      30.99
+      31.3,
+      31.31,
+      32.92
      ],
      "errores_nuevos": 0
     },
@@ -642,17 +642,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p050.png",
-     "bytes": 1113108,
+     "bytes": 1119862,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
       "duracion_ms": 3017,
-      "cuadros": 73,
-      "cuadros_por_segundo": 24.2,
+      "cuadros": 115,
+      "cuadros_por_segundo": 38.12,
       "cuadro_ms": {
-       "media": 41.32,
-       "p95": 83.4,
-       "max": 100.1
+       "media": 26.23,
+       "p95": 50.1,
+       "max": 116.7
       }
      },
      "medidas_de_la_pagina": {
@@ -709,7 +709,7 @@
         "montado": true,
         "visible": true,
         "progreso": 1,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -728,7 +728,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.295,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -800,32 +800,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 41.25,
-       "p95": 66.7,
-       "max": 100.1,
+       "media": 26.67,
+       "p95": 50.1,
+       "max": 116.7,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 7.89,
-       "p95": 21.2,
-       "max": 54.6,
+       "media": 4.49,
+       "p95": 18.1,
+       "max": 39.4,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      36.82,
-      36.88,
-      31.02
+      34.8,
+      32.09,
+      33.15
      ],
      "errores_nuevos": 0
     },
@@ -835,17 +835,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p060.png",
-     "bytes": 556047,
+     "bytes": 547928,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3033,
-      "cuadros": 62,
-      "cuadros_por_segundo": 20.44,
+      "duracion_ms": 2983,
+      "cuadros": 113,
+      "cuadros_por_segundo": 37.88,
       "cuadro_ms": {
-       "media": 48.92,
-       "p95": 100,
-       "max": 133.3
+       "media": 26.4,
+       "p95": 50,
+       "max": 83.3
       }
      },
      "medidas_de_la_pagina": {
@@ -902,7 +902,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -921,7 +921,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.5,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -940,7 +940,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 2838,
+        "montaje_ms": 1045,
         "presupuesto": {
          "triangulos": 73586,
          "puntos": 2240,
@@ -1022,32 +1022,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 45.55,
-       "p95": 99.9,
-       "max": 133.3,
+       "media": 25.69,
+       "p95": 50,
+       "max": 83.3,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 9.16,
-       "p95": 31.3,
-       "max": 42.7,
+       "media": 3.83,
+       "p95": 11.6,
+       "max": 28.2,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      39.71,
-      37.49,
-      31.28
+      34.57,
+      32.09,
+      33.15
      ],
      "errores_nuevos": 0
     },
@@ -1057,17 +1057,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p070.png",
-     "bytes": 246383,
+     "bytes": 247395,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3050,
-      "cuadros": 71,
-      "cuadros_por_segundo": 23.28,
+      "duracion_ms": 3000,
+      "cuadros": 130,
+      "cuadros_por_segundo": 43.34,
       "cuadro_ms": {
-       "media": 42.95,
-       "p95": 83.4,
-       "max": 149.9
+       "media": 23.08,
+       "p95": 33.4,
+       "max": 83.3
       }
      },
      "medidas_de_la_pagina": {
@@ -1124,7 +1124,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -1143,7 +1143,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.999,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -1162,7 +1162,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.295,
-        "montaje_ms": 2838,
+        "montaje_ms": 1045,
         "presupuesto": {
          "triangulos": 73586,
          "puntos": 2240,
@@ -1244,32 +1244,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 39.44,
-       "p95": 66.7,
-       "max": 100,
+       "media": 23.47,
+       "p95": 33.4,
+       "max": 83.3,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 6.97,
-       "p95": 20.6,
-       "max": 54.3,
+       "media": 4.53,
+       "p95": 12.7,
+       "max": 32.7,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      40.06,
-      37.6,
-      31.35
+      35.57,
+      32.33,
+      33.22
      ],
      "errores_nuevos": 0
     },
@@ -1279,17 +1279,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p080.png",
-     "bytes": 481753,
+     "bytes": 480840,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3000,
-      "cuadros": 87,
-      "cuadros_por_segundo": 29,
+      "duracion_ms": 3017,
+      "cuadros": 104,
+      "cuadros_por_segundo": 34.48,
       "cuadro_ms": {
-       "media": 34.48,
-       "p95": 66.6,
-       "max": 83.3
+       "media": 29.01,
+       "p95": 50,
+       "max": 66.6
       }
      },
      "medidas_de_la_pagina": {
@@ -1346,7 +1346,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -1365,7 +1365,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -1384,7 +1384,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.5,
-        "montaje_ms": 2838,
+        "montaje_ms": 1045,
         "presupuesto": {
          "triangulos": 73586,
          "puntos": 2240,
@@ -1466,32 +1466,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 34.17,
-       "p95": 66.6,
-       "max": 83.3,
+       "media": 30.42,
+       "p95": 50,
+       "max": 100,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 6.59,
-       "p95": 19.6,
-       "max": 25.7,
+       "media": 5.22,
+       "p95": 13.2,
+       "max": 41.9,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      40.69,
-      37.77,
-      31.44
+      37.12,
+      32.71,
+      33.34
      ],
      "errores_nuevos": 0
     },
@@ -1501,17 +1501,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p086.png",
-     "bytes": 264872,
+     "bytes": 270685,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2983,
-      "cuadros": 97,
-      "cuadros_por_segundo": 32.52,
+      "duracion_ms": 3000,
+      "cuadros": 124,
+      "cuadros_por_segundo": 41.33,
       "cuadro_ms": {
-       "media": 30.75,
-       "p95": 50.1,
-       "max": 66.7
+       "media": 24.19,
+       "p95": 33.4,
+       "max": 100
       }
      },
      "medidas_de_la_pagina": {
@@ -1568,7 +1568,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -1587,7 +1587,7 @@
         "montado": true,
         "visible": false,
         "progreso": null,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -1606,7 +1606,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.98,
-        "montaje_ms": 2838,
+        "montaje_ms": 1045,
         "presupuesto": {
          "triangulos": 73586,
          "puntos": 2240,
@@ -1688,32 +1688,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 31.94,
-       "p95": 50.1,
+       "media": 24.03,
+       "p95": 33.4,
        "max": 100,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 4.61,
-       "p95": 13.4,
-       "max": 18.5,
+       "media": 3.02,
+       "p95": 8.2,
+       "max": 33.1,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      40.88,
-      37.86,
-      31.5
+      38.24,
+      33.01,
+      33.43
      ],
      "errores_nuevos": 0
     },
@@ -1723,17 +1723,17 @@
       "metodo": "__irA"
      },
      "fichero": "alto-escritorio-p100.png",
-     "bytes": 453693,
+     "bytes": 450462,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
       "duracion_ms": 2983,
-      "cuadros": 79,
-      "cuadros_por_segundo": 26.48,
+      "cuadros": 75,
+      "cuadros_por_segundo": 25.14,
       "cuadro_ms": {
-       "media": 37.76,
-       "p95": 66.7,
-       "max": 83.4
+       "media": 39.78,
+       "p95": 83.4,
+       "max": 233.4
       }
      },
      "medidas_de_la_pagina": {
@@ -1790,7 +1790,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.36,
-        "montaje_ms": 3178,
+        "montaje_ms": 1027,
         "presupuesto": {
          "triangulos": 107652,
          "puntos": 5704,
@@ -1809,7 +1809,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.4,
-        "montaje_ms": 751,
+        "montaje_ms": 457,
         "presupuesto": {
          "triangulos": 13794,
          "puntos": 1800,
@@ -1828,7 +1828,7 @@
         "montado": true,
         "visible": true,
         "progreso": 0.5,
-        "montaje_ms": 2838,
+        "montaje_ms": 1045,
         "presupuesto": {
          "triangulos": 73586,
          "puntos": 2240,
@@ -1910,38 +1910,38 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 38.05,
-       "p95": 66.8,
-       "max": 100,
+       "media": 39.03,
+       "p95": 83.3,
+       "max": 233.4,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 11.28,
-       "p95": 25.5,
-       "max": 67.3,
+       "media": 8.89,
+       "p95": 23.9,
+       "max": 49.2,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "senal_de_inicio": "reserva",
-        "first-paint": 920,
-        "first-contentful-paint": 920
+        "first-paint": 292,
+        "first-contentful-paint": 292,
+        "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 1024.1,
-       "lista_ms": 4643
+       "importacion_3d_inicio_ms": 454.1,
+       "lista_ms": 1922
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado."
      },
      "carga_del_sistema": [
-      42.12,
-      38.22,
-      31.69
+      38.86,
+      33.23,
+      33.5
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 4878,
+   "listo_ms": 1968,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -1951,7 +1951,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 66957,
+   "duracion_ms": 55653,
    "consola": {
     "errores": [],
     "avisos": []
