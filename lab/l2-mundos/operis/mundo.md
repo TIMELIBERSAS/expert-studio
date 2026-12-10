@@ -24,7 +24,7 @@ B muere con la órbita libre y no tiene silueta; C se lee como un objeto (un mue
 
 ## Por qué solo puede ser Operis
 
-No ilustra un aula ni un diagrama: su forma **es** el cambio que el producto promete, y con otro color seguiría significando «lo enredado se vuelve secuencia pasando por pasos». Un punto de venta o un hotel no son eso. Juicio propio; falta que lo confirme alguien que no haya leído este texto.
+No ilustra un aula ni un diagrama: su forma es una metáfora artística del pensamiento por procesos (no una promesa que Operis haga: de Operis solo consta su descripción de una línea), y con otro color seguiría significando «lo enredado se vuelve secuencia pasando por pasos». Un punto de venta o un hotel no son eso. Juicio propio; falta que lo confirme alguien que no haya leído este texto.
 
 ## Las tres escalas (capturas con `?evidencia`, ver TRASPASO)
 

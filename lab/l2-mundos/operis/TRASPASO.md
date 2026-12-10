@@ -14,7 +14,7 @@
 
 ## Cómo abrirlo
 
-Servido desde `lab`: `http://127.0.0.1:8140/l2-mundos/operis/`
+Desde la raíz del repositorio: `python3 -m http.server 8140 --bind 127.0.0.1 --directory lab` y abrir `http://127.0.0.1:8140/l2-mundos/operis/`. Hace falta `lab/l1-colibri/visor/node_modules/three` (Three.js 0.187.0; se instala según `lab/l1-colibri/visor/LEEME.md`). Para capturar: Node 22 y Chromium en `/usr/bin/chromium`.
 
 Parámetros: `calidad=alto|medio|bajo` (sin él: bajo en táctil o pantalla pequeña, alto en el resto) · `p=0…1` progreso inicial · `boceto=a|b|c` · `ui=0` sin panel · `t=segundos` congela el tiempo · `evidencia=N` lienzo a 1/N de resolución ampliado sin suavizar (solo para capturas ligeras).
 
