@@ -56,12 +56,9 @@ y `en_pausa_bajo_el_cierre: true` en las dos del cierre.
   en 1440 × 900 el botón termina hacia los 580 px. Con el cierre arriba la película deja de
   animarse y de dibujarse (`__medidas.en_pausa_bajo_el_cierre`); asoma quieta por la franja del
   degradado.
-- **Secuencia «revelacion»**: prevista. Cuando exista `sec/u-revelacion.json` se activa poniendo
-  `colibri_sprite.secuencias.revelacion` a `"revelacion"` en `escena.json`. No es automático:
-  sondear un archivo que no existe deja un error de red en consola. Supuestos, a confirmar con
-  criatura-c: mismo esquema de manifiesto, mismo ángulo que la suspensión, fotograma 0 = silueta
-  y último = ave iluminada (con un solo fotograma, silueta fija que funde a la suspensión). Su
-  peso se suma a la carga inicial; con movimiento reducido no se pide.
+- **Secuencia «revelacion»**: opcional; se activa con `colibri_sprite.secuencias.revelacion` en
+  `escena.json` (no se sondea el archivo: una petición fallida ensuciaría la consola). Con
+  movimiento reducido no se pide. Está activa desde que llegaron las hojas (ver abajo).
 - **Versionado**: `sec/*.webp` sale del `.gitignore`.
 
 ## Hojas definitivas (ES-0041, añadidas por el orquestador)
@@ -94,19 +91,20 @@ CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html
 
 ## Pesos de lo que se descarga
 
-Bytes de las hojas según sus manifiestos (los escribió criatura-c al generarlas; yo no he podido
-medir los archivos). El GLB ya no se descarga por defecto, ni `GLTFLoader`.
+Bytes de las hojas definitivas, medidos sobre los archivos de `sec/` por el orquestador. El GLB
+ya no se descarga por defecto, ni `GLTFLoader`.
 
-| Caso | Al abrir (suspensión) | Al acercarse el despegue (giro) | Total hojas |
+| Caso | Al abrir (suspensión + revelación) | Al acercarse el despegue (giro) | Total hojas |
 |---|---|---|---|
-| Escritorio, `alto`, 512 px, color + normales | 788 318 | 926 552 | **1 714 870** |
-| Móvil, `medio`, 384 px, color + normales | 552 040 | 651 356 | **1 203 396** |
-| `bajo`, 256 px, solo color | 210 998 | 250 064 | **461 062** |
-| Movimiento reducido (solo color, sin giro): 512 / 384 / 256 | 508 950 / 391 304 / 210 998 | — | igual |
+| Escritorio, `alto`, 512 px, color + normales | 978 636 | 1 103 574 | **2 082 210** |
+| Móvil, `medio`, 384 px, color + normales | 687 748 | 776 116 | **1 463 864** |
+| `bajo`, 256 px, solo color | 263 528 | 294 642 | **558 170** |
+| Movimiento reducido (solo suspensión, solo color): 512 / 384 / 256 | 513 404 / 392 652 / 211 634 | — | igual |
 
-- El móvil queda en 1,20 MB, bajo el tope de 1,5 MB. En vertical nunca se pide la hoja de 512.
-- Memoria de GPU sin comprimir (calculada): 136 MB en escritorio con las dos secuencias y sus
-  normales, 77 MB en móvil, 17 MB en `bajo`. Es el riesgo real de este método.
+- El móvil queda en 1,46 MB, pegado al tope de 1,5 MB. En vertical nunca se pide la hoja de 512.
+- Memoria de GPU sin comprimir: sin recalcular para el conjunto nuevo. Solo el giro son unos
+  101 MB a 512 px y 57 MB a 384 (cálculo de criatura-c, sin medir). Es el riesgo real de este
+  método.
 - **No medido**: el peso de `three.module.js` y de los módulos propios, ni el total de la página.
   Sale de la orden `du` de abajo; los bytes reales de cada hoja quedan además en
   `__medidas.colibri.hojas` de cualquier captura con `--medir`.
