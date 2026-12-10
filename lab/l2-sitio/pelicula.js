@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { ANCLAS, DESPEGUE, POSADA, crearCamino } from './camino.js';
 import { crearPolvo } from './polvo.js';
 import { montarMundo, orientar } from './mundos.js';
+import { rutaLocal } from './rutas.js';
 
 /** Niveles de calidad: qué cambia cada uno (además del GLB, de los mundos y de las relaciones, que reciben el mismo nivel). */
 export const NIVELES = {
@@ -69,7 +70,7 @@ export async function iniciar(ctx) {
   let moduloUniverso = null;
   if (universo?.modulo) {
     try {
-      moduloUniverso = await import(new URL(universo.modulo, import.meta.url).href);
+      moduloUniverso = await import(rutaLocal(universo.modulo, import.meta.url));
     } catch (error) {
       console.warn(`No se pudo cargar el universo «${ctx.config.universo}»; se muestra el de siempre.`, error);
       universo = null;
@@ -96,7 +97,7 @@ export async function iniciar(ctx) {
     for (const clave of candidatas) {
       try {
         const ajustes = L.opciones[clave];
-        const { crearLuz } = await import(new URL(ajustes.modulo, import.meta.url).href);
+        const { crearLuz } = await import(rutaLocal(ajustes.modulo, import.meta.url));
         S.luz = await crearLuz({ THREE, renderer, escena, ajustes });
         S.luzUsada = clave;
         break;
@@ -278,7 +279,7 @@ export async function iniciar(ctx) {
     entrada.promesa = (async () => {
       // Ensayo (?descenso=…&fallo=<id>): el montaje de ese mundo falla después de un descenso.
       if (S.ensayoFallo === id && S.descensos.length) throw new Error(`fallo de ensayo (?fallo=${id})`);
-      S.rel.modulo ??= await import(new URL(manifiesto.relaciones.modulo, import.meta.url).href);
+      S.rel.modulo ??= await import(rutaLocal(manifiesto.relaciones.modulo, import.meta.url));
       const m = await montarMundo({ THREE, def, calidad: S.nivel, movimientoReducido: S.reducido, base: import.meta.url });
       if (generacion !== S.generacion) { m.mod.liberar(); return; }
       m.grupo.position.copy(S.camino.mundos[id]);

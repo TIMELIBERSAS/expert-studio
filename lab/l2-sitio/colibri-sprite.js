@@ -24,6 +24,7 @@
 // Todo en valores de pantalla: las hojas ya traen el mapa de tonos de Blender.
 import * as THREE from 'three';
 import { ANCLAS, DESPEGUE, POSADA } from './camino.js';
+import { rutaLocal } from './rutas.js';
 
 const fijar = THREE.MathUtils.clamp;
 const suave = (a, b, x) => { const t = fijar((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -296,7 +297,7 @@ async function cargarHoja(url, premultiplicar) {
 
 async function cargarSecuencia(base, C, clave, variante, normales) {
   const nombre = `${C.ave}-${C.secuencias[clave]}`;
-  const respuesta = await fetch(new URL(`${nombre}.json`, base));
+  const respuesta = await fetch(rutaLocal(`${nombre}.json`, base));
   if (!respuesta.ok) throw new Error(`Falta el manifiesto ${nombre}.json (HTTP ${respuesta.status})`);
   const man = await respuesta.json();
   const V = man.variantes?.[variante];
@@ -305,7 +306,7 @@ async function cargarSecuencia(base, C, clave, variante, normales) {
   const pedir = async (tipo, premultiplicar) => {
     const archivo = V.archivos[`${tipo}_webp`].archivo;
     if (/[\\/:]/.test(archivo)) throw new Error(`Nombre de hoja no admitido en ${nombre}.json: ${archivo}`);
-    const r = await cargarHoja(new URL(archivo, base).href, premultiplicar);
+    const r = await cargarHoja(rutaLocal(archivo, base), premultiplicar);
     hojas.push({ secuencia: clave, tipo, archivo, bytes: r.bytes, bytes_del_manifiesto: V.archivos[`${tipo}_webp`].bytes ?? null });
     return r.textura;
   };
@@ -334,7 +335,7 @@ async function cargarSecuencia(base, C, clave, variante, normales) {
 
 export async function crearColibriSprite({ manifiesto, nivel, formato, reducido }) {
   const { C, variante, normales } = ajustes(manifiesto, nivel, formato, reducido);
-  const base = new URL(C.base, import.meta.url).href;
+  const base = rutaLocal(C.base, import.meta.url);
   const archivo = claveSprite({ manifiesto, nivel, formato, reducido });
   // Revelación (silueta a contraluz): secuencia propia y opcional. Se usa si «secuencias.revelacion»
   // la nombra en escena.json; si falta o no carga, la apertura se oscurece en el sombreador.
