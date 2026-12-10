@@ -3,7 +3,8 @@
     blender -b -t 4 --factory-startup --offline-mode --python-exit-code 1 -P /work/previs/e1_construir.py
 
 Lee  /work/malla/colibri_B_heroe.glb y /work/modelado/ (línea media del tentáculo, desde /work/ref/logoisotipo.svg).
-Escribe en /work/out/: estados.blend, estados.glb, camaras-estados.json.
+Escribe en /work/out/: estados.blend, estados.glb, camaras-estados.json, parametros-estados.json.
+Tras exportar, corrige en el JSON del GLB la proporción y el campo vertical de cada cámara (corregir_camaras).
 
 Rig mínimo propio (no es el de ES-0023): alas y cola giran rígidas sobre su raíz; cuerpo y ventosas
 van pesados a una armadura de 10 huesos (cuerpo, cabeza y 8 del tentáculo).
@@ -11,6 +12,7 @@ van pesados a una armadura de 10 huesos (cuerpo, cabeza y 8 del tentáculo).
 import json
 import math
 import os
+import struct
 import sys
 
 import bpy
@@ -311,6 +313,35 @@ def exportar(ruta):
     bpy.ops.export_scene.gltf(**{k: v for k, v in quiero.items() if k in admite})
 
 
+def corregir_camaras(ruta, informe):
+    """Reescribe el JSON del GLB: cada cámara con la proporción y el campo vertical de su formato.
+
+    El exportador de Blender calcula aspectRatio (y, según el ajuste del sensor, yfov) con la resolución de la
+    única escena, que es 16:9; la cámara vertical saldría con 1,778. Devuelve los valores de antes y de después.
+    """
+    with open(ruta, "rb") as fh:
+        dat = fh.read()
+    n = struct.unpack_from("<I", dat, 12)[0]
+    doc = json.loads(dat[20:20 + n].decode("utf-8"))
+    cambios = {}
+    for cam in doc["cameras"]:
+        fm = next(f for f, d in C.FORMATOS.items() if cam.get("name") == "CAM_estados_" + d["sufijo"])
+        p = cam["perspective"]
+        antes = dict(aspectRatio=p.get("aspectRatio"), yfov=p.get("yfov"))
+        p["aspectRatio"] = C.FORMATOS[fm]["aspecto"]
+        p["yfov"] = math.radians(informe[fm]["claves"][0]["campo_vertical_grados"])
+        cambios[fm] = dict(camara=cam["name"], exportador=antes, escrito=dict(aspectRatio=p["aspectRatio"], yfov=p["yfov"]))
+    js = json.dumps(doc, separators=(",", ":")).encode("utf-8")
+    js += b" " * (-len(js) % 4)
+    resto = dat[20 + n:]
+    with open(ruta, "wb") as fh:
+        fh.write(struct.pack("<4sII", b"glTF", 2, 20 + len(js) + len(resto)))
+        fh.write(struct.pack("<I4s", len(js), b"JSON"))
+        fh.write(js)
+        fh.write(resto)
+    return cambios
+
+
 def principal():
     os.makedirs(SALIDA, exist_ok=True)
     limpiar()
@@ -362,10 +393,22 @@ def principal():
     mallas = [piezas[n] for n in ("cuerpo", "ala_izq", "ala_der", "cola", "ventosas")]
     informe = medir(esc, mallas, camaras, raiz)
     esc.frame_set(0)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(SALIDA, "estados.blend"))
+    exportar(os.path.join(SALIDA, "estados.glb"))
+    cambios = corregir_camaras(os.path.join(SALIDA, "estados.glb"), informe)
+    for fm, c in cambios.items():
+        informe[fm]["aspecto"] = C.FORMATOS[fm]["aspecto"]
+        informe[fm]["camara_en_el_glb"] = c
+        print("CÁMARA %s: exportador %s -> escrito %s" % (c["camara"], c["exportador"], c["escrito"]))
+    with open(os.path.join(SALIDA, "parametros-estados.json"), "w", encoding="utf-8") as fh:
+        json.dump(C.parametros(), fh, ensure_ascii=False, indent=1)
     datos = dict(
         id="ES-0022", provisional=True, fps=C.FPS, fotograma_final=C.F_FIN, duracion_s=C.F_FIN / C.FPS,
         clip="estados", tiempo_del_clip="fotograma / fps",
         unidades="metros nominales; ejes de autoría Z arriba (en el GLB, Y arriba)",
+        lente="el GLB no anima la lente: cada cámara lleva el campo vertical del fotograma 0 y la proporción de su "
+              "formato (camara_en_el_glb); el consumidor fija fov desde LENTE_H/LENTE_V o por_fotograma, y la "
+              "proporción desde su ventana",
         convencion_pantalla="x, y en -1..1 (derecha y arriba positivos); alto y ancho como fracción del encuadre",
         estados=C.ESTADOS, marcadores=marcadores, margen=C.MARGEN, tolerancia_centro=C.TOL_CENTRO,
         nodos=dict(raiz="colibri_raiz", armadura="colibri_armadura",
@@ -376,8 +419,6 @@ def principal():
         formatos=informe)
     with open(os.path.join(SALIDA, "camaras-estados.json"), "w", encoding="utf-8") as fh:
         json.dump(datos, fh, ensure_ascii=False, indent=1)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(SALIDA, "estados.blend"))
-    exportar(os.path.join(SALIDA, "estados.glb"))
     print("CONSTRUIDO: %d objetos, glb %d bytes" % (len(bpy.data.objects), os.path.getsize(os.path.join(SALIDA, "estados.glb"))))
     for fm in informe:
         for e, d in informe[fm]["por_estado"].items():

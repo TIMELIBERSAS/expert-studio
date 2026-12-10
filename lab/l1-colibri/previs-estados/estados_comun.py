@@ -84,6 +84,7 @@ Z_CLAVES = [(0, 1.6), (120, 1.6), (150, 1.53), (156, 1.55), (170, 1.80), (204, 2
 CABECEO = [(0, 0), (120, 0), (150, -7), (160, 12), (204, 6), (260, -6), (384, -3)]       # grados, + pico arriba
 ALABEO = [(0, 0), (204, 0), (252, 14), (330, 13), (384, 3)]                              # grados, + inclina a su derecha
 RESPIRA_T = 72                   # fotogramas por respiración (3 s)
+RESPIRA_Z, RESPIRA_CABECEO, RESPIRA_ALA = 0.010, 0.8, 1.5     # vaivén (m), cabeceo y alas (grados) de la respiración
 
 
 def _rumbo_en(s):
@@ -121,9 +122,9 @@ def colibri(f):
     """Pose de la raíz en el fotograma f: posición, rumbo/cabeceo/alabeo en radianes, rumbo del recorrido."""
     s = pista(S_CLAVES, f)
     x, y = planta(s)
-    z = pista(Z_CLAVES, f) + 0.010 * math.sin(2 * math.pi * f / RESPIRA_T) * peso_reposo(f)
+    z = pista(Z_CLAVES, f) + RESPIRA_Z * math.sin(2 * math.pi * f / RESPIRA_T) * peso_reposo(f)
     rumbo = _rumbo_en(s)
-    cab = pista(CABECEO, f) + 0.8 * math.sin(2 * math.pi * f / RESPIRA_T + 0.6) * peso_reposo(f)
+    cab = pista(CABECEO, f) + RESPIRA_CABECEO * math.sin(2 * math.pi * f / RESPIRA_T + 0.6) * peso_reposo(f)
     return dict(pos=(x, y, z), rumbo=rumbo, cabeceo=math.radians(cab), alabeo=math.radians(pista(ALABEO, f)), s=s)
 
 
@@ -143,7 +144,7 @@ def alas(f):
     fase = pista(FASE, f)
     c = math.cos(2 * math.pi * fase)
     abre = pista(ALA_CENTRO, f) - pista(ALA_AMPL, f) * c
-    abre += 1.5 * math.sin(2 * math.pi * f / RESPIRA_T) * peso_reposo(f)
+    abre += RESPIRA_ALA * math.sin(2 * math.pi * f / RESPIRA_T) * peso_reposo(f)
     barre = pista(ALA_RECOGE, f) + pista(ALA_BARRE, f) * (1 - c) / 2
     return dict(abre=math.radians(abre), barre=math.radians(barre), bate=0.0, fase=fase)
 
@@ -313,3 +314,67 @@ def estado_de(f):
     for e in ESTADOS:
         if f < e["fin"] or e is ESTADOS[-1]:
             return e["id"]
+
+
+def parametros():
+    """Valores de diseño y cifras derivadas de ellos (no son mediciones sobre la malla).
+
+    e1_construir.py los vuelca a parametros-estados.json; estados.md cita estas claves.
+    """
+    fs = list(range(F_FIN + 1))
+    r = lambda v, n=3: round(float(v), n)
+    z = [pista(Z_CLAVES, f) for f in fs]
+    enr = [pista(ENROSQUE, f) for f in fs]
+    gira = [pista(CABEZA_GIRA, f) for f in fs]
+    baja = [pista(CABEZA_BAJA, f) for f in fs]
+    cab = [pista(CABECEO, f) for f in fs]
+    ala = [pista(ALABEO, f) for f in fs]
+    sube = [pista(COLA_SUBE, f) for f in fs]
+    fase = [pista(FASE, f) for f in fs]
+    abre = [math.degrees(alas(f)["abre"]) for f in fs]
+    barre = [math.degrees(alas(f)["barre"]) for f in fs]
+    f_hunde = min(range(120, 205), key=lambda f: z[f])
+    f_enr, f_abre = max(fs, key=lambda f: enr[f]), min(fs, key=lambda f: enr[f])
+    cams = {}
+    for fm, claves in CAM.items():
+        eps = [pista([(c["f"], c["eps"]) for c in claves], f) for f in fs]
+        cams[fm] = dict(
+            claves=claves,
+            acimut_inicio_grados=claves[0]["beta"], acimut_final_grados=claves[-1]["beta"],
+            distancia_E1_m=[claves[0]["d"], claves[1]["d"]],
+            elevacion_E2_grados=[r(min(eps[120:205]), 1), r(max(eps[120:205]), 1)],
+            focal_E3_mm=[r(pista([(c["f"], c["mm"]) for c in claves], 204), 1), claves[-1]["mm"]])
+    return dict(
+        id="ES-0022", naturaleza="valores de diseño de estados_comun.py y cifras derivadas; no son mediciones",
+        tiempos=dict(fps=FPS, fotograma_final=F_FIN, fotogramas=F_FIN + 1, duracion_s=F_FIN / FPS,
+                     estados=[dict(e, duracion_s=(e["fin"] - e["inicio"]) / FPS) for e in ESTADOS]),
+        respiracion=dict(periodo_s=RESPIRA_T / FPS, vaiven_m=RESPIRA_Z, cabeceo_grados=RESPIRA_CABECEO,
+                         alas_grados=RESPIRA_ALA),
+        cabeza=dict(giro_E1_grados=[r(min(gira[:121]), 1), r(max(gira[:121]), 1)],
+                    recorrido_del_giro_E1_grados=r(max(gira[:121]) - min(gira[:121]), 1),
+                    giro_E3_min_grados=r(min(gira[204:]), 1),
+                    baja_grados=[r(min(baja), 1), r(max(baja), 1)],
+                    fotograma_baja_min=min(fs, key=lambda f: baja[f]),
+                    fotograma_baja_max=max(fs, key=lambda f: baja[f])),
+        anticipacion=dict(fotogramas=[120, 150], duracion_s=(150 - 120) / FPS,
+                          hundimiento_m=r(z[0] - z[f_hunde]), fotograma_mas_bajo=f_hunde,
+                          cabeceo_min_grados=r(min(cab), 1)),
+        despegue=dict(subida_al_final_de_E2_m=r(z[204] - z[0]), cabeceo_max_grados=r(max(cab), 1),
+                      fotograma_cabeceo_max=max(fs, key=lambda f: cab[f])),
+        tentaculo=dict(huesos=N_TENT, enrosque_max_grados=r(enr[f_enr], 1), fotograma_enrosque_max=f_enr,
+                       apertura_max_grados=r(-enr[f_abre], 1), fotograma_apertura_max=f_abre,
+                       apertura_en_viaje_grados=r(-enr[-1], 1), retardo_de_la_punta_fotogramas=RETARDO,
+                       onda_reposo_grados_por_hueso=ONDA_AMPL[0][1], onda_vuelo_grados_por_hueso=ONDA_AMPL[-1][1],
+                       lateral_reposo_grados_por_hueso=LADO_AMPL[0][1], lateral_vuelo_grados_por_hueso=LADO_AMPL[-1][1]),
+        aleteo=dict(fotograma_inicio=150,
+                    batidos_por_s_despegue=r((fase[174] - fase[150]) / ((174 - 150) / FPS), 2),
+                    batidos_por_s_vuelo=r((fase[384] - fase[204]) / ((384 - 204) / FPS), 2),
+                    fotogramas_por_batido_vuelo=r((384 - 204) / (fase[384] - fase[204]), 2),
+                    despliegue_en_vuelo_grados=[r(min(abre[204:]), 1), r(max(abre[204:]), 1)],
+                    despliegue_en_reposo_max_grados=r(max(abs(a) for a in abre[:121]), 2),
+                    barrido_max_grados=r(max(barre), 1)),
+        cola=dict(sube_max_grados=r(max(sube), 1)),
+        recorrido=dict(longitud_m=S_TOTAL, giro_a_su_derecha_grados=r(math.degrees(GIRO_TOTAL), 1),
+                       alabeo_max_grados=r(max(ala), 1), altura_reposo_m=z[0],
+                       altura_max_m=r(max(z)), altura_final_m=r(z[-1])),
+        camaras=cams, alto_previsto=ALTO_PREVISTO, margen=MARGEN, tolerancia_centro=TOL_CENTRO)

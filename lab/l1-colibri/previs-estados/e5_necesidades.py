@@ -5,10 +5,10 @@
 Abre /work/out/estados.blend. Escribe en /work/out/:
   necesidades-estados.json   pares de caras que se cruzan entre piezas, por fotograma (reposo = fotograma 0)
   claves/necesidades.png     cuatro primeros planos (640 x 482):
-      arriba izq.  cuello al cabecear (f 160): pliegue del hueso de cabeza
-      arriba der.  raíz de las alas, en el fotograma en que más se cruzan entre sí
-      abajo izq.   tentáculo en el enrosque máximo de la anticipación (f 150)
-      abajo der.   alas tendidas en vuelo: láminas rígidas, sin flexión ni torsión
+      arriba izq.  cuello en reposo (f 84), como comparación
+      arriba der.  el mismo encuadre al cabecear (f 160): escalón del hueso de cabeza
+      abajo izq.   raíz de las alas desde arriba, en el fotograma en que más se cruzan entre sí
+      abajo der.   alas tendidas vistas de frente: se ven de canto
 """
 import json
 import os
@@ -73,9 +73,9 @@ def principal():
     abre = [C.alas(f)["abre"] for f in range(C.F_FIN + 1)]
     f_tendida = max(range(204, C.F_FIN + 1), key=lambda f: abre[f])
     paneles = [
-        dict(nombre="cuello", fotograma=160, pos=(0.55, -1.0, 0.22), obj=(0.2, 0, 0.06)),
+        dict(nombre="cuello-reposo", fotograma=84, pos=(0.55, -1.0, 0.22), obj=(0.2, 0, 0.06)),
+        dict(nombre="cuello-cabeceo", fotograma=160, pos=(0.55, -1.0, 0.22), obj=(0.2, 0, 0.06)),
         dict(nombre="raiz-alas", fotograma=int(np.argmax(tabla["ala_izq-ala_der"])), pos=(-0.45, -0.45, 0.95), obj=(0.03, 0, 0.0)),
-        dict(nombre="enrosque", fotograma=150, pos=(0.0, -1.15, -0.28), obj=(0.0, 0, -0.28)),
         dict(nombre="alas-tendidas", fotograma=f_tendida, pos=(1.7, -1.1, 0.75), obj=(-0.05, 0, 0.02)),
     ]
     with open(os.path.join(SALIDA, "necesidades-estados.json"), "w", encoding="utf-8") as fh:

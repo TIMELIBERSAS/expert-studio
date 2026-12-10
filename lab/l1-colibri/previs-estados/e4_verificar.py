@@ -117,6 +117,15 @@ def seccion_a(datos):
     cams = doc.get("cameras", [])
     anotar("A", "cámaras", len(cams) == 2 and all(c["type"] == "perspective" for c in cams),
            "%d cámaras: %s" % (len(cams), [c.get("name") for c in cams]))
+    for fm, inf in datos["formatos"].items():
+        cam = next((c for c in cams if c.get("name") == inf["camara"]), None)
+        p = cam["perspective"] if cam else {}
+        quiere_v = inf["claves"][0]["campo_vertical_grados"]
+        bien = (cam is not None and abs(p.get("aspectRatio", 0) - C.FORMATOS[fm]["aspecto"]) < 1e-6
+                and abs(math.degrees(p.get("yfov", 0)) - quiere_v) < TOL_LENTE)
+        anotar("A", "proporción y campo de %s" % inf["camara"], bien,
+               "aspectRatio %.4f (previsto %.4f); yfov %.4f° (fotograma 0: %.4f°)"
+               % (p.get("aspectRatio", 0), C.FORMATOS[fm]["aspecto"], math.degrees(p.get("yfov", 0)), quiere_v))
     anims = doc.get("animations", [])
     can = canales(doc, binario)
     anotar("A", "animaciones", len(anims) >= 1,
