@@ -1,0 +1,77 @@
+{
+  "_leeme": "Qué capas usa cada momento. Cada capa es un archivo <ruta>-<ancho>.webp; 'anchos' dice qué tamaños existen y la página elige según la pantalla. herramientas/importar.py reescribe un momento cuando llega su entrega en 4K; para volver al provisional basta con restaurar su bloque desde git.",
+  "momentos": [
+    {
+      "id": "apertura",
+      "provisional": true,
+      "respira": true,
+      "ave": "local/provisional/apertura",
+      "capas": {
+        "16x9": {
+          "fondo": { "ruta": "local/provisional/apertura/fondo-16x9", "anchos": [1254] }
+        }
+      }
+    },
+    {
+      "id": "universo",
+      "provisional": true,
+      "capas": {}
+    },
+    {
+      "id": "gastro",
+      "provisional": true,
+      "capas": {
+        "16x9": {
+          "fondo": { "ruta": "local/provisional/gastro/fondo-16x9", "anchos": [640] },
+          "sujeto": { "ruta": "local/provisional/gastro/sujeto-16x9", "anchos": [1760] }
+        },
+        "9x16": {
+          "fondo": { "ruta": "local/provisional/gastro/fondo-9x16", "anchos": [360] },
+          "sujeto": { "ruta": "local/provisional/gastro/sujeto-9x16", "anchos": [1080] }
+        }
+      }
+    },
+    {
+      "id": "travel",
+      "provisional": true,
+      "capas": {
+        "16x9": {
+          "fondo": { "ruta": "local/provisional/travel/fondo-16x9", "anchos": [640] },
+          "sujeto": { "ruta": "local/provisional/travel/sujeto-16x9", "anchos": [1760] }
+        },
+        "9x16": {
+          "fondo": { "ruta": "local/provisional/travel/fondo-9x16", "anchos": [360] },
+          "sujeto": { "ruta": "local/provisional/travel/sujeto-9x16", "anchos": [1080] }
+        }
+      }
+    },
+    {
+      "id": "operis",
+      "provisional": true,
+      "capas": {
+        "16x9": {
+          "fondo": { "ruta": "local/provisional/operis/fondo-16x9", "anchos": [640] },
+          "sujeto": { "ruta": "local/provisional/operis/sujeto-16x9", "anchos": [1760] }
+        },
+        "9x16": {
+          "fondo": { "ruta": "local/provisional/operis/fondo-9x16", "anchos": [360] },
+          "sujeto": { "ruta": "local/provisional/operis/sujeto-9x16", "anchos": [1080] }
+        }
+      }
+    },
+    {
+      "id": "ecosistema",
+      "provisional": true,
+      "capas": {
+        "16x9": {
+          "fondo": { "ruta": "local/provisional/ecosistema/fondo-16x9", "anchos": [640] },
+          "sujeto": { "ruta": "local/provisional/ecosistema/sujeto-16x9", "anchos": [1672] }
+        },
+        "9x16": {
+          "fondo": { "ruta": "local/provisional/ecosistema/fondo-9x16", "anchos": [360] },
+          "sujeto": { "ruta": "local/provisional/ecosistema/sujeto-9x16", "anchos": [1080] }
+        }
+      }
+    }
+  ]
+}
