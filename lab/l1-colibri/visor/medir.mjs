@@ -888,6 +888,43 @@ async function comprobar() {
     }
   }
 
+  // 6b · el servidor de medición real (--servir) solo guarda JSON del visor enviado desde su propio origen
+  {
+    const servidor = await levantarServidor({ recibir: true });
+    const normal = await levantarServidor();
+    const enviar = (origenServidor, cabeceras, cuerpo) => new Promise((resolver, rechazar) => {
+      const pet = http.request(`${origenServidor}/resultado`, { method: 'POST', headers: cabeceras }, (res) => {
+        let texto = '';
+        res.on('data', (d) => { texto += d; });
+        res.on('end', () => { let datos = null; try { datos = JSON.parse(texto); } catch { /* sin cuerpo JSON */ } resolver({ codigo: res.statusCode, datos }); });
+      });
+      pet.on('error', rechazar);
+      pet.end(cuerpo);
+    });
+    const valido = JSON.stringify({ modo: '3d', webgl: { renderizador: 'prueba de --comprobar' }, calidad: { nivel: 'bajo' } });
+    const json = { 'Content-Type': 'application/json' };
+    let guardado = null;
+    try {
+      const bueno = await enviar(servidor.origen, { ...json, Origin: servidor.origen }, valido);
+      guardado = bueno.datos?.archivo ? path.join(SALIDA, bueno.datos.archivo) : null;
+      const r = {
+        mismo_origen: bueno.codigo,
+        archivo_escrito: guardado ? Boolean(await fs.stat(guardado).catch(() => null)) : false,
+        otro_origen: (await enviar(servidor.origen, { ...json, Origin: 'http://otra-pagina.invalid' }, valido)).codigo,
+        sin_origen: (await enviar(servidor.origen, json, valido)).codigo,
+        texto_plano: (await enviar(servidor.origen, { 'Content-Type': 'text/plain', Origin: servidor.origen }, valido)).codigo,
+        json_ajeno: (await enviar(servidor.origen, { ...json, Origin: servidor.origen }, '{"hola":1}')).codigo,
+        servidor_normal: (await enviar(normal.origen, { ...json, Origin: normal.origen }, valido)).codigo,
+      };
+      anotar('servidor-de-medicion-real', r.mismo_origen === 200 && r.archivo_escrito && r.otro_origen === 403 && r.sin_origen === 403
+        && r.texto_plano === 415 && r.json_ajeno === 400 && r.servidor_normal === 405, { codigos_http: r, nota: 'El archivo de prueba se borra al terminar.' });
+    } finally {
+      if (guardado) await fs.rm(guardado, { force: true });
+      await servidor.cerrar();
+      await normal.cerrar();
+    }
+  }
+
   // 7 · un fallo justo después de conectar no deja ni proceso ni perfil temporal
   {
     let limpieza = null;

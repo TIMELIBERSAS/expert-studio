@@ -224,8 +224,8 @@ const NOMBRES_TENTACULO = new Set(['mat_tentaculo', 'piel', 'cristal-tentaculo']
 /** A qué pieza pertenece una malla del colibrí: 'alas', 'tentaculo', 'nucleo' (el que traiga el GLB) o 'cuerpo'. */
 export function parteDe(malla) {
   for (let o = malla; o; o = o.parent) {
-    if (/^ala[_-]/i.test(o.name)) return 'alas';
-    if (/^nucleo/i.test(o.name)) return 'nucleo';
+    if (/(^|_)ala[_-]/i.test(o.name)) return 'alas'; // «ala_izq» y, en los GLB con esqueleto, «colibri_ala_izq»
+    if (/(^|_)nucleo/i.test(o.name)) return 'nucleo';
   }
   const nombre = [].concat(malla.material)[0]?.name ?? '';
   if (/^nucleo/i.test(nombre)) return 'nucleo';

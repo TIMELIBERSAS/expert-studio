@@ -1,6 +1,6 @@
 {
  "encargo": "ES-0021 y ES-0026",
- "fecha": "2026-12-10T11:47:25.822Z",
+ "fecha": "2026-12-10T11:52:54.714Z",
  "que_es": "Comprobaciones funcionales en Chromium sin pantalla. No incluyen lector de pantalla ni pruebas con personas.",
  "navegador": {
   "producto": "Chrome/156.0.8078.79",
@@ -236,7 +236,7 @@
         "n-alas"
        ],
        "nucleos_generados": 1,
-       "nucleo_ms": 2074.1,
+       "nucleo_ms": 847.1,
        "vertices_de_union": 49
       },
       "programas": 5
@@ -275,7 +275,7 @@
         "n-alas"
        ],
        "nucleos_generados": 1,
-       "nucleo_ms": 1372.2,
+       "nucleo_ms": 1194.7,
        "vertices_de_union": 49
       },
       "programas": 5
@@ -314,7 +314,7 @@
         "n-alas"
        ],
        "nucleos_generados": 1,
-       "nucleo_ms": 1337.6,
+       "nucleo_ms": 991.9,
        "vertices_de_union": 49
       },
       "programas": 5
@@ -350,8 +350,8 @@
    "nombre": "primera-pintura-antes-del-3d",
    "ok": true,
    "detalle": {
-    "first_contentful_paint_ms": 524,
-    "importacion_3d_inicio_ms": 745,
+    "first_contentful_paint_ms": 316,
+    "importacion_3d_inicio_ms": 325.1,
     "nota": "La importación de Three.js empieza después de la primera pintura con contenido."
    }
   },
@@ -388,11 +388,27 @@
    }
   },
   {
+   "nombre": "servidor-de-medicion-real",
+   "ok": true,
+   "detalle": {
+    "codigos_http": {
+     "mismo_origen": 200,
+     "archivo_escrito": true,
+     "otro_origen": 403,
+     "sin_origen": 403,
+     "texto_plano": 415,
+     "json_ajeno": 400,
+     "servidor_normal": 405
+    },
+    "nota": "El archivo de prueba se borra al terminar."
+   }
+  },
+  {
    "nombre": "chromium-se-limpia-si-falla",
    "ok": true,
    "detalle": {
     "fallo": "fallo simulado tras conectar",
-    "pid": 1270113,
+    "pid": 1298028,
     "proceso_terminado": true,
     "perfil_borrado": true,
     "proceso_sigue_vivo": false
@@ -402,18 +418,18 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    39.01,
-    37.9,
-    23.81
+    29.47,
+    35.48,
+    27.46
    ],
    "nucleos_logicos": 16,
    "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    37.91,
-    37.87,
-    24.54
+    30.16,
+    35.01,
+    27.65
    ],
    "nucleos_logicos": 16,
    "nota": "os.loadavg(): procesos en cola de ejecución; por encima del número de núcleos el equipo está saturado."
