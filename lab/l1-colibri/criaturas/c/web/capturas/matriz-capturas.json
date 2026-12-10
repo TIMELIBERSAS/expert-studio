@@ -1,0 +1,162 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T12:38:51.980Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab",
+  "pagina": "l1-colibri/criaturas/c/web/index.html?vista=matriz&three=/l1-colibri/visor/node_modules/three/",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab/l1-colibri/criaturas/c/web/capturas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0.15,
+   0.5,
+   0.85
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "matriz",
+  "gpu": true,
+  "medir": false,
+  "movimiento_reducido": false,
+  "medicion_ms": null
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    34.57,
+    32.09,
+    33.15
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    38.66,
+    33.37,
+    33.55
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 3,
+  "errores_de_consola_y_excepciones": 1,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l1-colibri/criaturas/c/web/index.html?vista=matriz&three=/l1-colibri/visor/node_modules/three/",
+   "capturas": [
+    {
+     "paso": 0.15,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "matriz-escritorio-p015.png",
+     "bytes": 572790,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 1
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "matriz-escritorio-p050.png",
+     "bytes": 739560,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.85,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "matriz-escritorio-p085.png",
+     "bytes": 556225,
+     "ancho": 1440,
+     "alto": 900,
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 11504,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 22236,
+   "consola": {
+    "errores": [
+     "network: Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:46317/favicon.ico)"
+    ],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
