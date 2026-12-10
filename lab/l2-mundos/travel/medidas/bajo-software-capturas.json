@@ -1,0 +1,257 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:40:45.273Z",
+ "categoria": "sin pantalla, software",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0029-l2-mundo-travel/lab",
+  "pagina": "l2-mundos/travel/index.html?mandos=0&calidad=bajo",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0029-l2-mundo-travel/lab/l2-mundos/travel/medidas",
+  "perfiles": [
+   "movil"
+  ],
+  "pasos": [
+   0.5,
+   1
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "bajo-software",
+  "gpu": false,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "fabricante": "Google Inc. (Google)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 8192
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    48.76,
+    24.77,
+    13.31
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    55.86,
+    29.59,
+    15.42
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 2,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 5,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l2-mundos/travel/index.html?mandos=0&calidad=bajo",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "bajo-software-movil-p050.png",
+     "bytes": 370651,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3483,
+      "cuadros": 9,
+      "cuadros_por_segundo": 2.58,
+      "cuadro_ms": {
+       "media": 387.03,
+       "p95": 566.8,
+       "max": 566.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0029",
+      "que": "mundo",
+      "calidad": "bajo",
+      "three": "187",
+      "progreso": 0.5,
+      "movimiento_reducido": false,
+      "lienzo_px": [
+       487,
+       1055
+      ],
+      "relacion_de_pixeles": 1.25,
+      "por_cuadro": {
+       "llamadas_de_dibujo": 6,
+       "triangulos": 4050,
+       "lineas": 1216,
+       "puntos": 320
+      },
+      "de_las_que_son_del_banco_de_pruebas": {
+       "llamadas_de_dibujo": 1,
+       "triangulos": 960
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "bajo",
+       "estancias": 380,
+       "triangulos": 3090,
+       "segmentos_de_linea": 1216,
+       "puntos": 320,
+       "llamadas_de_dibujo": 5,
+       "semilla": 20261210
+      },
+      "render_cpu_ms": {
+       "media": 145.88,
+       "p95": 144.5,
+       "cuadros": 23
+      },
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal; no incluye el trabajo de la GPU."
+     },
+     "carga_del_sistema": [
+      55.2,
+      28.58,
+      14.94
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "bajo-software-movil-p100.png",
+     "bytes": 634540,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3117,
+      "cuadros": 8,
+      "cuadros_por_segundo": 2.57,
+      "cuadro_ms": {
+       "media": 389.57,
+       "p95": 466.7,
+       "max": 466.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0029",
+      "que": "mundo",
+      "calidad": "bajo",
+      "three": "187",
+      "progreso": 1,
+      "movimiento_reducido": false,
+      "lienzo_px": [
+       487,
+       1055
+      ],
+      "relacion_de_pixeles": 1.25,
+      "por_cuadro": {
+       "llamadas_de_dibujo": 6,
+       "triangulos": 4050,
+       "lineas": 1216,
+       "puntos": 320
+      },
+      "de_las_que_son_del_banco_de_pruebas": {
+       "llamadas_de_dibujo": 1,
+       "triangulos": 960
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "bajo",
+       "estancias": 380,
+       "triangulos": 3090,
+       "segmentos_de_linea": 1216,
+       "puntos": 320,
+       "llamadas_de_dibujo": 5,
+       "semilla": 20261210
+      },
+      "render_cpu_ms": {
+       "media": 74.29,
+       "p95": 99.7,
+       "cuadros": 52
+      },
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal; no incluye el trabajo de la GPU."
+     },
+     "carga_del_sistema": [
+      55.86,
+      29.59,
+      15.42
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 12815,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "fabricante": "Google Inc. (Google)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 8192
+   },
+   "duracion_ms": 34490,
+   "consola": {
+    "errores": [],
+    "avisos": [
+     "rendering: []Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content. (http://127.0.0.1:37329/l2-mundos/travel/index.html?mandos=0&calidad=bajo)",
+     "rendering: [.WebGL-0x1fac001dee00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:37329/l2-mundos/travel/index.html?mandos=0&calidad=bajo)",
+     "rendering: [.WebGL-0x1fac001dee00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:37329/l2-mundos/travel/index.html?mandos=0&calidad=bajo)",
+     "rendering: [.WebGL-0x1fac001dee00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:37329/l2-mundos/travel/index.html?mandos=0&calidad=bajo)",
+     "rendering: [.WebGL-0x1fac001dee00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:37329/l2-mundos/travel/index.html?mandos=0&calidad=bajo)"
+    ]
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

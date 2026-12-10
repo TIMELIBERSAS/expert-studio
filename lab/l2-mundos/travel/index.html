@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio 2 · mundo de Travel (banco de pruebas)</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #03060d; color: #c9d4ea; overflow: hidden;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #marco { position: fixed; inset: 0; }
+  #marco canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #marco canvas:focus-visible { outline: 2px solid #8fb0ff; outline-offset: -4px; }
+  .rotulo { position: fixed; left: 16px; top: 14px; max-width: min(70vw, 420px); pointer-events: none; }
+  .rotulo h1 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #e6ecfa; }
+  .rotulo p { margin: 2px 0 0; color: #8494b8; }
+  .mandos { position: fixed; left: 16px; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .mandos label { display: flex; align-items: center; gap: 8px; color: #8494b8; }
+  .mandos input[type=range] { width: min(46vw, 320px); accent-color: #5f86ee; }
+  .mandos button, .mandos select { font: inherit; color: #dbe4f7; background: #0c1730; border: 1px solid #24365f; border-radius: 6px; padding: 5px 10px; min-height: 32px; }
+  .mandos button:focus-visible, .mandos select:focus-visible, .mandos input:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+  #medidas { margin-left: auto; color: #6c7da3; font-variant-numeric: tabular-nums; }
+  .sin-mandos .rotulo, .sin-mandos .mandos { display: none; }
+  #aviso { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+  #aviso[hidden] { display: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../l1-colibri/visor/node_modules/three/build/three.module.js",
+    "three/addons/": "../../l1-colibri/visor/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="marco"></div>
+<header class="rotulo">
+  <h1 id="titulo">Mundo de Travel · Telar de noches</h1>
+  <p id="subtitulo">Banco de pruebas del módulo. Exploración de laboratorio: no es el sitio ni dirección aprobada.</p>
+</header>
+<form class="mandos" onsubmit="return false">
+  <label>Llegada <input id="c-llegada" type="range" min="0" max="1" step="0.001" value="0" aria-describedby="subtitulo"></label>
+  <button type="button" id="b-recorrer">Recorrer la llegada</button>
+  <button type="button" id="b-tiempo" aria-pressed="false">Detener el movimiento</button>
+  <label>Calidad
+    <select id="c-calidad">
+      <option value="alto">Alto</option>
+      <option value="medio">Medio</option>
+      <option value="bajo">Bajo</option>
+    </select>
+  </label>
+  <output id="medidas" aria-live="off"></output>
+</form>
+<p id="aviso" hidden>Este navegador no ofrece WebGL: el mundo no puede dibujarse aquí.</p>
+<noscript><p style="padding:24px">Sin JavaScript no hay mundo 3D.</p></noscript>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>
