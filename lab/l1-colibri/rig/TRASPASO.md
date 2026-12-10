@@ -70,7 +70,8 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blen
 
 No tengo `cp`. El orquestador copia:
 
-- `~/.cache/expert-studio/jaulas/l1-rig/out/laminas/*.png` → `lab/l1-colibri/rig/laminas/`
+- De `~/.cache/expert-studio/jaulas/l1-rig/out/laminas/` solo estas ocho: `01-esqueleto.png`, `02-pesos.png`, `04-aleteo-8-poses.png`, `06-deformaciones.png`, `07-tentaculo-metodos.png`, `08-colisiones.png`, `09-aleteo-frecuencia.png`, `11-fallos-que-pide-la-malla.png` → `lab/l1-colibri/rig/laminas/`
+- De `~/.cache/expert-studio/jaulas/l1-rig/out/v2/laminas/` solo estas cuatro: `12-v2-esqueleto-y-pesos.png`, `13-v2-ciclos.png`, `14-v1-frente-a-v2.png`, `15-v2-fallos.png` → `lab/l1-colibri/rig/laminas/`
 - `~/.cache/expert-studio/jaulas/l1-rig/out/medidas_rig.json` → `lab/l1-colibri/rig/medidas_rig.json`
 
 El orquestador copió láminas y `medidas_rig.json` el 2026-12-09 y pasó los dos GLB por el validador de Khronos (`validacion-khronos.txt`).
