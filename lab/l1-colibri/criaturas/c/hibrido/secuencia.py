@@ -109,13 +109,13 @@ def parametros(i):
     s, c = math.sin(f), math.cos(f)
     if MODO == "vuelo":   # las alas las mueve el desenfoque; aquí solo respiran cuerpo, cabeza y cola
         return dict(p, cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.0 * s,
-                    ang_pico=p["ang_pico"] + 1.5 * s, cola_abanico=p["cola_abanico"] + 4 * math.sin(f + 1.0),
-                    cola_cabeceo=p["cola_cabeceo"] + 3 * math.sin(f + 2.0)), 0.0
+                      ang_pico=p["ang_pico"] + 1.5 * s, cola_abanico=p["cola_abanico"] + 4 * math.sin(f + 1.0),
+                      cola_cabeceo=p["cola_cabeceo"] + 3 * math.sin(f + 2.0)), 0.0
     return dict(p,
-                cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
-                alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
-                           de=-8, db=8)],
-                cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0)), 0.0
+                  cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
+                  alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
+                             de=-8, db=8)],
+                  cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0)), 0.0
 
 
 def vertices(raiz):
@@ -162,7 +162,7 @@ def mat_normales():
 
 
 _luces = []
-CONTRA = dict(borde=1.0, filo_alas=1.0, filo_cola=1.0, relleno=0.06)   # factor por luz en la revelación; el resto, apagadas
+CONTRA = dict(borde=2.0, filo_alas=3.0, filo_cola=1.0, relleno=0.06)   # factor por luz en la revelación; el resto, apagadas
 
 
 def luces(cen, raiz, cam):
@@ -180,6 +180,10 @@ def luces(cen, raiz, cam):
         if MODO == "revelacion":   # solo contraluz: silueta oscura con filo rosado; un resto de relleno frío para que no sea negro plano
             for o in _luces:
                 o.data.energy *= CONTRA.get(o.name.split(".")[0], 0.0)
+            # contraluz alto desde detrás y del lado de la cola: dibuja el filo de coronilla, nuca y dorso
+            c0, k0 = np.array([cen[0], 0.0, cen[2]]), 1.3
+            _luces.append(cc.area("contra_alto", tuple(c0 + np.array([-0.5, 1.7, 1.0]) * k0), tuple(c0),
+                                  160 * k0 * k0, 0.4 * k0, ROSA))
         return
     c, k = np.array([cen[0], 0.0, cen[2]]), 1.3
     for nombre, v, pot, tam, col in (("principal", (-1.25, -1.0, 0.30), 50, 0.9, (1.0, 0.97, 0.94)),
@@ -198,7 +202,7 @@ def renderizar():
     # encuadre fijo para toda la secuencia, desde la pose de referencia
     ref = construir(base(), mats, "ref")
     azs = [parametros(i)[1] for i in range(N)] if MODO == "giro" else [0.0]
-    cen, F = encuadre(vertices(ref), azs, {"bucle": 1.16, "revelacion": 1.16, "giro": 1.08, "vuelo": 1.10}[MODO])
+    cen, F = encuadre(vertices(ref), azs, {"bucle": 1.16, "revelacion": 1.16, "giro": 1.14, "vuelo": 1.10}[MODO])
     borrar(ref)
     if os.path.exists(f"{DIRC}/encuadre.json") and DESDE > 0:
         with open(f"{DIRC}/encuadre.json") as f:
