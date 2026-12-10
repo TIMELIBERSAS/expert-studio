@@ -1,0 +1,14 @@
+{
+ "07-heroe-16x9": {
+  "ancho": 640,
+  "alto": 360,
+  "cobertura_pixeles": 0.0242,
+  "caja_silueta": 0.1022
+ },
+ "08-heroe-9x16": {
+  "ancho": 360,
+  "alto": 640,
+  "cobertura_pixeles": 0.023,
+  "caja_silueta": 0.0963
+ }
+}
