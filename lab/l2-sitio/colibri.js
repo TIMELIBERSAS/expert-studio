@@ -172,6 +172,8 @@ export async function crearColibri({ manifiesto, nivel, material = null }) {
     clips: gltf.animations.map((c) => ({ nombre: c.name, duracion_s: Math.round(c.duration * 1000) / 1000 })),
     urls_bloqueadas: bloqueadas,
     get fase() { return fase; },
+    /** Al sustituir un colibrí por otro (cambio de nivel) el nuevo hereda la fase: no vuelve a despegar en pleno vuelo. */
+    set fase(valor) { fase = fijar(valor, 0, 1); },
     actualizar,
     asentar,
     /** Qué viste ahora mismo: «manifiesto» o el traje de ES-0026 con sus opciones del nivel. */
