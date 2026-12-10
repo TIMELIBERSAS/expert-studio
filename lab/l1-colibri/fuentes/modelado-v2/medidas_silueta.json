@@ -1,0 +1,31 @@
+{
+ "pixeles": 320,
+ "vista": "perfil ortogr\u00e1fico, pose de reposo",
+ "V1_B_heroe": {
+  "contorno_exterior": {
+   "iou": 0.9731,
+   "falta": 0.0177,
+   "sobra": 0.0095
+  },
+  "isotipo_completo": {
+   "iou": 0.9388,
+   "falta": 0.0183,
+   "sobra": 0.0457
+  }
+ },
+ "V2_heroe": {
+  "contorno_exterior": {
+   "iou": 0.9453,
+   "falta": 0.036,
+   "sobra": 0.0198
+  },
+  "isotipo_completo": {
+   "iou": 0.9134,
+   "falta": 0.0362,
+   "sobra": 0.0553
+  },
+  "contorno_exterior_64px": {
+   "iou": 0.9437
+  }
+ }
+}

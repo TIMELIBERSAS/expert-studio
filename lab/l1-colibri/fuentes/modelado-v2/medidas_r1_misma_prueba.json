@@ -1,0 +1,151 @@
+{
+ "nota": "malla y pesos de prueba de la ronda 1; giro del ala sobre el eje +X en su pivote de entonces; cuello con una sola articulación en el centro de la sección 11,5",
+ "deformacion_heroe": [
+  {
+   "pose": {
+    "aleteo": 80,
+    "lineal": 1
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 113,
+   "arista_min": 0.412,
+   "arista_max": 2.247
+  },
+  {
+   "pose": {
+    "aleteo": 60,
+    "lineal": 1
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 80,
+   "arista_min": 0.282,
+   "arista_max": 1.95
+  },
+  {
+   "pose": {
+    "aleteo": 40,
+    "lineal": 1
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 45,
+   "arista_min": 0.358,
+   "arista_max": 1.619
+  },
+  {
+   "pose": {
+    "aleteo": -40,
+    "lineal": 1
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 70,
+   "arista_min": 0.555,
+   "arista_max": 1.744
+  },
+  {
+   "pose": {
+    "aleteo": 80,
+    "lineal": 0
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 109,
+   "arista_min": 0.482,
+   "arista_max": 2.494
+  },
+  {
+   "pose": {
+    "aleteo": 60,
+    "lineal": 0
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 72,
+   "arista_min": 0.369,
+   "arista_max": 2.09
+  },
+  {
+   "pose": {
+    "aleteo": 40,
+    "lineal": 0
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 45,
+   "arista_min": 0.419,
+   "arista_max": 1.684
+  },
+  {
+   "pose": {
+    "aleteo": -40,
+    "lineal": 0
+   },
+   "pieza": "ala_izq",
+   "aristas": 3741,
+   "aristas_fuera_25": 74,
+   "arista_min": 0.552,
+   "arista_max": 1.806
+  },
+  {
+   "pose": {
+    "cabeceo": 32,
+    "lineal": 1
+   },
+   "pieza": "cuerpo",
+   "aristas": 22208,
+   "aristas_fuera_25": 340,
+   "arista_min": 0.298,
+   "arista_max": 1.364
+  },
+  {
+   "pose": {
+    "cabeceo": -32,
+    "lineal": 1
+   },
+   "pieza": "cuerpo",
+   "aristas": 22208,
+   "aristas_fuera_25": 535,
+   "arista_min": 0.679,
+   "arista_max": 1.704
+  },
+  {
+   "pose": {
+    "cabeceo": 32,
+    "lineal": 0
+   },
+   "pieza": "cuerpo",
+   "aristas": 22208,
+   "aristas_fuera_25": 450,
+   "arista_min": 0.331,
+   "arista_max": 1.32
+  },
+  {
+   "pose": {
+    "cabeceo": -32,
+    "lineal": 0
+   },
+   "pieza": "cuerpo",
+   "aristas": 22208,
+   "aristas_fuera_25": 482,
+   "arista_min": 0.715,
+   "arista_max": 1.723
+  }
+ ],
+ "roce": {
+  "ala_izq": {
+   "caras_a_menos_de_1u_de_la_piel": 286,
+   "de_ellas_casi_paralelas": 239,
+   "de_ellas_con_normal_opuesta": 78,
+   "caras_area_menor_1e_8": 2
+  },
+  "ala_der": {
+   "caras_a_menos_de_1u_de_la_piel": 290,
+   "de_ellas_casi_paralelas": 237,
+   "de_ellas_con_normal_opuesta": 79,
+   "caras_area_menor_1e_8": 1
+  }
+ }
+}
