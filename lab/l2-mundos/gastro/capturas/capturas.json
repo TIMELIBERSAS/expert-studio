@@ -1,0 +1,796 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:51:05.112Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0028-l2-mundo-gastro/lab",
+  "pagina": "l2-mundos/gastro/index.html?panel=0",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0028-l2-mundo-gastro/lab/l2-mundos/gastro/capturas",
+  "perfiles": [
+   "escritorio",
+   "movil"
+  ],
+  "pasos": [
+   0,
+   0.5,
+   1
+  ],
+  "espera_ms": 1500,
+  "etiqueta": null,
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    39.84,
+    40.02,
+    27.65
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    32.22,
+    37.87,
+    27.57
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 6,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-mundos/gastro/index.html?panel=0",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p000.png",
+     "bytes": 37562,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 179,
+      "cuadros_por_segundo": 59.67,
+      "cuadro_ms": {
+       "media": 16.76,
+       "p95": 16.8,
+       "max": 33.3
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "alto",
+      "progreso_de_llegada": 0,
+      "cercania_que_recibe_el_mundo": 0,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 1440,
+       "alto": 900,
+       "relacion_de_pixeles": 1
+      },
+      "modulo": {
+       "calidad": "alto",
+       "triangulos": 107652,
+       "vertices": 108360,
+       "puntos": 5704,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 420,
+        "tramos_por_corriente": 128,
+        "corros": 72,
+        "vaho": 5200
+       },
+       "corros_reales": 72
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 108612,
+       "puntos": 5964,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 16.81,
+       "render_cpu_ms_media_ultimos_120": 0.67,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      34.61,
+      38.89,
+      27.42
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p050.png",
+     "bytes": 381411,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 162,
+      "cuadros_por_segundo": 54,
+      "cuadro_ms": {
+       "media": 18.52,
+       "p95": 33.3,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "alto",
+      "progreso_de_llegada": 0.5,
+      "cercania_que_recibe_el_mundo": 0.588,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 1440,
+       "alto": 900,
+       "relacion_de_pixeles": 1
+      },
+      "modulo": {
+       "calidad": "alto",
+       "triangulos": 107652,
+       "vertices": 108360,
+       "puntos": 5704,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 420,
+        "tramos_por_corriente": 128,
+        "corros": 72,
+        "vaho": 5200
+       },
+       "corros_reales": 72
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 108612,
+       "puntos": 5964,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 18.75,
+       "render_cpu_ms_media_ultimos_120": 1.06,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      35.21,
+      38.95,
+      27.5
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p100.png",
+     "bytes": 1684594,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 86,
+      "cuadros_por_segundo": 28.83,
+      "cuadro_ms": {
+       "media": 34.69,
+       "p95": 66.6,
+       "max": 83.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "alto",
+      "progreso_de_llegada": 1,
+      "cercania_que_recibe_el_mundo": 1,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 1440,
+       "alto": 900,
+       "relacion_de_pixeles": 1
+      },
+      "modulo": {
+       "calidad": "alto",
+       "triangulos": 107652,
+       "vertices": 108360,
+       "puntos": 5704,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 420,
+        "tramos_por_corriente": 128,
+        "corros": 72,
+        "vaho": 5200
+       },
+       "corros_reales": 72
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 108612,
+       "puntos": 5964,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 32.08,
+       "render_cpu_ms_media_ultimos_120": 2.2,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      34.63,
+      38.76,
+      27.5
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 1924,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 20282,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  },
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l2-mundos/gastro/index.html?panel=0",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p000.png",
+     "bytes": 60761,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 139,
+      "cuadros_por_segundo": 46.33,
+      "cuadro_ms": {
+       "media": 21.58,
+       "p95": 33.4,
+       "max": 116.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "bajo",
+      "progreso_de_llegada": 0,
+      "cercania_que_recibe_el_mundo": 0,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 585,
+       "alto": 1266,
+       "relacion_de_pixeles": 1.5
+      },
+      "modulo": {
+       "calidad": "bajo",
+       "triangulos": 17732,
+       "vertices": 17820,
+       "puntos": 850,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 110,
+        "tramos_por_corriente": 80,
+        "corros": 26,
+        "vaho": 700
+       },
+       "corros_reales": 22
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 18692,
+       "puntos": 1110,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 20.42,
+       "render_cpu_ms_media_ultimos_120": 5.12,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      34.38,
+      38.51,
+      27.6
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p050.png",
+     "bytes": 427148,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3050,
+      "cuadros": 181,
+      "cuadros_por_segundo": 59.35,
+      "cuadro_ms": {
+       "media": 16.85,
+       "p95": 16.8,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "bajo",
+      "progreso_de_llegada": 0.5,
+      "cercania_que_recibe_el_mundo": 0.43,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 585,
+       "alto": 1266,
+       "relacion_de_pixeles": 1.5
+      },
+      "modulo": {
+       "calidad": "bajo",
+       "triangulos": 17732,
+       "vertices": 17820,
+       "puntos": 850,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 110,
+        "tramos_por_corriente": 80,
+        "corros": 26,
+        "vaho": 700
+       },
+       "corros_reales": 22
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 18692,
+       "puntos": 1110,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 16.67,
+       "render_cpu_ms_media_ultimos_120": 1.56,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      35.31,
+      38.64,
+      27.7
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p100.png",
+     "bytes": 2096247,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.8,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0028",
+      "que_muestra": "mundo",
+      "calidad": "bajo",
+      "progreso_de_llegada": 1,
+      "cercania_que_recibe_el_mundo": 1,
+      "movimiento_reducido": false,
+      "pausado": false,
+      "lienzo": {
+       "ancho": 585,
+       "alto": 1266,
+       "relacion_de_pixeles": 1.5
+      },
+      "modulo": {
+       "calidad": "bajo",
+       "triangulos": 17732,
+       "vertices": 17820,
+       "puntos": 850,
+       "llamadas_de_dibujo": 4,
+       "desglose": {
+        "corrientes": 110,
+        "tramos_por_corriente": 80,
+        "corros": 26,
+        "vaho": 700
+       },
+       "corros_reales": 22
+      },
+      "niveles": {
+       "alto": {
+        "calidad": "alto",
+        "triangulos": 107652,
+        "vertices": 108360,
+        "puntos": 5205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 420,
+         "tramos_por_corriente": 128,
+         "corros": 72,
+         "vaho": 5200
+        }
+       },
+       "medio": {
+        "calidad": "medio",
+        "triangulos": 50052,
+        "vertices": 50440,
+        "puntos": 2205,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 260,
+         "tramos_por_corriente": 96,
+         "corros": 46,
+         "vaho": 2200
+        }
+       },
+       "bajo": {
+        "calidad": "bajo",
+        "triangulos": 17732,
+        "vertices": 17820,
+        "puntos": 705,
+        "llamadas_de_dibujo": 4,
+        "desglose": {
+         "corrientes": 110,
+         "tramos_por_corriente": 80,
+         "corros": 26,
+         "vaho": 700
+        }
+       }
+      },
+      "escena_completa": {
+       "triangulos": 18692,
+       "puntos": 1110,
+       "llamadas_de_dibujo": 6,
+       "nota": "leído de renderer.info tras el último cuadro; incluye el fondo y el polvo de la página, que no son del módulo"
+      },
+      "pagina": {
+       "cuadro_ms_media_ultimos_120": 16.67,
+       "render_cpu_ms_media_ultimos_120": 1.22,
+       "nota": "render_cpu_ms es el tiempo de render() en el hilo principal, no el coste de GPU"
+      }
+     },
+     "carga_del_sistema": [
+      32.22,
+      37.87,
+      27.57
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 7299,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 26638,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
