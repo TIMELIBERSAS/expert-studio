@@ -83,6 +83,25 @@ cuadro y después de pedir los montajes de ese cuadro. Aparte solo se sueltan to
 cambiar de formato o de preferencia de movimiento, porque el camino es otro. Cada montaje que
 termina (bien o mal) pide un cuadro más, para que la regla se aplique con la cola al día.
 
+Ronda 4 de revisión: **tercer caso de la regla**, cuando el montaje de un sustituto falla
+(`alFallarMontaje()` en `pelicula.js`):
+
+> (c) Si el montaje del sustituto falla, el relevo se asciende a titular: vuelve a ser el mundo
+> vigente, con su cúpula y su filamento de parada en el nivel anterior, sale del mapa de relevos y
+> queda «listo». No hay relevo retenido ni plano vacío, y el siguiente cambio de nivel o de
+> formato lo reintenta con normalidad.
+
+- Sin relevo que ascender, la entrada se borra y el montaje perezoso de siempre lo reintenta.
+  **Añadido propio**: tras 3 fallos seguidos queda «fallido» hasta el siguiente cambio de nivel o
+  de formato; sin ese tope, un fallo permanente lanzaría un montaje por cuadro.
+- Filamento de cierre: si con el ascenso vuelven a estar los tres mundos, se crea el nuevo; si
+  crearlo falla, o si un mundo queda «fallido» y ya no habrá sustituto, el de cierre conservado
+  asciende igual.
+- El fallo se avisa una vez por mundo con `console.warn` (ya no con `console.error`) y queda en
+  `__medidas.mundos.<id>`: `estado`, `nivel`, `ascendido_tras_fallo` y `fallos_de_montaje`.
+- Ensayo: `?fallo=<id>` hace fallar el montaje de ese mundo después de un descenso. Solo se lee
+  junto a `?descenso=`.
+
 Para ejercitarlo hay un parámetro de ensayo: `?descenso=0.45,0.65` baja un nivel al pasar por
 cada avance (queda anotado en `__medidas.calidad.descensos` con motivo «ensayo»).
 
@@ -106,7 +125,16 @@ CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.45,0.46" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0.4,0.5,1 --espera-ms 900 --etiqueta descenso-doble --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?calidad=alto&descenso=0.95,0.96" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.8,1 --espera-ms 900 --etiqueta descenso-cierre --gpu --medir
 CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.95,0.96" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 1,0.5,1 --espera-ms 900 --etiqueta descenso-retroceso --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?universo=lamina&calidad=alto&descenso=0.39&fallo=gastro" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.3,0.4,1 --espera-ms 900 --etiqueta fallo-con-relevo --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?calidad=alto&descenso=0.05&fallo=gastro" --salida lab/l2-sitio/borrador --perfiles escritorio --pasos 0.1,0.4 --espera-ms 900 --etiqueta fallo-sin-relevo --gpu --medir
 ```
+
+`fallo-con-relevo`: Gastro está en cuadro cuando llega el descenso y su sustituto falla. En
+p 0,4 debe verse Gastro con su cúpula y su filamento; en `__medidas.mundos.gastro`,
+`ascendido_tras_fallo: true`, `nivel: "alto"` (la escena ya está en `medio`) y
+`fallos_de_montaje: 1`; un aviso de consola, 0 errores. En p 1, los tres mundos y el haz de
+cierre. `fallo-sin-relevo`: el descenso llega antes de que Gastro exista; en p 0,4 Gastro no
+se ve, `estado: "fallido"`, `fallos_de_montaje: 3`, un solo aviso y 0 errores.
 
 `descenso-retroceso` va al cierre, baja dos niveles, retrocede a p 0,5 y vuelve (el guion
 respeta el orden de `--pasos`; el segundo p 1 sobrescribe el PNG del primero, el JSON guarda los

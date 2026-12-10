@@ -14,6 +14,7 @@ const config = {
   material: q.get('material') === 'es-0026' ? 'es-0026' : null,
   universo: q.get('universo'), // clave de «universos» en escena.json (p. ej. lamina); sin ella, lo de siempre
   // Ensayo (ES-0039): avances en los que se fuerza un descenso de calidad, p. ej. ?descenso=0.45,0.65
+  fallo: q.get('descenso') ? q.get('fallo') : null, // ensayo: id del mundo cuyo montaje falla tras un descenso; solo junto a ?descenso=
   descenso: (q.get('descenso') ?? '').split(',').filter(Boolean).map(Number).filter((x) => Number.isFinite(x) && x >= 0 && x <= 1).sort((a, b) => a - b),
 };
 

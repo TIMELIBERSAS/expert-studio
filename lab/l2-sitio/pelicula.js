@@ -23,6 +23,8 @@ const ORDEN = ['alto', 'medio', 'bajo'];
 const UMBRAL_MS = 25;
 const VIGILANCIA = { descartar: 40, ventana: 90, ventanas_lentas: 2, pausa_ms: 400 };
 const SUAVIZADO_S = 0.16;
+/** Montajes fallidos seguidos de un mundo sin relevo antes de dejar de reintentarlo (hasta el siguiente montaje de escena). */
+const REINTENTOS = 3;
 
 const redondear = (x, c = 2) => Math.round(x * 10 ** c) / 10 ** c;
 const dosCuadros = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -45,6 +47,8 @@ export async function iniciar(ctx) {
     // sustituto del nivel nuevo está listo. id → { e, haz }; el haz de cierre va aparte.
     // El mapa se crea con el primer relevo y la lista de ensayo solo con ?descenso=.
     relevos: null, relevoCierre: null,
+    fallos: null, // id → montajes fallidos seguidos desde el último montaje de escena (se crea con el primero)
+    ensayoFallo: ctx.config.fallo ?? null,
     ambiente: null, montajes: 0, ensayo: ctx.config.descenso?.length ? [...ctx.config.descenso] : null,
     pendientes: new Set(), generacion: 0,
     p: ctx.leer().p, t: 0, previo: null, sucio: true, saltar: true, indice: -1,
@@ -147,6 +151,8 @@ export async function iniciar(ctx) {
    * a mostrar. Se libera en exactamente dos momentos:
    *   (a) cuando su sustituto queda montado, o
    *   (b) cuando la cola de montajes queda vacía y el relevo no es visible.
+   * Tercer caso: si el montaje del sustituto FALLA, el relevo no se libera ni se retiene: se asciende
+   * a titular en alFallarMontaje() y deja de ser relevo (ver allí).
    * Así la retención dura como mucho lo que duren los montajes y nunca hay plano vacío mientras
    * exista relevo. Este es el único punto donde se decide (se llama una vez por cuadro compuesto);
    * aparte solo se sueltan todos de golpe al cambiar de camino, porque sus posiciones dejan de valer.
@@ -176,6 +182,7 @@ export async function iniciar(ctx) {
    */
   function liberarMundosYRelaciones(conservar = false) {
     S.generacion++;
+    S.fallos?.clear(); // montaje nuevo: los mundos que fallaron se vuelven a intentar
     if (!conservar) soltarRelevos(); // otro camino: las posiciones de los relevos ya no valen
     (S.camino?.orden ?? []).forEach((id, i) => {
       const e = S.mundos.get(id);
@@ -206,14 +213,71 @@ export async function iniciar(ctx) {
     return haz;
   }
 
+  /** Con los tres mundos listos, crea el haz de cierre si no existe. No lanza: si falla, asciende el relevo. */
+  function asegurarCierre() {
+    if (S.rel.cierre) return;
+    const todos = S.camino.orden.map((x) => S.mundos.get(x));
+    if (!todos.every((e) => e?.estado === 'listo')) return;
+    try {
+      const defs = S.camino.orden.map((x) => manifiesto.mundos.find((d) => d.id === x));
+      S.rel.cierre = crearHaz(
+        [S.camino.final, ...todos.map((e, k) => e.m.anclaje(defs[k].anclaje_relacion))],
+        defs.map((d) => d.vigor ?? 1), manifiesto.relaciones.cierre?.ajustes, universo?.relaciones?.cierre,
+      );
+    } catch (error) {
+      console.warn('No se pudo montar el filamento de cierre; si había uno del nivel anterior, se queda ese.', error);
+      ascenderCierre();
+    }
+  }
+  function ascenderCierre() {
+    if (S.rel.cierre || !S.relevoCierre) return;
+    S.rel.cierre = S.relevoCierre;
+    S.relevoCierre = null;
+  }
+
+  /**
+   * TERCER CASO de la regla de los relevos: el montaje de un mundo FALLA (ver soltarRelevosCumplidos).
+   * · Si hay relevo, se ASCIENDE a titular: vuelve a ser el mundo vigente (con su cúpula y su
+   *   filamento de parada, en el nivel anterior), sale del mapa de relevos y queda «listo». No hay
+   *   relevo retenido ni plano vacío, y el siguiente cambio de nivel o de formato lo reintenta.
+   * · Si no hay relevo, la entrada se borra y el montaje perezoso lo reintenta; tras REINTENTOS
+   *   fallos seguidos queda «fallido» hasta el siguiente cambio de nivel o de formato (sin ese tope,
+   *   un fallo permanente lanzaría un montaje por cuadro).
+   * · El filamento de cierre: si con el ascenso vuelven a estar los tres mundos, se crea el nuevo;
+   *   si el mundo queda «fallido» (no habrá sustituto), el de cierre conservado también asciende.
+   */
+  function alFallarMontaje(id, i, entrada, generacion, error) {
+    if (generacion !== S.generacion) return; // montaje ya descartado por otro posterior: no hay nada que decidir
+    if (entrada.estado === 'listo') { console.warn(`Fallo después de montar el mundo «${id}».`, error); return; }
+    if (entrada.m) soltarMundo(entrada); // lo que el intento dejó a medias
+    entrada.m = null;
+    entrada.cupula = undefined;
+    const veces = ((S.fallos ??= new Map()).get(id) ?? 0) + 1;
+    S.fallos.set(id, veces);
+    const relevo = S.relevos?.get(id);
+    if (veces === 1) console.warn(`No se pudo montar el mundo «${id}» en «${entrada.nivel}»; ${relevo ? 'se queda el del nivel anterior' : 'se reintentará'}.`, error);
+    if (relevo) {
+      S.relevos.delete(id);
+      relevo.e.ascendido = true;
+      S.mundos.set(id, relevo.e);
+      if (relevo.haz) S.rel.paradas[i] = relevo.haz;
+    } else if (veces < REINTENTOS) S.mundos.delete(id);
+    else entrada.estado = 'fallido';
+    asegurarCierre();
+    if (entrada.estado === 'fallido') ascenderCierre();
+  }
+
   /** Monta el mundo `id` (una sola vez) y, con él, su filamento de parada; con los tres, los del cierre. */
   function asegurarMundo(id) {
     if (S.mundos.has(id)) return S.mundos.get(id).promesa;
     const generacion = S.generacion;
     const def = manifiesto.mundos.find((d) => d.id === id);
-    const entrada = { estado: 'montando', m: null, visible: false, progreso: 0, montaje_ms: null };
+    const entrada = { estado: 'montando', nivel: S.nivel, m: null, visible: false, progreso: 0, montaje_ms: null };
     const inicio = performance.now();
+    const i = S.camino.orden.indexOf(id);
     entrada.promesa = (async () => {
+      // Ensayo (?descenso=…&fallo=<id>): el montaje de ese mundo falla después de un descenso.
+      if (S.ensayoFallo === id && S.descensos.length) throw new Error(`fallo de ensayo (?fallo=${id})`);
       S.rel.modulo ??= await import(new URL(manifiesto.relaciones.modulo, import.meta.url).href);
       const m = await montarMundo({ THREE, def, calidad: S.nivel, movimientoReducido: S.reducido, base: import.meta.url });
       if (generacion !== S.generacion) { m.mod.liberar(); return; }
@@ -233,22 +297,12 @@ export async function iniciar(ctx) {
         entrada.cupula.grupo.visible = false;
         escena.add(entrada.cupula.grupo);
       }
-      const i = S.camino.orden.indexOf(id);
-      const R = manifiesto.relaciones;
-      const RU = universo?.relaciones;
-      S.rel.paradas[i] = crearHaz([S.camino.paradas[i], m.anclaje(def.anclaje_relacion)], [def.vigor ?? 1], R.parada?.ajustes, RU?.parada);
+      S.rel.paradas[i] = crearHaz([S.camino.paradas[i], m.anclaje(def.anclaje_relacion)], [def.vigor ?? 1], manifiesto.relaciones.parada?.ajustes, universo?.relaciones?.parada);
       entrada.estado = 'listo';
       entrada.montaje_ms = Math.round(performance.now() - inicio);
-      const todos = S.camino.orden.map((x) => S.mundos.get(x));
-      if (!S.rel.cierre && todos.every((e) => e?.estado === 'listo')) {
-        const defs = S.camino.orden.map((x) => manifiesto.mundos.find((d) => d.id === x));
-        S.rel.cierre = crearHaz(
-          [S.camino.final, ...todos.map((e, k) => e.m.anclaje(defs[k].anclaje_relacion))],
-          defs.map((d) => d.vigor ?? 1), R.cierre?.ajustes, RU?.cierre,
-        );
-      }
+      asegurarCierre();
       S.sucio = true;
-    })().catch(ctx.alFallar).finally(() => {
+    })().catch((error) => alFallarMontaje(id, i, entrada, generacion, error)).finally(() => {
       S.pendientes.delete(entrada.promesa);
       S.sucio = true; // un cuadro más, también si falló: ahí se aplica la regla de los relevos con la cola al día
     });
@@ -465,6 +519,10 @@ export async function iniciar(ctx) {
         presupuesto: e?.m?.presupuesto ?? null,
         cupula: e?.cupula?.info() ?? null,
         relevo_del_nivel_anterior: S.relevos?.has(id) ?? false,
+        nivel: e?.estado === 'listo' ? e.nivel ?? null : null,
+        estado: e?.estado ?? null,
+        ascendido_tras_fallo: e?.ascendido === true,
+        fallos_de_montaje: S.fallos?.get(id) ?? 0,
         tramo: { se_monta_desde: redondear(M.montar_desde, 3), se_ve_desde: M.desde, parada: M.parada, dentro: M.dentro, fuera_de_cuadro_desde: M.fuera },
       };
     }
