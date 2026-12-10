@@ -51,7 +51,7 @@ escena.add(camara);
 // ───────────────────────── secuencia ─────────────────────────
 let man;
 try {
-  const r = await fetch(`sec/a1-${SEC}.json`);
+  const r = await fetch(`sec/${q.get('ave') === 'u' ? 'u' : 'a1'}-${SEC}.json`); /* a1: criatura-a · u: unificado */
   if (!r.ok) throw new Error(String(r.status));
   man = await r.json();
 } catch (e) {
@@ -237,6 +237,7 @@ if (!sinMan && texColor) {
         gl_FragColor = vec4(rgb, c.a);
       }`,
   }));
+  plano.scale.setScalar(man.encuadre.ancho / 1.0107); /* el ave mide lo mismo en el mundo con cualquier encuadre */
   ave.add(plano);
 }
 
