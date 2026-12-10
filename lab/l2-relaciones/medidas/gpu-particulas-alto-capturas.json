@@ -1,0 +1,186 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:45:50.168Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab",
+  "pagina": "l2-relaciones/index.html?estudio=particulas&calidad=alto",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0031-l2-relaciones/lab/l2-relaciones/medidas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0.6
+  ],
+  "espera_ms": 600,
+  "etiqueta": "gpu-particulas-alto",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    43.09,
+    37.56,
+    22.65
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    45.58,
+    38.5,
+    23.28
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 1,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-relaciones/index.html?estudio=particulas&calidad=alto",
+   "capturas": [
+    {
+     "paso": 0.6,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "gpu-particulas-alto-escritorio-p060.png",
+     "bytes": 182424,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 156,
+      "cuadros_por_segundo": 51.72,
+      "cuadro_ms": {
+       "media": 19.34,
+       "p95": 33.4,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "estudio": "particulas",
+      "calidad": "alto",
+      "semilla": 31,
+      "movimiento_reducido": false,
+      "tiempo_congelado": null,
+      "progreso": 0.6,
+      "relaciones": {
+       "filamentos": 1,
+       "hebras_por_filamento": 5,
+       "triangulos": 640,
+       "vertices": 650,
+       "particulas": 1400,
+       "llamadas": 2,
+       "muestras_de_estela": 4,
+       "movimiento_reducido": false
+      },
+      "cuadro_completo": {
+       "triangulos": 3072,
+       "puntos": 1400,
+       "llamadas": 4,
+       "nota": "incluye los volúmenes de relleno"
+      },
+      "lienzo": {
+       "ancho": 1440,
+       "alto": 900,
+       "relacion_de_pixeles": 1
+      },
+      "cpu_render_ms": {
+       "n": 180,
+       "media": 2.28,
+       "p95": 6.5
+      },
+      "cpu_render_nota": "performance.now() alrededor de renderer.render: envío de órdenes en CPU, no coste de GPU"
+     },
+     "carga_del_sistema": [
+      45.58,
+      38.5,
+      23.28
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 5824,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 11254,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
