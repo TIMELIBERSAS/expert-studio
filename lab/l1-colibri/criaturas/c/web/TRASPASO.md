@@ -18,14 +18,19 @@
   como bandas; el filo lila de las escamas es demasiado claro. El modo de una sola vista y la pila no se han
   mirado en captura, solo medido.
 
-## Comandos (los ejecuta el orquestador; desde la raíz del worktree)
+## Comandos (los ejecuta el orquestador; desde la raíz del repositorio)
+
+`capturar.mjs` NO está en esta rama: vive en `lab/l2-sitio/` de `main` desde el commit `374c0ca`. Las órdenes de abajo
+valen tal cual en un árbol que contenga ese commit y esta rama (tras fusionar o rebasar sobre `main`); desde esta rama
+sola hay que apuntar a un `capturar.mjs` de otro árbol de trabajo que tenga `main`.
 
 ```
-node /home/desarrollo/software/expert-studio/lab/l2-sitio/capturar.mjs --raiz $PWD/lab --pagina "l1-colibri/criaturas/c/web/index.html?vista=matriz" --salida $PWD/lab/l1-colibri/criaturas/c/web/capturas --perfiles escritorio --pasos 0.15,0.5,0.85 --etiqueta matriz --gpu
-node /home/desarrollo/software/expert-studio/lab/l2-sitio/capturar.mjs --raiz $PWD/lab --pagina "l1-colibri/criaturas/c/web/index.html?vista=barrido" --salida $PWD/lab/l1-colibri/criaturas/c/web/medidas --perfiles escritorio,movil --pasos 0.5 --medir --gpu --etiqueta barrido
+node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l1-colibri/criaturas/c/web/index.html?vista=matriz" --salida lab/l1-colibri/criaturas/c/web/capturas --perfiles escritorio --pasos 0.15,0.5,0.85 --etiqueta matriz --gpu
+node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l1-colibri/criaturas/c/web/index.html?vista=barrido" --salida lab/l1-colibri/criaturas/c/web/medidas --perfiles escritorio,movil --pasos 0.5 --medir --gpu --etiqueta barrido
 ```
 
-Requiere `lab/l1-colibri/visor/node_modules/three` (0.187.0, ignorado por git).
+Las capturas versionadas se hicieron con rutas absolutas en `--raiz` y `--salida`; las relativas de arriba no las he
+ejecutado. Requiere `lab/l1-colibri/visor/node_modules/three` (0.187.0, ignorado por git).
 
 ## Límites
 

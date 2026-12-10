@@ -2,14 +2,17 @@
 
 Uso (dentro de la jaula):
   blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/criaturas/c/hibrido/secuencia.py -- \
-      [ave=u|a1] [modo=bucle|giro|vuelo] [n=32] [tam=512] [muestras=64] [desde=0] [hasta=n] [cols=8]
-      [az0=-30] [az1=30] [rehacer=0|1] [hoja=0|1]
+      [ave=u|a1] [modo=bucle|giro|vuelo|revelacion] [n=32] [tam=512] [muestras=64] [desde=0] [hasta=n] [cols=8]
+      [az0=-30] [az1=30] [rehacer=0|1] [hoja=0|1] [modelo=<carpeta de colibri.py>] [sal=<sufijo>] [q=82]
 
   ave=u       modelo unificado de ES-0036 (criatura-b), cargado por colibri.construir(); luces por colibri.luces()
   ave=a1      modelo de criatura-a
   modo=bucle  suspensión con micro-movimiento (alas, cola, cabeza), cámara fija; el fotograma es el tiempo
   modo=giro   pose fija, la cámara orbita el ave de az0 a az1 (grados respecto a la vista de tres cuartos)
   modo=vuelo  estado «vuelo» con desenfoque de movimiento real de las alas (solo ave=u); bucle corto
+  modo=revelacion  la suspensión del bucle iluminada solo a contraluz (solo ave=u); el fotograma k tiene la pose del
+              fotograma k·(32/n) del bucle
+  sal=-sitio  escribe en cuadros-sitio/ y hojas-sitio/ en vez de cuadros/ y hojas/;  q: calidad WebP
   hoja=1      no renderiza: monta las hojas de sprites (PNG y WebP a 1, 3/4 y 1/2 del tamaño) y el manifiesto
 
 Reanudable: los fotogramas que ya existen se saltan (rehacer=1 los repite) y una secuencia reanudada conserva el
@@ -26,12 +29,15 @@ import time
 import bpy
 import numpy as np
 
+# Dependencias (no están en esta rama; ver LEEME.md, «Dependencias en la jaula»):
+#   criatura_comun  siempre: escena, cámara, luces de área, render y lectura de imágenes
+#   conceptos_a     solo con ave=a1 (este guion); con ave=u lo importa colibri.py por su cuenta
+#   colibri         solo con ave=u
 sys.path.insert(0, "/work/criaturas/a")
 import criatura_comun as cc  # noqa: E402
-import conceptos_a as ca  # noqa: E402
 
 A = dict(ave="u", modo="bucle", n="32", tam="512", muestras="64", desde="0", hasta="", hoja="0", cols="8",
-         az0="-30", az1="30", rehacer="0", modelo="/work/criaturas/c/hibrido/modelo-r3")
+         az0="-30", az1="30", rehacer="0", modelo="/work/criaturas/c/hibrido/modelo-r3", sal="", q="82")
 for a in sys.argv[sys.argv.index("--") + 1:]:
     k, v = a.split("=", 1)
     if k not in A:
@@ -40,8 +46,9 @@ for a in sys.argv[sys.argv.index("--") + 1:]:
 MODO, N, TAM, MUESTRAS, COLS = A["modo"], int(A["n"]), int(A["tam"]), int(A["muestras"]), int(A["cols"])
 DESDE, HASTA = int(A["desde"]), int(A["hasta"] or A["n"])
 BASE = "/work/criaturas/c/hibrido"
-DIRC = f"{BASE}/cuadros/{A['ave']}-{MODO}-{TAM}"
-DIRH = f"{BASE}/hojas"
+DIRC = f"{BASE}/cuadros{A['sal']}/{A['ave']}-{MODO}-{TAM}"     # sal=-sitio → cuadros-sitio/ y hojas-sitio/
+DIRH = f"{BASE}/hojas{A['sal']}"
+N_BUCLE = 32                                                   # la revelación toma sus poses del bucle de 32
 RZ, EL, ALTO_LUZ, EXPO = -34.0, 3.0, 0.30, 0.28      # los de la vista «trescuartos» de las láminas
 NOCHE, ROSA = (0.0026, 0.0048, 0.018), (1.0, 0.70, 0.66)
 rad = math.radians
@@ -53,10 +60,14 @@ if UNI:
     sys.path.insert(0, A["modelo"])
     import colibri  # noqa: E402
     print("MODELO", colibri.__file__)
-elif A["ave"] != "a1":
+elif A["ave"] == "a1":
+    import conceptos_a as ca  # noqa: E402
+else:
     raise SystemExit("ave: a1 (criatura-a) o u (unificado)")
-if MODO not in ("bucle", "giro", "vuelo") or (MODO == "vuelo" and not UNI):
-    raise SystemExit("modo: bucle, giro o vuelo (vuelo solo con ave=u)")
+if MODO not in ("bucle", "giro", "vuelo", "revelacion") or (MODO in ("vuelo", "revelacion") and not UNI):
+    raise SystemExit("modo: bucle, giro, vuelo o revelacion (los dos últimos solo con ave=u)")
+if MODO == "revelacion" and N_BUCLE % N:
+    raise SystemExit("revelacion: n debe dividir a 32 (8 o 16)")
 ESTADO = "vuelo" if MODO == "vuelo" else "reposo"
 
 
@@ -93,17 +104,18 @@ def parametros(i):
     if MODO == "giro":
         f = i / max(1, N - 1)
         return p, float(A["az0"]) + (float(A["az1"]) - float(A["az0"])) * f
-    f = 2 * math.pi * i / N
+    # revelación: el fotograma k tiene exactamente la pose del fotograma k·(32/n) del bucle, así funden sin doble contorno
+    f = 2 * math.pi * (i * (N_BUCLE // N) / N_BUCLE if MODO == "revelacion" else i / N)
     s, c = math.sin(f), math.cos(f)
     if MODO == "vuelo":   # las alas las mueve el desenfoque; aquí solo respiran cuerpo, cabeza y cola
-        return ca.con(p, cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.0 * s,
-                      ang_pico=p["ang_pico"] + 1.5 * s, cola_abanico=p["cola_abanico"] + 4 * math.sin(f + 1.0),
-                      cola_cabeceo=p["cola_cabeceo"] + 3 * math.sin(f + 2.0)), 0.0
-    return ca.con(p,
-                  cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
-                  alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
-                             de=-8, db=8)],
-                  cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0)), 0.0
+        return dict(p, cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.0 * s,
+                    ang_pico=p["ang_pico"] + 1.5 * s, cola_abanico=p["cola_abanico"] + 4 * math.sin(f + 1.0),
+                    cola_cabeceo=p["cola_cabeceo"] + 3 * math.sin(f + 2.0)), 0.0
+    return dict(p,
+                cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
+                alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
+                           de=-8, db=8)],
+                cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0)), 0.0
 
 
 def vertices(raiz):
@@ -150,6 +162,7 @@ def mat_normales():
 
 
 _luces = []
+CONTRA = dict(borde=1.0, filo_alas=1.0, filo_cola=1.0, relleno=0.06)   # factor por luz en la revelación; el resto, apagadas
 
 
 def luces(cen, raiz, cam):
@@ -164,6 +177,9 @@ def luces(cen, raiz, cam):
     _luces.clear()
     if UNI:
         _luces.extend(colibri.luces(tuple(cen), ALTO_LUZ, raiz=raiz, cam=cam, mira=tuple(cen)))
+        if MODO == "revelacion":   # solo contraluz: silueta oscura con filo rosado; un resto de relleno frío para que no sea negro plano
+            for o in _luces:
+                o.data.energy *= CONTRA.get(o.name.split(".")[0], 0.0)
         return
     c, k = np.array([cen[0], 0.0, cen[2]]), 1.3
     for nombre, v, pot, tam, col in (("principal", (-1.25, -1.0, 0.30), 50, 0.9, (1.0, 0.97, 0.94)),
@@ -182,7 +198,7 @@ def renderizar():
     # encuadre fijo para toda la secuencia, desde la pose de referencia
     ref = construir(base(), mats, "ref")
     azs = [parametros(i)[1] for i in range(N)] if MODO == "giro" else [0.0]
-    cen, F = encuadre(vertices(ref), azs, {"bucle": 1.16, "giro": 1.08, "vuelo": 1.10}[MODO])
+    cen, F = encuadre(vertices(ref), azs, {"bucle": 1.16, "revelacion": 1.16, "giro": 1.08, "vuelo": 1.10}[MODO])
     borrar(ref)
     if os.path.exists(f"{DIRC}/encuadre.json") and DESDE > 0:
         with open(f"{DIRC}/encuadre.json") as f:
@@ -283,13 +299,18 @@ def hoja():
     with open(f"{DIRC}/encuadre.json") as f:
         enc = json.load(f)
     man = dict(ave=A["ave"], modo=MODO, fotogramas=N, columnas=COLS, filas=filas, encuadre=enc, variantes={})
+    if MODO == "giro":       # 0 = perfil derecho puro, 90 = de frente
+        man["angulos_desde_perfil"] = [round(-RZ + a, 3) for a in enc["az"]]
+    if MODO == "revelacion":  # fotograma del bucle con la misma pose que cada fotograma de la revelación
+        man["fotograma_del_bucle"] = [i * (N_BUCLE // N) for i in range(N)]
+    Q = int(A["q"])
     for etiqueta, sube, baja in (("entera", 1, 1), ("media", 3, 4), ("mitad", 1, 2)):
         c_, n_, tam = monta(fc, sube, baja), monta(fn, sube, baja), TAM * sube // baja
         v = dict(lado=tam, hoja=[c_.shape[1], c_.shape[0]], archivos={})
         for clave, arr, fmt, ext, q, alfa, esp in (
-                ("color_webp", c_, "WEBP", "webp", 82, True, "sRGB"),
+                ("color_webp", c_, "WEBP", "webp", Q, True, "sRGB"),
                 ("color_png", c_, "PNG", "png", 90, True, "sRGB"),
-                ("normales_webp", n_, "WEBP", "webp", 82, False, "Non-Color"),
+                ("normales_webp", n_, "WEBP", "webp", Q, False, "Non-Color"),
                 ("normales_png", n_, "PNG", "png", 90, False, "Non-Color")):
             r = f"{nombre}-{tam}-{clave.split('_')[0]}.{ext}"
             v["archivos"][clave] = dict(archivo=r, bytes=guarda(arr, f"{DIRH}/{r}", fmt, q, alfa, esp))

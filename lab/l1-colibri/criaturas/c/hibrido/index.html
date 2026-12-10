@@ -36,12 +36,9 @@
 <div id="cifras" role="status">Cargando la secuencia…</div>
 <div id="fallo" role="alert"></div>
 <script>
-  // Three.js 0.187.0 auditado, la copia local del laboratorio; ?three=<ruta> permite otra copia LOCAL.
+  // Three.js 0.187.0 auditado: solo la copia local del laboratorio, ruta fija (ningún parámetro la cambia).
   (() => {
-    const q = new URLSearchParams(location.search);
-    let base = q.get('three') || '../../../visor/node_modules/three/';
-    if (/^[a-z][a-z0-9+.-]*:/i.test(base) || base.startsWith('//')) base = '../../../visor/node_modules/three/';
-    if (!base.endsWith('/')) base += '/';
+    const base = '../../../visor/node_modules/three/';
     const m = document.createElement('script');
     m.type = 'importmap';
     m.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js' } });

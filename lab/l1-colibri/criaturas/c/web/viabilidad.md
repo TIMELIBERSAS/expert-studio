@@ -47,9 +47,12 @@ No dice nada de un móvil.
    propia en escritorio (21,2 frente a 9,1) y 1,7 veces en el perfil móvil. La película propia queda cerca del material
    estándar sin efecto (por encima en héroe y medio, igual o por debajo en modesto y pila). Los factores exactos no
    son fiables con esta carga; el orden se repite en las dos tandas de medida.
-5. **La prueba de profundidad ahorra la mitad de los fragmentos** en las escamas opacas (3,90 → 2,02 capas). En las
-   tarjetas recortadas no ahorra nada con el orden de envío actual (5,57 → 5,57): habría que ordenarlas de delante
-   hacia atrás o dibujar antes una pasada de profundidad.
+5. **La prueba de profundidad ahorra la mitad de los fragmentos** en las escamas opacas (3,90 → 2,02 capas). **De las
+   tarjetas recortadas no se puede concluir nada sobre la profundidad:** el contador sustituye los materiales por uno
+   plano SIN la máscara de recorte, así que el 5,57 → 5,57 de la pila cuenta tarjetas completas, no la parte que
+   sobrevive al recorte. Ese 5,57 vale como techo de los fragmentos que se rasterizan (el recorte descarta después de
+   ejecutar parte del sombreador); cuánto ahorraría la prueba de profundidad con el recorte real, ordenando de
+   delante hacia atrás o con una pasada previa de profundidad, no está medido.
 
 ## Juicio propio sobre el aspecto (no medido)
 

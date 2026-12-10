@@ -20,6 +20,7 @@ const VAR = ['entera', 'media', 'mitad'].includes(q.get('var')) ? q.get('var') :
 const FMT = q.get('fmt') === 'png' ? 'png' : 'webp';
 const VER = q.get('ver') === 'normales' ? 1 : 0;
 const MEZCLA = q.get('mezcla') !== '0';
+const CON_NORMALES = RELUM || VER === 1; /* lo que de verdad se descarga; la cifra de bytes usa lo mismo */
 const fijo = { p: num('p', 0, 1), px: num('px', -1, 1), py: num('py', -1, 1) };
 const estado = { pausa: matchMedia('(prefers-reduced-motion: reduce)').matches };
 
@@ -74,7 +75,9 @@ const cargar = async (clave, premultiplicar) => {
 let texColor = null, texNormal = null;
 if (!sinMan) {
   try {
-    [texColor, texNormal] = await Promise.all([cargar(`color_${FMT}`, true), cargar(`normales_${FMT}`, false)]);
+    /* sin reiluminación la hoja de normales no se descarga: una textura de 1 px con la normal mirando a cámara la sustituye */
+    const plana = () => { const t = new THREE.DataTexture(new Uint8Array([128, 128, 0, 255]), 1, 1); t.needsUpdate = true; return t; };
+    [texColor, texNormal] = await Promise.all([cargar(`color_${FMT}`, true), CON_NORMALES ? cargar(`normales_${FMT}`, false) : plana()]);
   } catch (e) {
     fallar('No se pudo cargar la hoja de la secuencia.');
   }
@@ -266,7 +269,8 @@ ui.sec.value = SEC; ui.fot.value = FOT; ui.fot.disabled = SEC === 'giro'; ui.rel
 const recargar = (k, v) => { const n = new URLSearchParams(location.search); n.set(k, v); location.search = n.toString(); };
 ui.sec.addEventListener('change', () => recargar('sec', ui.sec.value));
 ui.fot.addEventListener('change', () => recargar('fot', ui.fot.value));
-ui.relum.addEventListener('change', () => { U.uRelum.value = ui.relum.checked ? 1 : 0; });
+/* activar la reiluminación exige la hoja de normales: si no se descargó, se recarga la página con ella */
+ui.relum.addEventListener('change', () => { if (ui.relum.checked && !CON_NORMALES) recargar('relum', '1'); else U.uRelum.value = ui.relum.checked ? 1 : 0; });
 const pintarPausa = () => { ui.pausa.textContent = estado.pausa ? 'Reanudar' : 'Pausar'; ui.pausa.setAttribute('aria-pressed', String(estado.pausa)); };
 ui.pausa.addEventListener('click', () => { estado.pausa = !estado.pausa; pintarPausa(); });
 pintarPausa();
@@ -353,9 +357,10 @@ function cuadro(ahora) {
     window.__medidas = {
       ave: man.ave, secuencia: SEC, fotograma_por: FOT, variante: VAR, formato: FMT, reiluminacion: RELUM, fotogramas: N, lado_px: variante.lado, hoja_px: hoja,
       bytes_color: ar[`color_${FMT}`].bytes, bytes_normales: ar[`normales_${FMT}`].bytes,
-      bytes_descarga: ar[`color_${FMT}`].bytes + (RELUM ? ar[`normales_${FMT}`].bytes : 0),
+      normales_descargadas: CON_NORMALES,
+      bytes_descarga: ar[`color_${FMT}`].bytes + (CON_NORMALES ? ar[`normales_${FMT}`].bytes : 0),
       bytes_todas_las_variantes: Object.fromEntries(Object.entries(man.variantes).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.archivos).map(([c, d]) => [c, d.bytes]))])),
-      memoria_gpu_texturas_bytes: hoja[0] * hoja[1] * 4 * 2,
+      memoria_gpu_texturas_bytes: hoja[0] * hoja[1] * 4 * (CON_NORMALES ? 2 : 1),
       llamadas_de_dibujo: i.calls, triangulos: i.triangles, puntos: i.points,
       lienzo_px: [renderer.domElement.width, renderer.domElement.height], relacion_de_pixeles: renderer.getPixelRatio(),
       ms_por_cuadro_forzado: medirCoste(), three: THREE.REVISION,

@@ -351,6 +351,8 @@ const girar = (g, p) => { const a = THREE.MathUtils.degToRad(-35 + 70 * p); g.ro
 // ───────────────────────── medidas ─────────────────────────
 // Sobredibujado: la misma escena con un material plano aditivo (8/255 por fragmento) en un destino aparte; capas = valor/8.
 // Sin prueba de profundidad: complejidad de profundidad. Con ella: fragmentos que llegan a sombrearse en el orden de envío.
+// LÍMITE: el material del contador no lleva la máscara de recorte; en las tarjetas (primaria-tarjeta, pila) cuenta la
+// tarjeta completa, no lo que sobrevive al recorte. Para ellas la cifra es un techo de fragmentos rasterizados.
 const CONTADOR = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(8 / 255, 8 / 255, 8 / 255, THREE.LinearSRGBColorSpace),
   blending: THREE.AdditiveBlending, transparent: true, side: THREE.DoubleSide, toneMapped: false });
 function medirSobredibujado() {
