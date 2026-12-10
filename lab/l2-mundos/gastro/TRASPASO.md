@@ -12,6 +12,7 @@ Rama `feat/ES-0028-l2-mundo-gastro`. Todo vive en `lab/l2-mundos/gastro/`. Explo
 | `mundo.md` | Idea, elección, presupuesto, anclajes, qué es provisional. |
 | `capturas/` | 7 PNG (1,29 MB) y los JSON de `capturar.mjs`. |
 | `medidas/medio-capturas.json` | Medición del nivel medio. |
+| `medidas/reducido-capturas.json` | Pasada con movimiento reducido (escritorio, un paso). |
 | `capturar.mjs` | Del orquestador, versionado tal cual, sin editar. |
 
 ## Contrato del módulo
@@ -35,7 +36,16 @@ mundo.liberar();
 
 ## Cómo abrirlo
 
-Servir `lab` en el puerto 8140 y abrir `http://127.0.0.1:8140/l2-mundos/gastro/`.
+Desde la raíz del repositorio:
+
+```sh
+python3 -m http.server 8140 --bind 127.0.0.1 --directory lab
+```
+
+y abrir `http://127.0.0.1:8140/l2-mundos/gastro/`.
+
+Requisitos: `lab/l1-colibri/visor/node_modules/three` (Three.js 0.187.0, no versionado; la página lo importa por ruta relativa). Para capturar, además, Node 22 y `/usr/bin/chromium`.
+
 Parámetros: `?calidad=alto|medio|bajo`, `?p=0…1`, `?boceto=a|b|c`, `?panel=0`, `?llegar=0`.
 Arrastrar orbita; rueda o pinza acercan; el deslizador recorre la llegada; con el foco en el lienzo, flechas, `+`, `-` e Inicio.
 
@@ -44,6 +54,7 @@ Arrastrar orbita; rueda o pinza acercan; el deslizador recorre la llegada; con e
 ```sh
 node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0" --salida lab/l2-mundos/gastro/capturas --perfiles escritorio,movil --pasos 0,0.5,1 --gpu --medir
 node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0&calidad=medio" --salida lab/l2-mundos/gastro/medidas --perfiles escritorio,movil --pasos 0,0.5,1 --etiqueta medio --gpu --medir
+node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0" --salida lab/l2-mundos/gastro/medidas --perfiles escritorio --pasos 0.5 --etiqueta reducido --gpu --medir --movimiento-reducido
 node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0&boceto=a" --salida lab/l2-mundos/gastro/capturas --perfiles escritorio --pasos 0.5 --etiqueta boceto-a --gpu
 node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0&boceto=b" --salida lab/l2-mundos/gastro/capturas --perfiles escritorio --pasos 0.5 --etiqueta boceto-b --gpu
 node lab/l2-mundos/gastro/capturar.mjs --raiz lab --pagina "l2-mundos/gastro/index.html?panel=0&boceto=c" --salida lab/l2-mundos/gastro/capturas --perfiles escritorio --pasos 0.5 --etiqueta boceto-c --gpu
@@ -60,8 +71,8 @@ Sin parámetro de calidad la página elige: escritorio → alto, móvil emulado 
 ## Límites y cosas que no funcionaron
 
 - **Las dos capturas «dentro» no están versionadas:** pesan 1,68 MB (escritorio) y 2,10 MB (móvil, 1170×2532) y el tope es 2 MB en total. Están en disco, ignoradas por git: `lab/l2-mundos/gastro/capturas/escritorio-p100.png` y `lab/l2-mundos/gastro/capturas/movil-p100.png`. Hay que reducirlas para versionarlas; yo no tengo herramienta permitida para hacerlo.
-- Medidas: Chromium sin pantalla con GPU física y, en «movil», emulación. Ninguna es equipo real. Variaron mucho con la carga del equipo.
-- `capturar.mjs`: `--gpu`, `--medir`, `--movimiento-reducido` y `window.__irA` funcionaron sin errores (0 errores de consola, 0 peticiones externas en todas las pasadas).
+- Medidas: Chromium sin pantalla con GPU física y, en «movil», emulación. Ninguna es equipo real. Una sola pasada por nivel, en un equipo compartido: sin repeticiones versionadas.
+- `capturar.mjs`: `--gpu`, `--medir` y `window.__irA` quedan respaldados por `capturas/capturas.json` y `medidas/medio-capturas.json` (0 errores de consola, 0 peticiones externas). `--movimiento-reducido` queda respaldado por `medidas/reducido-capturas.json` (escritorio, paso 0,5: 0 errores, y la página informa `movimiento_reducido: true`). Esa pasada prueba que la página arranca y pinta con la preferencia activa; **no** prueba por sí sola que el cuadro esté quieto (haría falta comparar dos capturas separadas en el tiempo).
 - La primera versión salió casi neón y con el calor violeta; se corrigió bajando la base, estrechando cintas y haciendo corta la transición azul→brasa. Queda a juicio del fundador si el cobre es el acento correcto.
 - Sin comprobar: lector de pantalla, pérdida de contexto WebGL, equipos sin WebGL2 (índices de 32 bits), fugas tras muchos cambios de calidad.
 - Los bocetos B y C son deliberadamente toscos; no son alternativas terminadas.

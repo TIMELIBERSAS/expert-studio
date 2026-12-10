@@ -57,7 +57,7 @@ Triángulos y puntos: leídos de `renderer.info` (escena completa menos los 960 
 | medio · móvil **emulado** 390×844 | 60,0 c/s | 58,7 c/s | 41,1 c/s |
 | bajo · móvil **emulado** 390×844 | 46,3 c/s | 59,4 c/s | 60,0 c/s |
 
-Las cifras variaron mucho entre pasadas según la carga del equipo (en una anterior, con carga media 37–47, el mismo código dio 20–45 c/s). Lo único firme: el coste está en el **sobredibujado del interior en nivel alto**, no en la geometría. Que el nivel bajo «sirve para móvil» es una expectativa razonable por presupuesto, **no medida en un teléfono**.
+Es una sola pasada por nivel y el equipo se comparte con otros procesos (la carga está en `carga_del_sistema` de cada JSON): no hay repeticiones versionadas, así que estas cifras no dan ni media ni dispersión. La única caída clara de la tabla es el interior en nivel alto. **Hipótesis, no medida:** se debe al sobredibujado de las cintas aditivas cercanas más que a la geometría; ninguna medición aportada aísla esa causa (haría falta repetir el mismo encuadre variando solo la resolución o solo el número de corrientes). Que el nivel bajo «sirve para móvil» es una expectativa razonable por presupuesto, **no medida en un teléfono**.
 
 ## El colibrí y los anclajes
 
@@ -68,7 +68,7 @@ El colibrí llegaría por el lado largo, bajando sobre la bóveda del salón, y 
 ## Qué es provisional
 
 - Todos los valores de intensidad, anchura y color: ajustados a ojo sobre capturas sin pantalla.
-- El encuadre «dentro» sigue denso; pide menos corrientes cerca de la cámara o desenfoque real.
+- El encuadre «dentro» sigue denso; pide menos corrientes cerca de la cámara o desenfoque real. No se tocó en la ronda 2: aligerarlo cambia el sombreador y dejaría sin valor las capturas y medidas versionadas, así que no es un cambio pequeño. Queda declarado.
 - La silueta media puede leerse como ovoide genérico según el ángulo; la vista alta (se ve la boca) es la que la distingue.
 - El recorrido de cámara es del banco de pruebas, no de la película.
 - Sin colibrí en escena: su entrada está descrita, no probada.
