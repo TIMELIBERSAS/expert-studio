@@ -77,6 +77,23 @@
    }
   }
  },
+ "colibri_sprite": {
+  "nota": "El colibrí por defecto desde ES-0040: prerenderizado en hojas de sprites (colibri-sprite.js). «colibri» (el GLB) queda para ?colibri=glb y como reserva si las hojas no cargan. De cada secuencia se lee su manifiesto «<ave>-<secuencia>.json» en «base»: para cambiar de hojas basta sustituir los archivos con los mismos nombres. «variante» por nivel: entera 512 px, media 384, mitad 256; en vertical nunca pasa de «variante_movil». «normales»: si se descarga y usa el pase de normales (con movimiento reducido, nunca). «lado»: lado del plano en unidades de escena. «mira»: hacia dónde mira el ave en la hoja («derecha» o «izquierda»); el plano se espeja según el sentido de la marcha. «giro_grados», «sentidos» y «margen»: cuánto gira entre paradas, hacia qué lado en cada tramo y qué fracción de cada extremo del tramo sigue en suspensión.",
+  "base": "./sec/",
+  "ave": "u",
+  "secuencias": { "suspension": "bucle", "giro": "giro" },
+  "variante": { "alto": "entera", "medio": "media", "bajo": "mitad" },
+  "variante_movil": "media",
+  "normales": { "alto": true, "medio": true, "bajo": false },
+  "lado": 1.5,
+  "mira": "derecha",
+  "fps": 12,
+  "giro_grados": 30,
+  "sentidos": [1, -1, 1, -1],
+  "margen": 0.06,
+  "halo": 1,
+  "cintas": { "alto": 4, "medio": 3, "bajo": 2 }
+ },
  "luz": {
   "nota": "«usar» elige una de las «opciones» (también con ?luz=<clave> en la URL). Contrato de cada módulo: crearLuz({ THREE, renderer, escena, ajustes }) → { actualizar(camara, objetivo, rumbo), liberar() } (puede ser asíncrono). «ajustes» es la opción elegida.",
   "usar": "provisional",

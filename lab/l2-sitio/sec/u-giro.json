@@ -1,0 +1,134 @@
+{
+ "ave": "u",
+ "modo": "giro",
+ "fotogramas": 36,
+ "columnas": 6,
+ "filas": 6,
+ "encuadre": {
+  "centro": [
+   -0.007150378126112411,
+   0.07110670124954577,
+   0.07215400040149689
+  ],
+  "ancho": 0.9611090502135164,
+  "distancia": 2.8692852574485808,
+  "lente": 107.47403663008004,
+  "elevacion": 3.0,
+  "rz": -34.0,
+  "az": [
+   -30.0,
+   -28.285714285714285,
+   -26.571428571428573,
+   -24.857142857142858,
+   -23.142857142857142,
+   -21.42857142857143,
+   -19.714285714285715,
+   -18.0,
+   -16.285714285714285,
+   -14.571428571428573,
+   -12.857142857142858,
+   -11.142857142857142,
+   -9.428571428571427,
+   -7.714285714285715,
+   -6.0,
+   -4.285714285714288,
+   -2.571428571428573,
+   -0.8571428571428577,
+   0.8571428571428541,
+   2.5714285714285694,
+   4.285714285714285,
+   6.0,
+   7.714285714285715,
+   9.42857142857143,
+   11.142857142857146,
+   12.857142857142861,
+   14.57142857142857,
+   16.285714285714285,
+   18.0,
+   19.714285714285715,
+   21.428571428571423,
+   23.14285714285714,
+   24.857142857142854,
+   26.57142857142857,
+   28.285714285714285,
+   30.0
+  ]
+ },
+ "variantes": {
+  "entera": {
+   "lado": 512,
+   "hoja": [
+    3072,
+    3072
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-giro-512-color.webp",
+     "bytes": 599246
+    },
+    "color_png": {
+     "archivo": "u-giro-512-color.png",
+     "bytes": 6811877
+    },
+    "normales_webp": {
+     "archivo": "u-giro-512-normales.webp",
+     "bytes": 327306
+    },
+    "normales_png": {
+     "archivo": "u-giro-512-normales.png",
+     "bytes": 3384467
+    }
+   }
+  },
+  "media": {
+   "lado": 384,
+   "hoja": [
+    2304,
+    2304
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-giro-384-color.webp",
+     "bytes": 458784
+    },
+    "color_png": {
+     "archivo": "u-giro-384-color.png",
+     "bytes": 2688111
+    },
+    "normales_webp": {
+     "archivo": "u-giro-384-normales.webp",
+     "bytes": 192572
+    },
+    "normales_png": {
+     "archivo": "u-giro-384-normales.png",
+     "bytes": 2024192
+    }
+   }
+  },
+  "mitad": {
+   "lado": 256,
+   "hoja": [
+    1536,
+    1536
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-giro-256-color.webp",
+     "bytes": 250064
+    },
+    "color_png": {
+     "archivo": "u-giro-256-color.png",
+     "bytes": 1313950
+    },
+    "normales_webp": {
+     "archivo": "u-giro-256-normales.webp",
+     "bytes": 111016
+    },
+    "normales_png": {
+     "archivo": "u-giro-256-normales.png",
+     "bytes": 986365
+    }
+   }
+  }
+ }
+}

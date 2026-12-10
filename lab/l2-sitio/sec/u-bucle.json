@@ -1,0 +1,130 @@
+{
+ "ave": "u",
+ "modo": "bucle",
+ "fotogramas": 32,
+ "columnas": 8,
+ "filas": 4,
+ "encuadre": {
+  "centro": [
+   -0.007150378126112411,
+   0.07110670124954577,
+   0.07215400040149689
+  ],
+  "ancho": 1.0108137309551237,
+  "distancia": 2.98664353142182,
+  "lente": 106.36892222426583,
+  "elevacion": 3.0,
+  "rz": -34.0,
+  "az": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "variantes": {
+  "entera": {
+   "lado": 512,
+   "hoja": [
+    4096,
+    2048
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-bucle-512-color.webp",
+     "bytes": 508950
+    },
+    "color_png": {
+     "archivo": "u-bucle-512-color.png",
+     "bytes": 5763550
+    },
+    "normales_webp": {
+     "archivo": "u-bucle-512-normales.webp",
+     "bytes": 279368
+    },
+    "normales_png": {
+     "archivo": "u-bucle-512-normales.png",
+     "bytes": 2748640
+    }
+   }
+  },
+  "media": {
+   "lado": 384,
+   "hoja": [
+    3072,
+    1536
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-bucle-384-color.webp",
+     "bytes": 391304
+    },
+    "color_png": {
+     "archivo": "u-bucle-384-color.png",
+     "bytes": 2225387
+    },
+    "normales_webp": {
+     "archivo": "u-bucle-384-normales.webp",
+     "bytes": 160736
+    },
+    "normales_png": {
+     "archivo": "u-bucle-384-normales.png",
+     "bytes": 1653419
+    }
+   }
+  },
+  "mitad": {
+   "lado": 256,
+   "hoja": [
+    2048,
+    1024
+   ],
+   "archivos": {
+    "color_webp": {
+     "archivo": "u-bucle-256-color.webp",
+     "bytes": 210998
+    },
+    "color_png": {
+     "archivo": "u-bucle-256-color.png",
+     "bytes": 1087392
+    },
+    "normales_webp": {
+     "archivo": "u-bucle-256-normales.webp",
+     "bytes": 92462
+    },
+    "normales_png": {
+     "archivo": "u-bucle-256-normales.png",
+     "bytes": 803245
+    }
+   }
+  }
+ }
+}

@@ -8,7 +8,6 @@
 // preferencia de movimiento: liberarlo en marcha obligaría a reconstruirlo para el plano de cierre.
 import * as THREE from 'three';
 import { ANCLAS, DESPEGUE, POSADA, crearCamino } from './camino.js';
-import { crearColibri } from './colibri.js';
 import { crearPolvo } from './polvo.js';
 import { montarMundo, orientar } from './mundos.js';
 
@@ -49,6 +48,7 @@ export async function iniciar(ctx) {
     relevos: null, relevoCierre: null,
     fallos: null, // id → montajes fallidos seguidos desde el último montaje de escena (se crea con el primero)
     ensayoFallo: ctx.config.fallo ?? null,
+    modoColibri: ctx.config.colibri === 'glb' || !manifiesto.colibri_sprite ? 'glb' : 'sprite',
     ambiente: null, montajes: 0, ensayo: ctx.config.descenso?.length ? [...ctx.config.descenso] : null,
     pendientes: new Set(), generacion: 0,
     p: ctx.leer().p, t: 0, previo: null, sucio: true, saltar: true, indice: -1,
@@ -311,6 +311,33 @@ export async function iniciar(ctx) {
     return entrada.promesa;
   }
 
+  /**
+   * El colibrí que toca para este nivel, formato y preferencia de movimiento, o null si el que hay
+   * ya vale. Por defecto es el prerenderizado (ES-0040); con ?colibri=glb, o si sus hojas no se
+   * pueden cargar, el GLB de antes. Cada módulo se importa solo si se usa.
+   */
+  async function fabricarColibri(L) {
+    if (S.modoColibri === 'sprite') {
+      try {
+        const mod = await import('./colibri-sprite.js');
+        const pedido = { manifiesto, nivel: S.nivel, formato: L.formato, reducido: L.reducido };
+        if (S.colibri?.archivo === mod.claveSprite(pedido)) return null;
+        return await mod.crearColibriSprite(pedido);
+      } catch (error) {
+        console.warn('No se pudo montar el colibrí prerenderizado; se usa el modelo GLB.', error);
+        S.modoColibri = 'glb';
+      }
+    }
+    const archivo = manifiesto.colibri.archivos[S.nivel] ?? manifiesto.colibri.archivos.alto;
+    if (S.colibri?.archivo === archivo) {
+      // Mismo GLB en otro nivel (medio y bajo lo comparten): el material sí puede cambiar.
+      await S.colibri.revestir(S.nivel);
+      return null;
+    }
+    const { crearColibri } = await import('./colibri.js');
+    return crearColibri({ manifiesto, nivel: S.nivel, material: ctx.config.material });
+  }
+
   // ───────── montaje: todo lo que depende de la calidad, del formato o del movimiento reducido ─────────
   async function montarAhora() {
     const L = ctx.leer();
@@ -333,15 +360,11 @@ export async function iniciar(ctx) {
       escena.add(S.ambiente.grupo);
     }
 
-    const archivo = manifiesto.colibri.archivos[S.nivel] ?? manifiesto.colibri.archivos.alto;
-    if (!S.colibri || S.colibri.archivo !== archivo) {
-      const nuevo = await crearColibri({ manifiesto, nivel: S.nivel, material: ctx.config.material });
+    const nuevo = await fabricarColibri(L);
+    if (nuevo) {
       if (S.colibri) { nuevo.fase = S.colibri.fase; escena.remove(S.colibri.grupo); S.colibri.liberar(); }
       S.colibri = nuevo;
       escena.add(nuevo.grupo);
-    } else {
-      // Mismo GLB en otro nivel (medio y bajo lo comparten): el material sí puede cambiar.
-      await S.colibri.revestir(S.nivel);
     }
     // Si solo cambió la calidad, el avance sigue suavizándose: un descenso en mitad de una transición
     // no la corta de golpe. Con otro formato u otra preferencia de movimiento el camino es otro: se salta.
@@ -389,17 +412,13 @@ export async function iniciar(ctx) {
   const derecha = new THREE.Vector3();
   const arriba = new THREE.Vector3();
   const mira = new THREE.Vector3();
+  const estadoAve = { pos: null, rumbo: 0, cabeceo: 0, alabeo: 0, volar: false, rapidez: 0, animar: false, t: 0, p: 0, camara, mira: null };
   const extra = { crecimientos: [0], retiros: [0], ave: undefined };
   const extraCierre = { crecimientos: [0, 0, 0], retiros: [0, 0, 0] };
 
   function componer(p, dt, animar, rapidez) {
     const E = S.camino.evaluar(p);
     escena.fog.density = E.niebla;
-
-    S.colibri.actualizar(dt, {
-      pos: E.ave, rumbo: E.rumbo, cabeceo: E.cabeceo, alabeo: E.alabeo,
-      volar: p > DESPEGUE && p < POSADA, rapidez, animar, t: S.t,
-    });
 
     // Cámara: mira al punto de interés y luego lo desplaza en el encuadre (cx, cy) para dejar aire al texto.
     camara.fov = E.campo;
@@ -412,6 +431,20 @@ export async function iniciar(ctx) {
     const mitad = Math.tan(THREE.MathUtils.degToRad(E.campo) / 2) * E.camara.distanceTo(E.mira);
     mira.copy(E.mira).addScaledVector(derecha, -E.cx * mitad * camara.aspect).addScaledVector(arriba, -E.cy * mitad);
     camara.lookAt(mira);
+    camara.updateMatrixWorld();
+
+    // El colibrí va después de la cámara: el prerenderizado necesita saber desde dónde se le mira.
+    estadoAve.pos = E.ave;
+    estadoAve.rumbo = E.rumbo;
+    estadoAve.cabeceo = E.cabeceo;
+    estadoAve.alabeo = E.alabeo;
+    estadoAve.volar = p > DESPEGUE && p < POSADA;
+    estadoAve.rapidez = rapidez;
+    estadoAve.animar = animar;
+    estadoAve.t = S.t;
+    estadoAve.p = p;
+    estadoAve.mira = E.mira;
+    S.colibri.actualizar(dt, estadoAve);
 
     // Mundos: se montan al acercarse su tramo; solo se actualiza y se dibuja el que toca.
     for (const id of S.camino.orden) if (E.montar[id] || E.visibles[id]) asegurarMundo(id);
@@ -540,7 +573,7 @@ export async function iniciar(ctx) {
       calidad: { nivel: S.nivel, forzada: S.forzada, motivo: S.motivo, ajustes: NIVELES[S.nivel], antialias_del_contexto: antialias, umbral_descenso_ms: UMBRAL_MS, descensos: S.descensos },
       luz: S.luzUsada,
       universo: universo ? { clave: ctx.config.universo, ambiente: S.ambiente?.info() ?? null } : null,
-      colibri: S.colibri ? { archivo: S.colibri.archivo, bytes: S.colibri.bytes, triangulos: S.colibri.triangulos, material: S.colibri.material, clips: S.colibri.clips, fase_de_vuelo: redondear(S.colibri.fase) } : null,
+      colibri: S.colibri ? { tipo: S.modoColibri === 'sprite' ? 'prerenderizado' : 'glb', hojas: S.colibri.hojas ?? null, archivo: S.colibri.archivo, bytes: S.colibri.bytes, triangulos: S.colibri.triangulos, material: S.colibri.material, clips: S.colibri.clips, fase_de_vuelo: redondear(S.colibri.fase) } : null,
       mundos,
       relaciones: haces,
       renderer_info: { llamadas_de_dibujo: i.render.calls, triangulos: i.render.triangles, puntos: i.render.points, lineas: i.render.lines, geometrias: i.memory.geometries, texturas: i.memory.textures, programas: i.programs?.length ?? null },
