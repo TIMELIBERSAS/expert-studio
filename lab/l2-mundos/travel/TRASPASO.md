@@ -10,13 +10,15 @@ Rama `feat/ES-0029-l2-mundo-travel`. Todo vive en `lab/l2-mundos/travel/`. Explo
 | `index.html` + `pagina.js` | Banco de pruebas: cámara, fondo, órbita libre y recorrido de llegada. Expone `window.__listo`, `window.__irA(p)`, `window.__medidas`. |
 | `bocetos.js` | Las tres direcciones en boceto rápido (`?boceto=a|b|c`). |
 | `mundo.md` | Idea espacial, elección, presupuesto y qué es provisional. |
-| `capturar.mjs` | Herramienta del orquestador, versionada tal cual (sin editar). |
+| `capturar.mjs` | Herramienta del orquestador (la actualizó él en la ronda 2: la salida queda limitada a la raíz). |
 | `capturas/` | 8 PNG versionados + JSON de cada pasada. |
 | `medidas/` | JSON de las pasadas de medición (sus PNG no se versionan). |
 
 ## Cómo abrirlo
 
-Se sirve desde `lab`: `http://127.0.0.1:8140/l2-mundos/travel/`
+Desde la raíz del repositorio: `python3 -m http.server 8140 --bind 127.0.0.1 --directory lab` y abrir `http://127.0.0.1:8140/l2-mundos/travel/`. Hace falta `lab/l1-colibri/visor/node_modules/three` (Three.js 0.187.0; se instala según `lab/l1-colibri/visor/LEEME.md`).
+
+Para repetir las capturas: Node 22 y Chromium en `/usr/bin/chromium`. `capturar.mjs` solo escribe en `--salida`, que debe estar dentro de `--raiz`; su perfil temporal de navegador va al directorio temporal del sistema y se borra al terminar.
 
 - `?calidad=alto|medio|bajo` — sin él: bajo en pantallas táctiles o estrechas, alto en el resto.
 - `?p=0…1` — progreso inicial (0 lejos · 0,5 silueta · 1 dentro). Sin él, la llegada se recorre sola en 16 s.
