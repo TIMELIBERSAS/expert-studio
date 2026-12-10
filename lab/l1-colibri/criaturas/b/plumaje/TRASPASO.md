@@ -8,7 +8,7 @@
 ## Por copiar (origen en `~/.cache/expert-studio/jaulas/l1-concepto/criaturas/b/`)
 | Origen | Destino en el repositorio |
 |---|---|
-| `entrega/plumaje-ave.png`, `plumaje-tractos.png`, `plumaje-general.png`, `plumaje-detalle.png`, `movimiento-poses.png`, `movimiento-batido.png` (1,49 MB en total) | `lab/l1-colibri/criaturas/b/plumaje/` |
+| `entrega/plumaje-ave.png`, `plumaje-tractos.png`, `plumaje-general.png`, `plumaje-detalle.png`, `movimiento-poses.png`, `movimiento-batido.png` (1,59 MB en total) | `lab/l1-colibri/criaturas/b/plumaje/` |
 | `plumaje/plumaje.py`, `plumaje/ave.py` | `lab/l1-colibri/criaturas/b/plumaje/` |
 | `criatura_lib.py`, `concepto3.py`, `montar.py` (dependencias de los dos anteriores) | `lab/l1-colibri/criaturas/b/` |
 
