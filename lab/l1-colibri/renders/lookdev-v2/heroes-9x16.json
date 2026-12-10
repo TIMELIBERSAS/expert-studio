@@ -1,0 +1,214 @@
+{
+ "formato": "9x16",
+ "zonas_px": {
+  "alas": 7585,
+  "cola": 3625,
+  "cabeza_y_lomo": 2766,
+  "vientre": 1414,
+  "tentaculo": 3267
+ },
+ "laca": {
+  "objeto_pct_del_encuadre": 8.11,
+  "objeto_fundido_pct": 9.9,
+  "delta_L_medio_objeto": 0.237,
+  "L_media_objeto": 0.298,
+  "L_fondo": 0.062,
+  "desviacion_L_interior": 0.249,
+  "contraste_borde_pct": 94.3,
+  "delta_L_borde": 0.439,
+  "lima_pct": 0.0,
+  "croma_media_objeto": 0.261,
+  "croma_p95_objeto": 0.4,
+  "pixeles_quemados_pct": 0.43,
+  "zonas": {
+   "alas": {
+    "pixeles": 7580,
+    "fundido_pct": 10.7,
+    "delta_L_medio": 0.209,
+    "L_media": 0.271
+   },
+   "cola": {
+    "pixeles": 3620,
+    "fundido_pct": 3.2,
+    "delta_L_medio": 0.303,
+    "L_media": 0.364
+   },
+   "cabeza_y_lomo": {
+    "pixeles": 2766,
+    "fundido_pct": 33.0,
+    "delta_L_medio": 0.189,
+    "L_media": 0.249
+   },
+   "vientre": {
+    "pixeles": 1414,
+    "fundido_pct": 0.1,
+    "delta_L_medio": 0.27,
+    "L_media": 0.332
+   },
+   "tentaculo": {
+    "pixeles": 3266,
+    "fundido_pct": 0.3,
+    "delta_L_medio": 0.252,
+    "L_media": 0.314
+   }
+  },
+  "brillo_pct_del_objeto": 18.8,
+  "manchas_de_brillo": 228,
+  "manchas_menores_de_6_px": 177,
+  "umbral_luma": 0.6,
+  "luz": "laca"
+ },
+ "cristal": {
+  "objeto_pct_del_encuadre": 8.11,
+  "objeto_fundido_pct": 7.9,
+  "delta_L_medio_objeto": 0.252,
+  "L_media_objeto": 0.269,
+  "L_fondo": 0.062,
+  "desviacion_L_interior": 0.29,
+  "contraste_borde_pct": 62.9,
+  "delta_L_borde": 0.255,
+  "lima_pct": 0.0,
+  "croma_media_objeto": 0.147,
+  "croma_p95_objeto": 0.514,
+  "pixeles_quemados_pct": 0.0,
+  "zonas": {
+   "alas": {
+    "pixeles": 7580,
+    "fundido_pct": 9.7,
+    "delta_L_medio": 0.207,
+    "L_media": 0.22
+   },
+   "cola": {
+    "pixeles": 3620,
+    "fundido_pct": 5.4,
+    "delta_L_medio": 0.224,
+    "L_media": 0.248
+   },
+   "cabeza_y_lomo": {
+    "pixeles": 2766,
+    "fundido_pct": 9.1,
+    "delta_L_medio": 0.258,
+    "L_media": 0.274
+   },
+   "vientre": {
+    "pixeles": 1414,
+    "fundido_pct": 2.8,
+    "delta_L_medio": 0.357,
+    "L_media": 0.373
+   },
+   "tentaculo": {
+    "pixeles": 3266,
+    "fundido_pct": 7.4,
+    "delta_L_medio": 0.334,
+    "L_media": 0.357
+   }
+  },
+  "brillo_pct_del_objeto": 22.6,
+  "manchas_de_brillo": 257,
+  "manchas_menores_de_6_px": 218,
+  "umbral_luma": 0.6,
+  "luz": "cristal"
+ },
+ "hibrido-alas": {
+  "objeto_pct_del_encuadre": 8.11,
+  "objeto_fundido_pct": 9.4,
+  "delta_L_medio_objeto": 0.296,
+  "L_media_objeto": 0.339,
+  "L_fondo": 0.062,
+  "desviacion_L_interior": 0.292,
+  "contraste_borde_pct": 88.9,
+  "delta_L_borde": 0.416,
+  "lima_pct": 0.0,
+  "croma_media_objeto": 0.206,
+  "croma_p95_objeto": 0.435,
+  "pixeles_quemados_pct": 0.0,
+  "zonas": {
+   "alas": {
+    "pixeles": 7580,
+    "fundido_pct": 7.2,
+    "delta_L_medio": 0.38,
+    "L_media": 0.416
+   },
+   "cola": {
+    "pixeles": 3620,
+    "fundido_pct": 4.4,
+    "delta_L_medio": 0.302,
+    "L_media": 0.319
+   },
+   "cabeza_y_lomo": {
+    "pixeles": 2766,
+    "fundido_pct": 37.2,
+    "delta_L_medio": 0.151,
+    "L_media": 0.211
+   },
+   "vientre": {
+    "pixeles": 1414,
+    "fundido_pct": 0.4,
+    "delta_L_medio": 0.254,
+    "L_media": 0.316
+   },
+   "tentaculo": {
+    "pixeles": 3266,
+    "fundido_pct": 0.6,
+    "delta_L_medio": 0.238,
+    "L_media": 0.3
+   }
+  },
+  "brillo_pct_del_objeto": 26.4,
+  "manchas_de_brillo": 238,
+  "manchas_menores_de_6_px": 183,
+  "umbral_luma": 0.6,
+  "luz": "hibrido"
+ },
+ "hibrido-nucleo": {
+  "objeto_pct_del_encuadre": 8.11,
+  "objeto_fundido_pct": 5.5,
+  "delta_L_medio_objeto": 0.31,
+  "L_media_objeto": 0.352,
+  "L_fondo": 0.062,
+  "desviacion_L_interior": 0.293,
+  "contraste_borde_pct": 88.9,
+  "delta_L_borde": 0.436,
+  "lima_pct": 0.0,
+  "croma_media_objeto": 0.214,
+  "croma_p95_objeto": 0.478,
+  "pixeles_quemados_pct": 0.0,
+  "zonas": {
+   "alas": {
+    "pixeles": 7580,
+    "fundido_pct": 6.9,
+    "delta_L_medio": 0.379,
+    "L_media": 0.416
+   },
+   "cola": {
+    "pixeles": 3620,
+    "fundido_pct": 4.5,
+    "delta_L_medio": 0.302,
+    "L_media": 0.319
+   },
+   "cabeza_y_lomo": {
+    "pixeles": 2766,
+    "fundido_pct": 5.7,
+    "delta_L_medio": 0.195,
+    "L_media": 0.256
+   },
+   "vientre": {
+    "pixeles": 1414,
+    "fundido_pct": 0.9,
+    "delta_L_medio": 0.298,
+    "L_media": 0.359
+   },
+   "tentaculo": {
+    "pixeles": 3266,
+    "fundido_pct": 4.8,
+    "delta_L_medio": 0.262,
+    "L_media": 0.32
+   }
+  },
+  "brillo_pct_del_objeto": 27.7,
+  "manchas_de_brillo": 235,
+  "manchas_menores_de_6_px": 184,
+  "umbral_luma": 0.6,
+  "luz": "hibrido"
+ }
+}
