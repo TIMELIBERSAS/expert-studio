@@ -1,7 +1,6 @@
 borrador/
-# Hojas de sprites del colibrí (ES-0040): binarios que criatura-c va a sustituir; las copia el
-# orquestador. Los manifiestos .json de sec/ sí se versionan. Ver SITIO-PRO.md.
-sec/*.webp
+# Hojas de sprites del colibrí (ES-0040): las WebP y sus manifiestos se versionan (decisión del
+# orquestador: sin ellas el sitio no enseña lo que dice). Los PNG de origen, no.
 sec/*.png
 # Las capturas del perfil móvil salen a 1170×2532 y, juntas, pasan del tope de 2 MB: no se versionan
 # hasta que el orquestador las reduzca (ver TRASPASO.md). Su JSON de medidas sí.

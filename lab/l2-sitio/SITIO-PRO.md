@@ -38,6 +38,39 @@ productos (llevan a su momento del recorrido) y Contacto (lleva al cierre). Tras
 conjunto, un cierre que sube sobre la película: frase de marca, tres accesos, llamada a la acción.
 Textos en `TEXTOS.md`. El rótulo de prototipo sigue fijo, abajo.
 
+## Ronda 2 (tras ver las capturas el orquestador)
+
+Las 17 capturas de la ronda 1 salieron con 0 errores. Estos ajustes, en cambio, **no se han
+ejecutado**; las capturas de comprobación están al final.
+
+- **Carga de hojas**: si falla una hoja de una secuencia, la que sí cargó se libera.
+- **Halo**: 60 % del radio y 55 % de la intensidad, menos violeta y caída suave en redondo. En
+  la apertura queda casi apagado y entra con la luz.
+- **Cinta de contraluz**: una cinta ancha justo detrás del ave es la que recorta la silueta en la
+  apertura; después baja a un resto tenue. Ajustes `halo`, `halo_radio` y `contraluz`.
+- **Margen seguro**: si el ave queda a menos del 8 % de un borde, la cámara gira lo justo para
+  devolverla dentro (`margen_seguro`). Solo actúa donde hacía falta (Travel en p 0,6, «Tres
+  mundos» en p 0,2); en esos planos el mundo se desplaza en el encuadre lo mismo que el ave.
+- **Cierre compacto**: menos aire arriba, titular en una línea y accesos más bajos. Por cálculo,
+  en 1440 × 900 el botón termina hacia los 580 px. Con el cierre arriba la película deja de
+  animarse y de dibujarse (`__medidas.en_pausa_bajo_el_cierre`); asoma quieta por la franja del
+  degradado.
+- **Secuencia «revelacion»**: prevista. Cuando exista `sec/u-revelacion.json` se activa poniendo
+  `colibri_sprite.secuencias.revelacion` a `"revelacion"` en `escena.json`. No es automático:
+  sondear un archivo que no existe deja un error de red en consola. Supuestos, a confirmar con
+  criatura-c: mismo esquema de manifiesto, mismo ángulo que la suspensión, fotograma 0 = silueta
+  y último = ave iluminada (con un solo fotograma, silueta fija que funde a la suspensión). Su
+  peso se suma a la carga inicial; con movimiento reducido no se pide.
+- **Versionado**: `sec/*.webp` sale del `.gitignore`; las hojas actuales siguen sin añadir.
+
+```
+ORDEN: node --check lab/l2-sitio/colibri-sprite.js
+ORDEN: node --check lab/l2-sitio/pelicula.js
+ORDEN: node --check lab/l2-sitio/arranque.js
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 0,0.2,0.6 --espera-ms 900 --etiqueta r2 --gpu --medir
+CAPTURA: node lab/l2-sitio/capturar.mjs --raiz lab --pagina "l2-sitio/index.html?captura=cierre" --salida lab/l2-sitio/borrador --perfiles escritorio,movil --pasos 1 --espera-ms 900 --etiqueta r2-cierre --gpu --medir
+```
+
 ## Pesos de lo que se descarga
 
 Bytes de las hojas según sus manifiestos (los escribió criatura-c al generarlas; yo no he podido

@@ -81,7 +81,8 @@
   "nota": "El colibrí por defecto desde ES-0040: prerenderizado en hojas de sprites (colibri-sprite.js). «colibri» (el GLB) queda para ?colibri=glb y como reserva si las hojas no cargan. De cada secuencia se lee su manifiesto «<ave>-<secuencia>.json» en «base»: para cambiar de hojas basta sustituir los archivos con los mismos nombres. «variante» por nivel: entera 512 px, media 384, mitad 256; en vertical nunca pasa de «variante_movil». «normales»: si se descarga y usa el pase de normales (con movimiento reducido, nunca). «lado»: lado del plano en unidades de escena. «mira»: hacia dónde mira el ave en la hoja («derecha» o «izquierda»); el plano se espeja según el sentido de la marcha. «giro_grados», «sentidos» y «margen»: cuánto gira entre paradas, hacia qué lado en cada tramo y qué fracción de cada extremo del tramo sigue en suspensión.",
   "base": "./sec/",
   "ave": "u",
-  "secuencias": { "suspension": "bucle", "giro": "giro" },
+  "secuencias": { "suspension": "bucle", "giro": "giro", "revelacion": null },
+  "secuencias_nota": "«revelacion»: null mientras no exista sec/u-revelacion.json; al llegar las hojas de criatura-c se pone \"revelacion\" y la apertura usa esa secuencia (silueta a contraluz) en vez del oscurecido del sombreador. No se sondea si el archivo existe: una petición fallida ensuciaría la consola. «halo» es la intensidad del aire azul de detrás y «halo_radio» su tamaño relativo; «contraluz», la fuerza de la cinta que recorta la silueta en la apertura. «margen_seguro»: fracción del ancho y del alto del encuadre que el ave no pisa (la cámara se gira lo justo para respetarlo).",
   "variante": { "alto": "entera", "medio": "media", "bajo": "mitad" },
   "variante_movil": "media",
   "normales": { "alto": true, "medio": true, "bajo": false },
@@ -91,7 +92,10 @@
   "giro_grados": 30,
   "sentidos": [1, -1, 1, -1],
   "margen": 0.06,
-  "halo": 1,
+  "halo": 0.55,
+  "halo_radio": 0.6,
+  "contraluz": 1.7,
+  "margen_seguro": 0.08,
   "cintas": { "alto": 4, "medio": 3, "bajo": 2 }
  },
  "luz": {

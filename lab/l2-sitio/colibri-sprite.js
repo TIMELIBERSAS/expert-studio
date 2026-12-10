@@ -141,10 +141,11 @@ void main() {
   // Contraluz de atmósfera: se va al lado contrario de la luz, como si esta viniera de detrás del ave.
   vec2 d = (vUv * 2.0 - 1.0) + uDesvio + vec2(-0.05, -0.02);
   float r2 = dot(d, d);
-  vec3 c = vec3(0.10, 0.16, 0.46) * exp(-r2 * 5.0) + vec3(0.20, 0.11, 0.24) * exp(-r2 * 16.0);
+  // Ronda 2: más pequeño, menos saturado y con caída suave; un aire azul, no un disco violeta.
+  vec3 c = vec3(0.09, 0.14, 0.38) * exp(-r2 * 3.2) + vec3(0.08, 0.07, 0.14) * exp(-r2 * 9.0);
   c *= (0.85 + 0.15 * sin(uT * 0.7)) * uFuerza;
-  // El borde del plano no se nota: se apaga antes de llegar a él.
-  c *= 1.0 - smoothstep(0.7, 1.0, max(abs(vUv.x * 2.0 - 1.0), abs(vUv.y * 2.0 - 1.0)));
+  // El borde del plano no se nota: se apaga, en redondo, mucho antes de llegar a él.
+  c *= 1.0 - smoothstep(0.35, 0.98, length(vUv * 2.0 - 1.0));
   gl_FragColor = vec4(c + (ruido(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }
 `;
@@ -156,7 +157,10 @@ attribute float aLado;
 attribute vec4 aP; // fase, amplitud, largo, ancho
 attribute vec4 aQ; // velocidad, y, z, fuerza
 attribute float aInc;
+attribute float aRev;
 uniform float uT;
+uniform float uFuerza;
+uniform float uContraluz;
 varying float vT;
 varying float vLado;
 varying float vCara;
@@ -178,14 +182,14 @@ void main() {
   p += vec3(0.0, aQ.y, aQ.z);
   vT = aT;
   vLado = aLado;
-  vCara = abs(cos(tw));
-  vFuerza = aQ.w;
+  // La cinta de contraluz (aRev = 1) no se retuerce tanto: se ve siempre ancha detrás del ave.
+  vCara = mix(abs(cos(tw)), 0.75 + 0.25 * abs(cos(tw)), aRev);
+  vFuerza = aQ.w * mix(uFuerza, uContraluz, aRev);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }
 `;
 
 const FRAG_CINTA = /* glsl */ `
-uniform float uFuerza;
 varying float vT;
 varying float vLado;
 varying float vCara;
@@ -193,12 +197,14 @@ varying float vFuerza;
 void main() {
   vec3 col = mix(vec3(0.03, 0.14, 0.62), vec3(0.34, 0.16, 0.62), smoothstep(0.2, 0.9, vT));
   float a = pow(max(sin(3.14159265 * vT), 0.0), 1.5) * (0.2 + 0.8 * vCara) * sqrt(max(0.0, 1.0 - vLado * vLado));
-  gl_FragColor = vec4(col * a * vFuerza * uFuerza, 1.0);
+  gl_FragColor = vec4(col * a * vFuerza, 1.0);
 }
 `;
 
 // z < 0: detrás del ave; z > 0: por delante. Que algo pase por delante es lo que la mete en el mundo.
 // fase, amplitud, largo, ancho, velocidad, y, z, fuerza, inclinación
+/** Cinta de contraluz: ancha, justo detrás del ave. En la apertura es ella la que recorta la silueta. */
+const CINTA_CONTRALUZ = [0.6, 0.16, 9, 0.42, 0.16, 0.08, -0.7, 1, 0.2];
 const CINTAS = [
   [2.1, 0.40, 10, 0.07, 0.30, -0.6, -2.2, 0.60, -0.18],
   [5.3, 0.20, 7, 0.022, 0.30, -0.7, 0.9, 0.55, 0.22],
@@ -208,7 +214,9 @@ const CINTAS = [
 
 function construirCintas(cantidad) {
   const SEG = 72;
-  const n = Math.min(cantidad, CINTAS.length);
+  const lista = [CINTA_CONTRALUZ, ...CINTAS.slice(0, Math.max(0, cantidad))];
+  const n = lista.length;
+  const rev = new Float32Array(n * (SEG + 1) * 2);
   const porCinta = (SEG + 1) * 2;
   const pos = new Float32Array(n * porCinta * 3);
   const t = new Float32Array(n * porCinta);
@@ -220,7 +228,7 @@ function construirCintas(cantidad) {
   let v = 0;
   let k = 0;
   for (let c = 0; c < n; c++) {
-    const d = CINTAS[c];
+    const d = lista[c];
     const base = v;
     for (let i = 0; i <= SEG; i++) {
       for (let s = -1; s <= 1; s += 2) {
@@ -229,6 +237,7 @@ function construirCintas(cantidad) {
         P.set([d[0], d[1], d[2], d[3]], v * 4);
         Q.set([d[4], d[5], d[6], d[7]], v * 4);
         inc[v] = d[8];
+        rev[v] = c === 0 ? 1 : 0;
         v++;
       }
       if (i < SEG) {
@@ -245,6 +254,7 @@ function construirCintas(cantidad) {
   g.setAttribute('aP', new THREE.BufferAttribute(P, 4));
   g.setAttribute('aQ', new THREE.BufferAttribute(Q, 4));
   g.setAttribute('aInc', new THREE.BufferAttribute(inc, 1));
+  g.setAttribute('aRev', new THREE.BufferAttribute(rev, 1));
   g.setIndex(new THREE.BufferAttribute(indices, 1));
   return { geometria: g, triangulos: n * SEG * 2 };
 }
@@ -285,7 +295,16 @@ async function cargarSecuencia(base, C, clave, variante, normales) {
     hojas.push({ secuencia: clave, tipo, archivo, bytes: r.bytes, bytes_del_manifiesto: V.archivos[`${tipo}_webp`].bytes ?? null });
     return r.textura;
   };
-  const [color, normal] = await Promise.all([pedir('color', true), normales ? pedir('normales', false) : null]);
+  // Las dos a la vez; si una falla, la que sí cargó se libera antes de propagar el error.
+  const quiereNormales = normales && Boolean(V.archivos.normales_webp);
+  const [rc, rn] = await Promise.allSettled([pedir('color', true), quiereNormales ? pedir('normales', false) : null]);
+  if (rc.status === 'rejected' || rn.status === 'rejected') {
+    if (rc.status === 'fulfilled') rc.value?.dispose();
+    if (rn.status === 'fulfilled') rn.value?.dispose();
+    throw rc.status === 'rejected' ? rc.reason : rn.reason;
+  }
+  const color = rc.value;
+  const normal = rn.value;
   return {
     man, color, normal, hojas,
     fotogramas: man.fotogramas,
@@ -303,11 +322,23 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
   const { C, variante, normales } = ajustes(manifiesto, nivel, formato, reducido);
   const base = new URL(C.base, import.meta.url).href;
   const archivo = claveSprite({ manifiesto, nivel, formato, reducido });
-  const susp = await cargarSecuencia(base, C, 'suspension', variante, normales);
+  // Revelación (silueta a contraluz): secuencia propia y opcional. Se usa si «secuencias.revelacion»
+  // la nombra en escena.json; si falta o no carga, la apertura se oscurece en el sombreador.
+  // Se supone el mismo esquema de manifiesto, el mismo ángulo que la suspensión y que el fotograma 0
+  // es la silueta y el último el ave ya iluminada (con un solo fotograma: silueta fija que funde).
+  const [susp, rev] = await Promise.all([
+    cargarSecuencia(base, C, 'suspension', variante, normales),
+    C.secuencias.revelacion && !reducido
+      ? cargarSecuencia(base, C, 'revelacion', variante, normales).catch((error) => {
+        console.warn('No se pudo cargar la secuencia de revelación; la apertura usa el oscurecido del sombreador.', error);
+        return null;
+      })
+      : null,
+  ]);
   let giro = null; // se pide al acercarse el primer tramo de traslación
   let pidiendoGiro = false;
   let liberado = false;
-  const hojas = [...susp.hojas];
+  const hojas = [...susp.hojas, ...(rev?.hojas ?? [])];
 
   const U = {
     uColorA: { value: susp.color }, uColorB: { value: susp.color },
@@ -351,7 +382,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
   });
   const halo = new THREE.Mesh(cuadrado, matHalo);
-  halo.scale.setScalar(lado * 2.1);
+  halo.scale.setScalar(lado * 2.1 * (C.halo_radio ?? 0.6));
   halo.position.z = -0.25 * escala;
   halo.renderOrder = -1.7;
   grupo.add(halo);
@@ -361,11 +392,11 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
   let sequito = null;
   let matCinta = null;
   let triCintas = 0;
-  if (nCintas > 0) {
-    const c = construirCintas(nCintas);
+  {
+    const c = construirCintas(nCintas); // siempre lleva, además, la cinta de contraluz
     triCintas = c.triangulos;
     matCinta = new THREE.ShaderMaterial({
-      uniforms: { uT: UH.uT, uFuerza: { value: 1 } }, vertexShader: VERT_CINTA, fragmentShader: FRAG_CINTA,
+      uniforms: { uT: UH.uT, uFuerza: { value: 1 }, uContraluz: { value: 1 } }, vertexShader: VERT_CINTA, fragmentShader: FRAG_CINTA,
       transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
       blending: THREE.AdditiveBlending, toneMapped: false,
     });
@@ -388,6 +419,18 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
   };
   if (normales) window.addEventListener('pointermove', alMover, { passive: true });
 
+  /** La ranura B del sombreador sirve a la revelación (apertura) y después al giro: nunca a la vez. */
+  let enB = null;
+  function ponerEnB(sec) {
+    if (enB === sec) return;
+    enB = sec;
+    U.uColorB.value = sec.color;
+    U.uNormalB.value = sec.normal ?? susp.normal;
+    U.uRejB.value.copy(sec.rejilla);
+    U.uLadoB.value = sec.lado;
+    U.uEscB.value = susp.ancho / sec.ancho;
+  }
+
   async function pedirGiro() {
     if (giro || pidiendoGiro || reducido) return;
     pidiendoGiro = true;
@@ -396,11 +439,6 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
       if (liberado) { g.color.dispose(); g.normal?.dispose(); return; }
       giro = g;
       hojas.push(...g.hojas);
-      U.uColorB.value = g.color;
-      U.uNormalB.value = g.normal ?? susp.normal;
-      U.uRejB.value.copy(g.rejilla);
-      U.uLadoB.value = g.lado;
-      U.uEscB.value = susp.ancho / g.ancho;
     } catch (error) {
       console.warn('No se pudo cargar el giro del colibrí; entre paradas sigue la suspensión.', error);
     }
@@ -473,7 +511,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     }
     primera = false;
 
-    // Fotograma.
+    // Fotograma. (Si toca la revelación, más abajo se cambia lo que hay en B.)
     const T = giro ? tramo(p) : { peso: 0, grados: 0 };
     U.uSec.value = T.peso;
     if (giro) U.uB0.value = anguloMasCercano(T.grados);
@@ -494,9 +532,21 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
 
     // Revelación: empieza a contraluz y se ilumina sola al poco de llegar, o al empezar a desplazarse.
     const revela = reducido ? 0.3 + 0.7 * suave(0, 0.1, p) : Math.max(suave(0.6, 3.2, vivo), suave(0.015, 0.1, p));
-    U.uRevela.value = revela;
-    UH.uFuerza.value = (C.halo ?? 1) * (1.9 - 0.9 * revela);
-    if (matCinta) matCinta.uniforms.uFuerza.value = 0.35 + 0.65 * revela;
+    // Con secuencia de revelación propia el oscurecido lo trae la hoja; sin ella, lo hace el sombreador.
+    const conHoja = Boolean(rev) && revela < 1;
+    U.uRevela.value = rev ? 1 : revela;
+    if (conHoja) {
+      ponerEnB(rev);
+      const n = rev.fotogramas;
+      U.uB0.value = n > 1 ? Math.round(revela * (n - 1)) : 0;
+      U.uSec.value = 1 - (n > 1 ? suave(0.85, 1, revela) : suave(0.5, 1, revela));
+    } else if (giro) {
+      ponerEnB(giro);
+    }
+    // En la apertura la silueta la recorta la cinta de contraluz, no el halo: este entra después.
+    UH.uFuerza.value = (C.halo ?? 0.55) * (0.25 + 0.75 * revela);
+    matCinta.uniforms.uFuerza.value = 0.35 + 0.65 * revela;
+    matCinta.uniforms.uContraluz.value = (C.contraluz ?? 1.7) * (1 - revela) + 0.22;
 
     // Luz en espacio de vista.
     if (normales && camara) {
@@ -519,9 +569,10 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
 
   const info = () => ({
     variante, lado_px: susp.lado, normales, cintas: nCintas,
-    secuencias: giro ? ['suspension', 'giro'] : ['suspension'],
+    secuencias: ['suspension', ...(rev ? ['revelacion'] : []), ...(giro ? ['giro'] : [])],
+    revelacion: rev ? 'secuencia propia' : 'oscurecido en el sombreador',
     hojas, bytes_descargados: hojas.reduce((s, h) => s + h.bytes, 0),
-    memoria_gpu_bytes: susp.gpu_bytes + (giro?.gpu_bytes ?? 0),
+    memoria_gpu_bytes: susp.gpu_bytes + (giro?.gpu_bytes ?? 0) + (rev?.gpu_bytes ?? 0),
     llamadas_de_dibujo: 3 + (sequito ? 1 : 0),
   });
 
@@ -536,6 +587,8 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
     set fase(valor) { vivo = Math.max(0, Number(valor) || 0); },
     get material() { return `prerenderizado ${variante}${normales ? ' + normales' : ''}`; },
     get hojas() { return info(); },
+    /** Lado del plano en unidades de escena: pelicula.js lo usa para mantener al ave dentro del margen seguro. */
+    lado,
     actualizar,
     asentar() {},
     async revestir() { return false; },
@@ -546,7 +599,7 @@ export async function crearColibriSprite({ manifiesto, nivel, formato, reducido 
       cuadrado.dispose();
       for (const m of [matProfundidad, matColor, matHalo, matCinta]) m?.dispose();
       sequito?.geometry.dispose();
-      for (const s of [susp, giro]) { s?.color.dispose(); s?.normal?.dispose(); }
+      for (const s of [susp, giro, rev]) { s?.color.dispose(); s?.normal?.dispose(); }
     },
   };
 }

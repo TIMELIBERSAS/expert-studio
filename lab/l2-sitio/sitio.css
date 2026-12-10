@@ -230,26 +230,27 @@ h1, h2 {
 .cierre {
   position: relative; z-index: 6;
   min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center;
-  padding: clamp(6rem, 16vh, 11rem) var(--margen) clamp(3rem, 8vh, 6rem);
+  /* Compacto (ronda 2): frase, tres accesos y botón caben en un primer pantallazo de 900 px de alto. */
+  display: flex; align-items: flex-start;
+  padding: clamp(5.5rem, 12vh, 7.5rem) var(--margen) clamp(2rem, 5vh, 3.5rem);
   background: var(--fondo);
 }
 .pelicula .cierre {
-  padding-top: clamp(14rem, 38vh, 24rem);
-  background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0, var(--fondo) clamp(9rem, 26vh, 16rem));
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0, var(--fondo) clamp(3.5rem, 9vh, 5.5rem));
 }
 .cierre-dentro { width: 100%; max-width: 76rem; margin: 0 auto; }
-.cierre h2 { max-width: 16ch; }
-.cierre .detalle { max-width: 40ch; }
+.cierre .sobre { margin-bottom: 1rem; }
+.cierre h2 { font-size: clamp(2.25rem, 1.3rem + 2.9vw, 4rem); line-height: 1.05; }
+.cierre .detalle { max-width: 62ch; margin-top: 1rem; }
 
 .accesos {
-  list-style: none; margin: clamp(2.5rem, 6vh, 4.5rem) 0 0; padding: 0;
+  list-style: none; margin: clamp(1.75rem, 4.5vh, 3rem) 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2.5rem);
 }
 .accesos a {
   display: grid; gap: 0.5rem; align-content: start;
   height: 100%;
-  padding: 1.4rem 0 1.6rem;
+  padding: 1.1rem 0 1.2rem;
   color: var(--tinta);
   text-decoration: none;
   border-top: 1px solid var(--linea);
@@ -259,10 +260,10 @@ h1, h2 {
 .accesos .numero { font-size: var(--t-sobre); }
 .accesos .nombre { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.025em; }
 .accesos .que { max-width: 30ch; color: var(--tinta-suave); font-size: 1rem; line-height: 1.5; }
-.accesos .ir { margin-top: 0.6rem; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--acento); }
+.accesos .ir { margin-top: 0.3rem; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--acento); }
 .accesos .ir::after { content: " →"; }
 
-.llamada { margin-top: clamp(2.5rem, 6vh, 4.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.llamada { margin-top: clamp(1.5rem, 4vh, 2.75rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
 .boton {
   display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.7rem;
   color: var(--fondo); background: var(--tinta);

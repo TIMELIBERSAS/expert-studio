@@ -416,6 +416,34 @@ export async function iniciar(ctx) {
   const extra = { crecimientos: [0], retiros: [0], ave: undefined };
   const extraCierre = { crecimientos: [0, 0, 0], retiros: [0, 0, 0] };
 
+  /**
+   * Margen seguro (ES-0040, ronda 2): si el ave queda a menos de «margen_seguro» de un borde del
+   * encuadre, la cámara gira lo justo para devolverla dentro. Solo actúa cuando hace falta, así que
+   * la composición de camino.js no cambia en los planos que ya estaban bien.
+   */
+  const MARGEN_SEGURO = manifiesto.colibri_sprite?.margen_seguro ?? 0.08;
+  const enVista = new THREE.Vector3();
+  function encuadrarAve(posicion) {
+    enVista.copy(posicion).applyMatrix4(camara.matrixWorldInverse);
+    const fondoZ = -enVista.z;
+    if (fondoZ < 0.5) return;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camara.fov) / 2);
+    const tanH = tanV * camara.aspect;
+    const x = enVista.x / (fondoZ * tanH);
+    const y = enVista.y / (fondoZ * tanV);
+    // Medio cuerpo del ave en el encuadre (ocupa unos cuatro quintos del plano).
+    const medio = 0.4 * (S.colibri?.lado ?? 1);
+    const limX = Math.max(0.05, 1 - 2 * MARGEN_SEGURO - medio / (fondoZ * tanH));
+    const limY = Math.max(0.05, 1 - 2 * MARGEN_SEGURO - medio / (fondoZ * tanV));
+    const xd = THREE.MathUtils.clamp(x, -limX, limX);
+    const yd = THREE.MathUtils.clamp(y, -limY, limY);
+    if (xd === x && yd === y) return;
+    // Girar la cámara a la izquierda lleva el ave hacia la derecha del encuadre; bajarla, hacia arriba.
+    if (xd !== x) camara.rotateY(Math.atan(xd * tanH) - Math.atan(x * tanH));
+    if (yd !== y) camara.rotateX(Math.atan(y * tanV) - Math.atan(yd * tanV));
+    camara.updateMatrixWorld();
+  }
+
   function componer(p, dt, animar, rapidez) {
     const E = S.camino.evaluar(p);
     escena.fog.density = E.niebla;
@@ -432,6 +460,7 @@ export async function iniciar(ctx) {
     mira.copy(E.mira).addScaledVector(derecha, -E.cx * mitad * camara.aspect).addScaledVector(arriba, -E.cy * mitad);
     camara.lookAt(mira);
     camara.updateMatrixWorld();
+    encuadrarAve(E.ave);
 
     // El colibrí va después de la cámara: el prerenderizado necesita saber desde dónde se le mira.
     estadoAve.pos = E.ave;
@@ -511,7 +540,11 @@ export async function iniciar(ctx) {
     if (Math.abs(objetivo - S.p) < 1e-5) S.p = objetivo;
     const seMueve = S.p !== antes;
 
-    const animar = !L.reducido && !L.pausado;
+    // Con el cierre de la página tapando la película no se anima ni se dibuja; solo se atiende lo
+    // que deja el plano al día (un salto pedido o un montaje que termina). Al volver, sigue donde estaba.
+    if (L.oculto && !S.saltar && !S.sucio) { S.previo = null; S.estabaOculto = true; return; }
+    if (S.estabaOculto && !L.oculto) { S.estabaOculto = false; S.sucio = true; }
+    const animar = !L.reducido && !L.pausado && !L.oculto;
     if (!animar && !seMueve && !S.sucio && !S.saltar) return; // nada cambia: no se dibuja
     if (animar) S.t += dt;
     const instantaneo = !animar || S.saltar;
@@ -570,6 +603,7 @@ export async function iniciar(ctx) {
       avance: redondear(S.p, 4),
       movimiento_reducido: L.reducido,
       animaciones_detenidas: L.pausado,
+      en_pausa_bajo_el_cierre: Boolean(L.oculto),
       calidad: { nivel: S.nivel, forzada: S.forzada, motivo: S.motivo, ajustes: NIVELES[S.nivel], antialias_del_contexto: antialias, umbral_descenso_ms: UMBRAL_MS, descensos: S.descensos },
       luz: S.luzUsada,
       universo: universo ? { clave: ctx.config.universo, ambiente: S.ambiente?.info() ?? null } : null,

@@ -122,6 +122,9 @@ function pintarTexto(p) {
 
 function alDesplazar() {
   E.p = leerAvance();
+  // El cierre ya ocupa casi toda la pantalla (de la película solo asoma la franja de su degradado
+  // de entrada, que queda quieta): pelicula.js deja de animar y de dibujar mientras se lee.
+  E.oculto = cierre.getBoundingClientRect().top <= 0.15 * window.innerHeight;
   if (!pelicula) pintarTexto(E.p);
 }
 
@@ -181,7 +184,7 @@ async function iniciarPelicula(webgl, senal) {
     // ?captura=cierre: el paso 1 baja hasta el cierre de la página (la película queda en su final).
     const alCierre = config.captura === 'cierre' && p >= 1;
     window.scrollTo({ top: alCierre ? cierre.offsetTop : alturaDe(p), behavior: 'instant' });
-    E.p = leerAvance();
+    alDesplazar();
     await pelicula.asentar();
   };
   window.__listo = true;
