@@ -10,6 +10,8 @@
 //  · prueba de profundidad: Travel la trae apagada (se pinta encima de todo); aquí el colibrí opaco
 //    tiene que poder taparlo.
 
+import { rutaLocal } from './rutas.js';
+
 /** Lleva la dirección local «vista» a mirar hacia «hacia» (unitarios) y luego alabea alrededor de ella. */
 export function orientar(THREE, grupo, vista, hacia, alabeo = 0) {
   const v = new THREE.Vector3(...vista).normalize();
@@ -20,7 +22,7 @@ export function orientar(THREE, grupo, vista, hacia, alabeo = 0) {
 }
 
 export async function montarMundo({ THREE, def, calidad, movimientoReducido, base }) {
-  const { crearMundo } = await import(new URL(def.modulo, base).href);
+  const { crearMundo } = await import(rutaLocal(def.modulo, base));
   const mod = crearMundo({ THREE, calidad, movimientoReducido });
   const adaptar = def.adaptar ?? {};
   mod.grupo.traverse((o) => {

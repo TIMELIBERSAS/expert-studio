@@ -1,15 +1,25 @@
-/* Laboratorio 2 · prototipo cinematográfico (ES-0027). Tipografía del sistema; sin recursos externos.
+/* Laboratorio 2 · prototipo del sitio (ES-0027; jerarquía editorial, navegación y cierre en ES-0040).
+   Tipografía del sistema; sin recursos externos.
    Por defecto la página es un documento estático legible (sin JS o sin WebGL). La clase «pelicula»
    en <html>, que pone arranque.js cuando hay WebGL, la convierte en la película gobernada por scroll. */
 
 :root {
   --fondo: #04060a;
-  --tinta: #e9edf7;
-  --tinta-suave: rgba(233, 237, 247, 0.66);
-  --tinta-tenue: rgba(233, 237, 247, 0.42);
+  --tinta: #eef1f9;
+  /* Sobre #04060a: 0,74 ≈ 9:1 y 0,6 ≈ 6:1 (AA para texto pequeño pide 4,5:1). */
+  --tinta-suave: rgba(238, 241, 249, 0.74);
+  --tinta-tenue: rgba(238, 241, 249, 0.6);
+  --linea: rgba(238, 241, 249, 0.18);
   --acento: #9db2ff;
+  --tinta-plena: #ffffff;
   --tramo: 170vh;
-  --margen: clamp(1.5rem, 7vw, 7rem);
+  --margen: clamp(1.5rem, 6vw, 6.5rem);
+  /* Escala: antetítulo · cuerpo · titular · nombre de producto. */
+  --t-sobre: 0.75rem;
+  --t-cuerpo: clamp(1.0625rem, 0.95rem + 0.42vw, 1.3125rem);
+  --t-titular: clamp(2.5rem, 1.4rem + 4.1vw, 5.25rem);
+  --t-producto: clamp(3.25rem, 1.6rem + 5.6vw, 6.75rem);
+  --pila: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
   color-scheme: dark;
 }
 
@@ -21,9 +31,9 @@ body {
   margin: 0;
   background: var(--fondo);
   color: var(--tinta);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--pila);
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -36,51 +46,89 @@ body {
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 2px; }
 h1:focus, h2:focus { outline: none; }
 
-/* ───────── Texto ───────── */
+.saltar {
+  position: fixed; z-index: 9; top: 0.6rem; left: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  color: var(--fondo); background: var(--tinta);
+  font-size: 0.875rem; font-weight: 600; text-decoration: none;
+  border-radius: 4px;
+  transform: translateY(-300%);
+}
+.saltar:focus { transform: none; }
+
+/* ───────── Texto: antetítulo, titular, cuerpo ───────── */
 
 .plano { position: relative; min-height: 100vh; min-height: 100svh; display: flex; padding: var(--margen); }
-.texto { position: relative; max-width: 31rem; align-self: center; }
+.texto { position: relative; max-width: 38rem; align-self: center; }
 
 h1, h2 {
   margin: 0;
   font-weight: 300;
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.015em;
+  font-size: var(--t-titular);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
-.plano-mundo h2 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); letter-spacing: -0.02em; }
+.plano-mundo h2 { font-size: var(--t-producto); line-height: 0.95; letter-spacing: -0.04em; }
 
 .sobre {
-  margin: 0 0 1.1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+  display: flex; align-items: center; gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  font-size: var(--t-sobre);
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--tinta-tenue);
+  color: var(--tinta-suave);
 }
-.detalle { margin: 1.1rem 0 0; max-width: 24rem; color: var(--tinta-suave); font-size: 1.02rem; }
+.sobre::before { content: ""; flex: none; width: 2rem; height: 1px; background: var(--tinta-tenue); }
+.numero { color: var(--acento); font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
+.sobre .numero { order: -1; }
+
+.detalle {
+  margin: 1.5rem 0 0;
+  max-width: 32ch;
+  color: var(--tinta-suave);
+  font-size: var(--t-cuerpo);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 .pista {
-  margin: 2.6rem 0 0;
-  font-size: 0.75rem;
+  margin: 3rem 0 0;
+  font-size: var(--t-sobre);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--tinta-tenue);
 }
-.pista::before {
-  content: "";
-  display: inline-block;
-  width: 2.2rem; height: 1px;
-  margin-right: 0.9rem;
-  vertical-align: middle;
-  background: currentColor;
+
+/* ───────── Cabecera fija: marca en texto, productos y contacto ───────── */
+
+.cabecera {
+  position: fixed; z-index: 7; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: max(0.9rem, env(safe-area-inset-top)) var(--margen) 1.6rem;
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0.72), rgba(4, 6, 10, 0));
+  pointer-events: none;
 }
+.cabecera a { pointer-events: auto; text-decoration: none; }
+.marca { color: var(--tinta); font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; padding: 0.5rem 0; }
+.principal ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(0.2rem, 1.6vw, 1.6rem); }
+.principal a {
+  display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem; letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.principal a:hover { color: var(--tinta); }
+.principal a[aria-current="true"] { color: var(--tinta); }
+.principal .contacto { padding: 0 0.95rem; color: var(--tinta); border: 1px solid var(--linea); border-radius: 999px; transition: border-color 0.2s; }
+.principal .contacto:hover { border-color: var(--tinta-suave); }
 
 .aviso-prototipo {
   position: fixed; z-index: 5;
-  top: max(1.1rem, env(safe-area-inset-top)); left: var(--margen);
+  right: var(--margen); bottom: max(1.5rem, env(safe-area-inset-bottom));
   margin: 0;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--tinta-tenue);
 }
@@ -95,7 +143,7 @@ h1, h2 {
   min-width: 28px; height: 28px;
   color: var(--tinta-suave);
   text-decoration: none;
-  font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
 }
 .momentos a::after {
   content: "";
@@ -113,14 +161,14 @@ h1, h2 {
   position: fixed; z-index: 5;
   left: var(--margen); bottom: max(1.3rem, env(safe-area-inset-bottom));
   min-height: 32px; padding: 0.35rem 0.9rem;
-  font: inherit; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font: inherit; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--tinta-suave);
   background: rgba(4, 6, 10, 0.5);
-  border: 1px solid rgba(233, 237, 247, 0.28);
+  border: 1px solid rgba(238, 241, 249, 0.28);
   border-radius: 999px;
   cursor: pointer;
 }
-.control-animacion:hover { color: var(--tinta); border-color: rgba(233, 237, 247, 0.6); }
+.control-animacion:hover { color: var(--tinta); border-color: rgba(238, 241, 249, 0.6); }
 .control-animacion[aria-pressed="true"] { color: var(--tinta); border-color: var(--tinta-suave); }
 
 /* ───────── Lienzo ───────── */
@@ -154,13 +202,79 @@ h1, h2 {
 .pelicula .planos { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 .pelicula .plano { position: absolute; inset: 0; min-height: 0; opacity: 0; will-change: opacity; }
 .pelicula .plano-apertura { opacity: 1; }
-.pelicula .texto { align-self: center; margin-top: 6vh; }
+.pelicula .texto { align-self: center; margin-top: 4vh; }
+/* Velo detrás del bloque de texto: el contraste no depende de lo que pase por detrás en la escena. */
+.pelicula .texto::before {
+  content: "";
+  position: absolute; z-index: -1; inset: -4rem -5rem;
+  background: radial-gradient(closest-side, rgba(4, 6, 10, 0.6), rgba(4, 6, 10, 0));
+  pointer-events: none;
+}
+/* Entrada coordinada con el avance: arranque.js da --y (px, con signo) al plano; el antetítulo se
+   mueve menos y el cuerpo más, así que el bloque llega escalonado con el mismo gesto del scroll. */
+.pelicula .texto > * { transform: translate3d(0, calc(var(--y, 0) * var(--k, 1) * 1px), 0); }
+.pelicula .texto > .sobre { --k: 0.55; }
+.pelicula .texto > .detalle { --k: 1.5; }
+.pelicula .texto > .pista { --k: 1.9; }
+
+/* Alineación por plano: el texto ocupa el lado que la composición deja libre. */
+.pelicula .plano-apertura .texto { max-width: min(38rem, 44vw); }
 .pelicula .plano-mundo { justify-content: flex-end; }
-.pelicula .plano-mundo .texto { width: min(26rem, 26vw); margin-right: 6vw; }
-.pelicula .plano-partida .texto { align-self: flex-end; margin-bottom: 14vh; }
-.pelicula .plano-cierre .texto { align-self: flex-end; margin-bottom: 14vh; }
+.pelicula .plano-mundo .texto { width: min(30rem, 30vw); margin-right: 5vw; }
+.pelicula .plano-partida .texto { align-self: flex-end; margin-bottom: 15vh; }
+.pelicula .plano-cierre .texto { align-self: flex-end; margin-bottom: 15vh; }
 
 .fotograma { display: none; }
+
+/* ───────── Cierre: documento normal que sube sobre la película ───────── */
+
+.cierre {
+  position: relative; z-index: 6;
+  min-height: 100vh; min-height: 100svh;
+  /* Compacto (ronda 2): frase, tres accesos y botón caben en un primer pantallazo de 900 px de alto. */
+  display: flex; align-items: flex-start;
+  padding: clamp(5.5rem, 12vh, 7.5rem) var(--margen) clamp(2rem, 5vh, 3.5rem);
+  background: var(--fondo);
+}
+.pelicula .cierre {
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0, var(--fondo) clamp(3.5rem, 9vh, 5.5rem));
+}
+.cierre-dentro { width: 100%; max-width: 76rem; margin: 0 auto; }
+.cierre .sobre { margin-bottom: 1rem; }
+.cierre h2 { font-size: clamp(2.25rem, 1.3rem + 2.9vw, 4rem); line-height: 1.05; }
+.cierre .detalle { max-width: 62ch; margin-top: 1rem; }
+
+.accesos {
+  list-style: none; margin: clamp(1.75rem, 4.5vh, 3rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+.accesos a {
+  display: grid; gap: 0.5rem; align-content: start;
+  height: 100%;
+  padding: 1.1rem 0 1.2rem;
+  color: var(--tinta);
+  text-decoration: none;
+  border-top: 1px solid var(--linea);
+  transition: border-color 0.2s;
+}
+.accesos a:hover, .accesos a:focus-visible { border-top-color: var(--acento); }
+.accesos .numero { font-size: var(--t-sobre); }
+.accesos .nombre { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.025em; }
+.accesos .que { max-width: 30ch; color: var(--tinta-suave); font-size: 1rem; line-height: 1.5; }
+.accesos .ir { margin-top: 0.3rem; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--acento); }
+.accesos .ir::after { content: " →"; }
+
+.llamada { margin-top: clamp(1.5rem, 4vh, 2.75rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.boton {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.7rem;
+  color: var(--fondo); background: var(--tinta);
+  font-size: 1rem; font-weight: 600; letter-spacing: 0.005em;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.boton:hover { background: var(--tinta-plena); }
+.llamada .nota { margin: 0; max-width: 34ch; color: var(--tinta-suave); font-size: 0.9375rem; }
 
 /* ───────── Alternativa estática (sin WebGL o pedida): fotogramas fijos con su texto ───────── */
 
@@ -176,20 +290,31 @@ h1, h2 {
 /* ───────── Móvil vertical: composición propia, texto abajo ───────── */
 
 @media (max-aspect-ratio: 4/5) {
-  :root { --tramo: 150vh; --margen: 7vw; }
-  h1, h2 { font-size: clamp(1.75rem, 8.2vw, 2.5rem); }
-  .plano-mundo h2 { font-size: clamp(2.2rem, 11vw, 3.2rem); }
-  .sobre { margin-bottom: 0.8rem; }
-  .detalle { font-size: 0.98rem; margin-top: 0.8rem; }
-  .pista { margin-top: 1.6rem; }
+  :root {
+    --tramo: 150vh; --margen: 6vw;
+    --t-titular: clamp(2rem, 9.4vw, 2.9rem);
+    --t-producto: clamp(2.9rem, 15vw, 4.4rem);
+    --t-cuerpo: 1.0625rem;
+  }
+  .sobre { margin-bottom: 1rem; gap: 0.7rem; }
+  .sobre::before { width: 1.4rem; }
+  .detalle { margin-top: 1rem; max-width: 30ch; }
+  .pista { margin-top: 1.8rem; }
+
+  .cabecera { padding-bottom: 1.2rem; }
+  .marca { font-size: 0.9375rem; }
+  .principal ul { gap: 0; }
+  .principal a { padding: 0 0.42rem; font-size: 0.75rem; letter-spacing: 0.02em; }
+  .principal .contacto { padding: 0 0.7rem; margin-left: 0.25rem; }
 
   .pelicula .plano, .pelicula .plano-mundo, .pelicula .plano-partida, .pelicula .plano-cierre {
     justify-content: flex-start; align-items: flex-end;
-    padding-bottom: calc(max(1.2rem, env(safe-area-inset-bottom)) + 4.6rem);
+    padding-bottom: calc(max(1.2rem, env(safe-area-inset-bottom)) + 6.4rem);
   }
-  .pelicula .texto, .pelicula .plano-mundo .texto, .pelicula .plano-partida .texto, .pelicula .plano-cierre .texto {
-    align-self: flex-end; width: auto; max-width: 21rem; margin: 0;
+  .pelicula .texto, .pelicula .plano-apertura .texto, .pelicula .plano-mundo .texto, .pelicula .plano-partida .texto, .pelicula .plano-cierre .texto {
+    align-self: flex-end; width: auto; max-width: 22rem; margin: 0;
   }
+  .pelicula .texto::before { inset: -3rem -2rem; }
 
   .momentos { top: auto; right: auto; left: 50%; bottom: max(0.7rem, env(safe-area-inset-bottom)); transform: translateX(-50%); }
   .momentos ol { flex-direction: row; gap: 0; }
@@ -197,18 +322,28 @@ h1, h2 {
   .momentos a::after { margin: 0; }
   .momentos a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+  /* Fila propia encima de los puntos: el rótulo a la izquierda y el control a la derecha. */
   .control-animacion {
-    left: auto; right: var(--margen); bottom: auto;
-    top: max(0.7rem, env(safe-area-inset-top));
-    font-size: 0.625rem; padding: 0.3rem 0.7rem;
+    left: auto; right: var(--margen);
+    bottom: calc(max(0.7rem, env(safe-area-inset-bottom)) + 2.6rem);
+    font-size: 0.75rem; letter-spacing: 0.03em; padding: 0.3rem 0.65rem;
   }
-  .control-animacion { font-size: 0.5625rem; letter-spacing: 0.1em; padding: 0.3rem 0.65rem; }
-  .aviso-prototipo { max-width: 40vw; font-size: 0.5625rem; line-height: 1.6; top: max(0.85rem, env(safe-area-inset-top)); }
+  .aviso-prototipo {
+    right: auto; left: var(--margen); max-width: 44vw;
+    bottom: calc(max(0.7rem, env(safe-area-inset-bottom)) + 2.75rem);
+    font-size: 0.75rem; letter-spacing: 0.04em; line-height: 1.4;
+  }
   /* En vertical la viñeta es más leve: con tanto negro, un degradado fuerte se ve en bandas. */
   .pelicula .lienzo-marco::after { background: radial-gradient(ellipse at 50% 45%, rgba(4, 6, 10, 0) 55%, rgba(4, 6, 10, 0.4) 120%); }
+
+  .accesos { grid-template-columns: 1fr; gap: 0; }
+  .accesos a { padding: 1.2rem 0 1.4rem; }
+  .llamada { flex-direction: column; align-items: flex-start; }
+  .boton { width: 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pelicula .lienzo-marco { transition: none; }
-  .momentos a::after, .momentos a span { transition: none; }
+  .momentos a::after, .momentos a span, .principal a, .principal .contacto, .accesos a, .boton { transition: none; }
+  .pelicula .texto > * { transform: none; }
 }
