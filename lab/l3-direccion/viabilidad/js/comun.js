@@ -39,9 +39,9 @@ export function encuadre(ancho, alto) {
     return { vertical: false, escala, cx: 836 + 100 * t, cy: 470.5 - 8 * t, alza: 0 };
   }
   const t = THREE.MathUtils.clamp((aspecto - 0.46) / 0.5, 0, 1);
-  const escala = Math.min(ancho / (980 + 330 * t), (alto * 0.62) / 960);
-  // En vertical el ave queda en el tercio central y deja sitio abajo para el texto y los hilos.
-  return { vertical: true, escala, cx: 800 + 90 * t, cy: 400 + 40 * t, alza: 0.30 * (1 - t * 0.7) };
+  const escala = Math.min(ancho / (1025 + 300 * t), (alto * 0.62) / 960);
+  // En vertical el ave queda algo arriba del centro y deja sitio abajo para los hilos y los mandos.
+  return { vertical: true, escala, cx: 766 + 124 * t, cy: 490 - 40 * t, alza: 0.36 * (1 - t * 0.7) };
 }
 
 export function aplicarCamara(camara, ancho, alto, enc, desvio) {

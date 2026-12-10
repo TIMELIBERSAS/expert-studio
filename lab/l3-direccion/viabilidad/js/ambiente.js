@@ -69,6 +69,7 @@ void main() {
   float n = brumaR(vRef / 230.0 + deriva) - 0.5;
   float n2 = brumaR(vRef / vec2(620.0, 260.0) - deriva * 0.6 + 3.7) - 0.5;
   c *= 1.0 + n * 0.28 + n2 * 0.42;
+  c *= 0.82;
   c += (h21(gl_FragCoord.xy + fract(uT) * 61.0) - 0.5) / 150.0;
   gl_FragColor = vec4(max(c, 0.0) * uAparece, 1.0);
 }

@@ -47,7 +47,7 @@ void main() {
     vec2 n = vec2(0.4152, 0.9097);
     float t = dot(p - S, n);
     p += n * sin(20.0 * a - s * 0.035 + t * 0.05) * 1.3 * w * smoothstep(30.0, 150.0, t) * uVida;
-    p = girar(p, S, -(uAlza * smoothstep(0.0, 260.0, s) + 0.105 * g * w));
+    p = girar(p, S, -(uAlza * smoothstep(0.0, 260.0, s) + 0.088 * g * w));
     z += w * (g * 0.38 + 0.15);
   } else if (uParte > 1.5) {
     vec2 S = vec2(868.0, 300.0);

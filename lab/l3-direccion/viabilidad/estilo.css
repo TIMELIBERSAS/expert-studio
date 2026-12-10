@@ -34,6 +34,13 @@ button:focus-visible{outline:2px solid #a3e655;outline-offset:2px}
 .rotulo.izq{right:calc(100% - var(--corte,50%) + 10px)}
 .rotulo.der{left:calc(var(--corte,50%) + 10px)}
 
+/* En horizontal los mandos se van a las esquinas para no tapar al protagonista. */
+@media (orientation:landscape) and (min-width:700px){
+  #modos{left:12px;transform:none;bottom:calc(12px + env(safe-area-inset-bottom))}
+  #pie{left:auto;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));align-items:flex-end}
+  #nota{left:auto;right:12px;transform:none;bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
 #cargando{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);color:#a9bbe0}
 #medidor{position:fixed;z-index:4;left:8px;top:calc(8px + env(safe-area-inset-top));padding:4px 8px;border-radius:6px;font-size:12px;background:rgba(0,0,0,.6)}
 .limpio #modos,.limpio #pie,.limpio #cargando,.limpio .rotulo{display:none!important}
