@@ -220,7 +220,9 @@ if (!sinMan && texColor) {
     fragmentShader: `uniform sampler2D uColor, uNormal; uniform vec2 uRejilla; uniform float uA, uB, uMezcla, uRelum, uVer, uLado;
       uniform vec3 uLuzV; varying vec2 vUv;
       vec2 celda(float f) {
-        vec2 c = vec2(mod(f, uRejilla.x), floor(f / uRejilla.x));
+        /* +0.5: con 6 columnas, 18.0 / 6.0 puede dar 2.9999998 en la GPU y la celda caía en la columna 6, fuera de la hoja */
+        float fila = floor((f + 0.5) / uRejilla.x);
+        vec2 c = vec2(f - fila * uRejilla.x, fila);
         vec2 u = clamp(vUv, 0.5 / uLado, 1.0 - 0.5 / uLado);
         return vec2((c.x + u.x) / uRejilla.x, 1.0 - (c.y + 1.0 - u.y) / uRejilla.y);
       }
@@ -316,14 +318,14 @@ function actualizar(ahora) {
   if (SEC === 'giro') f = p * (N - 1);
   else if (FOT === 'recorrido') f = (p * 2 * N) % N;
   else f = (t * (SEC === 'vuelo' ? 8 : FPS)) % N;
-  if (SEC === 'giro') {
-    /* dos ángulos distintos no se pueden fundir (doble contorno): se muestra el más cercano */
+  if (SEC === 'giro' && q.get('mezcla') !== '1') {
+    /* dos ángulos distintos fundidos dan doble contorno: se muestra el más cercano (?mezcla=1 vuelve a fundir, para comparar) */
     U.uA.value = U.uB.value = Math.min(N - 1, Math.round(f));
     U.uMezcla.value = 0;
   } else {
     const a = Math.min(N - 1, Math.floor(f));
     U.uA.value = a;
-    U.uB.value = (a + 1) % N;
+    U.uB.value = SEC === 'giro' ? Math.min(N - 1, a + 1) : (a + 1) % N;
     U.uMezcla.value = MEZCLA ? f - a : 0;
   }
   return { p, f };

@@ -1,0 +1,308 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T17:02:31.049Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab",
+  "pagina": "l1-colibri/criaturas/c/hibrido/index.html?sec=vuelo&px=0.5&py=0.4",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0034-l1-criatura-c/lab/l1-colibri/criaturas/c/hibrido/capturas",
+  "perfiles": [
+   "escritorio",
+   "movil"
+  ],
+  "pasos": [
+   0.5
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "vuelo",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    5.42,
+    6.72,
+    9.04
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    5.3,
+    6.64,
+    8.98
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 2,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l1-colibri/criaturas/c/hibrido/index.html?sec=vuelo&px=0.5&py=0.4",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "vuelo-escritorio-p050.png",
+     "bytes": 1084556,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "vuelo",
+      "fotograma_por": "tiempo",
+      "variante": "entera",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 8,
+      "lado_px": 512,
+      "hoja_px": [
+       2048,
+       1024
+      ],
+      "bytes_color": 208176,
+      "bytes_normales": 90658,
+      "bytes_descarga": 298834,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 208176,
+        "color_png": 1641550,
+        "normales_webp": 90658,
+        "normales_png": 952188
+       },
+       "media": {
+        "color_webp": 151546,
+        "color_png": 730007,
+        "normales_webp": 34322,
+        "normales_png": 546659
+       },
+       "mitad": {
+        "color_webp": 78028,
+        "color_png": 345753,
+        "normales_webp": 16740,
+        "normales_png": 252325
+       }
+      },
+      "memoria_gpu_texturas_bytes": 16777216,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "ms_por_cuadro_forzado": 0.995,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      5.55,
+      6.73,
+      9.03
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 630,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 6169,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  },
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l1-colibri/criaturas/c/hibrido/index.html?sec=vuelo&px=0.5&py=0.4",
+   "capturas": [
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "vuelo-movil-p050.png",
+     "bytes": 1625372,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "ave": "u",
+      "secuencia": "vuelo",
+      "fotograma_por": "tiempo",
+      "variante": "media",
+      "formato": "webp",
+      "reiluminacion": true,
+      "fotogramas": 8,
+      "lado_px": 384,
+      "hoja_px": [
+       1536,
+       768
+      ],
+      "bytes_color": 151546,
+      "bytes_normales": 34322,
+      "bytes_descarga": 185868,
+      "bytes_todas_las_variantes": {
+       "entera": {
+        "color_webp": 208176,
+        "color_png": 1641550,
+        "normales_webp": 90658,
+        "normales_png": 952188
+       },
+       "media": {
+        "color_webp": 151546,
+        "color_png": 730007,
+        "normales_webp": 34322,
+        "normales_png": 546659
+       },
+       "mitad": {
+        "color_webp": 78028,
+        "color_png": 345753,
+        "normales_webp": 16740,
+        "normales_png": 252325
+       }
+      },
+      "memoria_gpu_texturas_bytes": 9437184,
+      "llamadas_de_dibujo": 10,
+      "triangulos": 1158,
+      "puntos": 420,
+      "lienzo_px": [
+       780,
+       1688
+      ],
+      "relacion_de_pixeles": 2,
+      "ms_por_cuadro_forzado": 2.355,
+      "three": "187",
+      "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
+     },
+     "carga_del_sistema": [
+      5.3,
+      6.64,
+      8.98
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 1164,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 7153,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

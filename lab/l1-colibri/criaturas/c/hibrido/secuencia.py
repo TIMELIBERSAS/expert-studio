@@ -2,15 +2,20 @@
 
 Uso (dentro de la jaula):
   blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/criaturas/c/hibrido/secuencia.py -- \
-      [ave=a1] [modo=bucle|giro] [n=24] [tam=384] [muestras=24] [desde=0] [hasta=n] [hoja=0|1] [cols=6]
+      [ave=u|a1] [modo=bucle|giro|vuelo] [n=32] [tam=512] [muestras=64] [desde=0] [hasta=n] [cols=8]
+      [az0=-30] [az1=30] [rehacer=0|1] [hoja=0|1]
 
+  ave=u       modelo unificado de ES-0036 (criatura-b), cargado por colibri.construir(); luces por colibri.luces()
+  ave=a1      modelo de criatura-a
   modo=bucle  suspensión con micro-movimiento (alas, cola, cabeza), cámara fija; el fotograma es el tiempo
-  modo=giro   pose fija, la cámara orbita el ave de az0 a az1; el fotograma es el ángulo
-  hoja=1      no renderiza: monta las hojas de sprites (PNG y WebP, tamaño entero y mitad) y el manifiesto
+  modo=giro   pose fija, la cámara orbita el ave de az0 a az1 (grados respecto a la vista de tres cuartos)
+  modo=vuelo  estado «vuelo» con desenfoque de movimiento real de las alas (solo ave=u); bucle corto
+  hoja=1      no renderiza: monta las hojas de sprites (PNG y WebP a 1, 3/4 y 1/2 del tamaño) y el manifiesto
 
-Reanudable: los fotogramas que ya existen se saltan. Cada ejecución cabe en --tiempo 600 eligiendo desde/hasta.
-El ave «a1» es el modelo de criatura-a (se importa, no se copia ni se modifica).
-Luces fijas en el mundo (principal lateral, contraluz rosado, relleno mínimo); sin emisión; película transparente.
+Reanudable: los fotogramas que ya existen se saltan (rehacer=1 los repite) y una secuencia reanudada conserva el
+encuadre de su primera ejecución. Los modelos se importan; no se copian ni se modifican.
+El ave se gira a la vista de tres cuartos de las láminas (rz = -34°) con la cámara en -Y, que es la disposición para
+la que están pensadas sus luces; en el giro las luces quedan fijas en el mundo y orbita la cámara.
 """
 import json
 import math
@@ -25,8 +30,8 @@ sys.path.insert(0, "/work/criaturas/a")
 import criatura_comun as cc  # noqa: E402
 import conceptos_a as ca  # noqa: E402
 
-A = dict(ave="a1", modo="bucle", n="24", tam="384", muestras="24", desde="0", hasta="", hoja="0", cols="6",
-         az0="4", az1="64", rehacer="0")
+A = dict(ave="u", modo="bucle", n="32", tam="512", muestras="64", desde="0", hasta="", hoja="0", cols="8",
+         az0="-30", az1="30", rehacer="0", modelo="/work/criaturas/c/hibrido/modelo-r3")
 for a in sys.argv[sys.argv.index("--") + 1:]:
     k, v = a.split("=", 1)
     if k not in A:
@@ -37,21 +42,26 @@ DESDE, HASTA = int(A["desde"]), int(A["hasta"] or A["n"])
 BASE = "/work/criaturas/c/hibrido"
 DIRC = f"{BASE}/cuadros/{A['ave']}-{MODO}-{TAM}"
 DIRH = f"{BASE}/hojas"
-AZ_REF, EL = 34.0, 3.0
+RZ, EL, ALTO_LUZ, EXPO = -34.0, 3.0, 0.30, 0.28      # los de la vista «trescuartos» de las láminas
 NOCHE, ROSA = (0.0026, 0.0048, 0.018), (1.0, 0.70, 0.66)
 rad = math.radians
 
-
-UNI = A["ave"] == "u"          # «u»: modelo unificado de ES-0036 (criatura-b), cargado por su llamada
+UNI = A["ave"] == "u"
 if UNI:
-    sys.path.insert(0, "/work/criaturas/b/unificado")
+    # copia congelada de la ronda 3 de criatura-b (la dejó el orquestador): el original cambia mientras se renderiza
+    # y metería un salto entre fotogramas. modelo=<carpeta> permite apuntar a otra versión cuando esté cerrada.
+    sys.path.insert(0, A["modelo"])
     import colibri  # noqa: E402
+    print("MODELO", colibri.__file__)
 elif A["ave"] != "a1":
     raise SystemExit("ave: a1 (criatura-a) o u (unificado)")
+if MODO not in ("bucle", "giro", "vuelo") or (MODO == "vuelo" and not UNI):
+    raise SystemExit("modo: bucle, giro o vuelo (vuelo solo con ave=u)")
+ESTADO = "vuelo" if MODO == "vuelo" else "reposo"
 
 
 def base():
-    return colibri.parametros("reposo") if UNI else ca.pose(ca.BASE[1](), "reposo")
+    return colibri.parametros(ESTADO) if UNI else ca.pose(ca.BASE[1](), "reposo")
 
 
 def materiales():
@@ -60,39 +70,52 @@ def materiales():
 
 def construir(p, mats, nombre):
     if UNI:
-        return colibri.construir(p=p, mats=mats, nombre=nombre)[0]
-    return cc.construir(p, mats, nombre)[0]
+        raiz = colibri.construir(estado=ESTADO, p=p, mats=mats, nombre=nombre)[0]
+    else:
+        raiz = cc.construir(p, mats, nombre)[0]
+    raiz.rotation_euler = (0, 0, rad(RZ))
+    bpy.context.view_layer.update()
+    return raiz
+
+
+def borrar(raiz):
+    for o in list(raiz.children_recursive):
+        me = o.data if o.type == "MESH" else None
+        bpy.data.objects.remove(o)
+        if me is not None and me.users == 0:
+            bpy.data.meshes.remove(me)
+    bpy.data.objects.remove(raiz)
 
 
 def parametros(i):
-    """Pose y azimut de cámara del fotograma i."""
+    """Pose y azimut de cámara (relativo a la vista de tres cuartos) del fotograma i."""
     p = base()
     if MODO == "giro":
         f = i / max(1, N - 1)
         return p, float(A["az0"]) + (float(A["az1"]) - float(A["az0"])) * f
     f = 2 * math.pi * i / N
     s, c = math.sin(f), math.cos(f)
-    p = ca.con(p,
-               cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
-               alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
-                          de=-8, db=8)],
-               cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0))
-    return p, AZ_REF
+    if MODO == "vuelo":   # las alas las mueve el desenfoque; aquí solo respiran cuerpo, cabeza y cola
+        return ca.con(p, cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.0 * s,
+                      ang_pico=p["ang_pico"] + 1.5 * s, cola_abanico=p["cola_abanico"] + 4 * math.sin(f + 1.0),
+                      cola_cabeceo=p["cola_cabeceo"] + 3 * math.sin(f + 2.0)), 0.0
+    return ca.con(p,
+                  cabeceo=p["cabeceo"] + 1.5 * c, ang_cabeza=p["ang_cabeza"] + 2.5 * s, ang_pico=p["ang_pico"] + 2.0 * s,
+                  alas=[dict(e=50 + 12 * s, b=-14 + 6 * c, p=16 + 8 * c, arco=0.12 + 0.04 * s, torsion=12 + 5 * c,
+                             de=-8, db=8)],
+                  cola_abanico=72 + 8 * math.sin(f + 1.0), cola_cabeceo=20 + 4 * math.sin(f + 2.0)), 0.0
 
 
 def vertices(raiz):
+    """Vértices en coordenadas de mundo (el ave ya está girada; en vuelo las alas son objetos propios)."""
     out = []
-    for o in raiz.children:
-        if o.type == "MESH":
+    for o in raiz.children_recursive:
+        if o.type == "MESH" and len(o.data.vertices):
             v = np.empty(len(o.data.vertices) * 3)
             o.data.vertices.foreach_get("co", v)
-            out.append(v.reshape(-1, 3))
+            M = np.array(o.matrix_world)
+            out.append(v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
     return np.vstack(out)
-
-
-def ejes(az):
-    """Cámara orbitando: derecha y arriba de pantalla para el azimut az (0 = cámara en -Y)."""
-    return np.array([math.cos(rad(az)), math.sin(rad(az)), 0.0]), np.array([0.0, 0.0, 1.0])
 
 
 def encuadre(V, azs, margen):
@@ -100,8 +123,8 @@ def encuadre(V, azs, margen):
     c = (lo + hi) / 2
     m = 0.0
     for az in azs:
-        r, u = ejes(az)
-        m = max(m, np.abs((V - c) @ r).max(), np.abs((V - c) @ u).max())
+        r = np.array([math.cos(rad(az)), math.sin(rad(az)), 0.0])   # derecha de pantalla; arriba es +Z
+        m = max(m, np.abs((V - c) @ r).max(), np.abs((V - c)[:, 2]).max())
     return c, 2 * m * margen
 
 
@@ -126,26 +149,27 @@ def mat_normales():
     return m
 
 
-def luces(c, k=1.3):
-    """Las de la hoja de personaje de criatura-a, giradas al azimut de referencia y fijas en el mundo."""
-    a = rad(AZ_REF)
+_luces = []
 
-    def gira(v):
-        return np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a), v[2]])
 
-    if UNI:   # las de colibri.luces(): contraluz más bajo y un punto que solo se ve en reflejos (brillo del ojo)
-        juego = (("principal", (-1.25, -1.0, 0.30), 38, 0.9, (1.0, 0.97, 0.94)),
-                 ("borde", (1.0, 1.5, 0.18), 145, 0.5, (1.0, 0.68, 0.66)),
-                 ("relleno", (0.6, -1.4, -0.9), 9, 1.6, (0.45, 0.6, 1.0)))
-    else:
-        juego = (("principal", (-1.25, -1.0, 0.30), 50, 0.9, (1.0, 0.97, 0.94)),
-                 ("borde", (0.9, 1.5, 0.75), 250, 0.5, ROSA),
-                 ("relleno", (0.6, -1.4, -0.9), 5, 1.6, (0.5, 0.65, 1.0)))
-    for nombre, v, pot, tam, col in juego:
-        cc.area(nombre, tuple(c + gira(v) * k), tuple(c), pot * k * k, tam * k, col)
+def luces(cen, raiz, cam):
+    """Se rehacen en cada fotograma: las del modelo unificado van enlazadas a objetos del ave recién construida."""
+    for o in _luces:
+        d = o.data
+        bpy.data.objects.remove(o)
+        bpy.data.lights.remove(d)
+    for col in list(bpy.data.collections):
+        if col.name.startswith(("solo_alas", "solo_cola")):
+            bpy.data.collections.remove(col)
+    _luces.clear()
     if UNI:
-        o = cc.area("ojo", tuple(c + gira((-0.35, -1.9, 0.75))), tuple(c), 24, 0.16, (1.0, 0.98, 0.95))
-        o.visible_diffuse = False
+        _luces.extend(colibri.luces(tuple(cen), ALTO_LUZ, raiz=raiz, cam=cam, mira=tuple(cen)))
+        return
+    c, k = np.array([cen[0], 0.0, cen[2]]), 1.3
+    for nombre, v, pot, tam, col in (("principal", (-1.25, -1.0, 0.30), 50, 0.9, (1.0, 0.97, 0.94)),
+                                     ("borde", (0.9, 1.5, 0.75), 250, 0.5, ROSA),
+                                     ("relleno", (0.6, -1.4, -0.9), 5, 1.6, (0.5, 0.65, 1.0))):
+        _luces.append(cc.area(nombre, tuple(c + np.array(v) * k), tuple(c), pot * k * k, tam * k, col))
 
 
 def renderizar():
@@ -157,22 +181,20 @@ def renderizar():
     mnor = mat_normales()
     # encuadre fijo para toda la secuencia, desde la pose de referencia
     ref = construir(base(), mats, "ref")
-    azs = [AZ_REF] if MODO == "bucle" else [parametros(i)[1] for i in range(N)]
-    cen, F = encuadre(vertices(ref), azs, 1.16 if MODO == "bucle" else 1.05)
-    cc.borrar(ref)
+    azs = [parametros(i)[1] for i in range(N)] if MODO == "giro" else [0.0]
+    cen, F = encuadre(vertices(ref), azs, {"bucle": 1.16, "giro": 1.08, "vuelo": 1.10}[MODO])
+    borrar(ref)
     if os.path.exists(f"{DIRC}/encuadre.json") and DESDE > 0:
-        # una secuencia reanudada conserva su encuadre aunque el modelo importado haya cambiado entre ejecuciones
         with open(f"{DIRC}/encuadre.json") as f:
             previo = json.load(f)
         if np.abs(np.array(previo["centro"]) - cen).max() > 1e-4 or abs(previo["ancho"] - F) > 1e-4:
             print("AVISO: el modelo cambió desde el primer fotograma; se mantiene el encuadre guardado")
         cen, F = np.array(previo["centro"]), previo["ancho"]
-    luces(cen)
     d = F * 85 / 36 + 0.6
     lente = 85 * d / (d - 0.6)
     print(f"ENCUADRE centro={cen.round(4).tolist()} ancho={F:.4f} distancia={d:.4f} lente={lente:.2f}")
     with open(f"{DIRC}/encuadre.json", "w") as f:
-        json.dump(dict(centro=cen.tolist(), ancho=F, distancia=d, lente=lente, elevacion=EL, az_ref=AZ_REF,
+        json.dump(dict(centro=cen.tolist(), ancho=F, distancia=d, lente=lente, elevacion=EL, rz=RZ,
                        az=[parametros(i)[1] for i in range(N)]), f)
     cam, vl = None, bpy.context.view_layer
     for i in range(DESDE, min(HASTA, N)):
@@ -182,23 +204,28 @@ def renderizar():
         t0 = time.time()
         p, az = parametros(i)
         raiz = construir(p, mats, "ave")
+        if MODO == "vuelo":
+            colibri.desenfoque()
         if cam is not None:
             bpy.data.objects.remove(cam)
         e, a = rad(EL), rad(az)
         pos = cen + d * np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
         cam = cc.camara(tuple(pos), tuple(cen), lente=lente)
+        luces(cen, raiz, cam)
         t1 = time.time()
         vl.material_override = None
         sc.view_settings.view_transform = "AgX"
+        sc.view_settings.exposure = EXPO if UNI else 0.0
         sc.cycles.samples, sc.cycles.use_denoising = MUESTRAS, True
         cc.render(rc)
         t2 = time.time()
         vl.material_override = mnor
         sc.view_settings.view_transform = "Raw"
+        sc.view_settings.exposure = 0.0
         sc.cycles.samples, sc.cycles.use_denoising = 6, False
         cc.render(rn)
         vl.material_override = None
-        cc.borrar(raiz)
+        borrar(raiz)
         print(f"CUADRO {i} construir={t1 - t0:.1f}s color={t2 - t1:.1f}s normales={time.time() - t2:.1f}s")
 
 

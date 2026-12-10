@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T16:28:56.765Z",
+ "fecha": "2026-12-10T17:02:06.728Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -63,17 +63,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    3.13,
-    8.6,
-    15.3
+    5.49,
+    6.8,
+    9.11
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    3.13,
-    8.6,
-    15.3
+    5.77,
+    6.83,
+    9.1
    ],
    "nucleos_logicos": 16
   },
@@ -107,14 +107,14 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-pegado-escritorio-p050.png",
-     "bytes": 1096313,
+     "bytes": 1121922,
      "ancho": 1440,
      "alto": 900,
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 756,
+   "listo_ms": 1001,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -124,7 +124,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 2944,
+   "duracion_ms": 3618,
    "consola": {
     "errores": [],
     "avisos": []

@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T16:28:29.195Z",
+ "fecha": "2026-12-10T17:01:38.063Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -66,17 +66,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    5.23,
-    10.06,
-    16.18
+    4.88,
+    7.01,
+    9.33
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    4.25,
-    9.27,
-    15.69
+    5.61,
+    6.92,
+    9.21
    ],
    "nucleos_logicos": 16
   },
@@ -110,7 +110,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-escritorio-p010.png",
-     "bytes": 1058181,
+     "bytes": 1069763,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -136,27 +136,27 @@
        4096,
        2048
       ],
-      "bytes_color": 428958,
-      "bytes_normales": 270554,
-      "bytes_descarga": 699512,
+      "bytes_color": 508950,
+      "bytes_normales": 279368,
+      "bytes_descarga": 788318,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 67108864,
@@ -168,14 +168,14 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.71,
+      "ms_por_cuadro_forzado": 0.802,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      4.97,
-      9.93,
-      16.11
+      4.81,
+      6.96,
+      9.3
      ],
      "errores_nuevos": 0
     },
@@ -185,7 +185,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-escritorio-p050.png",
-     "bytes": 1088317,
+     "bytes": 1103721,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -211,27 +211,27 @@
        4096,
        2048
       ],
-      "bytes_color": 428958,
-      "bytes_normales": 270554,
-      "bytes_descarga": 699512,
+      "bytes_color": 508950,
+      "bytes_normales": 279368,
+      "bytes_descarga": 788318,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 67108864,
@@ -243,14 +243,14 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.71,
+      "ms_por_cuadro_forzado": 0.802,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      4.81,
-      9.81,
-      16.04
+      4.74,
+      6.91,
+      9.27
      ],
      "errores_nuevos": 0
     },
@@ -260,7 +260,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-escritorio-p090.png",
-     "bytes": 1153240,
+     "bytes": 1156947,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
@@ -269,7 +269,7 @@
       "cuadros_por_segundo": 60,
       "cuadro_ms": {
        "media": 16.67,
-       "p95": 16.8,
+       "p95": 16.7,
        "max": 16.8
       }
      },
@@ -286,27 +286,27 @@
        4096,
        2048
       ],
-      "bytes_color": 428958,
-      "bytes_normales": 270554,
-      "bytes_descarga": 699512,
+      "bytes_color": 508950,
+      "bytes_normales": 279368,
+      "bytes_descarga": 788318,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 67108864,
@@ -318,20 +318,20 @@
        900
       ],
       "relacion_de_pixeles": 1,
-      "ms_por_cuadro_forzado": 0.71,
+      "ms_por_cuadro_forzado": 0.802,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      4.67,
-      9.7,
-      15.97
+      4.6,
+      6.84,
+      9.23
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 588,
+   "listo_ms": 851,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -341,7 +341,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 16057,
+   "duracion_ms": 17389,
    "consola": {
     "errores": [],
     "avisos": []
@@ -367,7 +367,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-movil-p010.png",
-     "bytes": 1584010,
+     "bytes": 1603793,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -393,27 +393,27 @@
        3072,
        1536
       ],
-      "bytes_color": 343728,
-      "bytes_normales": 153726,
-      "bytes_descarga": 497454,
+      "bytes_color": 391304,
+      "bytes_normales": 160736,
+      "bytes_descarga": 552040,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 37748736,
@@ -425,14 +425,14 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.28,
+      "ms_por_cuadro_forzado": 2.178,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      4.18,
-      9.43,
-      15.81
+      4.88,
+      6.83,
+      9.2
      ],
      "errores_nuevos": 0
     },
@@ -442,7 +442,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-movil-p050.png",
-     "bytes": 1643903,
+     "bytes": 1653619,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -468,27 +468,27 @@
        3072,
        1536
       ],
-      "bytes_color": 343728,
-      "bytes_normales": 153726,
-      "bytes_descarga": 497454,
+      "bytes_color": 391304,
+      "bytes_normales": 160736,
+      "bytes_descarga": 552040,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 37748736,
@@ -500,14 +500,14 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.28,
+      "ms_por_cuadro_forzado": 2.178,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      3.92,
-      9.29,
-      15.73
+      5.05,
+      6.83,
+      9.19
      ],
      "errores_nuevos": 0
     },
@@ -517,7 +517,7 @@
       "metodo": "__irA"
      },
      "fichero": "bucle-luz-izq-movil-p090.png",
-     "bytes": 1742180,
+     "bytes": 1740767,
      "ancho": 1170,
      "alto": 2532,
      "rendimiento": {
@@ -526,7 +526,7 @@
       "cuadros_por_segundo": 60,
       "cuadro_ms": {
        "media": 16.67,
-       "p95": 16.8,
+       "p95": 16.7,
        "max": 16.8
       }
      },
@@ -543,27 +543,27 @@
        3072,
        1536
       ],
-      "bytes_color": 343728,
-      "bytes_normales": 153726,
-      "bytes_descarga": 497454,
+      "bytes_color": 391304,
+      "bytes_normales": 160736,
+      "bytes_descarga": 552040,
       "bytes_todas_las_variantes": {
        "entera": {
-        "color_webp": 428958,
-        "color_png": 5396199,
-        "normales_webp": 270554,
-        "normales_png": 2648381
+        "color_webp": 508950,
+        "color_png": 5763550,
+        "normales_webp": 279368,
+        "normales_png": 2748640
        },
        "media": {
-        "color_webp": 343728,
-        "color_png": 2054003,
-        "normales_webp": 153726,
-        "normales_png": 1593818
+        "color_webp": 391304,
+        "color_png": 2225387,
+        "normales_webp": 160736,
+        "normales_png": 1653419
        },
        "mitad": {
-        "color_webp": 184140,
-        "color_png": 1008877,
-        "normales_webp": 91380,
-        "normales_png": 775228
+        "color_webp": 210998,
+        "color_png": 1087392,
+        "normales_webp": 92462,
+        "normales_png": 803245
        }
       },
       "memoria_gpu_texturas_bytes": 37748736,
@@ -575,20 +575,20 @@
        1688
       ],
       "relacion_de_pixeles": 2,
-      "ms_por_cuadro_forzado": 1.28,
+      "ms_por_cuadro_forzado": 2.178,
       "three": "187",
       "nota": "ms_por_cuadro_forzado es un coste relativo en este equipo, no rendimiento real"
      },
      "carga_del_sistema": [
-      4.25,
-      9.27,
-      15.69
+      5.61,
+      6.92,
+      9.21
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 984,
+   "listo_ms": 1372,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -598,7 +598,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 18024,
+   "duracion_ms": 19047,
    "consola": {
     "errores": [],
     "avisos": []

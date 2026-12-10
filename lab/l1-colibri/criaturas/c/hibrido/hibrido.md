@@ -36,8 +36,15 @@ normales):
   orquestador lo vio nítido en captura.
 - **Bucle**: 32 fotogramas a 12 por segundo con fundido entre vecinos, 2,7 s. Entre fotogramas vecinos de un mismo
   ángulo el fundido vale; **en movimiento no lo he visto**.
-- **Giro**: el fundido entre dos ángulos NO vale. En la captura a medio recorrido (fotograma 11,5 de 24) el ave salía
-  semitransparente y con doble contorno. Ahora la página muestra el ángulo más cercano, sin fundir, y el giro tiene
+- **Error de la página en el giro (rondas 1 a 3, corregido sin ver)**: el sombreador calculaba la celda con
+  `mod(f, 6)` y `floor(f / 6)`. Con 6 columnas, en la GPU `18.0 / 6.0` puede dar 2,9999998: la fila baja a 2 y la
+  columna sale 6, fuera de la hoja, que es transparente. Por eso en la ronda 3 el ave desaparecía a medio recorrido
+  (fotograma 18 de 36), y por eso mismo en la ronda 1 salía semitransparente (fotograma 12 de 24, fundido al 50 % con
+  una celda vacía). La hoja y el manifiesto están bien: las 36 celdas están pintadas. El bucle y el vuelo no lo
+  sufren porque usan 8 y 4 columnas, que dividen exacto. **Consecuencia: el «fantasma» de la ronda 1 era en parte
+  este error, así que no está demostrado que el fundido entre ángulos a 2,6° sea malo**; el doble contorno sí lo vio
+  el orquestador. Por defecto el giro no funde; `?sec=giro&mezcla=1` vuelve a fundir, para compararlo ya sin el error.
+- **Giro**: la página muestra el ángulo más cercano, sin fundir, y el giro tiene
   36 ángulos para 60° (1,7° por paso; antes 2,6°). Cuesta 927 KB a 512 px y 651 KB a 384 (con 24 ángulos y el color
   antiguo eran 602 y 430). **Si el salto de 1,7° se nota al arrastrar el recorrido no lo sé: hay que verlo en
   movimiento.** Con 48 ángulos la hoja de 512 px sería de 4096 × 3072 y, por regla de tres, unos 1,2 MB.
@@ -87,9 +94,10 @@ Render de la secuencia: entre 12 y 40 s por fotograma según la carga; no es med
 
 - **Nada se ha visto en movimiento**; todo el juicio es sobre capturas fijas. Lo que más depende de ello: si el giro
   sin fundido salta a 1,7° por paso y si el vuelo aguanta.
-- **Vuelo** (juicio sobre los fotogramas sueltos, sin ver en la página): cuerpo y cabeza salen nítidos y en cobalto,
-  pero el ala desenfocada es un velo gris azulado casi sin color, que sobre fondo oscuro puede leerse como humo. Con
-  8 fotogramas iguales en las alas, el barrido queda estático: no vibra.
+- **Vuelo: resultado negativo, cerrado.** El desenfoque de alas prerenderizado no aguanta como sprite sobre fondo
+  oscuro: en la captura de la página el ala es un velo casi invisible y el ave parece no tener alas (confirmado por
+  el orquestador). Cuerpo y cabeza sí salen nítidos y en cobalto. Además el barrido es idéntico en los 8 fotogramas,
+  así que no vibra. El batido habría que resolverlo de otra forma; no se invierte más aquí.
 - **El bucle de suspensión no bate las alas**: es una cámara lenta con las alas alzadas, no el aleteo de un colibrí.
 - **Sin giro de cabeza hacia cámara**: el cuerpo del modelo es un perfil en un plano y no gira la cabeza de lado.
 - **El plano mira siempre a cámara**: con órbitas grandes en el bucle el ave no rota y se nota la trampa.
