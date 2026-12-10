@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Colibrí prerenderizado en una escena en tiempo real — experimento híbrido (ES-0038)</title>
+<style>
+  html, body { margin: 0; background: #01030a; color: #b9c4d6;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; touch-action: pan-y; }
+  #recorrido { height: 400vh; }
+  #panel { position: fixed; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: rgba(6, 9, 18, .72); border: 1px solid #1b2333; border-radius: 8px; padding: 8px 10px; max-width: calc(100vw - 44px); }
+  #panel label { display: flex; gap: 6px; align-items: center; }
+  select, button { font: inherit; color: inherit; background: #0d121c; border: 1px solid #2a3550; border-radius: 6px; padding: 6px 8px; min-height: 32px; }
+  select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #7fa8ff; outline-offset: 2px; }
+  #cifras { position: fixed; left: 12px; bottom: 12px; right: 12px; width: fit-content; background: rgba(6, 9, 18, .72);
+    border: 1px solid #1b2333; border-radius: 8px; padding: 6px 10px; font-variant-numeric: tabular-nums; }
+  #fallo { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Colibrí prerenderizado suspendido en una escena nocturna en tiempo real"></canvas>
+<div id="recorrido" aria-hidden="true"></div>
+<div id="panel">
+  <label>Secuencia
+    <select id="sec"><option value="bucle">suspensión en bucle</option><option value="giro">giro gobernado por el recorrido</option></select>
+  </label>
+  <label>Fotograma
+    <select id="fot"><option value="tiempo">por tiempo</option><option value="recorrido">por recorrido</option></select>
+  </label>
+  <label><input id="relum" type="checkbox"> reiluminar con el pase de normales</label>
+  <button id="pausa" type="button" aria-pressed="false">Pausar</button>
+</div>
+<div id="cifras" role="status">Cargando la secuencia…</div>
+<div id="fallo" role="alert"></div>
+<script>
+  // Three.js 0.187.0 auditado, la copia local del laboratorio; ?three=<ruta> permite otra copia LOCAL.
+  (() => {
+    const q = new URLSearchParams(location.search);
+    let base = q.get('three') || '../../../visor/node_modules/three/';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(base) || base.startsWith('//')) base = '../../../visor/node_modules/three/';
+    if (!base.endsWith('/')) base += '/';
+    const m = document.createElement('script');
+    m.type = 'importmap';
+    m.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js' } });
+    document.currentScript.after(m);
+  })();
+</script>
+<script type="module" src="hibrido.js"></script>
+</body>
+</html>
