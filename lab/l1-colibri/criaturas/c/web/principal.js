@@ -345,7 +345,7 @@ function conjunto(nivel, tipo, grosorKhr = GROSOR_KHR) {
   return g;
 }
 const solo = (g) => { for (const o of cache.values()) o.visible = o === g; };
-const encuadrar = (aspecto) => { camara.aspect = aspecto; camara.position.set(0, 0, Math.max(4.7 / aspecto, 3.7)); // la muestra (2,5 × 1,9) llena el encuadre camara.updateProjectionMatrix(); };
+const encuadrar = (aspecto) => { camara.aspect = aspecto; camara.position.set(0, 0, Math.max(4.7 / aspecto, 3.7)); /* la muestra (2,5 × 1,9) llena el encuadre */ camara.updateProjectionMatrix(); };
 const girar = (g, p) => { const a = THREE.MathUtils.degToRad(-35 + 70 * p); g.rotation.set(g.userData.fija ? 0 : 0.1, g.userData.fija ? a * 0.35 : a, 0); };
 
 // ───────────────────────── medidas ─────────────────────────
