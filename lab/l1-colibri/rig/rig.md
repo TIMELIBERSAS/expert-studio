@@ -1,12 +1,35 @@
 # ES-0023 · Rig, deformación y movimiento del colibrí (L1)
 
-Experimento sobre la malla V1 (`colibri_B_heroe.glb`, `colibri_B_movil.glb`). El rig se reaplica por script a cualquier GLB con las mismas piezas. Todas las cifras salen de `medidas_rig.json` (lo escribe `04_tabla.py` a partir de las medidas de `01_rig.py`); lo que no sale de ahí va marcado como «juicio propio», «estimación» o «sin fuente verificada». Unidad: 1 u = viewBox de 400 u del isotipo. Blender 5.1.2, Workbench, sin GPU.
+Experimento sobre la malla V1 (`colibri_B_heroe.glb`, `colibri_B_movil.glb`). El rig se reaplica por script a un GLB que cumpla el contrato de entrada descrito abajo («Contrato de entrada»); no a cualquier malla: la V2 necesitó código propio. Las cifras salen de `medidas_rig.json` (lo escribe `04_tabla.py` a partir de las medidas de `01_rig.py`); lo que no sale de ahí va marcado como «juicio propio», «estimación», «valor intermedio no versionado» o «sin fuente verificada». Unidad: 1 u = viewBox de 400 u del isotipo. Blender 5.1.2, Workbench, sin GPU.
 
 ## Qué hay
 
 - **Esqueleto**: 21 huesos de nombre estable (20 deforman): `raiz`, `columna_01/02`, `cuello`, `cabeza`, `ala_izq|der_hombro/_01/_02`, `cola_01/02`, `tentaculo_01…08`. Lámina `01-esqueleto.png`.
 - **Pesos**: automáticos (calor de hueso) por pieza y después corregidos por código: alas y cola solo con sus huesos, tentáculo por cadena sobre la línea media, cuello y cabeza con el calor limpio, ventosas copiando el peso del cuerpo que tocan. Lámina `02-pesos.png`.
-- **Tres acciones** con huesos disjuntos: `reposo` (4 s), `aleteo` (0,333 s, solo las 6 articulaciones de las alas) y `avance` (2 s). El visor suma `aleteo` encima de las otras dos y le cambia la velocidad con `timeScale`. Láminas `03`, `04`, `05`.
+- **Tres acciones** con huesos disjuntos: `reposo` (4 s), `aleteo` (0,333 s, solo las 6 articulaciones de las alas) y `avance` (2 s). El visor suma `aleteo` encima de las otras dos y le cambia la velocidad con `timeScale`. Lámina `04-aleteo-8-poses.png`; las de reposo y avance (`03`, `05`) y la de héroe frente a móvil (`10`) no se versionan por el límite de 12 PNG y quedan en la jaula (ver `TRASPASO.md`).
+
+## Contrato de entrada
+
+Lo que el script da por hecho. Si la malla no lo cumple, falla o coloca mal los huesos.
+
+**Canal V1 (`01_rig.py`, `rig_comun.py`)**
+
+- **Piezas por nombre.** Mallas cuyo nombre contenga `cuerpo`, `ala_izq`, `ala_der`, `cola` y `ventosas` (como `_cuerpo_` o al final). `cuerpo` es obligatoria; sin ella el script se detiene. Si falta un ala o la cola, no se crean sus huesos y el GLB sale con menos de 21: el contrato con el visor deja de cumplirse.
+- **Ejes y escala.** +X hacia el pico, +Z arriba, +Y izquierda; 1 u de escena = 400 u del viewBox del isotipo.
+- **Hitos de `CONFIG`**, en coordenadas de escena y tomados del isotipo: `hombro`, `punta_ala`, `base_tentaculo`, `punta_tentaculo`, `cola_base`, `cola_punta`. Con otras proporciones hay que volver a medirlos.
+- **Fracciones de `CONFIG`**: `f_medio`, `f_cuello`, `f_cabeza` (dónde caen cintura, cuello y cabeza sobre la línea media), `u_ala` y `q_cola`. Son de esta silueta.
+- **Simetría.** El cuerpo es simétrico respecto al plano y = 0: la línea media se aplana a ese plano. Las alas son reflejo una de otra.
+- **Conectividad.** El cuerpo es una sola pieza conexa (se comprueba; si no, se detiene) y no se bifurca: del tentáculo al pico hay un solo camino. La cola y las ventosas son piezas aparte.
+- No depende de índices de vértice ni del número de vértices: héroe y móvil pasan por el mismo código.
+
+**Canal V2 (`05_rig_v2.py`, `rig_v2.py`)**
+
+- **Piezas**: `cuerpo`, `ala_izq`, `ala_der`, con ese nombre exacto. La cola forma parte de la piel del cuerpo y los aros de ventosa son conchas sueltas dentro de la misma malla.
+- **Pivotes**: dos objetos vacíos, `pivote_ala_izq` y `pivote_ala_der`. El hueso del hombro nace ahí y el aleteo gira sobre el eje +X mundial (`eje_aleteo`).
+- **Conectividad**: la concha mayor del cuerpo es la piel, es conexa y se bifurca una sola vez en tentáculo y cola.
+- **Hitos que siguen haciendo falta**: `punta_tentaculo` (solo x y z) y `base_tentaculo`. El pico es el vértice de mayor x; la punta de la cola, el más alejado de pico y tentáculo.
+- **Lo que hubo que especializar para la V2**: la separación de la cola por corte de la piel, la base del tentáculo en la horquilla, la línea media sin aplanar, el padre de la cola (`columna_01`), cuello y cabeza por planos, el manguito del ala y los aros rígidos. Las fracciones `f_medio`, `f_cuello` y `f_cabeza` se volvieron a leer de la línea media de la V2.
+- Una V3 con otra topología (por ejemplo, cola separada otra vez, o alas soldadas a la piel) pediría otra especialización; no está probado.
 
 ## Tabla medida
 
@@ -43,7 +66,7 @@ Lámina `06-deformaciones.png` (arriba automáticos, abajo corregidos; rojo = ar
 
 - **Hombro**: el ala es una pieza suelta pegada al cuerpo y el calor reparte el 23 % de su peso entre columna, cuello y la otra ala. Al bajar las alas se estiran 3,23× y el cuerpo pierde 3,7 % de volumen. Corregido haciendo el ala rígida respecto a sus tres huesos: 0 aristas fuera, pero el ala gira como una bisagra, sin piel de transición.
 - **Base del tentáculo**: los automáticos aguantan (0 aristas fuera); lo que falla es la cola, que recibe peso del tentáculo (hasta 31 aristas fuera). Corregido: 0.
-- **Cuello**: es el único fallo que el código no arregla: 48 aristas siguen fuera de ±25 % y una se comprime a 0,52. Probé pesos por cadena y salieron peores que el calor (máx. 1,80 frente a 1,39; el 1,80 es de una ejecución intermedia y no está en el JSON), así que quedó un híbrido (1,30).
+- **Cuello**: es el único fallo que el código no arregla: 48 aristas siguen fuera de ±25 % y una se comprime a 0,52. Probé pesos por cadena y salieron peores que el calor (arista máxima 1,80; valor intermedio no versionado: es de una ejecución anterior y no está en ningún JSON), así que quedó un híbrido (1,30 con los pesos finales).
 - **Ventosas**: aquí la corrección no mejora. Con automáticos se deforman un 3 % y se despegan 0,0018 u; corregidas no se deforman, pero se despegan hasta 0,0031 u y entre 9 y 15 vértices se hunden (héroe). Es poco en ambos casos; la causa es que son una pieza suelta.
 - **Más de 4 influencias**: 104 vértices del cuerpo y 220 de cada ala; el código limita y normaliza (suma 1,0 en todas las piezas).
 
@@ -81,7 +104,7 @@ En los tres ciclos, fuera de la raíz del ala: 0 pares ala–cuerpo, ala–ala, 
 
 Lo que no se ve en los ciclos pero está medido:
 
-- **Raíces de las alas**: se cortan entre sí (122 pares) y con la cola (hasta 152 en avance) en todos los fotogramas. Queda tapado por el cuerpo.
+- **Raíces de las alas**: se cortan entre sí (122 pares) y con la cola (hasta 152 en avance) en todos los fotogramas. No se nota en las láminas de los ciclos (juicio propio); no medí si el cuerpo lo tapa.
 - **Márgenes** (lámina `08-colisiones.png`, primer ángulo con choque): alas cerrando, 7°; tentáculo hacia atrás, 4° por hueso (choca con la cola, 196 pares); tentáculo enroscando, 32° por hueso; alas bajando, 170°; lateral, sin choque hasta 40°.
 
 ## Exportación
@@ -101,13 +124,13 @@ La opción de optimizar del exportador no quita nada. El tamaño no se dispara, 
 
 Para el modeling-artist. Lámina `11-fallos-que-pide-la-malla.png` salvo que se indique otra.
 
-1. **Hombro cosido al cuerpo.** Hoy el ala es una pieza aparte cuya raíz (137 vértices) entra en el cuerpo y se cruza con la otra ala y con la cola. Pide: raíz del ala soldada al cuerpo, o un manguito con 3 o 4 anillos alrededor del hombro que absorba el giro (el número de anillos es estimación). Láminas `06` (hombro) y `11` (tomas 1 y 2).
+1. **Hombro cosido al cuerpo.** Hoy el ala es una pieza aparte, sin piel que la una al cuerpo. Su raíz (137 vértices en el héroe, 60 en el móvil) no entra en el cuerpo: el JSON da 0 vértices dentro en todas las poses medidas, y hasta 0,10 u de separación en reposo. Las dos raíces se cruzan entre sí (122 pares) y con la cola (hasta 152 en avance). Pide: raíz del ala soldada al cuerpo, o un manguito con 3 o 4 anillos alrededor del hombro que absorba el giro (el número de anillos es estimación). Láminas `06` (hombro) y `11` (tomas 1 y 2).
 2. **Las dos raíces separadas.** Las alas nacen casi en el mismo punto del plano medio: 0,031 u entre ellas en reposo y solo 7° de margen para cerrarlas. Pide: hombros separados a los lados del cuerpo. Lámina `08` (toma 1).
 3. **Cuello con anillos.** Entre cabeza y pecho no hay anillos que repartan el giro: 48 aristas fuera de ±25 %. Pide: 3 anillos completos en el cuello (estimación) y revisar la nuca, donde encontré una cara plegada al depurar (no está cuantificada en el JSON). Láminas `06` y `11` (toma 3).
 4. **Holgura entre cola y tentáculo.** El tentáculo solo puede ir 4° por hueso hacia atrás antes de atravesar la cola. Pide: más separación en la pose de modelado, o la cola más corta por dentro. Láminas `08` (toma 2) y `11` (toma 4).
 5. **Ventosas soldadas o enterradas.** Son una pieza suelta apoyada en el cuerpo: se despegan 0,003 u y algunas se hunden. Pide: soldarlas al cuerpo, o enterrar su borde al menos 0,004 u (estimación). Lámina `06` (ventosas).
-6. **Tentáculo: la densidad actual basta.** Con ±12° por hueso no hay ninguna arista fuera de ±25 %, ni en héroe ni en móvil. Pide: mantener anillos perpendiculares a la línea media y no bajar de la densidad del móvil.
-7. **Piezas.** El GLB sale con 5 mallas con skin. Pide: fusionar las que compartan material, como mínimo ventosas con cuerpo.
+6. **Tentáculo: sin fallo en lo probado.** Con ±12° por hueso (de perfil y lateral) no hay ninguna arista fuera de ±25 %, ni en héroe ni en móvil. Eso vale para esas tres poses y para los ciclos; no probé giros mayores ni torsión, así que no demuestra que la densidad baste en general. Sugerencia (juicio propio): mantener anillos perpendiculares a la línea media y no bajar de la densidad del móvil.
+7. **Piezas.** El GLB sale con 5 mallas con skin. El rig no necesita que se fusionen: funciona igual con 5. Fusionar las que compartan material reduciría llamadas de dibujo en el visor (estimación; no medido aquí), y es decisión de modelado y del visor.
 8. **Pose de modelado.** Alas más abiertas y tentáculo más separado de la cola que en la silueta del isotipo; la silueta se recupera como pose del rig. Es una propuesta: si la pose de modelado debe coincidir con el isotipo, los puntos 2 y 4 se quedan sin resolver.
 9. **Nombres.** El script busca `cuerpo`, `ala_izq`, `ala_der`, `cola` y `ventosas`, y coloca los huesos con hitos tomados del SVG. Si V2 cambia piezas o proporciones, hay que avisar y ajustar `CONFIG` en `rig_comun.py`.
 
@@ -209,6 +232,6 @@ Lámina `15-v2-fallos.png`, una toma por punto del 1 al 3.
 ### Límites de la V2
 
 - Los GLB V2 no se han abierto en el visor ni han pasado por el validador de Khronos.
-- No volví a ejecutar el canal de la V1 (`01_rig.py`) tras tocar `rig_comun.py` y `rig_anim.py`. Los cambios conservan los valores por defecto de la V1, y la lámina 14 abre el `.blend` de la V1 con el código nuevo sin error.
+- La V1 no cambió al tocar `rig_comun.py` y `rig_anim.py`: volví a ejecutar `01_rig.py` (héroe y móvil) y `04_tabla.py`, y el `medidas_rig.json` regenerado solo difiere del versionado en los segundos de ejecución (comprobado con `git diff --no-index`). No regeneré láminas ni vídeos de la V1.
 - Los ciclos se ajustaron hasta dar 0 choques de ala en los dos niveles; los factores (60 %, 50 %, 20 %, 15 %) son criterio propio, no una medida.
 - La pose de modelado más abierta sigue sin decidir (lo dice el traspaso de ES-0019); si cambia, hay que repetir recorridos y ciclos.

@@ -10,16 +10,35 @@ Rama `feat/ES-0023-l1-colibri-rig`, sin push. Rol: technical-artist. Jaula: `~/.
 | `rig_anim.py` | Los tres ciclos, los dos métodos del tentáculo, horneado y acciones |
 | `glb_leer.py` | Lectura directa del GLB (JSON y binario) y error de reducción de claves |
 | `01_rig.py` | Canal completo: de un GLB de malla a GLB con rig, `.blend` y medidas |
-| `02_laminas.py` | Las 11 láminas |
+| `02_laminas.py` | Las 11 láminas de la V1 (se versionan 8) |
 | `03_video.py` | Un mp4 por ciclo |
 | `04_tabla.py` | Tablas en Markdown y `medidas_rig.json` |
 | `rig.md` | Resultado, tabla medida y lista para la malla V2 |
 
 Los scripts de la jaula (`/work/rig/`) son copia idéntica de estos (comprobado con `git diff --no-index`).
 
+## Preparar la jaula desde el checkout
+
+Blender solo ve la carpeta de la jaula (dentro, `/work`). Antes de reproducir hay que llevar allí los scripts y las mallas. Lo ejecuta quien regenera, desde la raíz del worktree:
+
+```zsh
+mkdir -p ~/.cache/expert-studio/jaulas/l1-rig/rig ~/.cache/expert-studio/jaulas/l1-rig/malla ~/.cache/expert-studio/jaulas/l1-rig/malla-v2
+cp lab/l1-colibri/rig/*.py ~/.cache/expert-studio/jaulas/l1-rig/rig/
+```
+
+Qué se copia y adónde:
+
+| Qué | Adónde en la jaula | De dónde sale |
+|---|---|---|
+| Los 11 `.py` de `lab/l1-colibri/rig/` | `rig/` | este repositorio (la orden `cp` de arriba) |
+| `colibri_B_heroe.glb`, `colibri_B_movil.glb` (malla V1) | `malla/` | no están en el repositorio (los GLB no se versionan). Los dejó el orquestador en la jaula; no comprobé de qué encargo salen |
+| `colibri_v2_heroe.glb`, `colibri_v2_movil.glb` (malla V2) | `malla-v2/` | salida de ES-0019 (modelado V2); los dejó el orquestador. Tampoco se versionan |
+
+Las salidas se escriben solas en `out/` y `out/v2/`. No escribo aquí las órdenes `cp` de las mallas porque no sé su ruta de origen fuera de la jaula. Esta preparación no la ejecuté yo tal cual: en mi sesión los scripts se escribieron directamente en la jaula y las mallas ya estaban.
+
 ## Reproducir
 
-Desde la raíz del worktree, uno cada vez y en este orden. Los scripts deben estar en `~/.cache/expert-studio/jaulas/l1-rig/rig/` y las mallas en `~/.cache/expert-studio/jaulas/l1-rig/malla/`.
+Desde la raíz del worktree, uno cada vez y en este orden, con la jaula preparada como arriba.
 
 ```zsh
 tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 -P /work/rig/01_rig.py -- /work/malla/colibri_B_heroe.glb
@@ -29,7 +48,7 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blen
 tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blender -b --factory-startup --offline-mode --python-exit-code 1 -t 4 --quiet -P /work/rig/04_tabla.py
 ```
 
-- `01_rig.py` decide el nivel por el nombre del archivo (`heroe` o `movil`). Para la malla V2: el mismo comando con la ruta del GLB nuevo.
+- `01_rig.py` decide el nivel por el nombre del archivo (`heroe` o `movil`). Solo sirve para la malla V1 (piezas separadas). **Para la malla V2 no se usa `01_rig.py`: el canal es `05_rig_v2.py`** (sección «V2», más abajo). El contrato de cada canal está en `rig.md`, «Contrato de entrada».
 - `02_laminas.py` admite nombres para rehacer solo algunas: `-- esqueleto pesos reposo aleteo avance deformaciones tentaculo colisiones frecuencia fallos movil`.
 - No usar `--log-level`: genera decenas de MB de salida.
 - Tiempos medidos: héroe 61 s, móvil 104 s.
@@ -45,7 +64,7 @@ tools/sandbox/jaula.sh --tiempo 600 ~/.cache/expert-studio/jaulas/l1-rig -- blen
 | `rig_heroe.npz`, `rig_movil.npz` (pesos y ciclos que leen las láminas) | no |
 | `medidas_rig_heroe.json`, `medidas_rig_movil.json`, `medidas_video.json`, `tabla_rig.md` | no (intermedios) |
 | `medidas_rig.json` (resumen, 41 KB) | **sí, por copiar** |
-| `laminas/01…11*.png` (11 archivos, ≤ 640 px, 1,1 MB en total) | **sí, por copiar** |
+| `laminas/01…11*.png` (11 archivos, ≤ 640 px, 1,1 MB en total) | 8 sí; `03-reposo-8-poses.png`, `05-avance-8-poses.png` y `10-heroe-y-movil.png` no |
 
 ## Por copiar al repositorio
 
@@ -55,6 +74,10 @@ No tengo `cp`. El orquestador copia:
 - `~/.cache/expert-studio/jaulas/l1-rig/out/medidas_rig.json` → `lab/l1-colibri/rig/medidas_rig.json`
 
 El orquestador copió láminas y `medidas_rig.json` el 2026-12-09 y pasó los dos GLB por el validador de Khronos (`validacion-khronos.txt`).
+
+**Límite de 12 PNG.** En `lab/l1-colibri/rig/laminas/` quedan 12: de la V1, `01`, `02`, `04`, `06`, `07`, `08`, `09` y `11`; de la V2, `12` a `15`. En la ronda 2 el orquestador retiró del repositorio las tres que menos sostienen el documento: `03-reposo-8-poses.png` y `05-avance-8-poses.png` (ciclos lentos que en imagen fija apenas se distinguen; juicio propio) y `10-heroe-y-movil.png` (el móvil ya está en las tablas). Siguen en la jaula, en `~/.cache/expert-studio/jaulas/l1-rig/out/laminas/`, y se regeneran con `02_laminas.py -- reposo avance movil`.
+
+**Comprobación de la V1 tras la segunda parte (ronda 2).** Después de tocar `rig_comun.py` y `rig_anim.py` volví a ejecutar `01_rig.py` (héroe y móvil) y `04_tabla.py`. El `medidas_rig.json` regenerado solo difiere del versionado en `segundos` (héroe 60,6 → 27,6; móvil 103,9 → 11,2), comprobado con `git diff --no-index`: ninguna medida, tamaño ni cuenta del GLB cambió. No hace falta volver a copiarlo. Los dos GLB de la V1 de la jaula se reescribieron en esa ejecución; el JSON da los mismos bytes (569 044 y 250 836), pero no comparé los archivos byte a byte con los que pasaron el validador. No regeneré láminas ni vídeos de la V1.
 
 ## Para el visor (ES-0021)
 
