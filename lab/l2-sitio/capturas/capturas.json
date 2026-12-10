@@ -1,6 +1,6 @@
 {
  "herramienta": "capturar.mjs",
- "fecha": "2026-12-10T11:48:53.479Z",
+ "fecha": "2026-12-10T11:54:18.050Z",
  "categoria": "sin pantalla, GPU física",
  "equipo_real": false,
  "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
@@ -12,7 +12,7 @@
  ],
  "opciones": {
   "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0027-l2-sitio/lab",
-  "pagina": "l2-sitio/index.html",
+  "pagina": "l2-sitio/index.html?calidad=alto",
   "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0027-l2-sitio/lab/l2-sitio/capturas",
   "perfiles": [
    "escritorio"
@@ -68,17 +68,17 @@
  "carga_del_sistema": {
   "al_empezar": {
    "loadavg_1_5_15_min": [
-    36.93,
-    37.48,
-    24.97
+    23.94,
+    33,
+    27.3
    ],
    "nucleos_logicos": 16
   },
   "al_escribir": {
    "loadavg_1_5_15_min": [
-    46.46,
-    40.08,
-    26.45
+    26.07,
+    32.25,
+    27.28
    ],
    "nucleos_logicos": 16
   },
@@ -104,7 +104,7 @@
     "cpu": 1,
     "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
    },
-   "url": "/l2-sitio/index.html",
+   "url": "/l2-sitio/index.html?calidad=alto",
    "capturas": [
     {
      "paso": 0,
@@ -112,17 +112,17 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p000.png",
-     "bytes": 240935,
+     "bytes": 240729,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2983,
-      "cuadros": 103,
-      "cuadros_por_segundo": 34.53,
+      "duracion_ms": 3000,
+      "cuadros": 165,
+      "cuadros_por_segundo": 55,
       "cuadro_ms": {
-       "media": 28.96,
-       "p95": 50,
-       "max": 100
+       "media": 18.18,
+       "p95": 33.2,
+       "max": 66.7
       }
      },
      "medidas_de_la_pagina": {
@@ -142,8 +142,8 @@
       "animaciones_detenidas": false,
       "calidad": {
        "nivel": "alto",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
         "dpr": 2,
         "antialias": true
@@ -188,32 +188,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 34.03,
-       "p95": 66.6,
-       "max": 116.6,
+       "media": 17.92,
+       "p95": 33.2,
+       "max": 66.7,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 6.32,
-       "p95": 24,
-       "max": 49.7,
+       "media": 1.92,
+       "p95": 5.3,
+       "max": 15,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      44.48,
-      39.12,
-      25.71
+      22.57,
+      32.4,
+      27.16
      ],
      "errores_nuevos": 0
     },
@@ -223,17 +223,17 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p020.png",
-     "bytes": 229880,
+     "bytes": 250546,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3000,
-      "cuadros": 129,
-      "cuadros_por_segundo": 43,
+      "duracion_ms": 3017,
+      "cuadros": 176,
+      "cuadros_por_segundo": 58.35,
       "cuadro_ms": {
-       "media": 23.26,
-       "p95": 33.5,
-       "max": 66.6
+       "media": 17.14,
+       "p95": 16.8,
+       "max": 33.4
       }
      },
      "medidas_de_la_pagina": {
@@ -252,29 +252,21 @@
       "movimiento_reducido": false,
       "animaciones_detenidas": false,
       "calidad": {
-       "nivel": "medio",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "nivel": "alto",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
-        "dpr": 1.5,
+        "dpr": 2,
         "antialias": true
        },
        "antialias_del_contexto": true,
        "umbral_descenso_ms": 25,
-       "descensos": [
-        {
-         "de": "alto",
-         "a": "medio",
-         "media_cuadro_ms": 29.81,
-         "umbral_ms": 25,
-         "en_ms": 13878
-        }
-       ]
+       "descensos": []
       },
       "colibri": {
-       "archivo": "colibri_v2_rig_movil.glb",
-       "bytes": 326384,
-       "triangulos": 6862,
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
        "clips": [
         {
          "nombre": "reposo",
@@ -293,8 +285,8 @@
       },
       "renderer_info": {
        "llamadas_de_dibujo": 9,
-       "triangulos": 11638,
-       "puntos": 800,
+       "triangulos": 37538,
+       "puntos": 1400,
        "lineas": 0,
        "geometrias": 9,
        "texturas": 3,
@@ -307,32 +299,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 24.03,
-       "p95": 49.9,
-       "max": 66.7,
+       "media": 17.08,
+       "p95": 16.8,
+       "max": 33.4,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 6.68,
-       "p95": 16.9,
-       "max": 36.3,
+       "media": 2.36,
+       "p95": 5.5,
+       "max": 10.2,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      44.78,
-      39.38,
-      25.93
+      21.65,
+      31.89,
+      27.05
      ],
      "errores_nuevos": 0
     },
@@ -342,17 +334,17 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p040.png",
-     "bytes": 226058,
+     "bytes": 230501,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
       "duracion_ms": 2983,
-      "cuadros": 134,
-      "cuadros_por_segundo": 44.92,
+      "cuadros": 141,
+      "cuadros_por_segundo": 47.26,
       "cuadro_ms": {
-       "media": 22.26,
-       "p95": 50,
-       "max": 66.6
+       "media": 21.16,
+       "p95": 33.4,
+       "max": 50.1
       }
      },
      "medidas_de_la_pagina": {
@@ -371,29 +363,21 @@
       "movimiento_reducido": false,
       "animaciones_detenidas": false,
       "calidad": {
-       "nivel": "medio",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "nivel": "alto",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
-        "dpr": 1.5,
+        "dpr": 2,
         "antialias": true
        },
        "antialias_del_contexto": true,
        "umbral_descenso_ms": 25,
-       "descensos": [
-        {
-         "de": "alto",
-         "a": "medio",
-         "media_cuadro_ms": 29.81,
-         "umbral_ms": 25,
-         "en_ms": 13878
-        }
-       ]
+       "descensos": []
       },
       "colibri": {
-       "archivo": "colibri_v2_rig_movil.glb",
-       "bytes": 326384,
-       "triangulos": 6862,
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
        "clips": [
         {
          "nombre": "reposo",
@@ -412,8 +396,8 @@
       },
       "renderer_info": {
        "llamadas_de_dibujo": 9,
-       "triangulos": 11638,
-       "puntos": 800,
+       "triangulos": 37538,
+       "puntos": 1400,
        "lineas": 0,
        "geometrias": 9,
        "texturas": 3,
@@ -426,32 +410,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 21.39,
+       "media": 21.25,
        "p95": 33.4,
-       "max": 66.6,
+       "max": 50.1,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 2.84,
-       "p95": 10.5,
-       "max": 29.3,
+       "media": 2.94,
+       "p95": 8.8,
+       "max": 23.6,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      44.24,
-      39.36,
-      26
+      23.44,
+      32.1,
+      27.15
      ],
      "errores_nuevos": 0
     },
@@ -461,17 +445,17 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p060.png",
-     "bytes": 216854,
+     "bytes": 240599,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3000,
-      "cuadros": 92,
-      "cuadros_por_segundo": 30.67,
+      "duracion_ms": 3033,
+      "cuadros": 142,
+      "cuadros_por_segundo": 46.82,
       "cuadro_ms": {
-       "media": 32.61,
-       "p95": 66.6,
-       "max": 200
+       "media": 21.36,
+       "p95": 33.4,
+       "max": 83.3
       }
      },
      "medidas_de_la_pagina": {
@@ -490,36 +474,21 @@
       "movimiento_reducido": false,
       "animaciones_detenidas": false,
       "calidad": {
-       "nivel": "bajo",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "nivel": "alto",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
-        "dpr": 1,
-        "antialias": false
+        "dpr": 2,
+        "antialias": true
        },
        "antialias_del_contexto": true,
        "umbral_descenso_ms": 25,
-       "descensos": [
-        {
-         "de": "alto",
-         "a": "medio",
-         "media_cuadro_ms": 29.81,
-         "umbral_ms": 25,
-         "en_ms": 13878
-        },
-        {
-         "de": "medio",
-         "a": "bajo",
-         "media_cuadro_ms": 30.74,
-         "umbral_ms": 25,
-         "en_ms": 31152
-        }
-       ]
+       "descensos": []
       },
       "colibri": {
-       "archivo": "colibri_v2_rig_movil.glb",
-       "bytes": 326384,
-       "triangulos": 6862,
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
        "clips": [
         {
          "nombre": "reposo",
@@ -538,12 +507,12 @@
       },
       "renderer_info": {
        "llamadas_de_dibujo": 13,
-       "triangulos": 7354,
-       "puntos": 323,
-       "lineas": 44,
-       "geometrias": 13,
+       "triangulos": 31358,
+       "puntos": 1410,
+       "lineas": 114,
+       "geometrias": 17,
        "texturas": 3,
-       "programas": 6
+       "programas": 7
       },
       "lienzo": {
        "ancho_px": 1440,
@@ -552,32 +521,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 32.78,
-       "p95": 66.6,
-       "max": 200,
+       "media": 19.3,
+       "p95": 33.4,
+       "max": 50.1,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 8.64,
-       "p95": 24.7,
-       "max": 170.7,
+       "media": 3.34,
+       "p95": 10.3,
+       "max": 22.7,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      44.54,
-      39.5,
-      26.12
+      24.77,
+      32.23,
+      27.22
      ],
      "errores_nuevos": 0
     },
@@ -587,16 +556,16 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p080.png",
-     "bytes": 251485,
+     "bytes": 277856,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 2967,
-      "cuadros": 142,
-      "cuadros_por_segundo": 47.87,
+      "duracion_ms": 3000,
+      "cuadros": 176,
+      "cuadros_por_segundo": 58.67,
       "cuadro_ms": {
-       "media": 20.89,
-       "p95": 33.4,
+       "media": 17.04,
+       "p95": 16.7,
        "max": 50
       }
      },
@@ -616,36 +585,21 @@
       "movimiento_reducido": false,
       "animaciones_detenidas": false,
       "calidad": {
-       "nivel": "bajo",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "nivel": "alto",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
-        "dpr": 1,
-        "antialias": false
+        "dpr": 2,
+        "antialias": true
        },
        "antialias_del_contexto": true,
        "umbral_descenso_ms": 25,
-       "descensos": [
-        {
-         "de": "alto",
-         "a": "medio",
-         "media_cuadro_ms": 29.81,
-         "umbral_ms": 25,
-         "en_ms": 13878
-        },
-        {
-         "de": "medio",
-         "a": "bajo",
-         "media_cuadro_ms": 30.74,
-         "umbral_ms": 25,
-         "en_ms": 31152
-        }
-       ]
+       "descensos": []
       },
       "colibri": {
-       "archivo": "colibri_v2_rig_movil.glb",
-       "bytes": 326384,
-       "triangulos": 6862,
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
        "clips": [
         {
          "nombre": "reposo",
@@ -664,12 +618,12 @@
       },
       "renderer_info": {
        "llamadas_de_dibujo": 17,
-       "triangulos": 7354,
-       "puntos": 446,
-       "lineas": 158,
-       "geometrias": 18,
+       "triangulos": 31358,
+       "puntos": 1721,
+       "lineas": 394,
+       "geometrias": 22,
        "texturas": 3,
-       "programas": 8
+       "programas": 9
       },
       "lienzo": {
        "ancho_px": 1440,
@@ -678,32 +632,32 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 20.83,
-       "p95": 33.4,
-       "max": 50,
+       "media": 16.94,
+       "p95": 16.7,
+       "max": 33.4,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 4.15,
-       "p95": 9.6,
-       "max": 30.1,
+       "media": 2.32,
+       "p95": 6.8,
+       "max": 20.5,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      45.54,
-      39.79,
-      26.28
+      25.03,
+      32.16,
+      27.22
      ],
      "errores_nuevos": 0
     },
@@ -713,17 +667,17 @@
       "metodo": "__irA"
      },
      "fichero": "escritorio-p100.png",
-     "bytes": 242703,
+     "bytes": 277164,
      "ancho": 1440,
      "alto": 900,
      "rendimiento": {
-      "duracion_ms": 3000,
-      "cuadros": 136,
-      "cuadros_por_segundo": 45.33,
+      "duracion_ms": 2983,
+      "cuadros": 172,
+      "cuadros_por_segundo": 57.66,
       "cuadro_ms": {
-       "media": 22.06,
-       "p95": 50,
-       "max": 66.7
+       "media": 17.34,
+       "p95": 16.8,
+       "max": 33.4
       }
      },
      "medidas_de_la_pagina": {
@@ -742,36 +696,21 @@
       "movimiento_reducido": false,
       "animaciones_detenidas": false,
       "calidad": {
-       "nivel": "bajo",
-       "forzada": false,
-       "motivo": "equipo con GPU y pantalla de escritorio",
+       "nivel": "alto",
+       "forzada": true,
+       "motivo": "forzada con ?calidad=",
        "ajustes": {
-        "dpr": 1,
-        "antialias": false
+        "dpr": 2,
+        "antialias": true
        },
        "antialias_del_contexto": true,
        "umbral_descenso_ms": 25,
-       "descensos": [
-        {
-         "de": "alto",
-         "a": "medio",
-         "media_cuadro_ms": 29.81,
-         "umbral_ms": 25,
-         "en_ms": 13878
-        },
-        {
-         "de": "medio",
-         "a": "bajo",
-         "media_cuadro_ms": 30.74,
-         "umbral_ms": 25,
-         "en_ms": 31152
-        }
-       ]
+       "descensos": []
       },
       "colibri": {
-       "archivo": "colibri_v2_rig_movil.glb",
-       "bytes": 326384,
-       "triangulos": 6862,
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
        "clips": [
         {
          "nombre": "reposo",
@@ -790,9 +729,9 @@
       },
       "renderer_info": {
        "llamadas_de_dibujo": 22,
-       "triangulos": 10378,
-       "puntos": 449,
-       "lineas": 204,
+       "triangulos": 39374,
+       "puntos": 1730,
+       "lineas": 510,
        "geometrias": 22,
        "texturas": 3,
        "programas": 9
@@ -804,38 +743,38 @@
        "relacion_pixeles_dispositivo": 1
       },
       "cuadro_ms": {
-       "media": 21.94,
-       "p95": 50,
-       "max": 66.7,
+       "media": 16.8,
+       "p95": 16.8,
+       "max": 33.3,
        "cuadros": 120
       },
       "render_cpu_ms": {
-       "media": 4.31,
-       "p95": 15,
-       "max": 25.3,
+       "media": 2.25,
+       "p95": 5.3,
+       "max": 10.7,
        "cuadros": 120
       },
       "pagina": {
        "pintura": {
-        "first-paint": 2032,
-        "first-contentful-paint": 2032,
+        "first-paint": 680,
+        "first-contentful-paint": 680,
         "senal_de_inicio": "marca"
        },
-       "importacion_3d_inicio_ms": 2096.3,
-       "lista_ms": 5984
+       "importacion_3d_inicio_ms": 700,
+       "lista_ms": 2673
       },
       "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
      },
      "carga_del_sistema": [
-      46.46,
-      40.08,
-      26.45
+      26.07,
+      32.25,
+      27.28
      ],
      "errores_nuevos": 0
     }
    ],
    "listo": true,
-   "listo_ms": 6229,
+   "listo_ms": 2892,
    "webgl": {
     "disponible": true,
     "version": 2,
@@ -845,7 +784,7 @@
     "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "textura_max": 16384
    },
-   "duracion_ms": 43400,
+   "duracion_ms": 37241,
    "consola": {
     "errores": [],
     "avisos": []

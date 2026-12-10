@@ -1,0 +1,1495 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:53:26.667Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0027-l2-sitio/lab",
+  "pagina": "l2-sitio/index.html",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0027-l2-sitio/lab/l2-sitio/medidas",
+  "perfiles": [
+   "escritorio",
+   "movil"
+  ],
+  "pasos": [
+   0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1
+  ],
+  "espera_ms": 1500,
+  "etiqueta": null,
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    26.34,
+    35.21,
+    27.25
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    26.91,
+    33.87,
+    27.51
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 12,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-sitio/index.html",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p000.png",
+     "bytes": 240965,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 134,
+      "cuadros_por_segundo": 44.42,
+      "cuadro_ms": {
+       "media": 22.51,
+       "p95": 33.4,
+       "max": 166.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 5,
+       "triangulos": 29690,
+       "puntos": 1400,
+       "lineas": 0,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 21.81,
+       "p95": 33.4,
+       "max": 166.7,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 2.99,
+       "p95": 8.4,
+       "max": 14.2,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      29.47,
+      35.48,
+      27.46
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.2,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p020.png",
+     "bytes": 242208,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3033,
+      "cuadros": 128,
+      "cuadros_por_segundo": 42.2,
+      "cuadro_ms": {
+       "media": 23.7,
+       "p95": 33.4,
+       "max": 66.6
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.2,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 37538,
+       "puntos": 1400,
+       "lineas": 0,
+       "geometrias": 9,
+       "texturas": 3,
+       "programas": 4
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 23.89,
+       "p95": 33.4,
+       "max": 66.6,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 4.75,
+       "p95": 14.3,
+       "max": 25.6,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      32.16,
+      35.93,
+      27.65
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.4,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p040.png",
+     "bytes": 235892,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 139,
+      "cuadros_por_segundo": 46.08,
+      "cuadro_ms": {
+       "media": 21.7,
+       "p95": 33.4,
+       "max": 66.7
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.4,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 37538,
+       "puntos": 1400,
+       "lineas": 0,
+       "geometrias": 9,
+       "texturas": 3,
+       "programas": 4
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 23.05,
+       "p95": 33.4,
+       "max": 83.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 3.33,
+       "p95": 9.4,
+       "max": 15.5,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      31.66,
+      35.77,
+      27.65
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.6,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p060.png",
+     "bytes": 244165,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 156,
+      "cuadros_por_segundo": 52,
+      "cuadro_ms": {
+       "media": 19.23,
+       "p95": 33.4,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.6,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 13,
+       "triangulos": 31358,
+       "puntos": 1410,
+       "lineas": 114,
+       "geometrias": 17,
+       "texturas": 3,
+       "programas": 7
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 19.03,
+       "p95": 33.3,
+       "max": 50,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 3.63,
+       "p95": 10,
+       "max": 24.9,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.89,
+      35.54,
+      27.61
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.8,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p080.png",
+     "bytes": 277827,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 125,
+      "cuadros_por_segundo": 41.9,
+      "cuadro_ms": {
+       "media": 23.86,
+       "p95": 33.4,
+       "max": 66.6
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 0.8,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 17,
+       "triangulos": 31358,
+       "puntos": 1721,
+       "lineas": 394,
+       "geometrias": 22,
+       "texturas": 3,
+       "programas": 9
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 23.75,
+       "p95": 33.4,
+       "max": 66.6,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 5.77,
+       "p95": 16.9,
+       "max": 37.7,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      31.7,
+      35.63,
+      27.69
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "escritorio-p100.png",
+     "bytes": 279338,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 172,
+      "cuadros_por_segundo": 57.34,
+      "cuadro_ms": {
+       "media": 17.44,
+       "p95": 16.8,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "escritorio",
+      "avance": 1,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "alto",
+       "forzada": false,
+       "motivo": "equipo con GPU y pantalla de escritorio",
+       "ajustes": {
+        "dpr": 2,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_heroe.glb",
+       "bytes": 1127160,
+       "triangulos": 29690,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 22,
+       "triangulos": 39374,
+       "puntos": 1730,
+       "lineas": 510,
+       "geometrias": 22,
+       "texturas": 3,
+       "programas": 9
+      },
+      "lienzo": {
+       "ancho_px": 1440,
+       "alto_px": 900,
+       "relacion_pixeles_usada": 1,
+       "relacion_pixeles_dispositivo": 1
+      },
+      "cuadro_ms": {
+       "media": 17.36,
+       "p95": 16.8,
+       "max": 33.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 2.64,
+       "p95": 6.5,
+       "max": 13.4,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 952,
+        "first-contentful-paint": 952,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1573.8,
+       "lista_ms": 5437
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.12,
+      35.24,
+      27.6
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 5669,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 41041,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  },
+  {
+   "perfil": "movil",
+   "perfil_detalle": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 3,
+    "movil": true,
+    "cpu": 4,
+    "descripcion": "Móvil EMULADO 390×844, relación de píxeles 3, táctil, CPU ralentizada ×4"
+   },
+   "url": "/l2-sitio/index.html",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p000.png",
+     "bytes": 380100,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3016,
+      "cuadros": 178,
+      "cuadros_por_segundo": 59.01,
+      "cuadro_ms": {
+       "media": 16.95,
+       "p95": 16.8,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 0,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 5,
+       "triangulos": 6862,
+       "puntos": 800,
+       "lineas": 0,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.8,
+       "max": 16.8,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 2.46,
+       "p95": 4.6,
+       "max": 9.5,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.16,
+      35.01,
+      27.65
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.2,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p020.png",
+     "bytes": 351741,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 174,
+      "cuadros_por_segundo": 58.33,
+      "cuadro_ms": {
+       "media": 17.14,
+       "p95": 16.8,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 0.2,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 5,
+       "triangulos": 6862,
+       "puntos": 800,
+       "lineas": 0,
+       "geometrias": 5,
+       "texturas": 3,
+       "programas": 2
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 17.36,
+       "p95": 16.8,
+       "max": 33.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 4.31,
+       "p95": 9.2,
+       "max": 16.9,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.79,
+      35.06,
+      27.71
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.4,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p040.png",
+     "bytes": 399847,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 2967,
+      "cuadros": 163,
+      "cuadros_por_segundo": 54.95,
+      "cuadro_ms": {
+       "media": 18.2,
+       "p95": 33.3,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 0.4,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 9,
+       "triangulos": 11638,
+       "puntos": 800,
+       "lineas": 0,
+       "geometrias": 9,
+       "texturas": 3,
+       "programas": 4
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 18.75,
+       "p95": 33.4,
+       "max": 33.4,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 6.94,
+       "p95": 12.9,
+       "max": 39.9,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.16,
+      34.86,
+      27.68
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.6,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p060.png",
+     "bytes": 376979,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 130,
+      "cuadros_por_segundo": 43.58,
+      "cuadro_ms": {
+       "media": 22.95,
+       "p95": 50,
+       "max": 66.6
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 0.6,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 13,
+       "triangulos": 7798,
+       "puntos": 805,
+       "lineas": 75,
+       "geometrias": 17,
+       "texturas": 3,
+       "programas": 7
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 23.19,
+       "p95": 50,
+       "max": 66.6,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 9.02,
+       "p95": 18.1,
+       "max": 36.2,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      30.15,
+      34.78,
+      27.69
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.8,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p080.png",
+     "bytes": 536775,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3017,
+      "cuadros": 136,
+      "cuadros_por_segundo": 45.09,
+      "cuadro_ms": {
+       "media": 22.18,
+       "p95": 49.9,
+       "max": 100
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 0.8,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 1
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 17,
+       "triangulos": 7798,
+       "puntos": 1112,
+       "lineas": 313,
+       "geometrias": 22,
+       "texturas": 3,
+       "programas": 9
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 21.66,
+       "p95": 49.9,
+       "max": 100,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 8.78,
+       "p95": 17.5,
+       "max": 42.5,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      28.82,
+      34.35,
+      27.63
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "movil-p100.png",
+     "bytes": 580063,
+     "ancho": 1170,
+     "alto": 2532,
+     "rendimiento": {
+      "duracion_ms": 3016,
+      "cuadros": 177,
+      "cuadros_por_segundo": 58.68,
+      "cuadro_ms": {
+       "media": 17.04,
+       "p95": 16.7,
+       "max": 50
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0027",
+      "modo": "3d",
+      "three": "187",
+      "webgl": {
+       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+       "proveedor": "Google Inc. (AMD)",
+       "software": false
+      },
+      "advertencia": null,
+      "formato": "movil",
+      "avance": 1,
+      "movimiento_reducido": false,
+      "animaciones_detenidas": false,
+      "calidad": {
+       "nivel": "medio",
+       "forzada": false,
+       "motivo": "pantalla táctil pequeña",
+       "ajustes": {
+        "dpr": 1.5,
+        "antialias": true
+       },
+       "antialias_del_contexto": true,
+       "umbral_descenso_ms": 25,
+       "descensos": []
+      },
+      "colibri": {
+       "archivo": "colibri_v2_rig_movil.glb",
+       "bytes": 326384,
+       "triangulos": 6862,
+       "clips": [
+        {
+         "nombre": "reposo",
+         "duracion_s": 4
+        },
+        {
+         "nombre": "aleteo",
+         "duracion_s": 0.333
+        },
+        {
+         "nombre": "avance",
+         "duracion_s": 2
+        }
+       ],
+       "fase_de_vuelo": 0
+      },
+      "renderer_info": {
+       "llamadas_de_dibujo": 22,
+       "triangulos": 12742,
+       "puntos": 1118,
+       "lineas": 390,
+       "geometrias": 22,
+       "texturas": 3,
+       "programas": 9
+      },
+      "lienzo": {
+       "ancho_px": 585,
+       "alto_px": 1266,
+       "relacion_pixeles_usada": 1.5,
+       "relacion_pixeles_dispositivo": 3
+      },
+      "cuadro_ms": {
+       "media": 16.94,
+       "p95": 16.7,
+       "max": 33.3,
+       "cuadros": 120
+      },
+      "render_cpu_ms": {
+       "media": 6.6,
+       "p95": 11,
+       "max": 17.9,
+       "cuadros": 120
+      },
+      "pagina": {
+       "pintura": {
+        "first-paint": 612,
+        "first-contentful-paint": 612,
+        "senal_de_inicio": "marca"
+       },
+       "importacion_3d_inicio_ms": 1528.7,
+       "lista_ms": 6408
+      },
+      "nota": "cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro."
+     },
+     "carga_del_sistema": [
+      26.91,
+      33.87,
+      27.51
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 6604,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 42298,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}

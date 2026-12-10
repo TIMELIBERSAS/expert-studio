@@ -2,3 +2,5 @@ borrador/
 # Las capturas del perfil móvil salen a 1170×2532 y, juntas, pasan del tope de 2 MB: no se versionan
 # hasta que el orquestador las reduzca (ver TRASPASO.md). Su JSON de medidas sí.
 capturas-movil/*.png
+# De la pasada de medición con calidad automática solo se versiona el JSON.
+medidas/*.png
