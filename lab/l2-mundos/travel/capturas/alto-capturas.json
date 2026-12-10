@@ -1,0 +1,319 @@
+{
+ "herramienta": "capturar.mjs",
+ "fecha": "2026-12-10T11:35:50.492Z",
+ "categoria": "sin pantalla, GPU física",
+ "equipo_real": false,
+ "nota": "Nada de lo que mide este guion es un equipo real ni un móvil real",
+ "notas": [
+  "Chromium sin pantalla: no hay pantalla, sesión de usuario ni refresco real.",
+  "El perfil «movil» es emulación en Chromium de escritorio (tamaño, relación de píxeles, táctil y CPU ×4); la GPU no se emula.",
+  "Descarga desde 127.0.0.1 con la caché desactivada: no representa una red.",
+  "cuadro_ms sale de requestAnimationFrame y está limitado por el refresco; las capturas están en píxeles de dispositivo."
+ ],
+ "opciones": {
+  "raiz": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0029-l2-mundo-travel/lab",
+  "pagina": "l2-mundos/travel/index.html?mandos=0&calidad=alto",
+  "salida": "/home/desarrollo/.herdr/worktrees/expert-studio/es-0029-l2-mundo-travel/lab/l2-mundos/travel/capturas",
+  "perfiles": [
+   "escritorio"
+  ],
+  "pasos": [
+   0,
+   0.5,
+   1
+  ],
+  "espera_ms": 1500,
+  "etiqueta": "alto",
+  "gpu": true,
+  "medir": true,
+  "movimiento_reducido": false,
+  "medicion_ms": 3000
+ },
+ "webgl": {
+  "disponible": true,
+  "version": 2,
+  "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+  "fabricante": "Google Inc. (AMD)",
+  "sin_enmascarar": true,
+  "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "textura_max": 16384
+ },
+ "navegador": {
+  "producto": "Chrome/156.0.8078.79",
+  "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "binario": "/usr/bin/chromium",
+  "argumentos": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-default-apps",
+   "--no-pings",
+   "--mute-audio",
+   "--hide-scrollbars",
+   "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+   "--use-angle=gl",
+   "--enable-gpu",
+   "--ignore-gpu-blocklist",
+   "about:blank"
+  ]
+ },
+ "carga_del_sistema": {
+  "al_empezar": {
+   "loadavg_1_5_15_min": [
+    11.66,
+    8.65,
+    6.76
+   ],
+   "nucleos_logicos": 16
+  },
+  "al_escribir": {
+   "loadavg_1_5_15_min": [
+    13.46,
+    9.31,
+    7.02
+   ],
+   "nucleos_logicos": 16
+  },
+  "nota": "os.loadavg(): por encima del número de núcleos el equipo está saturado."
+ },
+ "resumen": {
+  "capturas": 3,
+  "errores_de_consola_y_excepciones": 0,
+  "avisos_de_consola": 0,
+  "peticiones_externas": 0,
+  "perfiles_sin_listo": [],
+  "fallo": null
+ },
+ "peticiones_externas": [],
+ "perfiles": [
+  {
+   "perfil": "escritorio",
+   "perfil_detalle": {
+    "ancho": 1440,
+    "alto": 900,
+    "dpr": 1,
+    "movil": false,
+    "cpu": 1,
+    "descripcion": "Escritorio 1440×900, relación de píxeles 1, sin ralentizar"
+   },
+   "url": "/l2-mundos/travel/index.html?mandos=0&calidad=alto",
+   "capturas": [
+    {
+     "paso": 0,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "alto-escritorio-p000.png",
+     "bytes": 22424,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0029",
+      "que": "mundo",
+      "calidad": "alto",
+      "three": "187",
+      "progreso": 0,
+      "movimiento_reducido": false,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "por_cuadro": {
+       "llamadas_de_dibujo": 6,
+       "triangulos": 14754,
+       "lineas": 5120,
+       "puntos": 1800
+      },
+      "de_las_que_son_del_banco_de_pruebas": {
+       "llamadas_de_dibujo": 1,
+       "triangulos": 960
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "alto",
+       "estancias": 859,
+       "triangulos": 13794,
+       "segmentos_de_linea": 5120,
+       "puntos": 1800,
+       "llamadas_de_dibujo": 5,
+       "semilla": 20261210
+      },
+      "render_cpu_ms": {
+       "media": 0.25,
+       "p95": 0.4,
+       "cuadros": 180
+      },
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal; no incluye el trabajo de la GPU."
+     },
+     "carga_del_sistema": [
+      13.68,
+      9.2,
+      6.96
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 0.5,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "alto-escritorio-p050.png",
+     "bytes": 325488,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 2983,
+      "cuadros": 178,
+      "cuadros_por_segundo": 59.67,
+      "cuadro_ms": {
+       "media": 16.76,
+       "p95": 16.8,
+       "max": 33.4
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0029",
+      "que": "mundo",
+      "calidad": "alto",
+      "three": "187",
+      "progreso": 0.5,
+      "movimiento_reducido": false,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "por_cuadro": {
+       "llamadas_de_dibujo": 6,
+       "triangulos": 14754,
+       "lineas": 5120,
+       "puntos": 1800
+      },
+      "de_las_que_son_del_banco_de_pruebas": {
+       "llamadas_de_dibujo": 1,
+       "triangulos": 960
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "alto",
+       "estancias": 859,
+       "triangulos": 13794,
+       "segmentos_de_linea": 5120,
+       "puntos": 1800,
+       "llamadas_de_dibujo": 5,
+       "semilla": 20261210
+      },
+      "render_cpu_ms": {
+       "media": 0.43,
+       "p95": 1.2,
+       "cuadros": 180
+      },
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal; no incluye el trabajo de la GPU."
+     },
+     "carga_del_sistema": [
+      14.11,
+      9.36,
+      7.03
+     ],
+     "errores_nuevos": 0
+    },
+    {
+     "paso": 1,
+     "desplazamiento": {
+      "metodo": "__irA"
+     },
+     "fichero": "alto-escritorio-p100.png",
+     "bytes": 535322,
+     "ancho": 1440,
+     "alto": 900,
+     "rendimiento": {
+      "duracion_ms": 3000,
+      "cuadros": 180,
+      "cuadros_por_segundo": 60,
+      "cuadro_ms": {
+       "media": 16.67,
+       "p95": 16.7,
+       "max": 16.8
+      }
+     },
+     "medidas_de_la_pagina": {
+      "encargo": "ES-0029",
+      "que": "mundo",
+      "calidad": "alto",
+      "three": "187",
+      "progreso": 1,
+      "movimiento_reducido": false,
+      "lienzo_px": [
+       1440,
+       900
+      ],
+      "relacion_de_pixeles": 1,
+      "por_cuadro": {
+       "llamadas_de_dibujo": 6,
+       "triangulos": 14754,
+       "lineas": 5120,
+       "puntos": 1800
+      },
+      "de_las_que_son_del_banco_de_pruebas": {
+       "llamadas_de_dibujo": 1,
+       "triangulos": 960
+      },
+      "presupuesto_del_modulo": {
+       "calidad": "alto",
+       "estancias": 859,
+       "triangulos": 13794,
+       "segmentos_de_linea": 5120,
+       "puntos": 1800,
+       "llamadas_de_dibujo": 5,
+       "semilla": 20261210
+      },
+      "render_cpu_ms": {
+       "media": 0.27,
+       "p95": 0.4,
+       "cuadros": 180
+      },
+      "nota": "render_cpu_ms es el coste de render() en el hilo principal; no incluye el trabajo de la GPU."
+     },
+     "carga_del_sistema": [
+      13.46,
+      9.31,
+      7.02
+     ],
+     "errores_nuevos": 0
+    }
+   ],
+   "listo": true,
+   "listo_ms": 2270,
+   "webgl": {
+    "disponible": true,
+    "version": 2,
+    "renderizador": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+    "fabricante": "Google Inc. (AMD)",
+    "sin_enmascarar": true,
+    "version_gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "textura_max": 16384
+   },
+   "duracion_ms": 16803,
+   "consola": {
+    "errores": [],
+    "avisos": []
+   },
+   "excepciones": [],
+   "peticiones_externas": []
+  }
+ ]
+}
