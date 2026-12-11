@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Plumaje en tiempo real — prueba de lookdev (ES-0034)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #020306; color: #b9c4d6; overflow: hidden;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #panel { position: fixed; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: rgba(8, 11, 18, .78); border: 1px solid #1b2333; border-radius: 8px; padding: 8px 10px; max-width: calc(100vw - 44px); }
+  #panel label { display: flex; gap: 6px; align-items: center; }
+  select, button { font: inherit; color: inherit; background: #0d121c; border: 1px solid #2a3550; border-radius: 6px; padding: 6px 8px; min-height: 32px; }
+  select:focus-visible, button:focus-visible { outline: 2px solid #7fa8ff; outline-offset: 2px; }
+  #cifras { position: fixed; left: 12px; bottom: 12px; background: rgba(8, 11, 18, .78); border: 1px solid #1b2333;
+    border-radius: 8px; padding: 6px 10px; font-variant-numeric: tabular-nums; }
+  .rotulo { position: fixed; padding: 3px 7px; background: rgba(8, 11, 18, .7); border-radius: 5px; pointer-events: none; }
+  #fallo { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Parche de plumaje de prueba renderizado en tiempo real"></canvas>
+<div id="panel">
+  <label>Nivel
+    <select id="nivel"><option value="heroe">héroe</option><option value="medio">medio</option><option value="modesto">modesto</option><option value="pila">pila de tarjetas</option></select>
+  </label>
+  <label>Sombreado
+    <select id="material"><option value="pelicula">película delgada propia</option><option value="iridiscencia">iridescence (MeshPhysicalMaterial)</option><option value="plano">control sin efecto</option></select>
+  </label>
+  <button id="pausa" type="button" aria-pressed="false">Pausar giro</button>
+</div>
+<div id="cifras" role="status">…</div>
+<div id="fallo" role="alert"></div>
+<script>
+  // Three.js 0.187.0 auditado: solo la copia local del laboratorio, ruta fija (ningún parámetro la cambia).
+  (() => {
+    const base = '../../../visor/node_modules/three/';
+    const m = document.createElement('script');
+    m.type = 'importmap';
+    m.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+    document.currentScript.after(m);
+  })();
+</script>
+<script type="module" src="principal.js"></script>
+</body>
+</html>
