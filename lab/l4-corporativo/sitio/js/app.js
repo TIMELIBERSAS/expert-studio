@@ -1,74 +1,98 @@
-// Un solo recorrido, una sola cámara: el scroll la lleva hacia delante por seis momentos.
-// El texto vive en el HTML; aquí solo se pinta el espacio que hay detrás.
+// Una sola experiencia espacial y una sola cámara: descubrir → filosofía → ecosistema → propósito.
+// El texto vive en el HTML; aquí se unen las piezas y se pinta el espacio que hay detrás.
 import * as THREE from '../local/three.module.js';
 import { encuadre, vistaDe, aplicarCamara, uniformesDeEscena, SEPARACION, W0 } from './comun.js';
 import { crearMateriales, crearRelaciones } from './hilos.js';
 import { TEJIDOS, puentes } from './trazos.js';
 import { crearMomento } from './capas.js';
 import { crearAve } from './ave.js';
+import { crearCamara } from './camara.js';
+import { leerCatalogo } from './catalogo.js';
+import { crearExplorador } from './explorar.js';
+import { crearConstelacion } from './constelacion.js';
 
 const q = new URLSearchParams(location.search);
-const paraRender = q.has('render'); // lo usa la herramienta de capturas para fijar reloj y posición
 const quieto = q.has('quieto') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (q.has('limpio')) document.body.classList.add('limpio');
+// ?descripcion=a muestra la descripción del fundador; ?descripcion=b, la recomendada
+if (['a', 'b'].includes(q.get('descripcion'))) {
+  for (const p of document.querySelectorAll('[data-descripcion]')) p.hidden = p.dataset.descripcion !== q.get('descripcion');
+}
 
 const $ = (id) => document.getElementById(id);
-const lienzo = $('lienzo');
 const secciones = [...document.querySelectorAll('main > section')];
+const ids = secciones.map((s) => s.id);
 const textos = secciones.map((s) => s.querySelector('.texto'));
-const puntos = [...document.querySelectorAll('#puntos button')];
+const enlaces = [...document.querySelectorAll('#momentos a')];
+const ECO = ids.indexOf('ecosistema');
 const suave = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
 
-// ---------- scroll ----------
-// Cada momento tiene un tramo de reposo (para leer) y uno de viaje hacia el siguiente.
-const REPOSO = 0.14;
-const VIAJE = 0.72;
-function posicionDeScroll() {
-  const y = scrollY;
-  let i = 0;
-  while (i < secciones.length - 1 && y >= secciones[i + 1].offsetTop) i++;
-  if (i === secciones.length - 1) return i;
-  const a = secciones[i].offsetTop;
-  const f = (y - a) / (secciones[i + 1].offsetTop - a);
-  return i + suave((f - REPOSO) / VIAJE);
-}
-function scrollDe(s) {
-  const i = Math.min(Math.floor(s), secciones.length - 1);
-  const resto = s - i;
-  const a = secciones[i].offsetTop;
-  if (resto < 1e-4 || i === secciones.length - 1) return a;
-  const inversa = 0.5 - Math.sin(Math.asin(1 - 2 * resto) / 3);
-  return a + (REPOSO + VIAJE * inversa) * (secciones[i + 1].offsetTop - a);
+const camara = crearCamara(secciones, { quieto });
+let explorador = null;
+
+// ---------- navegación ----------
+function anotar(hash) {
+  if (location.hash !== hash) history.replaceState(null, '', hash);
 }
 
-puntos.forEach((b, i) => b.addEventListener('click', () => {
-  scrollTo({ top: secciones[i].offsetTop, behavior: quieto ? 'auto' : 'smooth' });
+/** Salto directo a un momento y, en el ecosistema, a un producto. */
+function irA(id, producto, opciones) {
+  const i = ids.indexOf(id);
+  if (i < 0) return false;
+  if (!producto) explorador?.cerrar({ devolverFoco: false });
+  camara.saltar(i, opciones);
+  if (producto) explorador?.elegir(producto);
+  anotar(producto ? `#${id}/${producto}` : `#${id}`);
+  return true;
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const [id, producto] = a.hash.slice(1).split('/');
+  if (!irA(id, producto)) return;
+  e.preventDefault();
+  // el foco acompaña al salto: con teclado se sigue desde donde se llegó
+  if (!producto) secciones[ids.indexOf(id)].querySelector('h1, h2').focus({ preventScroll: true });
+});
+addEventListener('hashchange', () => irA(...location.hash.slice(1).split('/')));
+
+// Si el foco del teclado entra en otro momento, la cámara va allí.
+secciones.forEach((seccion, i) => seccion.addEventListener('focusin', () => {
+  if (Math.abs(camara.destino() - i) > 0.3) camara.saltar(i);
 }));
 
 let momentoMarcado = -1;
-function pintarHtml(s, defs) {
+function pintarHtml(s) {
   textos.forEach((t, i) => {
     const d = Math.abs(s - i);
     t.style.opacity = String(1 - suave((d - 0.08) / 0.34));
+    secciones[i].classList.toggle('activo', d < 0.35);
   });
   const cerca = Math.round(s);
   if (cerca !== momentoMarcado) {
+    const primera = momentoMarcado === -1;
     momentoMarcado = cerca;
-    puntos.forEach((b, i) => b.setAttribute('aria-current', String(i === cerca)));
-    if (defs) $('provisional').hidden = !defs[cerca]?.provisional;
+    enlaces.forEach((a, i) => a.setAttribute('aria-current', String(i === cerca)));
+    if (!primera && !explorador?.elegido) anotar(`#${ids[cerca]}`);
+  }
+  // la ficha se cierra sola si la persona sigue de largo
+  if (explorador?.elegido && Math.abs(camara.destino() - ECO) > 0.35 && Math.abs(s - ECO) > 0.35) {
+    explorador.cerrar({ devolverFoco: false });
   }
 }
 
-// ---------- arranque ----------
-async function arrancar() {
+// ---------- la escena ----------
+async function crearEscena() {
   const config = await (await fetch('momentos.json', { cache: 'no-cache' })).json();
   const defs = config.momentos;
+  const lienzo = $('lienzo');
 
-  const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: paraRender });
+  const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.setClearColor(0x030c1f);
   const escena = new THREE.Scene();
-  const camara = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  const camara3d = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
   const uniformes = uniformesDeEscena();
   const materiales = crearMateriales(uniformes);
   const movil = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
@@ -81,31 +105,61 @@ async function arrancar() {
 
   const momentos = defs.map((def, i) => {
     const imagen = crearMomento(def, i, uniformes);
-    const tejido = crearRelaciones(materiales, TEJIDOS[def.id] || TEJIDOS.universo, calidad, 44 + i * 7);
+    const tejido = crearRelaciones(materiales, TEJIDOS[def.tejido], calidad, 44 + i * 7);
     tejido.atras.position.z = tejido.delante.position.z = -i * SEPARACION;
     escena.add(imagen.grupo, tejido.atras, tejido.delante);
-    const ave = def.ave ? crearAve(uniformes, def.ave) : null;
-    if (ave) imagen.grupo.add(ave.grupo);
-    return { def, imagen, tejido, ave, enc: null, cargando: null };
+    return { def, imagen, tejido, enc: null, cargando: null };
   });
   const entreMomentos = crearRelaciones(materiales, puentes(defs.length), { ...calidad, motas: 0 }, 99);
   escena.add(entreMomentos.atras);
+  const ave = crearAve(uniformes, config.ave);
+  escena.add(ave.grupo);
+  const constelacion = crearConstelacion({
+    escena, uniformes, calidad, mundos: config.mundos, explorador,
+    lista: $('mundos'), rotuloCapacidades: $('t-capacidades'), ficha: $('ficha'), indice: ECO, quieto, tope,
+  });
 
   let ancho = 0, alto = 0, vertical = false;
-  let ratioMax = paraRender ? 4 : 1.75;
-  let s = q.has('s') ? Number(q.get('s')) : null;
+  let ratioMax = 1.75;
+  let poses = [];
   const mira = { x: 0, y: 0 };
   const objetivo = { x: 0, y: 0 };
   const toque = { x: 9, y: 9, f: 0, fObj: 0 };
   let pulso = { t0: -1e9, x: 0, y: 0 };
   let ultimaEntrada = -1e9;
-  let forzada = null;
+
+  /** Un solo colibrí acompaña todo el recorrido: grande al llegar, de guía en medio, y vuelve al final. */
+  function posesDelAve() {
+    // centro (fx, fy) y alto (fh) en fracciones de pantalla, pasados al espacio de ese momento
+    const en = (i, fx, fy, fh, alfa = 1) => {
+      const { escala, ox, oy } = vistaDe(momentos[i].enc);
+      const talla = Math.min(fh * alto, ancho * 0.64) / (904 * escala);
+      return {
+        talla,
+        x: (fx * ancho - ancho / 2 + ox) / (100 * escala) - 1.04 * talla,
+        y: (alto / 2 - fy * alto - oy) / (100 * escala) - 0.095 * talla,
+        alfa, alza: 0,
+      };
+    };
+    if (vertical) {
+      return [
+        { talla: 1, x: 0, y: 0, alfa: 1, alza: momentos[0].enc.alza },
+        en(1, 0.56, 0.3, 0.34),
+        en(2, 0.8, 0.1, 0.1, 0),
+        en(3, 0.54, 0.33, 0.4),
+      ];
+    }
+    return [
+      { talla: 0.9, x: 0.7, y: 0.4, alfa: 1, alza: 0 },
+      en(1, 0.73, 0.38, 0.52),
+      en(2, 0.17, 0.36, 0.34),
+      en(3, 0.7, 0.42, 0.64),
+    ];
+  }
 
   function redimensionar() {
-    const nuevoAncho = innerWidth;
-    const nuevoAlto = lienzo.clientHeight || innerHeight;
-    ancho = nuevoAncho;
-    alto = nuevoAlto;
+    ancho = innerWidth;
+    alto = lienzo.clientHeight || innerHeight;
     vertical = ancho / alto < 1.05;
     const ratio = Math.min(devicePixelRatio || 1, ratioMax);
     renderer.setPixelRatio(ratio);
@@ -113,13 +167,20 @@ async function arrancar() {
     renderer.getDrawingBufferSize(uniformes.uResol.value);
     uniformes.uAspecto.value = ancho / alto;
     for (const m of momentos) {
-      // el ave provisional se recompone desde la imagen horizontal; lo demás trae su propio vertical
-      const tipo = m.ave || (m.def.capas['16x9'] && !m.def.capas['9x16']) ? 'ave' : 'marco';
-      m.enc = encuadre(tipo, ancho, alto);
+      m.enc = encuadre(m.def.encuadre === 'ave' ? 'ave' : 'marco', ancho, alto);
       m.tejido.ajustar(vertical);
       m.cargando = null;
     }
     entreMomentos.ajustar(vertical);
+    poses = posesDelAve();
+    constelacion.ajustar({
+      ancho,
+      alto,
+      visible: innerHeight,
+      escala: momentos[ECO].enc.escala,
+      arriba: document.querySelector('header').getBoundingClientRect().bottom,
+      bajoTexto: textos[ECO].getBoundingClientRect().bottom,
+    });
   }
 
   /** Carga las capas cercanas y suelta las lejanas, para no llenar la memoria del aparato. */
@@ -128,22 +189,22 @@ async function arrancar() {
     momentos.forEach((m, i) => {
       const lejos = Math.abs(pos - i);
       if (lejos < 1.6) {
-        if (!m.cargando) {
-          const escalaPx = m.enc.escala * renderer.getPixelRatio();
-          m.cargando = Promise.all([m.imagen.cargar(vertical, escalaPx, tope), m.ave?.cargar()]);
-        }
+        if (!m.cargando) m.cargando = m.imagen.cargar(vertical, m.enc.escala * renderer.getPixelRatio(), tope);
         esperas.push(m.cargando);
       } else if (lejos > 2.4 && m.cargando) {
         m.imagen.liberar();
         m.cargando = null;
       }
     });
+    if (pos > 0.6) constelacion.cargar(renderer.getPixelRatio());
     return Promise.all(esperas);
   }
 
   function dibujar(t, pos, intro, dt) {
     const ahora = performance.now();
-    const ocio = paraRender ? 1 : suave((ahora - ultimaEntrada - 2500) / 3000);
+    const ocio = suave((ahora - ultimaEntrada - 2500) / 3000);
+    // en el ecosistema la cámara se mece menos: hay que poder apuntar a un mundo
+    const calma = 1 - 0.75 * (1 - suave(Math.abs(pos - ECO)));
     const autoX = quieto ? 0 : Math.sin(W0 * t) * 0.32;
     const autoY = quieto ? 0 : Math.sin(W0 * t + 1.57) * 0.16;
     const k = dt > 0 ? 1 - Math.exp(-dt * 3.6) : 1;
@@ -161,18 +222,19 @@ async function arrancar() {
     uniformes.uT.value = t;
     uniformes.uCrece.value = intro;
     uniformes.uToque.value.set(toque.x, toque.y);
-    uniformes.uToqueF.value = toque.f;
+    uniformes.uToqueF.value = toque.f * calma;
     uniformes.uPxRef.value = vista.escala * renderer.getPixelRatio();
     const edad = (ahora - pulso.t0) / 1000;
     uniformes.uOnda.value.set(pulso.x, pulso.y, edad < 2.6 ? edad : -1, 1);
 
-    // Entre un momento y otro la cámara no va en línea recta: se ladea siguiendo los hilos.
+    // entre un momento y otro la cámara no va en línea recta: se ladea siguiendo los hilos
     const curva = quieto ? 0 : Math.sin(f * Math.PI) * (i0 % 2 ? -1 : 1);
-    aplicarCamara(camara, ancho, alto, vista, {
-      x: mira.x * 1.25 + curva * 0.9,
-      y: mira.y * 0.7 + Math.abs(curva) * 0.35,
-      z: (quieto ? 0 : Math.sin(W0 * t + 1.3) * 0.28) + (1 - intro) * 1.6,
+    aplicarCamara(camara3d, ancho, alto, vista, {
+      x: mira.x * 1.25 * calma + curva * 0.9,
+      y: mira.y * 0.7 * calma + Math.abs(curva) * 0.35,
+      z: (quieto ? 0 : Math.sin(W0 * t + 1.3) * 0.28 * calma) + (1 - intro) * 1.6,
     }, z);
+    camara3d.updateMatrixWorld();
 
     const aparece = suave(intro * 1.5);
     momentos.forEach((m, i) => {
@@ -182,29 +244,31 @@ async function arrancar() {
       m.tejido.atras.visible = m.tejido.delante.visible = Math.abs(d) < 1.3;
       if (!visible) return;
       m.imagen.grupo.position.z = z;
-      m.imagen.actualizar(d, aparece, mira, quieto ? 0 : W0 * t);
-      if (m.ave) {
-        const u = m.ave.u;
-        const sale = Math.max(d, 0);
-        u.uAlza.value = m.enc.alza;
-        u.uVida.value = quieto ? 0.2 : 1;
-        u.uLuz.value.set(0.8 + mira.x * 0.7, 0.55 + mira.y * 0.6).normalize();
-        u.uIris.value.set(mira.x, mira.y);
-        u.uAparece.value = aparece * (1 - suave((sale - 0.14) / 0.46));
-        u.uOndaLuz.value = edad < 1.6 ? Math.sin((edad / 1.6) * Math.PI) : 0;
-        // despega: sube hacia la derecha y se acerca mientras la cámara lo sigue
-        // en pantalla ancha, algo más pequeña y hacia arriba a la derecha: deja aire al titular
-        const [base, dx, dy] = vertical ? [1, 0, 0] : [0.9, 0.7, 0.4];
-        u.uEscala.value = base * (1 + 0.25 * sale + 0.5 * sale * sale);
-        u.uMueve.value.set(dx + sale * 2.4, dy + sale * sale * 3.2);
-      }
+      m.imagen.actualizar(d, aparece, mira);
     });
-    renderer.render(escena, camara);
+
+    const foco = constelacion.actualizar({ s: pos, dt, t, camara: camara3d, dpr: renderer.getPixelRatio() });
+
+    const p0 = poses[i0], p1 = poses[i1];
+    const entre = (clave) => p0[clave] + (p1[clave] - p0[clave]) * f;
+    const vuelo = quieto ? 0 : Math.sin(f * Math.PI);
+    const u = ave.u;
+    u.uEscala.value = entre('talla');
+    u.uMueve.value.set(entre('x') + vuelo * (i0 % 2 ? -0.8 : 0.8), entre('y') + vuelo * 0.9);
+    u.uAlza.value = entre('alza');
+    u.uVida.value = quieto ? 0.2 : 1;
+    u.uLuz.value.set(0.8 + mira.x * 0.7, 0.55 + mira.y * 0.6).normalize();
+    u.uIris.value.set(mira.x, mira.y);
+    u.uAparece.value = aparece * entre('alfa') * (1 - foco);
+    u.uOndaLuz.value = edad < 1.6 ? Math.sin((edad / 1.6) * Math.PI) : 0;
+    ave.grupo.position.z = z;
+    ave.grupo.visible = u.uAparece.value > 0.004;
+
+    renderer.render(escena, camara3d);
   }
 
   // ---------- ciclo ----------
-  let reloj = q.has('t') ? Number(q.get('t')) : 0;
-  const congelado = q.has('t') || paraRender;
+  let reloj = 0;
   let nacimiento = performance.now();
   let anterior = performance.now();
   let cuadros = 0;
@@ -213,18 +277,15 @@ async function arrancar() {
   function ciclo(ahora) {
     requestAnimationFrame(ciclo);
     const intervalo = ahora - anterior;
-    const dt = Math.min(intervalo / 1000, 0.05);
+    const dt = Math.min(Math.max(intervalo / 1000, 0), 0.05);
     anterior = ahora;
-    if (document.hidden || congelado) return;
-    const meta = forzada ?? posicionDeScroll();
-    // la cámara tiene peso: alcanza al scroll sin saltos
-    s = quieto ? meta : s + (meta - s) * (1 - Math.exp(-dt * 5.5));
-    if (Math.abs(meta - s) < 0.0005) s = meta;
+    if (document.hidden) return;
+    const s = camara.paso(dt);
     administrar(s);
     reloj += dt * (quieto ? 0.2 : 1);
     const edad = (ahora - nacimiento) / 1000;
     const intro = quieto || s > 0.2 ? 1 : 1 - Math.pow(1 - Math.min(Math.max(edad / 2.8, 0), 1), 3);
-    pintarHtml(s, defs);
+    pintarHtml(s);
     dibujar(reloj, s, intro, dt);
     cuadros++;
     medir(ahora, intervalo);
@@ -262,7 +323,7 @@ async function arrancar() {
     ultimaEntrada = performance.now();
   }
   addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a')) return;
+    if (e.target.closest('button, a, #ficha')) return;
     bajada = { t: performance.now(), x: e.clientX, y: e.clientY };
     apuntar(e);
     toque.fObj = 1;
@@ -274,7 +335,9 @@ async function arrancar() {
   });
   function soltar(e) {
     if (bajada && e.type === 'pointerup' && performance.now() - bajada.t < 350 && Math.hypot(e.clientX - bajada.x, e.clientY - bajada.y) < 16) {
-      pulso = { t0: performance.now(), x: toque.x, y: toque.y };
+      // un toque en el vacío con un mundo enfocado vuelve al ecosistema
+      if (explorador.elegido) explorador.cerrar({ devolverFoco: false });
+      else pulso = { t0: performance.now(), x: toque.x, y: toque.y };
     }
     bajada = null;
     toque.fObj = 0;
@@ -301,45 +364,86 @@ async function arrancar() {
   addEventListener('resize', () => {
     if (innerWidth === ancho && Math.abs((lienzo.clientHeight || innerHeight) - alto) < 2) return;
     redimensionar();
-    administrar(s);
-    if (congelado) dibujar(reloj, s, 1, 0);
+    administrar(camara.s);
   });
   lienzo.addEventListener('webglcontextlost', () => document.body.classList.add('sin-gl'));
 
-  // ---------- gancho de captura ----------
-  window.__cuadro = async (t, o = {}) => {
-    const pos = o.s ?? s;
-    s = forzada = pos;
-    scrollTo(0, scrollDe(pos));
-    await administrar(pos);
-    mira.x = objetivo.x = o.px || 0;
-    mira.y = objetivo.y = o.py || 0;
-    ultimaEntrada = o.px === undefined ? -1e9 : performance.now();
-    if (o.toque) { toque.x = o.toque[0]; toque.y = o.toque[1]; toque.f = toque.fObj = 1; } else { toque.f = toque.fObj = 0; }
-    pulso = o.pulso ? { t0: performance.now() - o.pulso[2] * 1000, x: o.pulso[0], y: o.pulso[1] } : { t0: -1e9, x: 0, y: 0 };
-    pintarHtml(pos, defs);
-    dibujar(t, pos, 1, 0);
-    return true;
-  };
-
   redimensionar();
-  if (s === null) s = posicionDeScroll();
-  else scrollTo(0, scrollDe(s));
-  await administrar(s);
-  nacimiento = performance.now();
-  pintarHtml(s, defs);
-  if (congelado) await window.__cuadro(reloj, { s });
+  return {
+    async empezar() {
+      await Promise.all([administrar(camara.s), ave.cargar()]);
+      nacimiento = performance.now();
+      anterior = nacimiento;
+      requestAnimationFrame(ciclo);
+    },
+  };
+}
+
+// ---------- arranque ----------
+async function arrancar() {
+  let catalogo = { entradas: [], provisional: false, prueba: false };
+  try {
+    catalogo = await leerCatalogo(q.get('catalogo'));
+  } catch (e) {
+    console.error(e);
+    $('sin-catalogo').hidden = false;
+  }
+  if (catalogo.prueba || catalogo.provisional) {
+    $('aviso').textContent = catalogo.prueba ? 'Catálogo de prueba' : 'Borrador · textos y catálogo provisionales';
+    $('aviso').hidden = false;
+  }
+  explorador = crearExplorador({
+    entradas: catalogo.entradas,
+    productos: $('lista-productos'),
+    capacidades: $('lista-capacidades'),
+    rotuloCapacidades: $('t-capacidades'),
+    ficha: $('ficha'),
+    alElegir: (item) => {
+      if (Math.abs(camara.destino() - ECO) > 0.3) camara.saltar(ECO);
+      anotar(`#ecosistema/${item.entrada.id}`);
+    },
+    alCerrar: () => { if (Math.round(camara.destino()) === ECO) anotar('#ecosistema'); },
+  });
+
+  let escena = null;
+  try {
+    escena = await crearEscena();
+  } catch (e) {
+    // sin WebGL la página sigue entera: texto, lista del ecosistema y fichas sobre fondo azul
+    console.error(e);
+    document.body.classList.add('sin-gl');
+  }
+
+  // dónde abre: #momento, #ecosistema/producto o ?s=2
+  const [id, producto] = location.hash.slice(1).split('/');
+  const inicial = q.has('s') ? Math.round(Number(q.get('s'))) : ids.indexOf(id);
+  if (inicial >= 0) camara.saltar(inicial, { inmediato: true });
+  else camara.saltar(Math.round(camara.delScroll()), { inmediato: true });
+  if (producto) explorador.elegir(producto, { enfocar: false });
+
+  if (escena) {
+    await escena.empezar();
+  } else {
+    let antes = performance.now();
+    const seguir = (ahora) => {
+      pintarHtml(camara.paso(Math.min((ahora - antes) / 1000, 0.05)));
+      antes = ahora;
+      requestAnimationFrame(seguir);
+    };
+    requestAnimationFrame(seguir);
+  }
+  pintarHtml(camara.s);
   document.body.classList.add('listo');
-  window.__listo = true;
-  requestAnimationFrame(ciclo);
+  // lo leen las pruebas automáticas
+  window.__estado = () => ({
+    s: camara.s,
+    elegido: explorador.elegido?.entrada.id ?? null,
+    entradas: explorador.items.length,
+    gl: !document.body.classList.contains('sin-gl'),
+  });
 }
 
 arrancar().catch((e) => {
-  // Sin WebGL o sin configuración la página sigue siendo legible: texto sobre fondo azul.
   console.error(e);
   document.body.classList.add('sin-gl');
-  const pintar = () => pintarHtml(posicionDeScroll());
-  addEventListener('scroll', pintar, { passive: true });
-  pintar();
-  window.__listo = true;
 });

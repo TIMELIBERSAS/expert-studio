@@ -4,77 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030c1f">
-<!-- Prototipo sin enlazar desde el sitio: por eso lleva noindex. -->
+<!-- Variante en revisión, sin enlazar desde el sitio: por eso lleva noindex. -->
 <meta name="robots" content="noindex">
 <title>TimeLiber · El valor está en las relaciones</title>
-<meta name="description" content="Gastro, Travel y Operis: tres verticales de TimeLiber.">
+<meta name="description" content="Hacemos software para restaurantes, hoteles y otros negocios. Conecta a sus clientes, a su equipo y su información.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="estilo.css">
-<noscript><style>.texto { position: static; opacity: 1; min-height: 70vh; } main section { height: auto; }</style></noscript>
+<noscript><style>main section { height: auto; min-height: 70vh; padding: 120px var(--margen) 40px; } .texto { position: static; opacity: 1 !important; pointer-events: auto; }</style></noscript>
 </head>
 <body>
 <canvas id="lienzo" aria-hidden="true"></canvas>
 <div class="velo" aria-hidden="true"></div>
-<header><p class="marca">TimeLiber</p></header>
+
+<!-- Los textos salen de contenido/textos.md (ES-0048). Los datos de cada producto, de catalogo.json. -->
+<header>
+  <a class="marca" href="#descubrir">TimeLiber</a>
+  <nav id="momentos" aria-label="Secciones">
+    <a href="#descubrir">Inicio</a>
+    <a href="#filosofia">Cómo pensamos</a>
+    <a href="#ecosistema">Productos</a>
+    <a href="#proposito">Contacto</a>
+  </nav>
+</header>
 
 <main>
-  <section id="apertura" aria-labelledby="t-apertura">
+  <section id="descubrir" aria-labelledby="t-descubrir">
     <div class="texto">
-      <h1 id="t-apertura">El valor está en las relaciones.</h1>
-      <p class="cuerpo">El colibrí nos invita a un universo de relaciones.</p>
-      <p class="pista">Desliza para recorrerlo</p>
+      <h1 id="t-descubrir" tabindex="-1">El valor está en las relaciones.</h1>
+      <!-- DESCRIPCIÓN: para cambiarla, mueve la palabra «hidden» de un párrafo al otro.
+           Para compararlas sin tocar nada: ?descripcion=a (la del fundador) o ?descripcion=b (recomendada). -->
+      <p class="cuerpo" data-descripcion="b">Hacemos software para restaurantes, hoteles y otros negocios. Conecta a sus clientes, a su equipo y su información.</p>
+      <p class="cuerpo" data-descripcion="a" hidden>Creamos tecnología que conecta personas, procesos y sistemas para simplificar la complejidad.</p>
+      <p class="acciones"><a class="boton" href="#ecosistema">Ver los productos</a> <a class="enlace" href="#filosofia">Cómo pensamos</a></p>
     </div>
   </section>
 
-  <section id="universo" aria-labelledby="t-universo">
+  <section id="filosofia" aria-labelledby="t-filosofia">
     <div class="texto">
-      <p class="ante">El universo</p>
-      <h2 id="t-universo">Conexiones que coordinan personas, negocios y sistemas.</h2>
-    </div>
-  </section>
-
-  <section id="gastro" aria-labelledby="t-gastro">
-    <div class="texto">
-      <p class="ante">Gastro · Restaurantes</p>
-      <h2 id="t-gastro">La gastronomía, en coordinación.</h2>
-      <p class="cuerpo">Carta digital para restaurantes. La caja y el salón en vivo están en piloto.</p>
-    </div>
-  </section>
-
-  <section id="travel" aria-labelledby="t-travel">
-    <div class="texto">
-      <p class="ante">Travel · Hoteles</p>
-      <h2 id="t-travel">Hospitalidad que conecta con las personas y el territorio.</h2>
-      <p class="cuerpo">Página propia con reservas directas para hoteles y alojamientos.</p>
-    </div>
-  </section>
-
-  <section id="operis" aria-labelledby="t-operis">
-    <div class="texto">
-      <p class="ante">Operis · En prevalidación</p>
-      <h2 id="t-operis">Aprender a comprender sistemas.</h2>
-      <p class="cuerpo">Formación en pensamiento por procesos con inteligencia artificial.</p>
+      <p class="ante">Cómo pensamos</p>
+      <h2 id="t-filosofia" tabindex="-1">Comprender antes de automatizar.</h2>
+      <p class="cuerpo">En la cocina se acaba el pescado. El mesero no se entera y lo sigue ofreciendo.</p>
+      <p class="cuerpo">Antes de automatizar nada, preguntamos quién lo sabe primero y quién más necesita saberlo.</p>
+      <p class="cuerpo cierre">Cuando ese camino está claro, ahí sí ponemos la tecnología.</p>
     </div>
   </section>
 
   <section id="ecosistema" aria-labelledby="t-ecosistema">
     <div class="texto">
-      <p class="ante">El ecosistema</p>
-      <h2 id="t-ecosistema">Tres verticales. Un mismo propósito: liberar tiempo.</h2>
-      <p class="cuerpo">Gastro, Travel y Operis.</p>
+      <p class="ante">Productos</p>
+      <h2 id="t-ecosistema" tabindex="-1">Elige el que se parece a tu trabajo.</h2>
+      <p class="cuerpo">Cada uno resuelve algo distinto y dice en qué punto está.</p>
+      <p id="sin-catalogo" class="cuerpo" hidden>No se pudo cargar el catálogo. Recarga la página.</p>
+    </div>
+    <div id="mundos">
+      <ul id="lista-productos" aria-label="Productos"></ul>
+      <p id="t-capacidades" hidden>También funcionan solas</p>
+      <ul id="lista-capacidades" aria-labelledby="t-capacidades"></ul>
+    </div>
+    <div id="ficha" role="region" aria-labelledby="ficha-nombre" hidden
+         data-preguntar="https://wa.me/573107472248?text=Hola%2C%20quiero%20saber%20de%20TimeLiber%20">
+      <button type="button" class="cerrar"><span aria-hidden="true">←</span> Ver todos</button>
+      <p class="clase"></p>
+      <h3 id="ficha-nombre" tabindex="-1"></h3>
+      <p class="estado"></p>
+      <p class="para"></p>
+      <p class="frase"></p>
+      <div class="pie">
+        <a class="boton conocer"></a>
+        <span class="vecinos">
+          <button type="button" class="antes" aria-label="Anterior">‹</button>
+          <button type="button" class="despues" aria-label="Siguiente">›</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proposito" aria-labelledby="t-proposito">
+    <div class="texto">
+      <p class="ante">Contacto</p>
+      <h2 id="t-proposito" tabindex="-1">La tecnología debería trabajar para ti.</h2>
+      <p class="cuerpo">Queremos devolverte tiempo, para que lo pongas en atender bien, decidir y cuidar lo que haces.</p>
+      <p class="cuerpo cierre">Cuéntanos cómo funciona tu negocio.</p>
+      <p class="acciones">
+        <a class="boton" href="https://wa.me/573107472248" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="enlace" href="mailto:admin@timeliber.com.co">Escribir un correo</a>
+      </p>
+      <p class="legal">
+        <a href="https://timeliber.com.co/contacto">TimeLiber S.A.S. · Pereira, Colombia</a>
+        <a href="https://timeliber.com.co/privacidad">Privacidad</a>
+      </p>
     </div>
   </section>
 </main>
 
-<nav id="puntos" aria-label="Momentos del recorrido">
-  <button type="button"><span>Apertura</span></button>
-  <button type="button"><span>Universo</span></button>
-  <button type="button"><span>Gastro</span></button>
-  <button type="button"><span>Travel</span></button>
-  <button type="button"><span>Operis</span></button>
-  <button type="button"><span>Ecosistema</span></button>
-</nav>
-<p id="provisional" class="rotulo" hidden>Borrador · imagen provisional</p>
+<p id="aviso" class="rotulo" hidden></p>
 <p id="medidor" class="rotulo" hidden></p>
 
 <script type="module" src="js/app.js"></script>

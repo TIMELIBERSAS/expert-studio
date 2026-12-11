@@ -150,7 +150,7 @@ export function crearMomento(def, indice, uniformes) {
   const grupo = new THREE.Group();
   const fondo = malla(FRAG_FONDO, uniformes, {
     uMapa: { value: null }, uTiene: { value: 0 }, uRevela: { value: 1 }, uAparece: { value: 1 },
-    uCielo: { value: def.ave ? 1 : 0 },
+    uCielo: { value: def.luz ? 1 : 0 },
   }, PROFUNDIDAD.fondo, 1.4, indice * 0.01, { blending: THREE.NormalBlending });
   const sujeto = malla(FRAG_RECORTE, uniformes, { uMapa: { value: null }, uAlfa: { value: 1 } }, PROFUNDIDAD.sujeto, 0, 13 + indice * 0.01, PREMULTIPLICADA);
   const frente = malla(FRAG_RECORTE, uniformes, { uMapa: { value: null }, uAlfa: { value: 1 } }, PROFUNDIDAD.frente, 0, 30 + indice * 0.01, PREMULTIPLICADA);
@@ -159,7 +159,7 @@ export function crearMomento(def, indice, uniformes) {
   grupo.add(fondo, sujeto, frente);
 
   let luz = null;
-  if (def.ave) {
+  if (def.luz) {
     luz = malla(FRAG_LUZ, uniformes, { uAlfa: { value: 1 }, uIris: { value: new THREE.Vector2() } }, -3.5, 0.5, 2, { blending: THREE.AdditiveBlending });
     grupo.add(luz);
   }
@@ -216,7 +216,7 @@ export function crearMomento(def, indice, uniformes) {
   }
 
   /** d = cuánto ha pasado la cámara de este momento: -1 todavía no llega, 0 está en él, 1 ya se fue. */
-  function actualizar(d, aparece, iris, fase) {
+  function actualizar(d, aparece, iris) {
     const entra = Math.min(Math.max(d + 1, 0), 1);
     const sale = Math.max(d, 0);
     fondo.material.uniforms.uRevela.value = indice === 0 ? 1 : suave(0.28, 0.82, entra);
@@ -227,8 +227,6 @@ export function crearMomento(def, indice, uniformes) {
     // En medio quedan la bruma y los hilos, que es el viaje.
     sujeto.material.uniforms.uEscala.value = d < 0 ? 1 + 0.16 * d : 1 + 0.2 * d + 1.1 * d * d;
     sujeto.material.uniforms.uAlfa.value = d < 0 ? suave(0.58, 0.97, entra) : 1 - suave(0.06, 0.46, sale);
-    // Un ave entregada como una sola imagen no aletea, pero al menos se sostiene en el aire.
-    if (def.respira) sujeto.material.uniforms.uDesplaza.value.set(0.03 * Math.sin(fase + 2), 0.065 * Math.sin(fase * 4 + 2.2) + 0.04 * Math.sin(fase));
 
     frente.material.uniforms.uEscala.value = d < 0 ? 1 + 0.18 * d : Math.exp(1.9 * d);
     frente.material.uniforms.uAlfa.value = d < 0 ? suave(0.7, 1, entra) : 1 - suave(0.06, 0.4, sale);

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030c1f">
+<meta name="robots" content="noindex">
+<title>TimeLiber · Comparar las dos versiones</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding: 28px clamp(18px, 5vw, 76px);
+    background: radial-gradient(120% 80% at 55% 35%, #0e2f73 0%, #07173a 45%, #030c1f 100%) fixed #030c1f;
+    color: #eef4ff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font-family: ui-serif, Georgia, "Noto Serif", serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; }
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; width: 100%; max-width: 900px; }
+  a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-height: 190px;
+    padding: 26px 28px;
+    border: 1px solid rgb(190 210 255 / 0.3);
+    border-radius: 22px;
+    color: inherit;
+    text-decoration: none;
+    background: rgb(4 14 36 / 0.6);
+  }
+  a.nueva { background: #a3e655; border-color: #a3e655; color: #06142c; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  strong { font-family: ui-serif, Georgia, "Noto Serif", serif; font-weight: 400; font-size: 2.4rem; }
+  span { font-size: 0.98rem; line-height: 1.45; opacity: 0.85; }
+  p { max-width: 40em; font-size: 0.9rem; line-height: 1.5; color: #bccbee; }
+</style>
+</head>
+<body>
+  <h1>Compara las dos versiones</h1>
+  <nav aria-label="Versiones">
+    <a href="https://timeliber.com.co/colibri">
+      <strong>Anterior</strong>
+      <span>La que está publicada hoy: un recorrido de seis momentos, en orden.</span>
+    </a>
+    <a class="nueva" href="sitio/">
+      <strong>Nueva</strong>
+      <span>Cuatro momentos con salto directo y los productos para explorar libremente. Sin publicar.</span>
+    </a>
+  </nav>
+  <p>Para ver la fluidez real de tu aparato en la nueva, ábrela <a href="sitio/?medir=1" style="display:inline;min-height:0;padding:0;border:0;background:none;text-decoration:underline">con el medidor</a>.</p>
+</body>
+</html>

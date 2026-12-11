@@ -1,0 +1,16 @@
+{
+  "actualizado": "2026-12-10",
+  "_leeme": "Datos inventados a propósito, solo para probar que el ecosistema no tiene una cantidad fija. No son productos. Se abre con ?catalogo=9.",
+  "entradas": [
+    { "id": "p1", "nombre": "Prueba 1", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba con mundo y con enlace.", "url": "https://example.com/uno", "url_comprobada": "2026-12-10", "mundo": "gastro", "mostrar": true, "fuente": "prueba" },
+    { "id": "p2", "nombre": "Prueba 2", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba con mundo y sin enlace.", "url": null, "url_comprobada": null, "mundo": "travel", "mostrar": true, "fuente": "prueba" },
+    { "id": "p3", "nombre": "Prueba 3", "tipo": "producto", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba con mundo y una dirección sin comprobar: no se enlaza.", "url": "https://example.com/tres", "url_comprobada": null, "mundo": "operis", "mostrar": true, "fuente": "prueba" },
+    { "id": "p4", "nombre": "Prueba 4", "tipo": "producto", "estado": "en_construccion", "para_quien": null, "frase": "Entrada de prueba sin mundo.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba" },
+    { "id": "p5", "nombre": "Prueba 5 con un nombre largo", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba con un nombre que no cabe en una línea.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba" },
+    { "id": "p6", "nombre": "Prueba 6", "tipo": "experimental", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba que pide un mundo que no existe.", "url": null, "url_comprobada": null, "mundo": "no-existe", "mostrar": true, "fuente": "prueba" },
+    { "id": "p7", "nombre": "Prueba 7", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba sin mundo.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba" },
+    { "id": "p8", "nombre": "Prueba 8", "tipo": "capacidad", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Capacidad de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba" },
+    { "id": "p9", "nombre": "Prueba 9", "tipo": "capacidad", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Capacidad de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba" },
+    { "id": "oculta", "nombre": "No debe verse", "tipo": "producto", "estado": "disponible", "frase": "Entrada con mostrar en falso.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": false, "fuente": "prueba" }
+  ]
+}
