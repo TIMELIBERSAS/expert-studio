@@ -1,0 +1,30 @@
+{
+  "actualizado": "2026-12-11",
+  "_leeme": "Datos inventados a propósito, solo para probar las páginas del ecosistema. No son productos. Se abre con ?catalogo=24.",
+  "entradas": [
+    {"id": "q1", "nombre": "Prueba 1", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "gastro", "mostrar": true, "fuente": "prueba"},
+    {"id": "q2", "nombre": "Prueba 2", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "travel", "mostrar": true, "fuente": "prueba"},
+    {"id": "q3", "nombre": "Prueba 3", "tipo": "producto", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "operis", "mostrar": true, "fuente": "prueba"},
+    {"id": "q4", "nombre": "Prueba 4", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q5", "nombre": "Prueba 5", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q6", "nombre": "Prueba 6", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q7", "nombre": "Prueba 7", "tipo": "capacidad", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q8", "nombre": "Prueba 8", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "travel", "mostrar": true, "fuente": "prueba"},
+    {"id": "q9", "nombre": "Prueba 9", "tipo": "experimental", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q10", "nombre": "Prueba 10", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q11", "nombre": "Prueba 11", "tipo": "capacidad", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q12", "nombre": "Prueba 12", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q13", "nombre": "Prueba 13", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "gastro", "mostrar": true, "fuente": "prueba"},
+    {"id": "q14", "nombre": "Prueba 14", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "travel", "mostrar": true, "fuente": "prueba"},
+    {"id": "q15", "nombre": "Prueba 15", "tipo": "capacidad", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q16", "nombre": "Prueba 16", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q17", "nombre": "Prueba 17", "tipo": "experimental", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q18", "nombre": "Prueba 18", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q19", "nombre": "Prueba 19", "tipo": "capacidad", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q20", "nombre": "Prueba 20", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "travel", "mostrar": true, "fuente": "prueba"},
+    {"id": "q21", "nombre": "Prueba 21", "tipo": "producto", "estado": "piloto", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": "operis", "mostrar": true, "fuente": "prueba"},
+    {"id": "q22", "nombre": "Prueba 22", "tipo": "producto", "estado": "en_construccion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q23", "nombre": "Prueba 23", "tipo": "capacidad", "estado": "prevalidacion", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"},
+    {"id": "q24", "nombre": "Prueba 24", "tipo": "producto", "estado": "disponible", "para_quien": "Entrada de prueba", "frase": "Entrada de prueba.", "url": null, "url_comprobada": null, "mundo": null, "mostrar": true, "fuente": "prueba"}
+  ]
+}
