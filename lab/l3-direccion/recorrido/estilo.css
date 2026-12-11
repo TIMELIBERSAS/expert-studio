@@ -1,4 +1,7 @@
 :root {
+  --cielo-claro: #0e2f73;
+  --cielo-medio: #07173a;
+  --cielo-hondo: #030c1f;
   color-scheme: dark;
   --tinta: #030c1f;
   --texto: #eef4ff;
@@ -153,5 +156,5 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); max-width: 15em; }
 
 body.limpio header, body.limpio #puntos, body.limpio .rotulo { display: none; }
 
-body.sin-gl { background: radial-gradient(120% 80% at 55% 35%, #0e2f73 0%, #07173a 45%, #030c1f 100%) fixed; }
+body.sin-gl { background: radial-gradient(120% 80% at 55% 35%, var(--cielo-claro) 0%, var(--cielo-medio) 45%, var(--cielo-hondo) 100%) fixed; }
 body.sin-gl #lienzo { display: none; }

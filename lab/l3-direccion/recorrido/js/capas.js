@@ -3,6 +3,7 @@
 // y el momento siguiente aparece a través de la bruma.
 import * as THREE from '../local/three.module.js';
 import { DIST, MARCO } from './comun.js';
+import { imagenLocal } from './imagen-local.js';
 
 const PROFUNDIDAD = { fondo: -12, sujeto: 0, frente: 2.6 };
 
@@ -185,7 +186,7 @@ export function crearMomento(def, indice, uniformes) {
       const detalle = nombre === 'sujeto' ? 1 : nombre === 'frente' ? 0.65 : 0.5;
       const topeVertical = formatoActual === '9x16' ? Math.round(tope * 9 / 16) : tope;
       const ancho = elegirAncho(c.anchos, marco.w * escalaPx * detalle, topeVertical);
-      const url = `${c.ruta}-${ancho}.webp`;
+      const url = imagenLocal(`${c.ruta}-${ancho}.webp`);
       if (puestas[nombre] === url) continue;
       puestas[nombre] = url;
       tareas.push(cargador.loadAsync(url).then((tex) => {

@@ -3,6 +3,7 @@
 // y su contraluz y su iridiscencia responden al puntero. Al seguir el recorrido, despega y se va.
 import * as THREE from '../local/three.module.js';
 import { DIST } from './comun.js';
+import { imagenLocal } from './imagen-local.js';
 
 // Posición de cada recorte dentro de la referencia (la escribe herramientas/capas.py).
 const CAPAS = [
@@ -147,7 +148,7 @@ export function crearAve(uniformes, base) {
   function cargar() {
     if (promesa) return promesa;
     const cargador = new THREE.TextureLoader();
-    promesa = Promise.all(CAPAS.map((capa) => cargador.loadAsync(`${base}/${capa.archivo}`).then((tex) => {
+    promesa = Promise.all(CAPAS.map((capa) => cargador.loadAsync(imagenLocal(`${base}/${capa.archivo}`)).then((tex) => {
       tex.premultiplyAlpha = true;
       tex.anisotropy = 4;
       tex.needsUpdate = true;
