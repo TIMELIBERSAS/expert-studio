@@ -4,6 +4,9 @@
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url(local/marca/AtkinsonHyperlegibleNext-Variable.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
+  --cielo-claro: #0e2f73;
+  --cielo-medio: #07173a;
+  --cielo-hondo: #030c1f;
   color-scheme: dark;
   --hondo: #030c1f;
   --tinta: #0a1b3d;
@@ -436,7 +439,7 @@ body.limpio header, body.limpio .barra, body.limpio .rotulo { display: none; }
 }
 
 /* ---------- sin WebGL: todo sigue ahí, como una página normal ---------- */
-body.sin-gl { background: radial-gradient(120% 80% at 55% 35%, #0e2f73 0%, #07173a 45%, #030c1f 100%) fixed; }
+body.sin-gl { background: radial-gradient(120% 80% at 55% 35%, var(--cielo-claro) 0%, var(--cielo-medio) 45%, var(--cielo-hondo) 100%) fixed; }
 body.sin-gl #lienzo, body.sin-gl .velo, body.sin-gl #paginas { display: none; }
 body.sin-gl main section { position: static; min-height: 80vh; padding: 100px var(--margen) calc(var(--barra) + 40px); }
 body.sin-gl .texto { position: static; opacity: 1 !important; text-shadow: none; }
