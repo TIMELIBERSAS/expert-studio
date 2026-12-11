@@ -4,6 +4,7 @@
 import * as THREE from '../local/three.module.js';
 import { DIST, MARCO } from './comun.js';
 import { imagenLocal } from './imagen-local.js';
+import { cargarTextura, soltarTextura } from './texturas.js';
 
 const PROFUNDIDAD = { fondo: -12, sujeto: 0, frente: 2.6 };
 
@@ -164,7 +165,6 @@ export function crearMomento(def, indice, uniformes) {
     grupo.add(luz);
   }
 
-  const cargador = new THREE.TextureLoader();
   const puestas = { fondo: '', sujeto: '', frente: '' };
   let formatoActual = '16x9';
 
@@ -189,12 +189,9 @@ export function crearMomento(def, indice, uniformes) {
       const url = imagenLocal(`${c.ruta}-${ancho}.webp`);
       if (puestas[nombre] === url) continue;
       puestas[nombre] = url;
-      tareas.push(cargador.loadAsync(url).then((tex) => {
-        if (puestas[nombre] !== url) { tex.dispose(); return; }
-        if (nombre !== 'fondo') tex.premultiplyAlpha = true;
-        tex.anisotropy = 4;
-        tex.needsUpdate = true;
-        m.material.uniforms.uMapa.value?.dispose();
+      tareas.push(cargarTextura(url, { conAlfa: nombre !== 'fondo' }).then((tex) => {
+        if (puestas[nombre] !== url) { soltarTextura(tex); return; }
+        soltarTextura(m.material.uniforms.uMapa.value);
         m.material.uniforms.uMapa.value = tex;
         if (nombre === 'fondo') m.material.uniforms.uTiene.value = 1;
         else m.visible = true;
@@ -208,7 +205,7 @@ export function crearMomento(def, indice, uniformes) {
 
   function quitar(nombre) {
     const m = mallas[nombre];
-    m.material.uniforms.uMapa.value?.dispose();
+    soltarTextura(m.material.uniforms.uMapa.value);
     m.material.uniforms.uMapa.value = null;
     if (nombre === 'fondo') m.material.uniforms.uTiene.value = 0;
     else m.visible = false;
@@ -223,13 +220,13 @@ export function crearMomento(def, indice, uniformes) {
     fondo.material.uniforms.uAparece.value = indice === 0 ? aparece : 1;
     fondo.material.uniforms.uEscala.value = 1.1 + 0.09 * d;
 
-    // Primero se va un lugar y después llega el otro: dos sujetos a la vez parecen una doble foto.
-    // En medio quedan la bruma y los hilos, que es el viaje.
+    // Cruce solapado (ES-0047): el que entra asoma antes de que el que sale termine de irse, para que
+    // a mitad del viaje nunca quede la pantalla sin nada que mirar.
     sujeto.material.uniforms.uEscala.value = d < 0 ? 1 + 0.16 * d : 1 + 0.2 * d + 1.1 * d * d;
-    sujeto.material.uniforms.uAlfa.value = d < 0 ? suave(0.58, 0.97, entra) : 1 - suave(0.06, 0.46, sale);
+    sujeto.material.uniforms.uAlfa.value = d < 0 ? suave(0.35, 0.9, entra) : 1 - suave(0.1, 0.65, sale);
 
     frente.material.uniforms.uEscala.value = d < 0 ? 1 + 0.18 * d : Math.exp(1.9 * d);
-    frente.material.uniforms.uAlfa.value = d < 0 ? suave(0.7, 1, entra) : 1 - suave(0.06, 0.4, sale);
+    frente.material.uniforms.uAlfa.value = d < 0 ? suave(0.5, 0.95, entra) : 1 - suave(0.06, 0.5, sale);
 
     if (luz) {
       luz.material.uniforms.uAlfa.value = aparece * (1 - suave(0.08, 0.6, sale));

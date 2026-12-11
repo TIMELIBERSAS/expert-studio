@@ -10,7 +10,7 @@
 <meta name="description" content="Hacemos software para restaurantes, hoteles y otros negocios. Conecta a sus clientes, a su equipo y su información.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="estilo.css">
-<noscript><style>main section { height: auto; min-height: 70vh; padding: 120px var(--margen) 40px; } .texto { position: static; opacity: 1 !important; pointer-events: auto; }</style></noscript>
+<noscript><style>main section { position: static; min-height: 70vh; padding: 120px var(--margen) 40px; } .texto { position: static; opacity: 1 !important; pointer-events: auto; } #b-productos { display: none; }</style></noscript>
 </head>
 <body>
 <canvas id="lienzo" aria-hidden="true"></canvas>
@@ -18,14 +18,15 @@
 
 <!-- Los textos salen de contenido/textos.md (ES-0048). Los datos de cada producto, de catalogo.json. -->
 <header>
-  <a class="marca" href="#descubrir">TimeLiber</a>
-  <nav id="momentos" aria-label="Secciones">
-    <a href="#descubrir">Inicio</a>
+  <a class="marca" href="#descubrir"><img src="local/marca/isotipo.svg" alt="" width="30" height="30"><span>TimeLiber</span></a>
+  <nav class="menu" aria-label="Secciones">
     <a href="#filosofia">Cómo pensamos</a>
-    <a href="#ecosistema">Productos</a>
+    <a href="#ecosistema">Ecosistema</a>
     <a href="#proposito">Contacto</a>
   </nav>
+  <button type="button" id="b-productos" aria-expanded="false" aria-controls="productos">Productos</button>
 </header>
+<nav id="productos" aria-label="Todos los productos" data-camara-libre hidden></nav>
 
 <main>
   <section id="descubrir" aria-labelledby="t-descubrir">
@@ -51,30 +52,17 @@
 
   <section id="ecosistema" aria-labelledby="t-ecosistema">
     <div class="texto">
-      <p class="ante">Productos</p>
+      <p class="ante">Ecosistema</p>
       <h2 id="t-ecosistema" tabindex="-1">Elige el que se parece a tu trabajo.</h2>
       <p class="cuerpo">Cada uno resuelve algo distinto y dice en qué punto está.</p>
       <p id="sin-catalogo" class="cuerpo" hidden>No se pudo cargar el catálogo. Recarga la página.</p>
     </div>
     <div id="mundos">
-      <ul id="lista-productos" aria-label="Productos"></ul>
-      <p id="t-capacidades" hidden>También funcionan solas</p>
-      <ul id="lista-capacidades" aria-labelledby="t-capacidades"></ul>
-    </div>
-    <div id="ficha" role="region" aria-labelledby="ficha-nombre" hidden
-         data-preguntar="https://wa.me/573107472248?text=Hola%2C%20quiero%20saber%20de%20TimeLiber%20">
-      <button type="button" class="cerrar"><span aria-hidden="true">←</span> Ver todos</button>
-      <p class="clase"></p>
-      <h3 id="ficha-nombre" tabindex="-1"></h3>
-      <p class="estado"></p>
-      <p class="para"></p>
-      <p class="frase"></p>
-      <div class="pie">
-        <a class="boton conocer"></a>
-        <span class="vecinos">
-          <button type="button" class="antes" aria-label="Anterior">‹</button>
-          <button type="button" class="despues" aria-label="Siguiente">›</button>
-        </span>
+      <ul id="lugares" aria-label="Productos y capacidades"></ul>
+      <div id="paginas" hidden>
+        <button type="button" data-paso="-1" aria-label="Página anterior">‹</button>
+        <span aria-live="polite"></span>
+        <button type="button" data-paso="1" aria-label="Página siguiente">›</button>
       </div>
     </div>
   </section>
@@ -96,6 +84,31 @@
     </div>
   </section>
 </main>
+
+<aside id="ficha" aria-labelledby="ficha-nombre" data-camara-libre hidden
+       data-preguntar="https://wa.me/573107472248?text=Hola%2C%20quiero%20saber%20de%20TimeLiber%20">
+  <button type="button" class="volver"><span aria-hidden="true">←</span> Todo el ecosistema</button>
+  <p class="clase"></p>
+  <p class="para"></p>
+  <h2 id="ficha-nombre" tabindex="-1"></h2>
+  <p class="frase"></p>
+  <p class="estado"></p>
+  <div class="accion">
+    <p class="sin-pagina">Aún no tiene página propia.</p>
+    <a class="boton conocer"></a>
+  </div>
+  <div class="vecinos">
+    <button type="button" data-paso="-1"><span aria-hidden="true">‹</span><span class="v-nombre"></span></button>
+    <button type="button" data-paso="1"><span class="v-nombre"></span><span aria-hidden="true">›</span></button>
+  </div>
+</aside>
+
+<nav class="barra" aria-label="Momentos">
+  <a href="#descubrir">Inicio</a>
+  <a href="#filosofia">Cómo pensamos</a>
+  <a href="#ecosistema">Ecosistema</a>
+  <a href="#proposito">Contacto</a>
+</nav>
 
 <p id="aviso" class="rotulo" hidden></p>
 <p id="medidor" class="rotulo" hidden></p>

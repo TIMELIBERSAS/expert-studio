@@ -4,6 +4,7 @@
 import * as THREE from '../local/three.module.js';
 import { DIST } from './comun.js';
 import { imagenLocal } from './imagen-local.js';
+import { cargarTextura } from './texturas.js';
 
 // Posición de cada recorte dentro de la referencia (la escribe herramientas/capas.py).
 const CAPAS = [
@@ -147,11 +148,7 @@ export function crearAve(uniformes, base) {
 
   function cargar() {
     if (promesa) return promesa;
-    const cargador = new THREE.TextureLoader();
-    promesa = Promise.all(CAPAS.map((capa) => cargador.loadAsync(imagenLocal(`${base}/${capa.archivo}`)).then((tex) => {
-      tex.premultiplyAlpha = true;
-      tex.anisotropy = 4;
-      tex.needsUpdate = true;
+    promesa = Promise.all(CAPAS.map((capa) => cargarTextura(imagenLocal(`${base}/${capa.archivo}`), { conAlfa: true }).then((tex) => {
       const geo = new THREE.PlaneGeometry(1, 1, capa.malla[0], capa.malla[1]);
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT,

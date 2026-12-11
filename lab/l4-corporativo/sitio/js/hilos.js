@@ -153,6 +153,7 @@ void main() {
 const FRAG_HILO = /* glsl */ `
 precision highp float;
 uniform float uT, uW0, uCapa, uCrece, uPxRef, uPeriodo, uAlfa;
+uniform vec4 uTinte; // color al que se enciende un hilo y cuánto
 varying float vX, vAncho, vTotal, vBrillo, vS, vZ, vCerca, vOnda, vSemilla, vDist, vFundido;
 varying vec3 vColor;
 void main() {
@@ -183,7 +184,7 @@ void main() {
   a *= luz * (0.45 + 0.55 * niebla);
   a *= smoothstep(0.0, 0.07, vS) * (1.0 - smoothstep(0.93, 1.0, vS));
   a *= smoothstep(0.0, 0.08, uCrece * 1.1 - vS);
-  gl_FragColor = vec4(col, a * peso * vFundido * uAlfa);
+  gl_FragColor = vec4(mix(col, uTinte.rgb, uTinte.a), a * peso * vFundido * uAlfa);
 }
 `;
 
@@ -234,6 +235,7 @@ void main() {
 const FRAG_PUNTO = /* glsl */ `
 precision highp float;
 uniform float uT, uW0, uCapa, uCrece, uPxRef, uAlfa;
+uniform vec4 uTinte;
 varying vec2 vP;
 varying float vR, vCoc, vInt, vTipo, vZ, vOnda, vCerca, vMedio, vSemilla, vFundido;
 varying vec3 vColor;
@@ -262,7 +264,7 @@ void main() {
     a *= 1.0 + vOnda;
   }
   a *= smoothstep(0.15, 0.9, uCrece);
-  gl_FragColor = vec4(col, clamp(a, 0.0, 1.0) * peso * vFundido * uAlfa);
+  gl_FragColor = vec4(mix(col, uTinte.rgb, uTinte.a), clamp(a, 0.0, 1.0) * peso * vFundido * uAlfa);
 }
 `;
 
@@ -375,7 +377,7 @@ function material(vert, frag, uniformes, capa) {
   return new THREE.ShaderMaterial({
     vertexShader: vert,
     fragmentShader: frag,
-    uniforms: { ...uniformes, uCapa: { value: capa }, uPeriodo: { value: PERIODO }, uAlfa: { value: 1 } },
+    uniforms: { ...uniformes, uCapa: { value: capa }, uPeriodo: { value: PERIODO }, uAlfa: { value: 1 }, uTinte: { value: new THREE.Vector4(0, 0, 0, 0) } },
     transparent: true,
     depthTest: false,
     depthWrite: false,
@@ -384,7 +386,7 @@ function material(vert, frag, uniformes, capa) {
   });
 }
 
-/** Un par de materiales (detrás y delante del sujeto). Cada par tiene su propia opacidad, uAlfa. */
+/** Un par de materiales (detrás y delante del sujeto). Cada par tiene su opacidad (uAlfa) y su tinte (uTinte). */
 export function crearMateriales(uniformes) {
   return [0, 1].map((capa) => ({
     cinta: material(VERT_HILO, FRAG_HILO, uniformes, capa),

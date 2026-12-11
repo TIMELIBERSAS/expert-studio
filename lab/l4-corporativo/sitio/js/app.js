@@ -1,5 +1,6 @@
 // Una sola experiencia espacial y una sola cámara: descubrir → filosofía → ecosistema → propósito.
 // El texto vive en el HTML; aquí se unen las piezas y se pinta el espacio que hay detrás.
+// La cámara (camara.js, ES-0047) decide cómo se viaja; la página ya no hace scroll.
 import * as THREE from '../local/three.module.js';
 import { encuadre, vistaDe, aplicarCamara, uniformesDeEscena, SEPARACION, W0 } from './comun.js';
 import { crearMateriales, crearRelaciones } from './hilos.js';
@@ -10,10 +11,12 @@ import { crearCamara } from './camara.js';
 import { leerCatalogo } from './catalogo.js';
 import { crearExplorador } from './explorar.js';
 import { crearConstelacion } from './constelacion.js';
+import { subirUna } from './texturas.js';
 
 const q = new URLSearchParams(location.search);
 const quieto = q.has('quieto') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (q.has('limpio')) document.body.classList.add('limpio');
+if (quieto) document.body.classList.add('quieto');
 // ?descripcion=a muestra la descripción del fundador; ?descripcion=b, la recomendada
 if (['a', 'b'].includes(q.get('descripcion'))) {
   for (const p of document.querySelectorAll('[data-descripcion]')) p.hidden = p.dataset.descripcion !== q.get('descripcion');
@@ -23,67 +26,72 @@ const $ = (id) => document.getElementById(id);
 const secciones = [...document.querySelectorAll('main > section')];
 const ids = secciones.map((s) => s.id);
 const textos = secciones.map((s) => s.querySelector('.texto'));
-const enlaces = [...document.querySelectorAll('#momentos a')];
+const enlacesMomento = [...document.querySelectorAll('.menu a, .barra a')];
 const ECO = ids.indexOf('ecosistema');
 const suave = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
+const sinGl = () => document.body.classList.contains('sin-gl');
 // Centro del recorte del ave respecto del centro de su imagen, a talla 1 (unidades de la escena).
 const AVE = { x: 1.04, y: 0.095 };
 
-const camara = crearCamara(secciones, { quieto });
+let camara = null;
 let explorador = null;
+let escena = null;
 
-// ---------- navegación ----------
-function anotar(hash) {
-  if (location.hash !== hash) history.replaceState(null, '', hash);
+// ---------- la cámara y la dirección ----------
+// dónde abre: #momento, #ecosistema/producto o ?s=2
+function momentoInicial() {
+  const [id, producto] = location.hash.slice(1).split('/');
+  if (producto) return ECO;
+  const i = q.has('s') ? Math.round(Number(q.get('s'))) : ids.indexOf(id);
+  return i >= 0 && i < ids.length ? i : 0;
 }
 
-/** Salto directo a un momento y, en el ecosistema, a un producto. */
-function irA(id, producto, opciones) {
-  const i = ids.indexOf(id);
-  if (i < 0) return false;
-  if (!producto) explorador?.cerrar({ devolverFoco: false });
-  camara.saltar(i, opciones);
-  if (producto) explorador?.elegir(producto);
-  anotar(producto ? `#${id}/${producto}` : `#${id}`);
-  return true;
+function marcar(i) {
+  for (const a of enlacesMomento) a.setAttribute('aria-current', String(a.hash === `#${ids[i]}`));
 }
 
+function anotar(i) {
+  marcar(i);
+  if (!explorador?.abierto && location.hash !== `#${ids[i]}`) history.replaceState(null, '', `#${ids[i]}`);
+}
+
+/** Lo que diga la dirección (Atrás, Adelante o alguien que la escribe). */
+function segunDireccion() {
+  const [id, producto] = location.hash.slice(1).split('/');
+  if (producto && explorador.abrir(producto, { enfocar: false })) return;
+  const i = ids.indexOf(id || ids[0]);
+  // el foco solo vuelve a su cúpula si se vuelve al ecosistema; si no, arrastraría la cámara
+  explorador.cerrar({ devolverFoco: i === ECO });
+  if (i >= 0 && !sinGl() && camara.avanzar().hacia !== i) camara.ir(i);
+}
+addEventListener('popstate', segunDireccion);
+addEventListener('hashchange', segunDireccion);
+
+// Salto directo desde cualquier enlace a un momento.
 document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || sinGl()) return;
   const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  const [id, producto] = a.hash.slice(1).split('/');
-  if (!irA(id, producto)) return;
+  const i = a ? ids.indexOf(a.hash.slice(1)) : -1;
+  if (i < 0) return;
   e.preventDefault();
+  explorador.cerrar({ devolverFoco: false });
+  explorador.cerrarPanel();
+  camara.ir(i);
+  history.replaceState(null, '', `#${ids[i]}`);
   // el foco acompaña al salto: con teclado se sigue desde donde se llegó
-  if (!producto) secciones[ids.indexOf(id)].querySelector('h1, h2').focus({ preventScroll: true });
+  textos[i].inert = false;
+  secciones[i].querySelector('h1, h2').focus({ preventScroll: true });
 });
-addEventListener('hashchange', () => irA(...location.hash.slice(1).split('/')));
 
-// Si el foco del teclado entra en otro momento, la cámara va allí.
-secciones.forEach((seccion, i) => seccion.addEventListener('focusin', () => {
-  if (Math.abs(camara.destino() - i) > 0.3) camara.saltar(i);
-}));
-
-let momentoMarcado = -1;
-function pintarHtml(s) {
+function pintarHtml(c) {
   textos.forEach((t, i) => {
-    const d = Math.abs(s - i);
-    t.style.opacity = String(1 - suave((d - 0.08) / 0.34));
-    secciones[i].classList.toggle('activo', d < 0.35);
+    const o = camara.texto(i);
+    t.style.opacity = o.toFixed(3);
+    t.inert = o < 0.5 && i !== c.hacia;
+    secciones[i].classList.toggle('activo', o > 0.5);
   });
-  // cuánto se está en el ecosistema: allí el velo de lectura se aparta para no apagar los mundos
-  document.body.style.setProperty('--eco', (1 - suave((Math.abs(s - ECO) - 0.1) / 0.5)).toFixed(3));
-  const cerca = Math.round(s);
-  if (cerca !== momentoMarcado) {
-    const primera = momentoMarcado === -1;
-    momentoMarcado = cerca;
-    enlaces.forEach((a, i) => a.setAttribute('aria-current', String(i === cerca)));
-    if (!primera && !explorador?.elegido) anotar(`#${ids[cerca]}`);
-  }
-  // la ficha se cierra sola si la persona sigue de largo
-  if (explorador?.elegido && Math.abs(camara.destino() - ECO) > 0.35 && Math.abs(s - ECO) > 0.35) {
-    explorador.cerrar({ devolverFoco: false });
-  }
+  // cuánto se está en el ecosistema: allí el velo de lectura se aparta para no apagar el valle
+  document.body.style.setProperty('--eco', (1 - suave((Math.abs(c.p - ECO) - 0.1) / 0.5)).toFixed(3));
 }
 
 // ---------- la escena ----------
@@ -95,7 +103,7 @@ async function crearEscena() {
   const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.setClearColor(0x030c1f);
-  const escena = new THREE.Scene();
+  const escena3d = new THREE.Scene();
   const camara3d = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
   const uniformes = uniformesDeEscena();
   const materiales = crearMateriales(uniformes);
@@ -111,16 +119,16 @@ async function crearEscena() {
     const imagen = crearMomento(def, i, uniformes);
     const tejido = crearRelaciones(materiales, TEJIDOS[def.tejido], calidad, 44 + i * 7);
     tejido.atras.position.z = tejido.delante.position.z = -i * SEPARACION;
-    escena.add(imagen.grupo, tejido.atras, tejido.delante);
-    return { def, imagen, tejido, enc: null, cargando: null };
+    escena3d.add(imagen.grupo, tejido.atras, tejido.delante);
+    return { def, imagen, tejido, enc: null };
   });
   const entreMomentos = crearRelaciones(materiales, puentes(defs.length), { ...calidad, motas: 0 }, 99);
-  escena.add(entreMomentos.atras);
+  escena3d.add(entreMomentos.atras);
   const ave = crearAve(uniformes, config.ave);
-  escena.add(ave.grupo);
+  escena3d.add(ave.grupo);
   const constelacion = crearConstelacion({
-    escena, uniformes, calidad, mundos: config.mundos, explorador,
-    lista: $('mundos'), rotuloCapacidades: $('t-capacidades'), ficha: $('ficha'), indice: ECO, quieto, tope,
+    escena: escena3d, uniformes, config, explorador,
+    lista: $('mundos'), paginador: $('paginas'), ficha: $('ficha'), indice: ECO, quieto, tope,
   });
 
   let ancho = 0, alto = 0, vertical = false;
@@ -158,7 +166,7 @@ async function crearEscena() {
     return [
       apertura(0.9, 0.7, 0.4, 0),
       en(1, 0.73, 0.38, 0.52),
-      en(2, 0.17, 0.36, 0.34),
+      en(2, 0.155, 0.31, 0.29),
       en(3, 0.7, 0.42, 0.64),
     ];
   }
@@ -175,42 +183,36 @@ async function crearEscena() {
     for (const m of momentos) {
       m.enc = encuadre(m.def.encuadre === 'ave' ? 'ave' : 'marco', ancho, alto);
       m.tejido.ajustar(vertical);
-      m.cargando = null;
     }
     entreMomentos.ajustar(vertical);
     poses = posesDelAve();
-    constelacion.ajustar({
-      ancho,
-      alto,
-      visible: innerHeight,
-      escala: momentos[ECO].enc.escala,
-      arriba: document.querySelector('header').getBoundingClientRect().bottom,
-      bajoTexto: textos[ECO].getBoundingClientRect().bottom,
-    });
+
+    // el campo donde viven las cúpulas: a la derecha del título, o debajo de él en vertical
+    const cabecera = document.querySelector('header').getBoundingClientRect().bottom;
+    const barra = document.querySelector('.barra').offsetHeight;
+    const visible = innerHeight;
+    let campo;
+    if (vertical) {
+      const arriba = textos[ECO].getBoundingClientRect().bottom + 8;
+      campo = { x: 6, y: arriba, w: ancho - 12, h: visible - arriba - barra - 14 };
+    } else {
+      const x = Math.round(ancho * 0.29);
+      campo = { x, y: cabecera + 8, w: ancho - x - 14, h: visible - cabecera - barra - 26 };
+    }
+    constelacion.ajustar({ ancho, alto, vista: vistaDe(momentos[ECO].enc), campo, cabecera, dpr: ratio });
   }
 
-  /** Carga las capas cercanas y suelta las lejanas, para no llenar la memoria del aparato. */
-  function administrar(pos) {
-    const esperas = [];
-    momentos.forEach((m, i) => {
-      const lejos = Math.abs(pos - i);
-      if (lejos < 1.6) {
-        if (!m.cargando) m.cargando = m.imagen.cargar(vertical, m.enc.escala * renderer.getPixelRatio(), tope);
-        esperas.push(m.cargando);
-      } else if (lejos > 2.4 && m.cargando) {
-        m.imagen.liberar();
-        m.cargando = null;
-      }
-    });
-    if (pos > 0.6) constelacion.cargar(renderer.getPixelRatio());
-    return Promise.all(esperas);
+  /** Todo se trae por adelantado y no se suelta: viajar nunca espera a una imagen (ES-0047). */
+  function cargarMomentos() {
+    return momentos.map((m) => m.imagen.cargar(vertical, m.enc.escala * renderer.getPixelRatio(), tope));
   }
 
-  function dibujar(t, pos, intro, dt) {
+  function dibujar(t, c, intro, dt) {
+    const pos = c.p;
     const ahora = performance.now();
     const ocio = suave((ahora - ultimaEntrada - 2500) / 3000);
-    // en el ecosistema la cámara se mece menos: hay que poder apuntar a un mundo
-    const calma = 1 - 0.75 * (1 - suave(Math.abs(pos - ECO)));
+    // en el ecosistema la cámara se mece menos: hay que poder apuntar a una cúpula
+    const calma = 1 - 0.72 * (1 - suave(Math.abs(pos - ECO)));
     const autoX = quieto ? 0 : Math.sin(W0 * t) * 0.32;
     const autoY = quieto ? 0 : Math.sin(W0 * t + 1.57) * 0.16;
     const k = dt > 0 ? 1 - Math.exp(-dt * 3.6) : 1;
@@ -218,9 +220,10 @@ async function crearEscena() {
     mira.y += (objetivo.y * (1 - ocio) + autoY * ocio - mira.y) * k;
     toque.f += (toque.fObj - toque.f) * (dt > 0 ? 1 - Math.exp(-dt * 6) : 1);
 
-    const i0 = Math.min(Math.floor(pos), momentos.length - 1);
-    const i1 = Math.min(i0 + 1, momentos.length - 1);
-    const f = pos - i0;
+    const ultimo = momentos.length - 1;
+    const i0 = Math.min(Math.max(Math.floor(pos), 0), ultimo);
+    const i1 = Math.min(i0 + 1, ultimo);
+    const f = Math.min(Math.max(pos - i0, 0), 1);
     const a = vistaDe(momentos[i0].enc), b = vistaDe(momentos[i1].enc);
     const vista = { escala: a.escala * Math.pow(b.escala / a.escala, f), ox: a.ox + (b.ox - a.ox) * f, oy: a.oy + (b.oy - a.oy) * f };
     const z = -pos * SEPARACION;
@@ -253,9 +256,9 @@ async function crearEscena() {
       m.imagen.actualizar(d, aparece, mira);
     });
 
-    const foco = constelacion.actualizar({ s: pos, dt, t, camara: camara3d, dpr: renderer.getPixelRatio() });
+    const foco = constelacion.actualizar({ s: pos, dt, t, camara: camara3d, focos: c.focos, mira });
 
-    // En horizontal el ave del ecosistema está a la izquierda y mira hacia los mundos (en espejo).
+    // En horizontal el ave del ecosistema está a la izquierda y mira hacia las cúpulas (en espejo).
     // Para darse la vuelta sale de escena a mitad del viaje y regresa mirando al otro lado.
     const espejo = !vertical && Math.round(pos) === ECO;
     const vuelta = vertical ? 1 : suave(Math.abs(Math.abs(pos - ECO) - 0.5) / 0.3);
@@ -277,7 +280,7 @@ async function crearEscena() {
     ave.grupo.position.z = z;
     ave.grupo.visible = u.uAparece.value > 0.004;
 
-    renderer.render(escena, camara3d);
+    renderer.render(escena3d, camara3d);
   }
 
   // ---------- ciclo ----------
@@ -288,24 +291,28 @@ async function crearEscena() {
   const medidas = { n: 0, desde: performance.now(), intervalos: [] };
 
   function ciclo(ahora) {
+    if (sinGl()) return;
     requestAnimationFrame(ciclo);
     const intervalo = ahora - anterior;
     const dt = Math.min(Math.max(intervalo / 1000, 0), 0.05);
     anterior = ahora;
     if (document.hidden) return;
-    const s = camara.paso(dt);
-    administrar(s);
+    const c = camara.avanzar(ahora);
+    // subir una imagen a la tarjeta gráfica cuesta: solo con la cámara quieta, y de una en una
+    if (c.enReposo) subirUna(renderer);
     reloj += dt * (quieto ? 0.2 : 1);
     const edad = (ahora - nacimiento) / 1000;
-    const intro = quieto || s > 0.2 ? 1 : 1 - Math.pow(1 - Math.min(Math.max(edad / 2.8, 0), 1), 3);
-    pintarHtml(s);
-    dibujar(reloj, s, intro, dt);
+    const intro = quieto || c.p > 0.2 ? 1 : 1 - Math.pow(1 - Math.min(Math.max(edad / 2.8, 0), 1), 3);
+    pintarHtml(c);
+    // con movimiento reducido no hay viaje: corte y fundido
+    lienzo.style.opacity = c.fundido < 0.999 ? c.fundido.toFixed(3) : '';
+    dibujar(reloj, c, intro, dt);
     cuadros++;
-    medir(ahora, intervalo);
+    medir(ahora, intervalo, c);
   }
 
   // Medidor real en el aparato (?medir=1). Si no llega a unos 40 cuadros, baja la resolución.
-  function medir(ahora, intervalo) {
+  function medir(ahora, intervalo, c) {
     medidas.n++;
     medidas.intervalos.push(intervalo);
     const lapso = ahora - medidas.desde;
@@ -317,11 +324,9 @@ async function crearEscena() {
       const b = uniformes.uResol.value;
       p.textContent = `${(medidas.n / lapso * 1000).toFixed(0)} cuadros/s en este aparato · mediana ${mediana.toFixed(1)} ms · lienzo ${b.x}×${b.y}`;
     }
-    if (mediana > 26 && ratioMax > 1 && cuadros > 180 && !q.has('fija')) {
+    if (c.enReposo && mediana > 26 && ratioMax > 1 && cuadros > 180 && !q.has('fija')) {
       ratioMax = Math.max(1, Math.min(ratioMax, devicePixelRatio) - 0.25);
-      const antes = momentos.map((m) => m.cargando);
       redimensionar();
-      momentos.forEach((m, i) => { m.cargando = antes[i]; });
     }
     medidas.n = 0;
     medidas.intervalos.length = 0;
@@ -330,34 +335,72 @@ async function crearEscena() {
 
   // ---------- puntero e inclinación ----------
   let bajada = null;
+  let barrido = -1e9;
+  const enEcosistema = () => secciones[ECO].classList.contains('activo');
+
   function apuntar(e) {
     objetivo.x = toque.x = (e.clientX / ancho) * 2 - 1;
     objetivo.y = toque.y = 1 - (e.clientY / alto) * 2;
     ultimaEntrada = performance.now();
   }
   addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a, #ficha')) return;
-    bajada = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const sobreControl = Boolean(e.target.closest('a, button, #ficha, #productos'));
+    bajada = { t: performance.now(), x: e.clientX, y: e.clientY, sobreControl };
     apuntar(e);
-    toque.fObj = 1;
+    constelacion.puntero(e.clientX, e.clientY);
+    if (!sobreControl) toque.fObj = 1;
   });
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' && !bajada) return;
     apuntar(e);
-    toque.fObj = bajada ? 1 : 0.6;
+    constelacion.puntero(e.clientX, e.clientY);
+    toque.fObj = bajada && !bajada.sobreControl ? 1 : 0.6;
   });
   function soltar(e) {
-    if (bajada && e.type === 'pointerup' && performance.now() - bajada.t < 350 && Math.hypot(e.clientX - bajada.x, e.clientY - bajada.y) < 16) {
-      // un toque en el vacío con un mundo enfocado vuelve al ecosistema
-      if (explorador.elegido) explorador.cerrar({ devolverFoco: false });
-      else pulso = { t0: performance.now(), x: toque.x, y: toque.y };
+    if (bajada && e.type === 'pointerup') {
+      const dx = e.clientX - bajada.x, dy = e.clientY - bajada.y;
+      if (!explorador.abierto && enEcosistema() && constelacion.paginas > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        // deslizar de lado pasa de página
+        constelacion.pasarPagina(dx < 0 ? 1 : -1);
+        barrido = performance.now();
+      } else if (!bajada.sobreControl && performance.now() - bajada.t < 350 && Math.hypot(dx, dy) < 16) {
+        // un toque en el vacío con un lugar abierto vuelve al ecosistema
+        if (explorador.abierto) explorador.volver();
+        else pulso = { t0: performance.now(), x: toque.x, y: toque.y };
+      }
     }
+    if (e.pointerType !== 'mouse') constelacion.puntero(null);
     bajada = null;
     toque.fObj = 0;
   }
   addEventListener('pointerup', soltar);
   addEventListener('pointercancel', soltar);
-  document.documentElement.addEventListener('pointerleave', () => { if (!bajada) toque.fObj = 0; });
+  document.documentElement.addEventListener('pointerleave', () => {
+    constelacion.puntero(null);
+    if (!bajada) toque.fObj = 0;
+  });
+  // el clic que cierra un deslizamiento no abre nada
+  addEventListener('click', (e) => {
+    if (performance.now() - barrido < 350) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  let rueda = { acumulado: 0, ultimo: 0, gastado: false };
+  addEventListener('wheel', (e) => {
+    if (explorador.abierto || !enEcosistema() || constelacion.paginas < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const ahora = performance.now();
+    if (ahora - rueda.ultimo > 220) rueda = { acumulado: 0, ultimo: ahora, gastado: false };
+    rueda.ultimo = ahora;
+    rueda.acumulado += e.deltaX;
+    if (!rueda.gastado && Math.abs(rueda.acumulado) > 70) {
+      rueda.gastado = true;
+      constelacion.pasarPagina(Math.sign(rueda.acumulado));
+    }
+  }, { passive: false });
+
+  for (const boton of $('paginas').querySelectorAll('button')) {
+    boton.addEventListener('click', () => constelacion.pasarPagina(Number(boton.dataset.paso)));
+  }
 
   let inclinacion0 = null;
   addEventListener('deviceorientation', (e) => {
@@ -375,21 +418,43 @@ async function crearEscena() {
 
   // En el móvil la barra del navegador cambia el alto al deslizar: solo se rehace si cambia de verdad.
   addEventListener('resize', () => {
-    if (innerWidth === ancho && Math.abs((lienzo.clientHeight || innerHeight) - alto) < 2) return;
+    if (sinGl() || (innerWidth === ancho && Math.abs((lienzo.clientHeight || innerHeight) - alto) < 2)) return;
     redimensionar();
-    administrar(camara.s);
+    cargarMomentos();
   });
-  lienzo.addEventListener('webglcontextlost', () => document.body.classList.add('sin-gl'));
+  lienzo.addEventListener('webglcontextlost', sinEscena);
 
   redimensionar();
   return {
+    constelacion,
     async empezar() {
-      await Promise.all([administrar(camara.s), ave.cargar()]);
+      // primero solo lo que se va a ver al abrir
+      const inicial = momentoInicial();
+      const m = momentos[inicial];
+      if (inicial === ECO) constelacion.cargar();
+      await Promise.all([m.imagen.cargar(vertical, m.enc.escala * renderer.getPixelRatio(), tope), ave.cargar()]);
       nacimiento = performance.now();
       anterior = nacimiento;
       requestAnimationFrame(ciclo);
+      // y, ya con eso a la vista, todo lo demás (la marca la leen las pruebas para medir las dos cosas)
+      performance.mark('a-la-vista');
+      cargarMomentos();
+      constelacion.cargar();
     },
   };
+}
+
+/** Sin WebGL la página sigue entera: texto, lista del ecosistema y fichas sobre fondo azul. */
+function sinEscena() {
+  document.body.classList.add('sin-gl');
+  camara?.destruir(); // devuelve el scroll normal
+  for (const t of textos) {
+    t.inert = false;
+    t.style.opacity = '';
+  }
+  $('mundos').inert = false;
+  $('mundos').style.opacity = '';
+  for (const s of secciones) s.classList.add('activo');
 }
 
 // ---------- arranque ----------
@@ -405,58 +470,75 @@ async function arrancar() {
     $('aviso').textContent = catalogo.prueba ? 'Catálogo de prueba' : 'Borrador · textos y catálogo provisionales';
     $('aviso').hidden = false;
   }
+
+  const inicial = momentoInicial();
+  camara = crearCamara({
+    momentos: ids,
+    exploracion: 'ecosistema',
+    inicio: inicial,
+    reducido: quieto || undefined,
+    alSalir: ({ hacia }) => anotar(hacia),
+    alLlegar: ({ indice }) => anotar(indice),
+    // la cámara soltó el lugar (gesto claro, menú): la ficha se retira
+    alEnfocar: (id) => { if (id === null) explorador?.soltar(); },
+  });
+  marcar(inicial);
+
   explorador = crearExplorador({
     entradas: catalogo.entradas,
-    productos: $('lista-productos'),
-    capacidades: $('lista-capacidades'),
-    rotuloCapacidades: $('t-capacidades'),
+    lista: $('lugares'),
+    panel: $('productos'),
+    botonPanel: $('b-productos'),
     ficha: $('ficha'),
-    alElegir: (item) => {
-      if (Math.abs(camara.destino() - ECO) > 0.3) camara.saltar(ECO);
-      anotar(`#ecosistema/${item.entrada.id}`);
+    principal: document.querySelector('main'),
+    alAbrir: (item) => {
+      camara.enfocar(item.entrada.id);
+      escena?.constelacion.abrir(item);
     },
-    alCerrar: () => { if (Math.round(camara.destino()) === ECO) anotar('#ecosistema'); },
+    alCerrar: () => {
+      camara.enfocar(null);
+      escena?.constelacion.cerrar();
+    },
+    alEnfocarLugar: (item) => {
+      escena?.constelacion.mostrarPaginaDe(item.entrada.id);
+      if (!sinGl() && camara.avanzar().hacia !== ECO) camara.ir(ECO);
+    },
+    alPanel: (abierto) => camara.bloquear(abierto),
   });
 
-  let escena = null;
+  // las medidas del texto dependen de la tipografía: se espera, pero no para siempre
+  await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
   try {
     escena = await crearEscena();
   } catch (e) {
-    // sin WebGL la página sigue entera: texto, lista del ecosistema y fichas sobre fondo azul
     console.error(e);
-    document.body.classList.add('sin-gl');
+    sinEscena();
   }
 
-  // dónde abre: #momento, #ecosistema/producto o ?s=2
-  const [id, producto] = location.hash.slice(1).split('/');
-  const inicial = q.has('s') ? Math.round(Number(q.get('s'))) : ids.indexOf(id);
-  if (inicial >= 0) camara.saltar(inicial, { inmediato: true });
-  else camara.saltar(Math.round(camara.delScroll()), { inmediato: true });
-  if (producto) explorador.elegir(producto, { enfocar: false });
+  const producto = location.hash.slice(1).split('/')[1];
+  if (producto) explorador.abrir(producto, { enfocar: false });
 
-  if (escena) {
-    await escena.empezar();
-  } else {
-    let antes = performance.now();
-    const seguir = (ahora) => {
-      pintarHtml(camara.paso(Math.min((ahora - antes) / 1000, 0.05)));
-      antes = ahora;
-      requestAnimationFrame(seguir);
-    };
-    requestAnimationFrame(seguir);
-  }
-  pintarHtml(camara.s);
+  if (escena) await escena.empezar();
   document.body.classList.add('listo');
+
   // lo leen las pruebas automáticas
-  window.__estado = () => ({
-    s: camara.s,
-    elegido: explorador.elegido?.entrada.id ?? null,
-    entradas: explorador.items.length,
-    gl: !document.body.classList.contains('sin-gl'),
-  });
+  window.__estado = () => {
+    const c = camara.avanzar();
+    return {
+      s: c.p,
+      hacia: c.hacia,
+      enReposo: c.enReposo,
+      foco: c.foco,
+      elegido: explorador.abierto?.entrada.id ?? null,
+      entradas: explorador.items.length,
+      gl: !sinGl(),
+      pagina: escena?.constelacion.pagina ?? 0,
+      paginas: escena?.constelacion.paginas ?? 1,
+    };
+  };
 }
 
 arrancar().catch((e) => {
   console.error(e);
-  document.body.classList.add('sin-gl');
+  sinEscena();
 });
