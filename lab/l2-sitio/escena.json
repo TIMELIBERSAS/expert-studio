@@ -1,5 +1,5 @@
 {
- "nota": "Manifiesto único de lo que depende del modelo, del material y de la luz (ES-0027). Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz y el material de ES-0026, «luz.modulo». El material no se enchufa por módulo: se cambian los valores de «colibri.material». Colores en RGB lineal, como en el JSON de un GLB.",
+ "nota": "Manifiesto único de lo que se enchufa en la película (ES-0027, ampliado en ES-0035): modelo, material, luz, mundos y relaciones. Para pasar a la V3 del colibrí se cambian «colibri.archivos»; para la luz de ES-0026, «luz.usar»; para su material, «colibri.material.enchufe_es_0026.usar» (los valores de «colibri.material» siguen siendo la base y la reserva). La composición (dónde va cada cosa y qué ve la cámara) vive en camino.js. Colores en RGB lineal, como en el JSON de un GLB.",
  "colibri": {
   "base": "../l1-colibri/visor/modelos/",
   "archivos": {
@@ -30,6 +30,17 @@
   "material": {
    "nombre": "N reconstruido sobre el rig (provisional)",
    "procedencia": "Valores copiados de colibri_v2_heroe_navegador.glb según lab/l1-colibri/renders/lookdev-v2/portabilidad-v2.json (laca-honda, ala-falsa, nucleo-vivo). El GLB con rig no trae la malla del núcleo: el tentáculo se aproxima con el color y la emisión del núcleo bajo una capa transparente, sin transmisión. Es juicio propio, no el material N completo.",
+   "enchufe_es_0026": {
+    "nota": "Viste el colibrí con la N refinada de ES-0026: poner «usar» en true (o abrir la página con ?material=es-0026). colibri.js importa «modulo» y llama a vestir(raiz, apariencia, opciones del nivel) → { liberar() }. Apagado por defecto: cambiar el aspecto del colibrí lo decide el fundador.",
+    "usar": false,
+    "modulo": "../l1-colibri/visor/materiales.js",
+    "apariencia": "n",
+    "opciones": {
+     "alto": { "transmision": "barata", "capa": true },
+     "medio": { "transmision": "barata", "capa": true },
+     "bajo": { "transmision": "barata", "capa": false }
+    }
+   },
    "asignacion": [
     { "malla_contiene": "ala", "material": "alas" },
     { "material_glb": "mat_tentaculo", "material": "tentaculo" },
@@ -67,18 +78,61 @@
   }
  },
  "luz": {
-  "modulo": "./luz.js",
-  "nota": "Contrato: el módulo exporta crearLuz({ THREE, renderer, escena, ajustes }) → { actualizar(camara, objetivo), liberar() }. «ajustes» es este objeto.",
-  "tono": "agx",
-  "exposicion": 1.15,
-  "intensidad_entorno": 1,
-  "sigue_a_la_camara": true,
-  "fondo": "#04060a"
+  "nota": "«usar» elige una de las «opciones» (también con ?luz=<clave> en la URL). Contrato de cada módulo: crearLuz({ THREE, renderer, escena, ajustes }) → { actualizar(camara, objetivo, rumbo), liberar() } (puede ser asíncrono). «ajustes» es la opción elegida.",
+  "usar": "provisional",
+  "fondo": "#04060a",
+  "opciones": {
+   "provisional": {
+    "modulo": "./luz.js",
+    "tono": "agx",
+    "exposicion": 1.15,
+    "intensidad_entorno": 1,
+    "sigue_a_la_camara": true
+   },
+   "es-0026": {
+    "nota": "Luz de la experiencia de ES-0026 a través de un adaptador del sitio. Enchufar = poner «usar»: \"es-0026\" (o abrir la página con ?luz=es-0026). «sigue»: \"mundo\" (fija, como la diseñó su autor), \"camara\" (gira con la cámara) o \"colibri\" (gira con el rumbo del colibrí).",
+    "modulo": "./luz-es0026.js",
+    "origen": "../l1-colibri/visor/luz-experiencia.js",
+    "intensidad_entorno": 1,
+    "exposicion": 1,
+    "sigue": "camara"
+   }
+  }
  },
  "mundos": [
-  { "id": "gastro", "modulo": "./mundos/marcador-gastro.js" },
-  { "id": "travel", "modulo": "./mundos/marcador-travel.js" },
-  { "id": "operis", "modulo": "./mundos/marcador-operis.js" }
+  {
+   "id": "gastro",
+   "nombre": "La celda de servicio",
+   "modulo": "../l2-mundos/gastro/mundo.js",
+   "vista": [0.5, 0.62, 0.6],
+   "progreso": { "medio": 0.6, "cierre": 0.36 },
+   "anclaje_relacion": "fuego",
+   "vigor": 1
+  },
+  {
+   "id": "travel",
+   "nombre": "Telar de noches",
+   "modulo": "../l2-mundos/travel/mundo.js",
+   "vista": [0.04, 0.16, 1],
+   "progreso": { "medio": 0.5, "cierre": 0.4 },
+   "anclaje_relacion": "esta-noche",
+   "vigor": 1
+  },
+  {
+   "id": "operis",
+   "nombre": "El devanado",
+   "modulo": "../l2-mundos/operis/mundo.js",
+   "vista": [0.152, 0.296, 0.943],
+   "progreso": { "medio": 0.5, "cierre": 0.5 },
+   "anclaje_relacion": "origen",
+   "vigor": 0.6
+  }
  ],
- "relaciones": { "modulo": "./relaciones.js" }
+ "mundos_nota": "«vista»: dirección local desde la que el mundo se lee mejor a media distancia (la del banco de pruebas de su autor); el sitio lo gira para que mire a la cámara de su parada. «progreso»: valor que recibe actualizar(t, progreso) en la parada (medio) y en el plano de cierre; lejos vale 0 y dentro 1 (camino.js los une por tramo de scroll). «anclaje_relacion»: nombre del anclaje exportado por el mundo donde toca el filamento. «vigor»: grosor relativo de su filamento (relaciones.md, regla 4). «adaptar» (opcional): { \"sin_mapeo_de_tonos\": false } o { \"prueba_de_profundidad\": false } desactivan los dos ajustes que el sitio aplica a los materiales del mundo (ver mundos.js).",
+ "relaciones": {
+  "modulo": "../l2-relaciones/relaciones.js",
+  "nota": "Regla de ES-0031: cada filamento une el colibrí con un mundo, nunca dos mundos entre sí, y nada viaja por él. Hay un haz por parada (colibrí en su parada → anclaje del mundo) y tres en el cierre (colibrí en su posición final → los tres anclajes). «ajustes» va a ajustar() del módulo.",
+  "parada": { "ajustes": { "niebla": 0.02, "foco": 7, "grosor": 0.06 } },
+  "cierre": { "ajustes": { "niebla": 0.004, "foco": 30, "apertura": 0.001, "atenua": 0.35, "grosor": 0.1, "tension": 0.5, "vaiven": 1.2, "escalaCampo": 0.08, "radio": 0.5, "tam": 0.04, "intensidadParticulas": 0.5 } }
+ }
 }

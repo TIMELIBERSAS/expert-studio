@@ -1,12 +1,18 @@
 // Motor de la película. Se importa de forma diferida desde arranque.js, después de la primera pintura.
 // El scroll (arranque.js) da el avance p; aquí se suaviza y se convierte en cámara, posición del
-// colibrí, niebla y revelación de los mundos. Las animaciones persistentes corren por tiempo.
+// colibrí, niebla, mundos y relaciones. Las animaciones persistentes corren por tiempo.
+//
+// ES-0035: los mundos y las relaciones son los módulos reales (escena.json). Coste: un mundo se
+// monta cuando el avance se acerca a su tramo y, fuera de él, queda congelado (invisible, sin
+// actualizar, cero llamadas de dibujo). Solo se libera al cambiar de calidad, de formato o de
+// preferencia de movimiento: liberarlo en marcha obligaría a reconstruirlo para el plano de cierre.
 import * as THREE from 'three';
 import { ANCLAS, DESPEGUE, POSADA, crearCamino } from './camino.js';
 import { crearColibri } from './colibri.js';
 import { crearPolvo } from './polvo.js';
+import { montarMundo, orientar } from './mundos.js';
 
-/** Niveles de calidad: qué cambia cada uno (además del GLB, que elige escena.json). */
+/** Niveles de calidad: qué cambia cada uno (además del GLB, de los mundos y de las relaciones, que reciben el mismo nivel). */
 export const NIVELES = {
   alto: { dpr: 2, antialias: true },
   medio: { dpr: 1.5, antialias: true },
@@ -19,6 +25,7 @@ const VIGILANCIA = { descartar: 40, ventana: 90, ventanas_lentas: 2, pausa_ms: 4
 const SUAVIZADO_S = 0.16;
 
 const redondear = (x, c = 2) => Math.round(x * 10 ** c) / 10 ** c;
+const dosCuadros = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 function estadisticas(lista) {
   if (!lista.length) return null;
@@ -31,7 +38,10 @@ export async function iniciar(ctx) {
   const { manifiesto, marco } = ctx;
   const S = {
     nivel: 'alto', forzada: false, motivo: '', descensos: [],
-    camino: null, formato: null, colibri: null, mundos: [], relaciones: null, polvo: null, luz: null,
+    camino: null, formato: null, reducido: null, colibri: null, polvo: null, luz: null, luzUsada: null,
+    mundos: new Map(), // id → { estado: 'montando' | 'listo', m, promesa, visible, progreso, montaje_ms }
+    rel: { modulo: null, paradas: [], cierre: null },
+    pendientes: new Set(), generacion: 0,
     p: ctx.leer().p, t: 0, previo: null, sucio: true, saltar: true, indice: -1,
     vigia: { n: 0, suma: 0, cuenta: 0, lentas: 0 }, cuadros: [], cpu: [], montando: Promise.resolve(), detenido: false,
   };
@@ -58,8 +68,23 @@ export async function iniciar(ctx) {
   escena.fog = new THREE.FogExp2(fondo, 0.016);
   const camara = new THREE.PerspectiveCamera(30, 1, 0.1, 900);
 
-  const { crearLuz } = await import(new URL(manifiesto.luz.modulo, import.meta.url).href);
-  S.luz = crearLuz({ THREE, renderer, escena, ajustes: manifiesto.luz });
+  // Luz: la opción elegida en el manifiesto (o en la URL); si su módulo no está, la provisional.
+  {
+    const L = manifiesto.luz;
+    const candidatas = [ctx.config.luz, L.usar, 'provisional'].filter((k, i, v) => k && L.opciones?.[k] && v.indexOf(k) === i);
+    for (const clave of candidatas) {
+      try {
+        const ajustes = L.opciones[clave];
+        const { crearLuz } = await import(new URL(ajustes.modulo, import.meta.url).href);
+        S.luz = await crearLuz({ THREE, renderer, escena, ajustes });
+        S.luzUsada = clave;
+        break;
+      } catch (error) {
+        console.warn(`No se pudo montar la luz «${clave}»; se prueba la siguiente.`, error);
+      }
+    }
+    if (!S.luz) throw new Error('Ninguna luz del manifiesto se pudo montar');
+  }
 
   lienzo.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
@@ -76,23 +101,71 @@ export async function iniciar(ctx) {
     S.sucio = true;
   }
 
-  // ───────── montaje: todo lo que depende de la calidad o del formato ─────────
+  // ───────── mundos y relaciones: se montan por tramo ─────────
+  function liberarMundosYRelaciones() {
+    S.generacion++;
+    for (const e of S.mundos.values()) if (e.estado === 'listo') { escena.remove(e.m.grupo); e.m.mod.liberar(); }
+    S.mundos.clear();
+    for (const r of [...S.rel.paradas, S.rel.cierre]) if (r) { escena.remove(r.grupo); r.liberar(); }
+    S.rel.paradas = [];
+    S.rel.cierre = null;
+  }
+
+  function crearHaz(puntos, vigores, ajustes) {
+    const haz = S.rel.modulo.crearRelaciones({ THREE, puntos, calidad: S.nivel, vigores, movimientoReducido: S.reducido });
+    haz.ajustar?.(ajustes ?? {});
+    haz.grupo.visible = false;
+    escena.add(haz.grupo);
+    return haz;
+  }
+
+  /** Monta el mundo `id` (una sola vez) y, con él, su filamento de parada; con los tres, los del cierre. */
+  function asegurarMundo(id) {
+    if (S.mundos.has(id)) return S.mundos.get(id).promesa;
+    const generacion = S.generacion;
+    const def = manifiesto.mundos.find((d) => d.id === id);
+    const entrada = { estado: 'montando', m: null, visible: false, progreso: 0, montaje_ms: null };
+    const inicio = performance.now();
+    entrada.promesa = (async () => {
+      S.rel.modulo ??= await import(new URL(manifiesto.relaciones.modulo, import.meta.url).href);
+      const m = await montarMundo({ THREE, def, calidad: S.nivel, movimientoReducido: S.reducido, base: import.meta.url });
+      if (generacion !== S.generacion) { m.mod.liberar(); return; }
+      m.grupo.position.copy(S.camino.mundos[id]);
+      orientar(THREE, m.grupo, def.vista ?? [0, 0, 1], S.camino.haciaCamara[id], S.camino.alabeo[id]);
+      m.grupo.updateMatrixWorld(true);
+      // Los sombreadores se compilan antes de enseñarlo, para que su primera aparición no dé un tirón.
+      try { await renderer.compileAsync(m.grupo, camara, escena); } catch { /* se compilará al dibujarse */ }
+      if (generacion !== S.generacion) { m.mod.liberar(); return; }
+      m.grupo.visible = false;
+      escena.add(m.grupo);
+      entrada.m = m;
+      const i = S.camino.orden.indexOf(id);
+      const R = manifiesto.relaciones;
+      S.rel.paradas[i] = crearHaz([S.camino.paradas[i], m.anclaje(def.anclaje_relacion)], [def.vigor ?? 1], R.parada?.ajustes);
+      entrada.estado = 'listo';
+      entrada.montaje_ms = Math.round(performance.now() - inicio);
+      const todos = S.camino.orden.map((x) => S.mundos.get(x));
+      if (!S.rel.cierre && todos.every((e) => e?.estado === 'listo')) {
+        const defs = S.camino.orden.map((x) => manifiesto.mundos.find((d) => d.id === x));
+        S.rel.cierre = crearHaz(
+          [S.camino.final, ...todos.map((e, k) => e.m.anclaje(defs[k].anclaje_relacion))],
+          defs.map((d) => d.vigor ?? 1), R.cierre?.ajustes,
+        );
+      }
+      S.sucio = true;
+    })().catch(ctx.alFallar).finally(() => S.pendientes.delete(entrada.promesa));
+    S.pendientes.add(entrada.promesa);
+    S.mundos.set(id, entrada);
+    return entrada.promesa;
+  }
+
+  // ───────── montaje: todo lo que depende de la calidad, del formato o del movimiento reducido ─────────
   async function montarAhora() {
-    const formato = ctx.leer().formato;
-    S.camino = crearCamino(formato);
-    S.formato = formato;
-    for (const m of S.mundos) { escena.remove(m.mod.grupo); m.mod.liberar(); }
-    S.mundos = await Promise.all(manifiesto.mundos.map(async (def) => {
-      const { crearMundo } = await import(new URL(def.modulo, import.meta.url).href);
-      const mod = crearMundo({ THREE, calidad: S.nivel });
-      mod.grupo.position.copy(S.camino.mundos[def.id]);
-      escena.add(mod.grupo);
-      return { id: def.id, mod };
-    }));
-    if (S.relaciones) { escena.remove(S.relaciones.grupo); S.relaciones.liberar(); }
-    const { crearRelaciones } = await import(new URL(manifiesto.relaciones.modulo, import.meta.url).href);
-    S.relaciones = crearRelaciones({ THREE, puntos: S.camino.orden.map((id) => S.camino.mundos[id].clone()), calidad: S.nivel });
-    escena.add(S.relaciones.grupo);
+    const L = ctx.leer();
+    liberarMundosYRelaciones();
+    S.camino = crearCamino(L.formato, manifiesto.mundos);
+    S.formato = L.formato;
+    S.reducido = L.reducido;
     if (S.polvo) { escena.remove(S.polvo.grupo); S.polvo.liberar(); }
     ajustarTamano();
     S.polvo = crearPolvo({ THREE, camino: S.camino, calidad: S.nivel, relacionPixeles: renderer.getPixelRatio() });
@@ -100,10 +173,13 @@ export async function iniciar(ctx) {
 
     const archivo = manifiesto.colibri.archivos[S.nivel] ?? manifiesto.colibri.archivos.alto;
     if (!S.colibri || S.colibri.archivo !== archivo) {
-      const nuevo = await crearColibri({ manifiesto, nivel: S.nivel });
+      const nuevo = await crearColibri({ manifiesto, nivel: S.nivel, material: ctx.config.material });
       if (S.colibri) { escena.remove(S.colibri.grupo); S.colibri.liberar(); }
       S.colibri = nuevo;
       escena.add(nuevo.grupo);
+    } else {
+      // Mismo GLB en otro nivel (medio y bajo lo comparten): el material sí puede cambiar.
+      await S.colibri.revestir(S.nivel);
     }
     S.saltar = true;
     S.sucio = true;
@@ -114,13 +190,13 @@ export async function iniciar(ctx) {
   async function bajarCalidad(media) {
     const i = ORDEN.indexOf(S.nivel);
     if (i >= ORDEN.length - 1) return;
-    S.descensos.push({ de: ORDEN[i], a: ORDEN[i + 1], media_cuadro_ms: redondear(media), umbral_ms: UMBRAL_MS, en_ms: Math.round(performance.now()) });
+    S.descensos.push({ de: ORDEN[i], a: ORDEN[i + 1], media_cuadro_ms: redondear(media), umbral_ms: UMBRAL_MS, en_ms: Math.round(performance.now()), avance: redondear(S.p, 3) });
     S.nivel = ORDEN[i + 1];
     await montar();
   }
 
   function vigilar(dt) {
-    if (S.forzada || dt > VIGILANCIA.pausa_ms) return;
+    if (S.forzada || dt > VIGILANCIA.pausa_ms || S.pendientes.size) return; // montar un mundo no cuenta como cuadro lento
     const V = S.vigia;
     if (++V.n <= VIGILANCIA.descartar) return;
     V.suma += dt;
@@ -136,6 +212,8 @@ export async function iniciar(ctx) {
   const derecha = new THREE.Vector3();
   const arriba = new THREE.Vector3();
   const mira = new THREE.Vector3();
+  const extra = { crecimientos: [0], retiros: [0], ave: undefined };
+  const extraCierre = { crecimientos: [0, 0, 0], retiros: [0, 0, 0] };
 
   function componer(p, dt, animar, rapidez) {
     const E = S.camino.evaluar(p);
@@ -158,14 +236,38 @@ export async function iniciar(ctx) {
     mira.copy(E.mira).addScaledVector(derecha, -E.cx * mitad * camara.aspect).addScaledVector(arriba, -E.cy * mitad);
     camara.lookAt(mira);
 
-    for (const m of S.mundos) {
-      const r = E.mundos[m.id] ?? 0;
-      m.mod.grupo.visible = r > 0.001;
-      if (m.mod.grupo.visible) m.mod.actualizar(S.t, r);
+    // Mundos: se montan al acercarse su tramo; solo se actualiza y se dibuja el que toca.
+    for (const id of S.camino.orden) {
+      if (E.montar[id] || E.visibles[id]) asegurarMundo(id);
+      const e = S.mundos.get(id);
+      if (e?.estado !== 'listo') continue;
+      e.visible = E.visibles[id];
+      e.progreso = E.mundos[id];
+      e.m.grupo.visible = e.visible;
+      if (e.visible) e.m.mod.actualizar(S.t, e.progreso);
     }
-    S.relaciones.grupo.visible = E.relaciones > 0;
-    if (S.relaciones.grupo.visible) S.relaciones.actualizar(S.t, E.relaciones);
-    S.luz.actualizar(camara, E.ave);
+
+    // Relaciones: un haz por parada (colibrí → mundo) y tres en el cierre. Nunca mundo ↔ mundo.
+    S.camino.orden.forEach((id, i) => {
+      const haz = S.rel.paradas[i];
+      if (!haz) return;
+      const { crece, retira } = E.relaciones.paradas[i];
+      haz.grupo.visible = crece > 0.001 && retira < 0.999;
+      if (!haz.grupo.visible) return;
+      extra.crecimientos[0] = crece;
+      extra.retiros[0] = retira;
+      extra.ave = animar ? E.ave : undefined; // la estela guarda estado: solo con las animaciones en marcha
+      haz.actualizar(S.t, crece, extra);
+    });
+    if (S.rel.cierre) {
+      const c = E.relaciones.cierre;
+      S.rel.cierre.grupo.visible = c[0] > 0.001;
+      if (S.rel.cierre.grupo.visible) {
+        for (let i = 0; i < c.length; i++) extraCierre.crecimientos[i] = c[i];
+        S.rel.cierre.actualizar(S.t, (c[0] + c[1] + c[2]) / 3, extraCierre);
+      }
+    }
+    S.luz.actualizar(camara, E.ave, E.rumbo);
   }
 
   function cuadro(ahora) {
@@ -176,7 +278,7 @@ export async function iniciar(ctx) {
     S.previo = ahora;
     const dt = Math.min(dtMs, 100) / 1000;
     const L = ctx.leer();
-    if (L.formato !== S.formato) { montar().catch(ctx.alFallar); return; }
+    if (L.formato !== S.formato || L.reducido !== S.reducido) { montar().catch(ctx.alFallar); return; }
 
     // Avance: suavizado y reversible; con movimiento reducido, solo los seis encuadres fijos.
     let objetivo = L.p;
@@ -217,8 +319,20 @@ export async function iniciar(ctx) {
   function publicar() {
     const i = renderer.info;
     const L = ctx.leer();
+    const mundos = {};
+    for (const id of S.camino?.orden ?? []) {
+      const e = S.mundos.get(id);
+      const M = S.camino.momentos[id];
+      mundos[id] = {
+        montado: e?.estado === 'listo', visible: Boolean(e?.visible && e?.estado === 'listo'),
+        progreso: e?.visible ? redondear(e.progreso, 3) : null, montaje_ms: e?.montaje_ms ?? null,
+        presupuesto: e?.m?.presupuesto ?? null,
+        tramo: { se_monta_desde: redondear(M.montar_desde, 3), se_ve_desde: M.desde, parada: M.parada, dentro: M.dentro, fuera_de_cuadro_desde: M.fuera },
+      };
+    }
+    const haces = [...S.rel.paradas, S.rel.cierre].map((h, k) => (h ? { cual: k < 3 ? `parada-${S.camino.orden[k]}` : 'cierre', visible: h.grupo.visible, ...h.info?.() } : null)).filter(Boolean);
     window.__medidas = {
-      encargo: 'ES-0027',
+      encargo: 'ES-0035',
       modo: '3d',
       three: THREE.REVISION,
       webgl: ctx.webgl,
@@ -228,13 +342,16 @@ export async function iniciar(ctx) {
       movimiento_reducido: L.reducido,
       animaciones_detenidas: L.pausado,
       calidad: { nivel: S.nivel, forzada: S.forzada, motivo: S.motivo, ajustes: NIVELES[S.nivel], antialias_del_contexto: antialias, umbral_descenso_ms: UMBRAL_MS, descensos: S.descensos },
-      colibri: S.colibri ? { archivo: S.colibri.archivo, bytes: S.colibri.bytes, triangulos: S.colibri.triangulos, clips: S.colibri.clips, fase_de_vuelo: redondear(S.colibri.fase) } : null,
+      luz: S.luzUsada,
+      colibri: S.colibri ? { archivo: S.colibri.archivo, bytes: S.colibri.bytes, triangulos: S.colibri.triangulos, material: S.colibri.material, clips: S.colibri.clips, fase_de_vuelo: redondear(S.colibri.fase) } : null,
+      mundos,
+      relaciones: haces,
       renderer_info: { llamadas_de_dibujo: i.render.calls, triangulos: i.render.triangles, puntos: i.render.points, lineas: i.render.lines, geometrias: i.memory.geometries, texturas: i.memory.textures, programas: i.programs?.length ?? null },
       lienzo: { ancho_px: lienzo.width, alto_px: lienzo.height, relacion_pixeles_usada: renderer.getPixelRatio(), relacion_pixeles_dispositivo: window.devicePixelRatio },
       cuadro_ms: estadisticas(S.cuadros),
       render_cpu_ms: estadisticas(S.cpu),
       pagina: { pintura: ctx.pintura, importacion_3d_inicio_ms: redondear(ctx.importacion_inicio_ms), lista_ms: S.lista_ms ?? null },
-      nota: 'cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro.',
+      nota: 'cuadro_ms = diferencia entre marcas de requestAnimationFrame de los últimos cuadros dibujados (hasta 120); render_cpu_ms = duración de render() en el hilo principal, sin esperar a la GPU. renderer_info es del último cuadro: lo que se dibuja en este avance, no lo que hay montado.',
     };
   }
 
@@ -242,17 +359,23 @@ export async function iniciar(ctx) {
   new ResizeObserver(ajustarTamano).observe(marco);
   await montar();
   requestAnimationFrame(cuadro);
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await dosCuadros();
   S.lista_ms = Math.round(performance.now());
   publicar();
 
   return {
-    /** Lleva la película al avance p sin transición y resuelve cuando el encuadre está dibujado. */
+    /** Lleva la película al avance p sin transición y resuelve cuando el encuadre está dibujado (con sus mundos montados). */
     async asentar() {
       await S.montando;
       S.saltar = true;
       S.sucio = true;
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await dosCuadros();
+      while (S.pendientes.size) {
+        await Promise.all([...S.pendientes]);
+        S.saltar = true;
+        S.sucio = true;
+        await dosCuadros();
+      }
       publicar();
     },
     marcarSucio() { S.sucio = true; },

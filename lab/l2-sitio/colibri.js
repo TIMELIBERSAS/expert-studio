@@ -46,7 +46,7 @@ function liberar(objeto) {
  * actualizar(dt, estado), asentar(volar), liberar() }.
  * estado = { pos, rumbo, cabeceo, alabeo, volar, rapidez, animar, t }.
  */
-export async function crearColibri({ manifiesto, nivel }) {
+export async function crearColibri({ manifiesto, nivel, material = null }) {
   const M = manifiesto.colibri;
   const base = new URL(M.base, import.meta.url).href;
   const archivo = M.archivos[nivel] ?? M.archivos.alto;
@@ -71,6 +71,37 @@ export async function crearColibri({ manifiesto, nivel }) {
     const g = o.geometry;
     triangulos += (g.index ? g.index.count : g.attributes.position.count) / 3;
   });
+
+  // Material enchufable (ES-0026): con «enchufe_es_0026.usar» en el manifiesto o ?material=es-0026,
+  // el módulo nombrado ahí viste el modelo con vestir(), encima de lo anterior. Si falla, se queda
+  // el material del manifiesto.
+  // Las opciones del traje dependen del nivel (p. ej. «capa»), y dos niveles pueden compartir GLB:
+  // revestir(nivel) lo reaplica cuando su configuración cambia, liberando el anterior.
+  let traje = null;
+  let firmaTraje = null;
+  let vestirModulo = null;
+  const E26 = M.material.enchufe_es_0026;
+  const enchufe = material === 'es-0026' || E26?.usar === true ? E26 : null;
+  async function revestir(nv) {
+    if (!enchufe?.modulo) return false;
+    const apariencia = enchufe.apariencia ?? 'n';
+    const opciones = enchufe.opciones?.[nv] ?? {};
+    const firma = JSON.stringify([apariencia, opciones]);
+    if (traje && firma === firmaTraje) return false;
+    try {
+      vestirModulo ??= (await import(new URL(enchufe.modulo, import.meta.url).href)).vestir;
+      traje?.liberar(); // devuelve los materiales del manifiesto y libera los del traje anterior
+      traje = null;
+      firmaTraje = null;
+      traje = vestirModulo(gltf.scene, apariencia, opciones);
+      firmaTraje = firma;
+      return true;
+    } catch (error) {
+      console.warn(`No se pudo vestir el colibrí con ${enchufe.modulo}; sigue el material del manifiesto.`, error);
+      return false;
+    }
+  }
+  await revestir(nivel);
 
   // grupo (posición y rumbo del camino) → actitud (cabeceo, alabeo, vaivén) → modelo centrado.
   const grupo = new THREE.Group();
@@ -143,7 +174,11 @@ export async function crearColibri({ manifiesto, nivel }) {
     get fase() { return fase; },
     actualizar,
     asentar,
+    /** Qué viste ahora mismo: «manifiesto» o el traje de ES-0026 con sus opciones del nivel. */
+    get material() { return traje ? `es-0026:${traje.clave ?? ''} ${firmaTraje}` : 'manifiesto'; },
+    revestir,
     liberar() {
+      traje?.liberar();
       mezclador.stopAllAction();
       mezclador.uncacheRoot(gltf.scene);
       liberar(gltf.scene);
