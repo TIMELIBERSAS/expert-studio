@@ -1,39 +1,35 @@
-# Recorrido completo (ES-0044) — borrador, no publicado
+# Variante corporativa (ES-0050) — no publicada
 
-Una sola cámara que avanza con el scroll por apertura, universo, Gastro, Travel, Operis y ecosistema, con los hilos en vivo. Ver: servir `lab/` y abrir `l3-direccion/recorrido/`. `?medir=1` muestra los cuadros por segundo reales del aparato; `?s=3` abre en un momento concreto.
+Ver: `python3 -I -m http.server 8750 --bind 127.0.0.1 --directory lab/l4-corporativo` y abrir `http://127.0.0.1:8750/` (compara con la publicada) o `/sitio/`.
 
-## Qué usa hoy cada momento (`momentos.json`)
+## Qué cambió
 
-| Momento | Imagen provisional | Se queda corta en |
-|---|---|---|
-| Apertura | Ave articulada del híbrido, de tu referencia | No es 4K: la referencia mide 1672 px |
-| Universo | Ninguna: aire calculado e hilos en vivo | Más sencillo que tu fotograma 02 |
-| Gastro, Travel, Operis | Recortes de la lámina del ecosistema, ampliados | Blandos (Travel y Operis casi 3×); traen hilos pintados |
-| Ecosistema | La lámina completa, sin su texto ni su logotipo | 1672 px; el ave no se mueve |
+- De seis momentos en fila a cuatro (Inicio, Cómo pensamos, Productos, Contacto), con salto directo y enlace propio, por ejemplo `#ecosistema/gastro`.
+- Productos para explorar libremente: se elige con cursor, toque o teclado; la cámara se acerca y muestra nombre, para quién, frase, estado y «Conocer <producto>».
+- Todo sale de `catalogo.json` (ES-0048): 8 entradas visibles, productos y capacidades separados, estado siempre a la vista.
+- Textos de ES-0048, sin explicaciones sobre el colibrí. Sale la descripción B; `?descripcion=a` muestra la del fundador (para dejarla fija, cambiar el atributo `hidden` en `index.html`).
+- Se conservan el ave, los hilos, las capas 4K, la cámara continua, `?medir=1` y `noindex`.
 
-Mientras un momento sea provisional, la página lo rotula.
+## Agregar un producto
 
-## Cuando llegue una entrega en 4K
+Una entrada con `"mostrar": true` en `catalogo.json`; la escena se reacomoda sola. «Conocer» solo aparece con `url` https y `url_comprobada`; si no, dice «Preguntar por …» y abre WhatsApp. Sin imagen se dibuja como un nudo de hilos. Para darle lugar propio: sus capas en `local/capas/<nombre>/`, declararlo en `momentos.json` → `mundos` y poner `"mundo": "<nombre>"` en la entrada.
 
-    cp -r <jaula>/entrega/capas/<momento> <mi jaula>/entrega/
-    python3 herramientas/importar.py <mi jaula>/entrega <carpeta de la página>
+## Primera carga (medida)
 
-Genera 1280/1920/2560/3840 px (vertical: 720/1080/1440/2160) y reescribe ese momento en `momentos.json`. La página elige: probado con una entrega simulada, un móvil pidió 1080, un portátil 1280 y solo la pantalla 4K pidió 3840 (el fondo, desenfocado, se quedó en 1920). En móviles el tope es 2560.
+Escritorio 1440×900 emulado, sin caché: 22 peticiones, **2,48 MB** sin comprimir (2,1 MB son Three.js). Con gzip serían **0,68 MB** (calculado sobre los mismos archivos; el servidor de prueba no comprime). Las imágenes de los mundos se bajan después, al acercarse a ellos. Ninguna petición a otros servidores.
 
-## Textos
+## Comprobado
 
-Propuesta, para que los cambies en `index.html`. Salen de tu hoja de fotogramas, sin «perfecta» en Gastro; de cada producto solo se dice qué es, y Operis va marcado «en prevalidación». No hay enlaces ni contacto: falta decidir a dónde llevan.
+`node lab/l4-corporativo/sitio/herramientas/prueba.mjs http://127.0.0.1:8750/sitio/ [carpeta-de-capturas]`
 
-## Comprobado y no comprobado
+40 comprobaciones en Chromium sin pantalla, todas pasan: clic y toque en un mundo, teclado completo, salto entre momentos, catálogo de prueba de 9 entradas (`?catalogo=9`) en las tres pantallas y funcionamiento sin WebGL. Capturas rotuladas como emuladas (1440×900, 820×1180, 390×844) en `~/.cache/excelencia/creative-engineering/capturas-ES-0050/`.
 
-Chromium 156 sin pantalla, WebGL por software, tamaños **emulados** (1280×800, 800×1280, 390×844, 1920×1080 a doble densidad): los seis momentos, las transiciones, clic en la navegación y scroll hasta el final y de vuelta; sin errores de consola ni peticiones externas. Primera carga 2,4 MB sin comprimir (casi todo Three.js; el servidor debe comprimir). **No** probado en tableta ni móvil físicos: no hay cifra de fluidez ni prueba de toque real.
+## Se queda corto
 
-## Antes de publicar
-
-1. Que lo veas y digas que sí.
-2. Capas finales de los seis momentos.
-3. Confirmar textos y destino del contacto.
-4. Quitar `noindex` de `index.html`.
-5. Subir también `local/` (Three.js r187, MIT, e imágenes): no está en git.
-
-Los provisionales se regeneran con `herramientas/provisionales.py` y las capturas con `herramientas/foto.py`, ambos en la jaula.
+- **Nada probado en teléfono ni tableta físicos.** La fluidez real hay que mirarla allí con `?medir=1`.
+- Falta aplicar lo de ritmo (ES-0047) y navegación y arte (ES-0049).
+- Solo Gastro, Travel y Operis tienen lugar propio. Citas, Proyectos, Muebles, Foveo y Calendario son nudos de hilos y se ven más pobres: les falta imagen.
+- Citas y Calendario no tienen página propia.
+- Probado con 8 y 9 entradas. Con muchas más, en teléfono habría que agrupar o permitir desplazar.
+- Antes de publicar: confirmar el correo y el WhatsApp de contacto y resolver las preguntas abiertas de `contenido/auditoria.md` (ES-0048).
+- `local/` (imágenes y Three.js) no está en git: para llevarla a otro equipo hay que copiar esa carpeta.
