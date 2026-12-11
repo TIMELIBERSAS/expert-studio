@@ -26,6 +26,8 @@ const textos = secciones.map((s) => s.querySelector('.texto'));
 const enlaces = [...document.querySelectorAll('#momentos a')];
 const ECO = ids.indexOf('ecosistema');
 const suave = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
+// Centro del recorte del ave respecto del centro de su imagen, a talla 1 (unidades de la escena).
+const AVE = { x: 1.04, y: 0.095 };
 
 const camara = crearCamara(secciones, { quieto });
 let explorador = null;
@@ -69,6 +71,8 @@ function pintarHtml(s) {
     t.style.opacity = String(1 - suave((d - 0.08) / 0.34));
     secciones[i].classList.toggle('activo', d < 0.35);
   });
+  // cuánto se está en el ecosistema: allí el velo de lectura se aparta para no apagar los mundos
+  document.body.style.setProperty('--eco', (1 - suave((Math.abs(s - ECO) - 0.1) / 0.5)).toFixed(3));
   const cerca = Math.round(s);
   if (cerca !== momentoMarcado) {
     const primera = momentoMarcado === -1;
@@ -130,27 +134,29 @@ async function crearEscena() {
 
   /** Un solo colibrí acompaña todo el recorrido: grande al llegar, de guía en medio, y vuelve al final. */
   function posesDelAve() {
-    // centro (fx, fy) y alto (fh) en fracciones de pantalla, pasados al espacio de ese momento
+    // x, y: dónde queda el centro del ave en el espacio de ese momento
+    // aquí se da en fracciones de pantalla (fx, fy), con fh como alto del ave
     const en = (i, fx, fy, fh, alfa = 1) => {
       const { escala, ox, oy } = vistaDe(momentos[i].enc);
-      const talla = Math.min(fh * alto, ancho * 0.64) / (904 * escala);
       return {
-        talla,
-        x: (fx * ancho - ancho / 2 + ox) / (100 * escala) - 1.04 * talla,
-        y: (alto / 2 - fy * alto - oy) / (100 * escala) - 0.095 * talla,
+        talla: Math.min(fh * alto, ancho * 0.64) / (904 * escala),
+        x: (fx * ancho - ancho / 2 + ox) / (100 * escala),
+        y: (alto / 2 - fy * alto - oy) / (100 * escala),
         alfa, alza: 0,
       };
     };
+    // la apertura conserva la composición de la versión anterior
+    const apertura = (talla, x, y, alza) => ({ talla, x: x + AVE.x * talla, y: y + AVE.y * talla, alfa: 1, alza });
     if (vertical) {
       return [
-        { talla: 1, x: 0, y: 0, alfa: 1, alza: momentos[0].enc.alza },
+        apertura(1, 0, 0, momentos[0].enc.alza),
         en(1, 0.56, 0.3, 0.34),
-        en(2, 0.8, 0.1, 0.1, 0),
+        en(2, 0.5, 0.2, 0.2, 0),
         en(3, 0.54, 0.33, 0.4),
       ];
     }
     return [
-      { talla: 0.9, x: 0.7, y: 0.4, alfa: 1, alza: 0 },
+      apertura(0.9, 0.7, 0.4, 0),
       en(1, 0.73, 0.38, 0.52),
       en(2, 0.17, 0.36, 0.34),
       en(3, 0.7, 0.42, 0.64),
@@ -249,17 +255,24 @@ async function crearEscena() {
 
     const foco = constelacion.actualizar({ s: pos, dt, t, camara: camara3d, dpr: renderer.getPixelRatio() });
 
+    // En horizontal el ave del ecosistema está a la izquierda y mira hacia los mundos (en espejo).
+    // Para darse la vuelta sale de escena a mitad del viaje y regresa mirando al otro lado.
+    const espejo = !vertical && Math.round(pos) === ECO;
+    const vuelta = vertical ? 1 : suave(Math.abs(Math.abs(pos - ECO) - 0.5) / 0.3);
     const p0 = poses[i0], p1 = poses[i1];
     const entre = (clave) => p0[clave] + (p1[clave] - p0[clave]) * f;
     const vuelo = quieto ? 0 : Math.sin(f * Math.PI);
+    const talla = entre('talla');
+    const cx = entre('x') + vuelo * (i0 % 2 ? -0.8 : 0.8);
     const u = ave.u;
-    u.uEscala.value = entre('talla');
-    u.uMueve.value.set(entre('x') + vuelo * (i0 % 2 ? -0.8 : 0.8), entre('y') + vuelo * 0.9);
+    u.uEscala.value = talla;
+    u.uMueve.value.set((espejo ? -cx : cx) - AVE.x * talla, entre('y') + vuelo * 0.9 - AVE.y * talla);
+    ave.grupo.scale.x = espejo ? -1 : 1;
     u.uAlza.value = entre('alza');
     u.uVida.value = quieto ? 0.2 : 1;
     u.uLuz.value.set(0.8 + mira.x * 0.7, 0.55 + mira.y * 0.6).normalize();
     u.uIris.value.set(mira.x, mira.y);
-    u.uAparece.value = aparece * entre('alfa') * (1 - foco);
+    u.uAparece.value = aparece * entre('alfa') * vuelta * (1 - foco);
     u.uOndaLuz.value = edad < 1.6 ? Math.sin((edad / 1.6) * Math.PI) : 0;
     ave.grupo.position.z = z;
     ave.grupo.visible = u.uAparece.value > 0.004;

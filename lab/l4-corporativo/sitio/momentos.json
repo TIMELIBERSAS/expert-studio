@@ -29,13 +29,13 @@
   "mundos": {
     "gastro": {
       "tinte": "ambar",
-      "recorte": [0.16, 0.08, 0.84, 0.92],
+      "recorte": [0.16, 0.0, 0.84, 1.0],
       "sujeto": { "ruta": "local/capas/gastro/sujeto-16x9", "anchos": [1280, 1920, 2560, 3840] },
       "fondo": { "ruta": "local/capas/gastro/fondo-16x9", "anchos": [1280, 1920, 2560, 3840] }
     },
     "travel": {
       "tinte": "cian",
-      "recorte": [0.16, 0.04, 0.84, 0.94],
+      "recorte": [0.16, 0.0, 0.84, 0.98],
       "sujeto": { "ruta": "local/capas/travel/sujeto-16x9", "anchos": [1280, 1920, 2560, 3840] },
       "fondo": { "ruta": "local/capas/travel/fondo-16x9", "anchos": [1280, 1920, 2560, 3840] }
     },

@@ -17,7 +17,7 @@ const TINTES = {
   azul: [0.14, 0.4, 1.0],
 };
 const SIN_MUNDO = ['cian', 'violeta', 'lima', 'azul', 'ambar'];
-const FRANJA = 30; // alto del rótulo que separa las capacidades de los productos
+const FRANJA = 40; // alto del rótulo que separa las capacidades de los productos
 
 const VERT = /* glsl */ `
 varying vec2 vUv;
@@ -39,7 +39,8 @@ void main() {
   vec4 t = texture2D(uMapa, vec2(q.x, 1.0 - q.y), uDesenfoque);
   vec2 e = (vUv - 0.5) * 2.0;
   float pluma = 1.0 - smoothstep(mix(0.66, 0.84, uAbre), mix(1.04, 1.2, uAbre), length(e * vec2(0.98, 1.04)));
-  pluma *= smoothstep(0.0, 0.2, vUv.y) * smoothstep(0.0, 0.07, vUv.x) * smoothstep(0.0, 0.07, 1.0 - vUv.x);
+  pluma *= smoothstep(0.0, 0.2, vUv.y) * smoothstep(0.0, 0.18, 1.0 - vUv.y);
+  pluma *= smoothstep(0.0, 0.08, vUv.x) * smoothstep(0.0, 0.08, 1.0 - vUv.x);
   gl_FragColor = vec4(t.rgb * (1.0 + 0.22 * uLuz), t.a) * (uAlfa * pluma);
 }
 `;
@@ -358,10 +359,10 @@ export function crearConstelacion({ escena, uniformes, calidad, mundos, explorad
       } else {
         for (const g of [it.nudo.atras, it.nudo.delante]) {
           g.position.copy(pos);
-          g.scale.setScalar(h * 0.52 * (it === elegido ? 0.8 : 1));
+          g.scale.setScalar(h * 0.43 * (it === elegido ? 0.85 : 1));
           g.rotation.z = quieto ? 0 : Math.sin(W0 * t * 0.5 + it.fase) * 0.16;
         }
-        for (const capa of it.matNudo) for (const mat of Object.values(capa)) mat.uniforms.uAlfa.value = alfa * (0.85 + 0.45 * it.hov);
+        for (const capa of it.matNudo) for (const mat of Object.values(capa)) mat.uniforms.uAlfa.value = alfa * (0.72 + 0.5 * it.hov);
       }
       if (it.ambiente) {
         const cubrir = Math.max(ancho / 16, alto / 9) * 1.3;
