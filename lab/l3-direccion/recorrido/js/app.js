@@ -193,8 +193,10 @@ async function arrancar() {
         u.uAparece.value = aparece * (1 - suave((sale - 0.14) / 0.46));
         u.uOndaLuz.value = edad < 1.6 ? Math.sin((edad / 1.6) * Math.PI) : 0;
         // despega: sube hacia la derecha y se acerca mientras la cámara lo sigue
-        u.uEscala.value = 1 + 0.25 * sale + 0.5 * sale * sale;
-        u.uMueve.value.set(sale * 2.4, sale * sale * 3.2);
+        // en pantalla ancha, algo más pequeña y hacia arriba a la derecha: deja aire al titular
+        const [base, dx, dy] = vertical ? [1, 0, 0] : [0.9, 0.7, 0.4];
+        u.uEscala.value = base * (1 + 0.25 * sale + 0.5 * sale * sale);
+        u.uMueve.value.set(dx + sale * 2.4, dy + sale * sale * 3.2);
       }
     });
     renderer.render(escena, camara);

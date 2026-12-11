@@ -3,73 +3,248 @@
   "momentos": [
     {
       "id": "apertura",
-      "provisional": true,
+      "provisional": false,
       "respira": true,
       "ave": "local/provisional/apertura",
       "capas": {
         "16x9": {
-          "fondo": { "ruta": "local/provisional/apertura/fondo-16x9", "anchos": [1254] }
+          "fondo": {
+            "ruta": "local/provisional/apertura/fondo-16x9",
+            "anchos": [
+              1254
+            ]
+          }
         }
       }
     },
     {
       "id": "universo",
-      "provisional": true,
+      "provisional": false,
       "capas": {}
     },
     {
       "id": "gastro",
-      "provisional": true,
+      "provisional": false,
       "capas": {
         "16x9": {
-          "fondo": { "ruta": "local/provisional/gastro/fondo-16x9", "anchos": [640] },
-          "sujeto": { "ruta": "local/provisional/gastro/sujeto-16x9", "anchos": [1760] }
+          "fondo": {
+            "ruta": "local/capas/gastro/fondo-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/gastro/sujeto-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/gastro/frente-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          }
         },
         "9x16": {
-          "fondo": { "ruta": "local/provisional/gastro/fondo-9x16", "anchos": [360] },
-          "sujeto": { "ruta": "local/provisional/gastro/sujeto-9x16", "anchos": [1080] }
+          "fondo": {
+            "ruta": "local/capas/gastro/fondo-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/gastro/sujeto-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/gastro/frente-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          }
         }
       }
     },
     {
       "id": "travel",
-      "provisional": true,
+      "provisional": false,
       "capas": {
         "16x9": {
-          "fondo": { "ruta": "local/provisional/travel/fondo-16x9", "anchos": [640] },
-          "sujeto": { "ruta": "local/provisional/travel/sujeto-16x9", "anchos": [1760] }
+          "fondo": {
+            "ruta": "local/capas/travel/fondo-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/travel/sujeto-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/travel/frente-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          }
         },
         "9x16": {
-          "fondo": { "ruta": "local/provisional/travel/fondo-9x16", "anchos": [360] },
-          "sujeto": { "ruta": "local/provisional/travel/sujeto-9x16", "anchos": [1080] }
+          "fondo": {
+            "ruta": "local/capas/travel/fondo-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/travel/sujeto-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/travel/frente-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          }
         }
       }
     },
     {
       "id": "operis",
-      "provisional": true,
+      "provisional": false,
       "capas": {
         "16x9": {
-          "fondo": { "ruta": "local/provisional/operis/fondo-16x9", "anchos": [640] },
-          "sujeto": { "ruta": "local/provisional/operis/sujeto-16x9", "anchos": [1760] }
+          "fondo": {
+            "ruta": "local/capas/operis/fondo-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/operis/sujeto-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/operis/frente-16x9",
+            "anchos": [
+              1280,
+              1920,
+              2560,
+              3840
+            ]
+          }
         },
         "9x16": {
-          "fondo": { "ruta": "local/provisional/operis/fondo-9x16", "anchos": [360] },
-          "sujeto": { "ruta": "local/provisional/operis/sujeto-9x16", "anchos": [1080] }
+          "fondo": {
+            "ruta": "local/capas/operis/fondo-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/capas/operis/sujeto-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          },
+          "frente": {
+            "ruta": "local/capas/operis/frente-9x16",
+            "anchos": [
+              720,
+              1080,
+              1440,
+              2160
+            ]
+          }
         }
       }
     },
     {
       "id": "ecosistema",
-      "provisional": true,
+      "provisional": false,
       "capas": {
         "16x9": {
-          "fondo": { "ruta": "local/provisional/ecosistema/fondo-16x9", "anchos": [640] },
-          "sujeto": { "ruta": "local/provisional/ecosistema/sujeto-16x9", "anchos": [1672] }
+          "fondo": {
+            "ruta": "local/provisional/ecosistema/fondo-16x9",
+            "anchos": [
+              640
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/provisional/ecosistema/sujeto-16x9",
+            "anchos": [
+              1672
+            ]
+          }
         },
         "9x16": {
-          "fondo": { "ruta": "local/provisional/ecosistema/fondo-9x16", "anchos": [360] },
-          "sujeto": { "ruta": "local/provisional/ecosistema/sujeto-9x16", "anchos": [1080] }
+          "fondo": {
+            "ruta": "local/provisional/ecosistema/fondo-9x16",
+            "anchos": [
+              360
+            ]
+          },
+          "sujeto": {
+            "ruta": "local/provisional/ecosistema/sujeto-9x16",
+            "anchos": [
+              1080
+            ]
+          }
         }
       }
     }
