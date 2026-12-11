@@ -1,0 +1,160 @@
+:root {
+  --cielo-claro: #0e2f73;
+  --cielo-medio: #07173a;
+  --cielo-hondo: #030c1f;
+  color-scheme: dark;
+  --tinta: #030c1f;
+  --texto: #eef4ff;
+  --suave: #bccbee;
+  --lima: #a3e655;
+  --margen: clamp(22px, 5vw, 76px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--tinta); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#lienzo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* no cambia cuando la barra del navegador se esconde */
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+body.listo #lienzo { opacity: 1; }
+
+/* Aire oscuro solo donde va el texto; el resto de la imagen queda limpio. */
+.velo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(2 8 22 / 0.88) 0%, rgb(2 8 22 / 0.55) 22%, rgb(2 8 22 / 0) 44%),
+    radial-gradient(130% 105% at 50% 42%, transparent 58%, rgb(1 5 16 / 0.5) 100%);
+}
+@media (orientation: landscape) {
+  .velo {
+    background:
+      linear-gradient(to top right, rgb(2 8 22 / 0.88) 0%, rgb(2 8 22 / 0.5) 24%, rgb(2 8 22 / 0) 46%),
+      radial-gradient(125% 110% at 50% 45%, transparent 60%, rgb(1 5 16 / 0.5) 100%);
+  }
+}
+
+header {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: var(--margen);
+  z-index: 2;
+}
+.marca { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; text-shadow: 0 1px 14px rgb(0 6 20 / 0.8); }
+
+main { position: relative; z-index: 1; }
+main section { height: 190vh; }
+main section:last-child { height: 100vh; }
+
+.texto {
+  position: fixed;
+  left: var(--margen);
+  right: calc(var(--margen) + 16px);
+  bottom: calc(clamp(30px, 8vh, 84px) + env(safe-area-inset-bottom));
+  max-width: 40rem;
+  pointer-events: none;
+  text-shadow: 0 1px 18px rgb(0 6 20 / 0.85);
+  opacity: 0;
+}
+section:first-child .texto { opacity: 1; }
+h1, h2 {
+  font-family: ui-serif, Georgia, "Noto Serif", "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); max-width: 11em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); max-width: 15em; }
+.ante {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.ante::before { content: ""; width: 26px; height: 2px; background: var(--lima); flex: none; }
+.cuerpo { margin-top: 0.85rem; max-width: 30em; font-size: clamp(1rem, 1.25vw, 1.14rem); line-height: 1.5; color: var(--suave); }
+.pista { margin-top: 1.5rem; font-size: 0.8rem; letter-spacing: 0.06em; color: var(--suave); opacity: 0.8; }
+
+#puntos {
+  position: fixed;
+  right: max(8px, env(safe-area-inset-right));
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+#puntos button {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#puntos button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(205 220 255 / 0.5);
+  transition: transform 0.25s, background 0.25s;
+}
+#puntos button[aria-current="true"]::after { background: var(--lima); transform: scale(1.5); }
+#puntos button:focus-visible { outline: 2px solid var(--lima); outline-offset: -4px; border-radius: 50%; }
+#puntos span {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.78rem;
+  color: var(--texto);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 10px rgb(0 6 20);
+  transition: opacity 0.2s;
+}
+#puntos button:focus-visible span { opacity: 1; }
+@media (hover: hover) { #puntos button:hover span { opacity: 1; } }
+
+.rotulo {
+  position: fixed;
+  z-index: 2;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  color: rgb(205 218 248 / 0.72);
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  #provisional { top: max(23px, env(safe-area-inset-top)); bottom: auto; }
+}
+#medidor { right: auto; left: var(--margen); top: 52px; bottom: auto; }
+[hidden] { display: none !important; }
+
+body.limpio header, body.limpio #puntos, body.limpio .rotulo { display: none; }
+
+body.sin-gl { background: radial-gradient(120% 80% at 55% 35%, var(--cielo-claro) 0%, var(--cielo-medio) 45%, var(--cielo-hondo) 100%) fixed; }
+body.sin-gl #lienzo { display: none; }

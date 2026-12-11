@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030c1f">
+<!-- Prototipo sin enlazar desde el sitio: por eso lleva noindex. -->
+<meta name="robots" content="noindex">
+<title>TimeLiber · El valor está en las relaciones</title>
+<meta name="description" content="Gastro, Travel y Operis: tres verticales de TimeLiber.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>.texto { position: static; opacity: 1; min-height: 70vh; } main section { height: auto; }</style></noscript>
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+<header><p class="marca">TimeLiber</p></header>
+
+<main>
+  <section id="apertura" aria-labelledby="t-apertura">
+    <div class="texto">
+      <h1 id="t-apertura">El valor está en las relaciones.</h1>
+      <p class="cuerpo">El colibrí nos invita a un universo de relaciones.</p>
+      <p class="pista">Desliza para recorrerlo</p>
+    </div>
+  </section>
+
+  <section id="universo" aria-labelledby="t-universo">
+    <div class="texto">
+      <p class="ante">El universo</p>
+      <h2 id="t-universo">Conexiones que coordinan personas, negocios y sistemas.</h2>
+    </div>
+  </section>
+
+  <section id="gastro" aria-labelledby="t-gastro">
+    <div class="texto">
+      <p class="ante">Gastro · Restaurantes</p>
+      <h2 id="t-gastro">La gastronomía, en coordinación.</h2>
+      <p class="cuerpo">Carta digital para restaurantes. La caja y el salón en vivo están en piloto.</p>
+    </div>
+  </section>
+
+  <section id="travel" aria-labelledby="t-travel">
+    <div class="texto">
+      <p class="ante">Travel · Hoteles</p>
+      <h2 id="t-travel">Hospitalidad que conecta con las personas y el territorio.</h2>
+      <p class="cuerpo">Página propia con reservas directas para hoteles y alojamientos.</p>
+    </div>
+  </section>
+
+  <section id="operis" aria-labelledby="t-operis">
+    <div class="texto">
+      <p class="ante">Operis · En prevalidación</p>
+      <h2 id="t-operis">Aprender a comprender sistemas.</h2>
+      <p class="cuerpo">Formación en pensamiento por procesos con inteligencia artificial.</p>
+    </div>
+  </section>
+
+  <section id="ecosistema" aria-labelledby="t-ecosistema">
+    <div class="texto">
+      <p class="ante">El ecosistema</p>
+      <h2 id="t-ecosistema">Tres verticales. Un mismo propósito: liberar tiempo.</h2>
+      <p class="cuerpo">Gastro, Travel y Operis.</p>
+    </div>
+  </section>
+</main>
+
+<nav id="puntos" aria-label="Momentos del recorrido">
+  <button type="button"><span>Apertura</span></button>
+  <button type="button"><span>Universo</span></button>
+  <button type="button"><span>Gastro</span></button>
+  <button type="button"><span>Travel</span></button>
+  <button type="button"><span>Operis</span></button>
+  <button type="button"><span>Ecosistema</span></button>
+</nav>
+<p id="provisional" class="rotulo" hidden>Borrador · imagen provisional</p>
+<p id="medidor" class="rotulo" hidden></p>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
